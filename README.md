@@ -10,12 +10,13 @@ English · [日本語](README.ja.md)
 | L · latent | Eight slots after one hidden-state update, `G(Z)`. |
 | B · roundtrip | The same update, decoded to text and encoded again, `E(D(G(Z)))`. |
 
-L and B start with identical slots and share the update, layer boundaries and decoding policy. Their difference measures what this particular language roundtrip changes. The open research question is whether any change matters for a later task. [Working paper (PDF)](paper/working.pdf) · [Read online](paper/working.md) · [Protocol](docs/PROTOCOL.md)
+L and B start with identical slots and share the update, layer boundaries and decoding policy. Their difference measures what this particular language roundtrip changes. The open research question is whether any change matters for a later task. [Preprint PDF](paper/self-fold.pdf) · [Read online](paper/main.md) · [Protocol](docs/PROTOCOL.md)
 
-The November 22 working manuscript includes the report-reader and row-lookup experiments. The archived November 4 preprint is by Ryo Higa, SpiralReality, Enginee, inc. [Cite version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.23930929)
+The November 30 revision by Ryo Higa, SpiralReality, Enginee, inc., adds the learned report writer, opposed-donor tests and the effect of display order. [Zenodo versions](https://doi.org/10.5281/zenodo.23930928) · [Archived v1.0.0](https://doi.org/10.5281/zenodo.23930929)
 
 ## Experiments
 
+- **Does report training preserve rows across display orders?** The combined objective improved joint success in two of three runs and missed the exact four-row floor in all three. The same tables yielded 24/24 exact pairs in canonical order and 8, 9 and 9 of 24 in the shifted order. [Four-objective experiment](provenance/paired_row_objectives_20261124/run_20261130/RESULTS.md)
 - **Can the writer switch roles while preserving the rows?** On fresh assignments, emphasizing the weaker donor produced correct downstream reversals on 81/96 pairs and exact rows, defaults and decisions together on 50/96. Averaging the two losses reached 64/96 joint pairs. The registered row-preservation criterion was missed. [Paired-writer results](provenance/paired_writer_20261123/RESULTS.md)
 - **Can training a report writer recover the next edit?** On identical four-row tables with opposite roles, complete next-edit reversals rose from 3/96 to 31/96 after training only the Gemma writer. Direct continuation scored 96/96. Supplying just the correct default action restored 96/96 with the trained rows. [Structured report experiment](provenance/structured_report_20261122/RESULTS.md)
 - **Can Gemma read a named row if we give it the correct record?** On four familiar menus, Gemma returned the requested action on 602/768 single-record prompts (78.4%). It read all four entries correctly in only 59/192 table presentations. Errors depended on the requested row even when each row appeared equally often in each printed position. Two conflicting records made the paired instruction and observation questions harder still. [Row counts, action swaps and saved answers](provenance/message_boundary_20261106/write12/RESULTS.md)

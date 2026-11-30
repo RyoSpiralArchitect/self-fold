@@ -22,6 +22,8 @@ class StageDiagnosticsTests(unittest.TestCase):
         receipt = audit.verify_archive(ROOT)
         self.assertTrue(all(receipt["original_summary_reductions_exact"].values()))
         self.assertTrue(all(receipt["original_field_reductions_exact"].values()))
+        frozen = json.loads((AUDIT / "verification.json").read_text())
+        self.assertEqual(receipt["paper_v1_sha256"], frozen["paper_v1_sha256"])
         self.assertFalse(receipt["qualification_opened"])
         self.assertEqual(receipt["qualification_status"], "NOT_QUALIFIED")
 

@@ -164,7 +164,8 @@ def verify_archive(repo):
         raise ValueError("The frozen PR #27 checksum manifest changed")
     # Check only explicit development inputs. Listing these Git objects does not
     # open any other data files, including the independent qualification panel.
-    paths = sorted(set(raw.INPUTS) | set(structured.input_paths()) | {"paper/main.md"})
+    archived_paper = "paper/main.md"
+    paths = sorted(set(raw.INPUTS) | set(structured.input_paths()) | {archived_paper})
     objects = subprocess.check_output(
         ["git", "ls-tree", "-rz", "--full-tree", BASE_COMMIT, "--", *paths], cwd=repo
     ).split(b"\0")
@@ -175,8 +176,13 @@ def verify_archive(repo):
             expected_objects[name.decode()] = meta.split()[2].decode()
     if set(expected_objects) != set(paths):
         raise ValueError("The pinned commit does not contain every declared audit input")
+    # The document evolves with the preprint. This audit cites the v1 evidence
+    # from its original commit and still checks execution inputs on disk.
+    paper_bytes = subprocess.check_output(
+        ["git", "cat-file", "blob", expected_objects[archived_paper]], cwd=repo
+    )
     for name, expected in expected_objects.items():
-        content = (repo / name).read_bytes()
+        content = paper_bytes if name == archived_paper else (repo / name).read_bytes()
         actual = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
         if actual != expected:
             raise ValueError(f"Input differs from pinned PR #27 commit: {name}")
@@ -224,7 +230,7 @@ def verify_archive(repo):
         qualification_commitment_sha256=gate["qualification_commitment_sha256"],
         human_transition_review=gate["human_transition_review"],
         new_model_forwards=0, new_training_updates=0,
-        paper_v1_sha256=raw.sha(repo / "paper/main.md"),
+        paper_v1_sha256=hashlib.sha256(paper_bytes).hexdigest(),
         analysis_code_sha256={p.name: raw.sha(p) for p in (HERE / "audit.py", HERE / "audit_native.py", HERE / "audit_structured.py")},
     )
 
