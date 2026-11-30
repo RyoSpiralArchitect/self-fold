@@ -19,7 +19,7 @@ Each numbered directory in the archive corresponds to one batch-order seed. Its 
 
 ## Repeat the GPU run
 
-Use the clean scientific-source commit `2df358113b60c5fc638124f7c1043237a7a76220`, the Gemma-2-2B-IT snapshot `299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8`, and the recipient environment recorded in `host.json` (Torch 2.13.0+cu132, Transformers 4.57.1). Set `NEW_OUTPUT` to an unused path outside the checkout and `GEMMA_CHECKPOINT` to the local snapshot.
+Use the clean scientific-source commit `2df358113b60c5fc638124f7c1043237a7a76220`, the Gemma-2-2B-IT snapshot `299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8`, and the recipient environment recorded in `host.json` (Torch 2.13.0+cu132, Transformers 4.57.1). The original training ran on an RTX 5090. The stored-report replay checks exact outcomes from the archive. Numerical identity on a new GPU fit depends on the execution environment. Set `NEW_OUTPUT` to an unused path outside the checkout and `GEMMA_CHECKPOINT` to the local snapshot.
 
 ```sh
 export PYTHONPATH=src HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
