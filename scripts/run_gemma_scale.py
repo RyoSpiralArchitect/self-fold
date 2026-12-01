@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from itertools import product
 from pathlib import Path
+from shutil import copytree
 from types import SimpleNamespace
 
 import torch
@@ -374,6 +375,11 @@ def main():
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--resume-raw",
+        type=Path,
+        help="Reuse a completed raw reader from a stopped run",
+    )
     args = parser.parse_args()
     if args.check:
         _, _, train, schedule, _, test = raw_panels()
@@ -394,8 +400,44 @@ def main():
     host, identity = host_for(args.size, args.checkpoint)
     store.write("host.json", identity)
     before = paired.parameter_sha(host.model)
-    raw_result = raw_study(host, RunStore(args.out / "raw"), seal)
+    if args.resume_raw is None:
+        raw_result = raw_study(host, RunStore(args.out / "raw"), seal)
+    else:
+        prior = args.resume_raw
+        if paired.read(prior / "host.json") != identity:
+            raise ValueError("Archived raw phase belongs to a different host")
+        if paired.read(prior / "plan.json") != paired.read(args.out / "plan.json"):
+            raise ValueError("Archived raw phase has a different plan")
+        raw_dir = prior / "raw"
+        raw_result = paired.read(raw_dir / "summary.json")
+        raw_rows = paired.read_lines(raw_dir / "decisions.jsonl")
+        trace = paired.read_lines(raw_dir / "training.jsonl")
+        endpoint = paired.read(raw_dir / "fit_closed.json")
+        if (
+            len(raw_rows) != 10240
+            or raw.summarize(raw_rows) != raw_result
+            or [step["step"] for step in trace] != list(range(1, 193))
+            or file_sha(raw_dir / "reader.npz") != endpoint["sha256"]
+        ):
+            raise ValueError("Archived raw run is incomplete")
+        copytree(raw_dir, args.out / "raw")
+        store.write(
+            "reused_raw.json",
+            dict(
+                source=paired.read(prior / "source.json"),
+                files={p.name: file_sha(p) for p in sorted(raw_dir.iterdir())},
+            ),
+        )
     torch.cuda.empty_cache()
+    # Both native chat templates use this registered special token at turn end.
+    # The 9B generation config lists only the generic EOS.
+    turn = host.tokenizer.convert_tokens_to_ids("<end_of_turn>")
+    if turn not in host.tokenizer.all_special_ids:
+        raise ValueError("Chat turn terminator is not a special token")
+    store.write(
+        "writer_stops.json", dict(end_ids=sorted(host.eos_ids | {turn}), cap=160)
+    )
+    host.eos_ids.add(turn)
     writer_result = writer_study(host, RunStore(args.out / "writer"))
     if before != paired.parameter_sha(host.model):
         raise ValueError("Frozen backbone changed")
