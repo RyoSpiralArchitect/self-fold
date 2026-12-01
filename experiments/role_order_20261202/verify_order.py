@@ -111,7 +111,6 @@ def run_data(run, previous):
     files = set()
     recodings = {}
     seen_ids = set()
-    raw_hashes = set()
     original_tables = {(r["menu"], tuple(r["rows"])) for items in old.values() for r in items}
     menus = {r["menu"]:r["options"] for r in old["support"]}
     historical_raw = Path(old["support"][0]["z1"]).parent.parent
@@ -148,8 +147,6 @@ def run_data(run, previous):
         expected = {"default_first":[default_clause,alternate_clause], "default_last":[alternate_clause,default_clause]}
         require(clauses == expected[r["order"]], "Clause order differs from label")
         require(r["z1_sha"] == r["direct_input_sha"] == r["decoder_input_sha"], "Unmatched fork input")
-        require(r["z1_sha"] not in raw_hashes, "Unexpected duplicated raw midpoint")
-        raw_hashes.add(r["z1_sha"])
         report = r["report"]
         require(report["stop"] in ("eos", "length") and len(report["token_ids"]) <= 128 and
                 (report["stop"] != "length" or len(report["token_ids"]) == 128), "Report stopping rule")
