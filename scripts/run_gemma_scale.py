@@ -394,7 +394,7 @@ def main():
     host, identity = host_for(args.size, args.checkpoint)
     store.write("host.json", identity)
     before = paired.parameter_sha(host.model)
-    raw_result = raw_study(host, RunStore(args.out / "raw"))
+    raw_result = raw_study(host, RunStore(args.out / "raw"), seal)
     torch.cuda.empty_cache()
     writer_result = writer_study(host, RunStore(args.out / "writer"))
     if before != paired.parameter_sha(host.model):
