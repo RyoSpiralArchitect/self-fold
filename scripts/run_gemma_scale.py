@@ -164,6 +164,34 @@ def fit_teachers(host, adapter, groups, fixture, train, schedule, states, store)
             print("raw teacher updates", step, flush=True)
 
 
+def fitting_check(host, adapter, groups, fixture, train, schedule, states, store):
+    # The first 24 scheduled pairs provide eight known pairs at each stage.
+    selected = {(*k[:3], pole, *k[4:]) for k, pole in product(schedule[:24], (0, 1))}
+    counts = defaultdict(lambda: [0, 0])
+    for k in sorted(selected):
+        case = train[k]
+        tasks = raw.questions(case, groups, fixture)
+        mapped = {case["key"]: states[k].to(host.device)}
+        scores = model_scores(host, adapter, tasks, mapped, "matched")
+        for task, score in zip(tasks, scores, strict=True):
+            counts[k[4]][0] += score["greedy_label"] == task["gold"]
+            counts[k[4]][1] += 1
+            store.append(
+                "fitting_check.jsonl",
+                dict(
+                    case=case["key"],
+                    stage=k[4],
+                    world=task["world"],
+                    order=task["label_order"],
+                    gold=task["gold"],
+                    **score,
+                ),
+            )
+    if sorted(counts.values(), key=lambda x: x[1])[0][1] != 128 or len(counts) != 3:
+        raise ValueError("Incomplete fixed fitting diagnostic")
+    return dict(counts)
+
+
 def raw_study(host, store, seal):
     groups, fitting, train, schedule, fresh, test = raw_panels()
     store.write("schedule.json", schedule)
@@ -182,6 +210,10 @@ def raw_study(host, store, seal):
             training=dict(initialization="zero_residual", updates=192),
         )
         store.write("fit_closed.json", dict(sha256=fitted, updates=192, labels=3072))
+        with torch.no_grad():
+            fitting_result = fitting_check(
+                host, adapter, groups, fitting, train, schedule, states, store
+            )
         bank = raw.bank(host, test, store, "test")
         with torch.no_grad():
             trained = list(
@@ -202,6 +234,7 @@ def raw_study(host, store, seal):
     finally:
         adapter.close()
     result = raw.summarize(parent + trained)
+    store.write("fitting_summary.json", fitting_result)
     store.write("summary.json", result)
     return result
 
@@ -372,6 +405,7 @@ def main():
             size=args.size,
             raw=raw_result,
             writer=writer_result,
+            fitting=paired.read(args.out / "raw/fitting_summary.json"),
             base_sha256=before,
             qualification_opened=False,
         ),
