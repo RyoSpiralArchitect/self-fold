@@ -47,7 +47,7 @@ Run on the scientific source commit named in [source.json](produce/source.json),
 ```sh
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=src:scripts \
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-  timeout 540s python scripts/measure_person_framing.py --wall-seconds 540 \
+  timeout 540s python scripts/measure_person_framing.py \
     --checkpoint "$GEMMA_LOCAL_CHECKPOINT" --out "$NEW_OUTPUT"
 ```
 
