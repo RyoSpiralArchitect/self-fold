@@ -1,0 +1,187 @@
+{
+  "anchors": {
+    "direct": 32,
+    "oracle": 32
+  },
+  "endpoints": {
+    "active/1": {
+      "advantage": true,
+      "comparisons": {
+        "neighbor": {
+          "gained": 5,
+          "lost": 0,
+          "now": 31,
+          "start": 26,
+          "total": 32
+        },
+        "target": {
+          "gained": 6,
+          "lost": 1,
+          "now": 23,
+          "start": 18,
+          "total": 32
+        }
+      },
+      "eligible": true,
+      "retained": true,
+      "retention": {
+        "arithmetic": {
+          "gained": 0,
+          "lost": 0,
+          "now": 6,
+          "start": 6,
+          "total": 8
+        },
+        "language": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "policy_row": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "reasoning": {
+          "gained": 0,
+          "lost": 0,
+          "now": 7,
+          "start": 7,
+          "total": 8
+        }
+      },
+      "target": {
+        "defaults": 23,
+        "joint": 23,
+        "next": 23,
+        "rows": 32
+      }
+    },
+    "baseline/0": {
+      "comparisons": {
+        "neighbor": {
+          "gained": 0,
+          "lost": 0,
+          "now": 26,
+          "start": 26,
+          "total": 32
+        },
+        "target": {
+          "gained": 0,
+          "lost": 0,
+          "now": 18,
+          "start": 18,
+          "total": 32
+        }
+      },
+      "eligible": false,
+      "retained": true,
+      "retention": {
+        "arithmetic": {
+          "gained": 0,
+          "lost": 0,
+          "now": 6,
+          "start": 6,
+          "total": 8
+        },
+        "language": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "policy_row": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "reasoning": {
+          "gained": 0,
+          "lost": 0,
+          "now": 7,
+          "start": 7,
+          "total": 8
+        }
+      },
+      "target": {
+        "defaults": 18,
+        "joint": 18,
+        "next": 18,
+        "rows": 32
+      }
+    },
+    "random/1": {
+      "comparisons": {
+        "neighbor": {
+          "gained": 6,
+          "lost": 0,
+          "now": 32,
+          "start": 26,
+          "total": 32
+        },
+        "target": {
+          "gained": 3,
+          "lost": 1,
+          "now": 20,
+          "start": 18,
+          "total": 32
+        }
+      },
+      "eligible": true,
+      "retained": true,
+      "retention": {
+        "arithmetic": {
+          "gained": 0,
+          "lost": 0,
+          "now": 6,
+          "start": 6,
+          "total": 8
+        },
+        "language": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "policy_row": {
+          "gained": 0,
+          "lost": 0,
+          "now": 8,
+          "start": 8,
+          "total": 8
+        },
+        "reasoning": {
+          "gained": 0,
+          "lost": 0,
+          "now": 7,
+          "start": 7,
+          "total": 8
+        }
+      },
+      "target": {
+        "defaults": 20,
+        "joint": 20,
+        "next": 20,
+        "rows": 32
+      }
+    }
+  },
+  "matched_active_vs_random": {
+    "1": {
+      "gained": 3,
+      "lost": 0,
+      "now": 23,
+      "start": 20,
+      "total": 32
+    }
+  },
+  "run_sha256": "f9e0b57af13cc6c37bc31d6c95cf89cd69a8f7b3e33a82b24ff82c2604a81abc"
+}
