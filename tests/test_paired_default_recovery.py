@@ -69,3 +69,21 @@ def test_new_run_requires_post_generation_receipt(study, tmp_path):
         f.write("\n")
     with pytest.raises(ValueError, match="Generation receipt differs"):
         run.verify_generation(folder)
+
+
+def test_gate_type_cannot_change_in_recovery_or_replay(study, tmp_path):
+    run, baseline, original = study
+    folder = tmp_path / "partial"
+    shutil.copytree(original, folder)
+    summary_file = folder / "summary.json"
+    summary = json.loads(summary_file.read_text())
+    assert summary["primary"]["met"] is False
+    summary["primary"]["met"] = 0
+    summary_file.write_text(json.dumps(summary))
+    prepared = run.checked_data(baseline)
+    with pytest.raises(ValueError, match="Existing reduction disagrees: summary.json"):
+        run.finish_saved(prepared, baseline, folder, tmp_path / "dest")
+    assert not (tmp_path / "dest" / "closed.json").exists()
+    (folder / "closed.json").write_text(json.dumps(run.hashes(folder)))
+    with pytest.raises(ValueError, match="Outcome replay differs: summary.json"):
+        run.replay(prepared, baseline, folder)

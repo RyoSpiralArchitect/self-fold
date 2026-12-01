@@ -193,7 +193,7 @@ def close_run(prepared, baseline, store):
     )
     for name, value in (("outcomes.json", outcomes), ("summary.json", summary)):
         if (folder / name).exists():
-            if prior.read(folder / name) != old.json_data(value):
+            if digest(prior.read(folder / name)) != digest(old.json_data(value)):
                 raise ValueError(f"Existing reduction disagrees: {name}")
         else:
             store.write(name, value)
@@ -264,10 +264,9 @@ def replay(prepared, baseline, folder):
     verify_fit(prepared, baseline, folder)
     reports = prior.read_lines(folder / "reports.jsonl")
     outcomes, summary = evaluate(prepared, baseline, reports)
-    if old.json_data(outcomes) != prior.read(folder / "outcomes.json") or old.json_data(
-        summary
-    ) != prior.read(folder / "summary.json"):
-        raise ValueError("Outcome replay differs")
+    for name, value in (("outcomes.json", outcomes), ("summary.json", summary)):
+        if digest(prior.read(folder / name)) != digest(old.json_data(value)):
+            raise ValueError(f"Outcome replay differs: {name}")
     return dict(
         replay_exact=True, new_reports=len(reports), route_presentations=len(outcomes)
     )
