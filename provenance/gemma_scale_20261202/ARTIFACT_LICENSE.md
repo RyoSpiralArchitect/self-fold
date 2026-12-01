@@ -1,0 +1,1 @@
+The Gemma-derived records and adapters follow the [Gemma terms, notice and use policy](../structured_report_20261122/ARTIFACT_LICENSE.md). The experiment source and documentation use [Apache-2.0](../../LICENSE).

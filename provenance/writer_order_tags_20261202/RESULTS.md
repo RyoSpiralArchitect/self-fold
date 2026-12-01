@@ -26,3 +26,16 @@ The two interventions change the training distribution and report schema. Presen
 ## Evidence
 
 The real CUDA run used the same pinned backbone, 4 fits at 256 updates per fit, and 2,304 greedy reports. All reports reached native EOS. The cyclic/plain model reproduced all 192 archived primary-panel prompt hashes, token sequences, texts and stops on the original cyclic display. Evaluation under wholly unseen orders used newly generated reports. CPU replay verified all 3,456 route presentations, including both synthetic anchors, and checked fit and archive hashes. The scoped regression suite passed 33 tests and 51 subtests. A tokenizer-only preflight validated all 8,192 teacher-forced training traces. The independent qualification stayed closed.
+
+## Replay
+
+The [closed archive](writer-order-run.tgz) contains the original reports, scored outcomes, both input bindings and all four training traces and adapters. The replay uses the published frozen 2B scores and reconstructs each route from the generated reports.
+
+```sh
+export PYTHONPATH=src:scripts OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+dest="$(mktemp -d)"
+tar -xzf provenance/writer_order_tags_20261202/writer-order-run.tgz -C "$dest"
+python scripts/fit_writer_order_tags.py --reduce "$dest"
+```
+
+The execution seal is recorded in [binding.json](binding.json). The fit command and checkpoint are in the [plan](PLAN.md).
