@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+from shutil import copytree
 from pathlib import Path
 import subprocess
 import tarfile
@@ -80,7 +81,10 @@ def evaluate(prepared, baseline, candidate_reports):
     historical = prior.read(baseline / "summary.json")["panels"]
     for panel in old.PANELS:
         for arm in (CONTROL, "L", "oracle"):
-            if entries[panel]["arms"][arm] != historical[panel]["arms"][arm]:
+            if (
+                old.json_data(entries[panel]["arms"][arm])
+                != historical[panel]["arms"][arm]
+            ):
                 raise ValueError(f"Frozen comparison changed: {panel}/{arm}")
     return outcomes, dict(
         panels=entries,
@@ -161,6 +165,12 @@ def run(prepared, baseline, folder, checkpoint, seal):
         detach_writer(host, adapters)
     if prior.parameter_sha(host.model) != backbone:
         raise ValueError("Frozen backbone changed")
+    close_run(prepared, baseline, store)
+
+
+def close_run(prepared, baseline, store):
+    folder = store.path
+    verify_fit(prepared, baseline, folder)
     outcomes, summary = evaluate(
         prepared, baseline, prior.read_lines(folder / "reports.jsonl")
     )
@@ -177,17 +187,24 @@ def hashes(folder):
     }
 
 
-def replay(prepared, baseline, folder):
-    if hashes(folder) != prior.read(folder / "closed.json"):
-        raise ValueError("Run archive changed")
+def verify_fit(prepared, baseline, folder):
     declared = prior.read(folder / "binding.json")
     if binding(prepared, baseline, declared["study"]["source"]) != declared:
         raise ValueError("Bound study inputs changed")
+    for filename in ("host.json", "compute.json"):
+        if file_sha(folder / filename) != file_sha(baseline / filename):
+            raise ValueError(f"Archived fit differs in {filename}")
     trace = prior.read_lines(folder / CANDIDATE / f"{OBJECTIVE}_training.jsonl")
     if [r["indices"] for r in trace] != prepared[4] or file_sha(
         folder / CANDIDATE / f"{OBJECTIVE}.npz"
     ) != prior.read(folder / "fit_closed.json")["endpoint"]:
         raise ValueError("Exposure schedule or endpoint differs")
+
+
+def replay(prepared, baseline, folder):
+    if hashes(folder) != prior.read(folder / "closed.json"):
+        raise ValueError("Run archive changed")
+    verify_fit(prepared, baseline, folder)
     reports = prior.read_lines(folder / "reports.jsonl")
     outcomes, summary = evaluate(prepared, baseline, reports)
     if old.json_data(outcomes) != prior.read(folder / "outcomes.json") or old.json_data(
@@ -205,6 +222,8 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--run", type=Path)
     mode.add_argument("--reduce", type=Path)
+    mode.add_argument("--finish", type=Path, metavar="ORIGINAL_RUN")
+    parser.add_argument("--finished-output", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--seal")
     args = parser.parse_args()
@@ -223,6 +242,14 @@ if __name__ == "__main__":
             )
         elif args.reduce:
             print(json.dumps(replay(prepared, baseline, args.reduce)))
+        elif args.finish:
+            if not args.finished_output:
+                parser.error("--finish requires a new --finished-output")
+            if (args.finish / "closed.json").exists():
+                parser.error("Replaying a closed archive requires --reduce")
+            dest = RunStore(args.finished_output)
+            copytree(args.finish, dest.path, dirs_exist_ok=True)
+            close_run(prepared, baseline, dest)
         else:
             if not args.checkpoint or not args.seal:
                 parser.error("--run requires --checkpoint and --seal")
