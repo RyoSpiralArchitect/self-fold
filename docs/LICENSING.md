@@ -56,3 +56,5 @@ trajectories under [the same artifact conditions and notice](../provenance/messa
 
 The [single-record row readout study](../provenance/message_boundary_20261106/write12/ARTIFACT_LICENSE.md)
 includes fresh Gemma-generated action reports.
+
+The December 2 studies provide scoped artifact notices for the [active and random writer fits](../provenance/active9_20261202/ARTIFACT_LICENSE.md), [midpoint search](../provenance/midpoint_scout_20261202/ARTIFACT_LICENSE.md), [learned 2B midpoint states and responses](../provenance/raw_fork_2b_20261202/ARTIFACT_LICENSE.md), and [9B cache and report records](../provenance/report_sweep_20261202/ARTIFACT_LICENSE.md).

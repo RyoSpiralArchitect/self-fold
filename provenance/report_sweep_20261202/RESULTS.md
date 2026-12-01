@@ -64,3 +64,18 @@ A post-hoc stage check repeated the 64 distinct ideal text encodings and applied
 Readers were fitted on support from the earlier study. Eight of the 24 physical assignments had appeared on that support in a different grammar. This sweep exhausts the balanced assignments of the four known menus and measures a development panel. Differences between its six arms are paired observations on that panel. Candidate-order counterbalancing distinguishes a choice that survives the hint's reversal from a preference for list position. These observations apply to one frozen model, report budget and downstream reader.
 
 The immutable plan and panel builder are in experiments/report_sweep_20261202. The input panel was sealed at `58c1e2445eb13f92d01810c59277001b405f81c1`; the generation code was sealed at `ce0c5f2046c8ceeba97d6fdb6efdea219018c93b`. The independent CPU verifier loaded the stored BF16 states, reconstructed class distances, and recomputed the source-stratified and counterbalanced counts. The local run index contains every generated report and token sequence; the result file contains every final reader margin. Raw input and post-report tensors are retained on Furnace. Their file digests are listed in the raw-state manifest.
+
+## Replay the text controls
+
+From the repository root, extract the [text and score receipts](text-and-score-receipts.tgz) into an empty directory. The archive includes every primary report and token sequence, the reader margins, the control cells, and the original bank index. This standard-library Python check verifies the recorded text, state identifiers, and aggregate scores for all 3,456 control cells.
+
+```sh
+replay_dir=$(mktemp -d)
+tar -xzf provenance/report_sweep_20261202/text-and-score-receipts.tgz -C "$replay_dir"
+python3 experiments/report_sweep_20261202/verify_controls.py \
+  --controls "$replay_dir/controls.json" --bank "$replay_dir/bank" --run "$replay_dir/run" \
+  > "$replay_dir/replayed.json"
+cmp "$replay_dir/replayed.json" "$replay_dir/control-verification.json"
+```
+
+The bank index preserves the original Furnace paths to the BF16 tensors because the run lineage binds the exact index bytes. The text verifier reads the index locally. Recomputing tensor fingerprints and reader margins from BF16 values requires the retained tensors listed in the [raw-state manifest](report-sweep-raw-sha256-20261202.txt).
