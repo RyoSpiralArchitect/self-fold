@@ -336,12 +336,12 @@ def summarize_routes(rows, panels, routes, comparisons):
     return result
 
 
-def primary_gate(result, candidate_arm):
+def primary_gate(result, candidate_arm, *, control_arm="cyclic_plain"):
     anchors = all(
         p["arms"][a]["joint"] == 96 for p in result.values() for a in ("L", "oracle")
     )
     main = result["new_display"]["arms"]
-    control = main["cyclic_plain"]
+    control = main[control_arm]
     candidate = main[candidate_arm]
     floor = candidate["exact_reports"] >= 164
     gain = candidate["joint"] >= control["joint"] + 5
