@@ -21,6 +21,8 @@ The candidate began from the [original 9B run](../input_order_only_20261202/RESU
 
 The real 9B run emitted 384 new reports. All reached native EOS. Saved token IDs reproduce all texts and stop classifications. The original run stopped during the final summary check because JSON uses string menu keys. The reduction serialized both sides equivalently and closed the archive from the original fit and outputs. The adapter, training trace and reports are byte-identical to the first run. The fit source was `1b31241766f450b3a86889708df929d5ab8e7a5b`. The reduction correction was `9f56be5790f697752a186a038a00452b63e51be1`. CPU replay reproduced all 1,536 route presentations, including the archived control and both anchors.
 
+For subsequent fits the runner records both backbone hashes and the digests of the generated files after verifying the frozen backbone. Recovery accepts the historical run by its exact raw-file hashes. It checks any completed reduction against the recomputed values before filling missing files in a new directory.
+
 The [closed archive](run.tgz) includes the original training trace and adapter, new greedy reports, scored outcomes and Gemma notices. The [summary](summary.json) reports per-order and per-menu counts and paired changes. Replay uses the prior 9B archive at the path bound in the script.
 
 ```sh

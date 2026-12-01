@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import json
-from shutil import copytree
+from shutil import copyfile
 from pathlib import Path
 import subprocess
 import tarfile
@@ -24,6 +24,19 @@ OBJECTIVE = "combined"
 ARMS = {CONTROL: old.ARMS[CONTROL], CANDIDATE: old.ARMS[CONTROL]}
 BASELINE_ARCHIVE = old.STUDY / "run.tgz"
 BASELINE_SHA = "5964859bc79ca530ee7c884639fbfa5b473dfcdcccaf9cc417a3a9553ee3189d"
+RAW_FILES = (
+    "binding.json",
+    "host.json",
+    "sample_sha.json",
+    "compute.json",
+    "fit_closed.json",
+    f"{CANDIDATE}/{OBJECTIVE}.npz",
+    f"{CANDIDATE}/{OBJECTIVE}_training.jsonl",
+    "reports.jsonl",
+)
+# The archived fit reached evaluate() after its backbone check, before receipts were emitted.
+HISTORICAL_RAW_SHA = "96db7f7c3dcfbaf8db4dd449f90701f7c17539776addfb3992ea79be0099b6a5"
+GENERATION_RECEIPT = "generation_verified.json"
 
 
 def checked_data(baseline):
@@ -163,8 +176,12 @@ def run(prepared, baseline, folder, checkpoint, seal):
         old.generate(host, panels, store, CANDIDATE)
     finally:
         detach_writer(host, adapters)
-    if prior.parameter_sha(host.model) != backbone:
+    after = prior.parameter_sha(host.model)
+    if after != backbone:
         raise ValueError("Frozen backbone changed")
+    store.write(
+        GENERATION_RECEIPT, dict(before=backbone, after=after, files=raw_hashes(folder))
+    )
     close_run(prepared, baseline, store)
 
 
@@ -174,9 +191,48 @@ def close_run(prepared, baseline, store):
     outcomes, summary = evaluate(
         prepared, baseline, prior.read_lines(folder / "reports.jsonl")
     )
-    store.write("outcomes.json", outcomes)
-    store.write("summary.json", summary)
+    for name, value in (("outcomes.json", outcomes), ("summary.json", summary)):
+        if (folder / name).exists():
+            if prior.read(folder / name) != old.json_data(value):
+                raise ValueError(f"Existing reduction disagrees: {name}")
+        else:
+            store.write(name, value)
     store.write("closed.json", hashes(folder))
+
+
+def raw_hashes(folder):
+    return {name: file_sha(folder / name) for name in RAW_FILES}
+
+
+def verify_generation(folder):
+    files = raw_hashes(folder)
+    receipt = folder / GENERATION_RECEIPT
+    if receipt.is_file():
+        backbone = prior.read(folder / "host.json")["base"]
+        if prior.read(receipt) != dict(before=backbone, after=backbone, files=files):
+            raise ValueError(
+                "Generation receipt differs from the saved backbone or raw files"
+            )
+    elif digest(files) != HISTORICAL_RAW_SHA:
+        raise ValueError("Missing post-generation verification for this run")
+
+
+def finish_saved(prepared, baseline, original, output):
+    original, output = original.resolve(), output.resolve()
+    if output.is_relative_to(original) or output.is_relative_to(prior.ROOT):
+        raise ValueError(
+            "Choose a new output outside the original run and the checkout"
+        )
+    if (original / "closed.json").exists():
+        raise ValueError("Use --reduce to replay a closed run")
+    verify_generation(original)
+    dest = RunStore(output)
+    for name in (*RAW_FILES, GENERATION_RECEIPT, "outcomes.json", "summary.json"):
+        if (original / name).is_file():
+            target = output / name
+            target.parent.mkdir(exist_ok=True, parents=True)
+            copyfile(original / name, target)
+    close_run(prepared, baseline, dest)
 
 
 def hashes(folder):
@@ -188,6 +244,7 @@ def hashes(folder):
 
 
 def verify_fit(prepared, baseline, folder):
+    verify_generation(folder)
     declared = prior.read(folder / "binding.json")
     if binding(prepared, baseline, declared["study"]["source"]) != declared:
         raise ValueError("Bound study inputs changed")
@@ -245,11 +302,7 @@ if __name__ == "__main__":
         elif args.finish:
             if not args.finished_output:
                 parser.error("--finish requires a new --finished-output")
-            if (args.finish / "closed.json").exists():
-                parser.error("Replaying a closed archive requires --reduce")
-            dest = RunStore(args.finished_output)
-            copytree(args.finish, dest.path, dirs_exist_ok=True)
-            close_run(prepared, baseline, dest)
+            finish_saved(prepared, baseline, args.finish, args.finished_output)
         else:
             if not args.checkpoint or not args.seal:
                 parser.error("--run requires --checkpoint and --seal")
