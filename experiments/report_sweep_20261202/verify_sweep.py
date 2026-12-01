@@ -159,6 +159,25 @@ def verify(run, previous, bank, axes, result_path):
             bdone["index_sha256"]==file_sha(bank/"index.json"),"Unbound state bank")
     index={(c["id"],c["arm"]):c for c in read(run/"index.json")}
     require(len(index)==2304 and (closure["inputs"],closure["records"],closure["baseline_matches"])==(384,2304,56),"Missing cells")
+    lineage = read(run/"lineage.json")
+    schedule = read(run/"schedule.json")
+    require(lineage["schedule_sha256"]==file_sha(run/"schedule.json") and
+            lineage["bank_index_sha256"]==file_sha(bank/"index.json") and
+            lineage["previous_index_sha256"]==PREVIOUS_INDEX and lineage["previous_result_sha256"]==PREVIOUS_RESULT
+            and lineage["zero_step_sha256"]==historical["zero_step_sha256"] and
+            lineage["host"]==historical["host"] and lineage["edit"]==historical["edit"] and
+            lineage["checkpoint"]==historical["checkpoint"] and lineage["max_report_tokens"]==128,
+            "Run changed historical model or was not bound to its state bank")
+    modes = {}
+    for g in schedule["groups"]:
+        ids=g["ids"]
+        require(1<=len(ids)<=8 and len({old[i]["menu"] for i in ids})==1, "Invalid same-menu group")
+        for rid in ids:
+            historical_item=old[rid]["historical_id"] is not None
+            require(g["mode"]==("historical_scalar" if historical_item else "fresh_batch") and
+                    (not historical_item or len(ids)==1) and rid not in modes,"Invalid acquisition mode")
+            modes[rid]=(g["mode"],g["i"])
+    require(set(old)==set(modes),"Missing acquisition schedule")
     means = read_centers(axes)
     labels = defaultdict(dict)
     defaults = defaultdict(dict)
@@ -206,6 +225,7 @@ def verify(run, previous, bank, axes, result_path):
             require((rec["id"],rec["arm"]) == (key,arm) and rec==index[key,arm], "Crossed or unbound record")
             require(rec["decoder_input_sha"] == rec["z1_sha"] == row["z1_sha"],
                     f"Fork mismatch at {key}")
+            require((rec["mode"],rec["schedule_id"])==modes[key], "Mismatched scheduled mode")
             prompt, options = rec["prompt"], row["options"]
             if arm == "baseline":
                 require(prompt == historical["report"], "Changed reference instruction")
@@ -315,7 +335,33 @@ def verify(run, previous, bank, axes, result_path):
         good=sorted(t for t,v in correct_by_table.items() if all(v))
         crossed[name]=dict(behavior=dict(behavior),both_correct=behavior["default"], strict_ids=good,strict=len(good),group_strict=sum(all(v) for v in correct_by_group.values()))
         check_subset(result["menu_counterbalanced"][name],crossed[name],f"both menus / {name}")
-    return dict(status="verified", independent="BF16 bytes and squared distances to reconstructed historical class means",
+    scalar_check=read(run/"calibration.json")
+    require(closure["calibration_sha256"]==file_sha(run/"calibration.json"), "Scalar calibration binding")
+    expected={(rid,a) for rid in schedule["scalar_calibration"] for a in ARMS}
+    require(len(scalar_check)==len(expected)==24 and {(c["id"],c["arm"]) for c in scalar_check}==expected
+            and len({old[rid]["menu"] for rid in schedule["scalar_calibration"]})==4,
+            "Scalar replay does not cover the fixed arms and menus")
+    codes=("exact","state_equal","reader_equal","parsed_equal")
+    scalar_totals=Counter({code:0 for code in codes})
+    for c in scalar_check:
+        rid,arm=c["id"],c["arm"]
+        m=old[rid]["menu"]
+        statepath=(run/c["zb2"]).resolve()
+        require(statepath.is_relative_to(run.resolve()), "Scalar state path outside experiment")
+        if (statepath,m) not in hash_cache:
+            x=unpack(statepath,c["zb2_sha"],postpos)
+            pred,value=squared_distances(x,means[m])
+            hash_cache[statepath,m]=(c["zb2_sha"],pred,value)
+        raw_sha, label, value=hash_cache[statepath,m]
+        require(c["zb2_sha"]==raw_sha, "Scalar raw state hash differs")
+        other=metadata[rid,arm]
+        flags=dict(exact=c["report"]==index[rid,arm]["report"],state_equal=raw_sha==index[rid,arm]["zb2_sha"],
+                   reader_equal=labels[arm][rid]==label,
+                   parsed_equal=other[3]==reported_default(c["report"]["text"],old[rid]["options"],arm))
+        require(all(c[k]==flags[k] for k in ("exact","state_equal")), "Reported scalar check differs")
+        scalar_totals.update(flags)
+    check_subset(result["scalar_calibration"],dict(scalar_totals,total=24),"Scalar calibration result")
+    return dict(status="verified", scalar_calibration=dict(scalar_totals,total=24), independent="BF16 bytes and squared distances to reconstructed historical class means",
                 previous_index_sha=PREVIOUS_INDEX, axis_sha=AXIS_SHA, result_sha=file_sha(result_path),
                 presentations=len(old), model_reports=n_outputs, baseline_exact=56, distinct_updated_files=len({p for p,m in hash_cache}),
                 distinct_report_texts=len(text_updates), route_scores=verified, menu_counterbalanced=crossed)
