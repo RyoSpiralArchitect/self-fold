@@ -216,10 +216,10 @@ def parse_report(text, labels, names, default):
     )
 
 
-def score(cfg, actor, names, panels, records, banks):
+def score(cfg, actor, names, panels, records, banks, *, arms=ARMS):
     expected = {
         (arm, p, i)
-        for arm, (_, tagged) in ARMS.items()
+        for arm, (_, tagged) in arms.items()
         for p, queries in panels.items()
         for (tag, i) in queries
         if tag == tagged
@@ -228,14 +228,14 @@ def score(cfg, actor, names, panels, records, banks):
         raise ValueError("The free report set is incomplete")
     rows = []
     for p, queries in panels.items():
-        for arm in ROUTES:
-            tagged = ARMS.get(arm, (False, False))[1]
+        for arm in (*arms, "L", "oracle"):
+            tagged = arms.get(arm, (False, False))[1]
             for (tag, i), q in queries.items():
                 if tag != tagged:
                     continue
                 direct = Midpoint(tuple(q["rows"]), q["bit"])
                 truth = list(direct.fields())
-                if arm in ARMS:
+                if arm in arms:
                     record = records[arm, p, i]
                     if record["prompt_sha256"] != digest(q["prompt"]):
                         raise ValueError("Report prompt changed")
@@ -278,17 +278,17 @@ def score(cfg, actor, names, panels, records, banks):
     return rows
 
 
-def summarize(rows):
+def summarize_routes(rows, panels, routes, comparisons):
     grouped = defaultdict(dict)
     for r in rows:
         key = r["panel"], r["arm"], r["menu"], r["pattern"], r["rotation"]
         if r["default"] in grouped[key]:
             raise ValueError("Duplicate opposed report")
         grouped[key][r["default"]] = r
-    result = {p: {"arms": {}, "paired_changes": {}} for p in PANELS}
+    result = {p: {"arms": {}, "paired_changes": {}} for p in panels}
     for p, entry in result.items():
         outcomes = {}
-        for arm in ROUTES:
+        for arm in routes:
             pairs = {
                 k[2:]: pair_outcome(*k[2:], pair)
                 for k, pair in grouped.items()
@@ -323,12 +323,7 @@ def summarize(rows):
                     for m in sorted({k[0] for k in pairs})
                 },
             )
-        for old, new in (
-            ("cyclic_plain", "augmented_plain"),
-            ("cyclic_tags", "augmented_tags"),
-            ("cyclic_plain", "cyclic_tags"),
-            ("augmented_plain", "augmented_tags"),
-        ):
+        for old, new in comparisons:
             entry["paired_changes"][f"{new}_vs_{old}"] = {
                 metric: paired_change(
                     *[
@@ -338,12 +333,16 @@ def summarize(rows):
                 )
                 for metric in ("rows", "role", "final", "joint")
             }
+    return result
+
+
+def primary_gate(result, candidate_arm):
     anchors = all(
         p["arms"][a]["joint"] == 96 for p in result.values() for a in ("L", "oracle")
     )
     main = result["new_display"]["arms"]
     control = main["cyclic_plain"]
-    candidate = main["augmented_plain"]
+    candidate = main[candidate_arm]
     floor = candidate["exact_reports"] >= 164
     gain = candidate["joint"] >= control["joint"] + 5
     role = (
@@ -360,7 +359,20 @@ def summarize(rows):
         retained_role_and_final=role,
         menu_gain=menu_gains >= 3,
     )
-    return dict(panels=result, primary=dict(gates=gates, met=all(gates.values())))
+    return dict(gates=gates, met=all(gates.values()))
+
+
+def summarize(rows):
+    result = summarize_routes(
+        rows, PANELS, ROUTES,
+        (
+            ("cyclic_plain", "augmented_plain"),
+            ("cyclic_tags", "augmented_tags"),
+            ("cyclic_plain", "cyclic_tags"),
+            ("augmented_plain", "augmented_tags"),
+        ),
+    )
+    return dict(panels=result, primary=primary_gate(result, "augmented_plain"))
 
 
 def prepare():

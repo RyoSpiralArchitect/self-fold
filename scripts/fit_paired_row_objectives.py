@@ -95,10 +95,13 @@ def checked_inputs():
     return cfg, actor, names, train, test, schedules
 
 
-def fit_arm(host, adapters, samples, steps, cfg, arm, store):
-    prior.restore(adapters, PARENT)
+def fit_arm(
+    host, adapters, samples, steps, cfg, arm, store, *,
+    initial=PARENT, expected_parameters=245_760,
+):
+    prior.restore(adapters, initial)
     params = list(prior.weights(adapters).values())
-    if sum(p.numel() for p in params) != 245_760 or {id(p) for p in params} != {
+    if sum(p.numel() for p in params) != expected_parameters or {id(p) for p in params} != {
         id(p) for p in host.model.parameters() if p.requires_grad
     }:
         raise ValueError("Unexpected trainable parameters")
