@@ -16,6 +16,8 @@ The November 30 revision by Ryo Higa, SpiralReality, Enginee, inc., adds the lea
 
 ## Experiments
 
+[December 2 research note on model size, report order, and grammatical framing](docs/REVIEWER_CONTROLS_20261202.md)
+
 - **Does report training preserve rows across display orders?** The combined objective improved joint success in two of three runs and missed the exact four-row floor in all three. The same tables yielded 24/24 exact pairs in canonical order and 8, 9 and 9 of 24 in the shifted order. [Four-objective experiment](provenance/paired_row_objectives_20261124/run_20261130/RESULTS.md)
 - **Can the writer switch roles while preserving the rows?** On fresh assignments, emphasizing the weaker donor produced correct downstream reversals on 81/96 pairs and exact rows, defaults and decisions together on 50/96. Averaging the two losses reached 64/96 joint pairs. The registered row-preservation criterion was missed. [Paired-writer results](provenance/paired_writer_20261123/RESULTS.md)
 - **Can training a report writer recover the next edit?** On identical four-row tables with opposite roles, complete next-edit reversals rose from 3/96 to 31/96 after training only the Gemma writer. Direct continuation scored 96/96. Supplying just the correct default action restored 96/96 with the trained rows. [Structured report experiment](provenance/structured_report_20261122/RESULTS.md)

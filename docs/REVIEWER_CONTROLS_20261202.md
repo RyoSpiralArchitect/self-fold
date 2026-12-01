@@ -1,0 +1,25 @@
+# Control experiments for Self Without a Transcript
+
+December 2, 2026 · Follow-up to [preprint v1.1.0](https://doi.org/10.5281/zenodo.24686505)
+
+We tested three explanations for weak performance in the preprint. Increasing model size helped a writer report the four action rows and the role needed for the next edit. It did not enable the tested reader to recover a usable policy from eight raw slots. Changing which orders the writer practiced helped it follow new output orders and hurt its ability to produce a canonical report. Grammatical person mattered more to a fixed source probe than to most literal questions.
+
+## A larger model can improve one boundary while leaving another unresolved
+
+We compared Gemma-2-2B-IT and Gemma-2-9B-IT in BF16 with the same training examples, schedule, objective, and scoring panel. Adapters started at zero residual. They used the same rank and layer-selection rule, giving each model a different number of trainable weights. Tokenizer and checkpoint details are recorded in the execution receipts.
+
+The raw reader used the conditional teacher protocol in Section 6.1. On a fixed subset of its fitting data, the trained readers were close to half correct at all three stages. On fresh grammar, the 9B reader got 256/512 descriptions, 252/512 case tables, and 129/256 reintegrated rules correct. Zero slots scored 256/512, 256/512, and 128/256. Feeding literal text to the fitted 9B reader gave 491/512, 496/512, and 228/256. The 9B reader gave zero correct opposed reversals and zero strict units at its fitted endpoint. The result bounds this reader and its training budget. Since even the fitting diagnostic stayed near half correct, the specific cost of a change in wording remains unresolved. The published Section 4 lexical bridge and the earlier literal-initialized Section 6.1 reader are distinct comparisons. [Raw and report measurements](../provenance/gemma_scale_20261202/RESULTS.md)
+
+The writers saw a structured table with a supplied role marker. Both used the same fixed parser, editor and 2B decision scores after generation. After 128 updates, the 9B writer produced 164/192 exact four-row reports, compared with 146/192 for 2B. Both donors preserved their rows on 22/24 canonical and 18/24 shifted displays with the 9B writer. The corresponding 2B counts were 24/24 and 9/24. The joint score, which includes all rows, both correct default names and all next-edit judgments, rose from 12/96 to 73/96 across sizes. These denominators repeat 24 balanced tables in four orders. The scale comparison uses one training schedule and two pretrained checkpoints, so it does not separate parameter count from the rest of the checkpoint training.
+
+## The requested output order changes what augmentation helps
+
+We compared the four combinations of cyclic or augmented training and plain or role-tagged reports. All four started from the same prior adapter and used 256 updates. To test input and output order jointly, augmentation varied both display order and the requested report order. On unseen displays requesting canonical output, plain augmentation cut joint success from 50/96 to 16/96. On the same displays requesting an unseen output order, it raised joint success from 21/96 to 38/96. Role tags made the generated order match the unfamiliar request on 192/192 reports in both tagged arms. Each of the four arms fell below the main panel's 164/192 row floor. The next isolated comparison holds output order canonical during fitting and varies only input order. [Four conditions, controls, and exact replay](../provenance/writer_order_tags_20261202/RESULTS.md)
+
+## Grammatical framing and reader transfer
+
+We kept the actions, later questions and answer orders fixed while rendering the policy in first person, third person, or impersonal form. The ordinary literal score on jointly changed names, grammar, and questions was 1,159, 1,144, and 1,148 of 1,280. The first-verdict score of the frozen, first-person-trained probe was 2,043, 1,809, and 1,977 of 2,048. Full policy recovery and strict units showed further differences. For example, with changed names alone, the number of strict case-table units was 13, 10, and 7 of 16. These results describe transfer across three surface forms at the original fixed readers. General first-person effects would require matching the fitting distribution or training separately across frames. In the current experiments, first person identifies the format of the policy description. [Pairwise and stage-level results](../provenance/person_framing_20261202/RESULTS.md)
+
+## Bearing on the central claim
+
+The 9B result gives a stronger reporting baseline for structured edits. The raw reader still needs a fitting criterion before a comparison across fresh wording can identify a transfer failure. Its qualification also precedes the same-midpoint experiment comparing direct continuation with verbalization and re-encoding. The independent qualification remains sealed. All three follow-ups are reported here as post-publication development evidence.
