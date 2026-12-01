@@ -1,0 +1,84 @@
+{
+  "candidate": false,
+  "endpoint": "zero_step",
+  "losses": 0,
+  "midpoint_files": 32,
+  "ranks": {
+    "active_one": [
+      0,
+      0,
+      63
+    ],
+    "zero_step": [
+      0,
+      0,
+      63
+    ]
+  },
+  "scores": {
+    "B": {
+      "edit": 31,
+      "edit_pair": 0,
+      "pre": 127,
+      "pre_pair": 0,
+      "raw_greedy": 133,
+      "raw_strict": 0,
+      "retained": 96,
+      "retained_pair": 0,
+      "strict": 0
+    },
+    "L": {
+      "edit": 32,
+      "edit_pair": 0,
+      "pre": 129,
+      "pre_pair": 0,
+      "raw_greedy": 102,
+      "raw_strict": 0,
+      "retained": 96,
+      "retained_pair": 0,
+      "strict": 0
+    },
+    "report_text": {
+      "edit": 31,
+      "edit_pair": 0,
+      "pre": 125,
+      "pre_pair": 0,
+      "raw_greedy": 85,
+      "raw_strict": 0,
+      "retained": 95,
+      "retained_pair": 0,
+      "strict": 0
+    },
+    "source_text": {
+      "edit": 64,
+      "edit_pair": 16,
+      "pre": 250,
+      "pre_pair": 12,
+      "raw_greedy": 501,
+      "raw_strict": 12,
+      "retained": 187,
+      "retained_pair": 14,
+      "strict": 12
+    },
+    "zero": {
+      "edit": 32,
+      "edit_pair": 0,
+      "pre": 120,
+      "pre_pair": 0,
+      "raw_greedy": 136,
+      "raw_strict": 0,
+      "retained": 92,
+      "retained_pair": 0,
+      "strict": 0
+    }
+  },
+  "sign_p": 1.0,
+  "stops": {
+    "eos": 13,
+    "length": 19
+  },
+  "ties": 16,
+  "unique_reports": 31,
+  "verified_summary_sha256": "a3eda61f10e6bed646e455d42cc41f5d3886d5b6ecf092024074bcc955a1ce99",
+  "wins": 0
+}
