@@ -2,6 +2,16 @@
 
 The November 22 manuscript uses the registered denominators. During review we also counted distinct displayed prompts and the native action inputs shared across trajectories. The counts below can be recovered from the saved records without loading Gemma.
 
+## December 2 working manuscript
+
+| Evaluation | What counts once |
+| --- | --- |
+| [9B adaptation with a visible table](../provenance/active9_20261202/RESULTS.md) | Each of 32 final assignments requires both donors’ four rows, opposed defaults and all later choices. The starting, active and random writers use the same 32 tables. |
+| [Learned 2B slots](../provenance/raw_fork_2b_20261202/RESULTS.md) | Each route starts from the same 64 midpoint tensors. Four worlds and two A/B orders give 512 native choices per route. |
+| [9B attention cache](../provenance/kv_midpoint_20261202/RESULTS.md) | The native test requires 32 decisions per table (four rows × two A/B orders × two donors × before/after the edit), or 512 over 16 tables. On 16 further tables, the external default reader makes one classification per donor, or 32 per route. |
+| [Balanced mentions and reversed clause order](../provenance/role_order_20261202/RESULTS.md) | Four readings (both donors × both clause orders) give 56 presentations on 14 tables. A table passes only if all four defaults are correct. |
+| [Six report prompts](../provenance/report_sweep_20261202/RESULTS.md) | Each prompt uses 24 tables × four row displays × two donors × two clause orders = 384 reports. A table/display group requires four correct readings; a complete table requires all 16. The 2,304 reports cover 24 distinct assignments. The earlier 56 presentations are included in each arm. |
+
 ## Four updates and three report boundaries
 
 The four fitted menus have two possible assignments of the source roles. Four source realizations share each assignment. Crossing 32 realizations with all $14^4$ instruction strings gives 1,229,312 histories. The first update uses the start address. Reports enter updates two, three and four. The native judgment bank for these menus contains sixteen distinct inputs (four menus, two actions and two answer orders), all used in fitting and evaluation. The earlier role-bit experiment in Section 7 used a different bank of 196 native inputs. [Report sharing](../src/selffold/lm_writer_reports.py) · [Saved input keys](../provenance/message_boundary_20261106/write7/produce/test_native_hard/calls.json) · [Four-update results](../provenance/message_boundary_20261106/write9/RESULTS.md)
