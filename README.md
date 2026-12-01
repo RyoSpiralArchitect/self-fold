@@ -16,6 +16,8 @@ The November 30 revision by Ryo Higa, SpiralReality, Enginee, inc., adds the lea
 
 ## Experiments
 
+On four input orders withheld from training, expanding the 9B writer's training displays yielded 81/96 complete donor pairs under both curricula. Adding paired row supervision yielded 79/96 on the same panel. Each success requires both donors' four rows, opposed defaults and all subsequent choices. [9B input orders](provenance/input_order_only_20261202/RESULTS.md) · [Paired objective](provenance/paired_default_9b_20261202/RESULTS.md)
+
 [December 2 research note on model size, report order, and grammatical framing](docs/REVIEWER_CONTROLS_20261202.md)
 
 - **Does report training preserve rows across display orders?** The combined objective improved joint success in two of three runs and missed the exact four-row floor in all three. The same tables yielded 24/24 exact pairs in canonical order and 8, 9 and 9 of 24 in the shifted order. [Four-objective experiment](provenance/paired_row_objectives_20261124/run_20261130/RESULTS.md)

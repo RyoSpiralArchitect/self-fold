@@ -14,13 +14,13 @@
 \title{Self Without a Transcript\\\large Reading, changing and reusing a conditional policy}
 \hypersetup{pdfauthor={Ryo Higa},pdftitle={Self Without a Transcript: Reading, changing and reusing a conditional policy}}
 \author{Ryo Higa\\{\small SpiralReality, Enginee, inc.}\\{\small\href{mailto:kishkavsesvit@icloud.com}{kishkavsesvit@icloud.com}}}
-\date{Working manuscript, November 22, 2026\\{\small\href{https://doi.org/10.5281/zenodo.23930929}{Archived preprint v1.0.0, November 4, 2026}}}
+\date{December 2, 2026 \quad Working manuscript\\{\small\href{https://doi.org/10.5281/zenodo.24686505}{Archived preprint v1.1.0}}}
 \begin{document}
 \maketitle
 
 
 \begin{abstract}
-What must a model remember to edit a policy after its original words are gone? A four-row action memory drove 3,072/3,072 correct native Gemma choices after one edit under familiar wording. Further edits exposed an ambiguity. Identical action tables can require opposite choices next. Given each edit's trigger mask, a nine-parameter controller learned from choice reward to carry the role of the first row in one bit. It resolved 9,216/9,216 paired tests per seed on 16 policies. Its registered fourth-edit advantage over a no-bit control failed on the selected strings. Across all 1,296 four-edit strings, 100\% of histories were correct throughout with the bit and 12.5\% without it. We then tested whether a report in words could guide the next edit. On four fitted menus, a learned reader used directed reports across three boundaries when supplied with an initial action reference and a fixed rule for using it. Small memory cells trained on reward retained that reference. Yet even when shown just the correct record, frozen Gemma returned the requested row's action on only 602/768 queries. Two updates in raw Gemma slots gave 252/512 correct choices. A direct comparison with verbalizing the same intermediate slot state remains open.
+What must a model remember to edit a policy after its original words are gone? A four-row action memory supported 3,072/3,072 correct Gemma choices after one edit under familiar wording. Further edits revealed that identical action tables can require opposite choices. Given a trigger mask and row copying, a nine-parameter controller learned from scoring Gemma's choices to carry the missing role in one bit. Erasing that bit reduced correct opposed pairs from 9,216 to zero. All arms tied at the registered fourth-edit endpoint. In a subsequent sweep over 1,296 strings, all four answers were correct on 100\% of trajectories with the bit and 12.5\% without it. The sweep reused 16 policies and 196 distinct native inputs. A Gemma writer trained on opposed donors carried the correct default and supported every next-edit choice in 87 of 96 paired presentations (24 held-out tables in four orders). Both reports preserved the four rows in 64 of those pairs. Further training improved joint success in two of three runs. All three missed the row-accuracy floor. With a 9B writer, increasing the number of training orders gave 81/96 joint successes in both fits on unseen orders. Adding paired row supervision and agreement gave 79/96. Raw-slot teachers failed under new wording, leaving the same-midpoint language detour untested.
 \end{abstract}
 
 \section{A rule for choosing a route}
@@ -44,7 +44,7 @@ Consider two walkers who both take the river whenever the right lamp is on. The 
 
 Writing out four cases preserves the route in every world. Changing the trigger from both lamps to either lamp switches the route only on days with one lamp on. For a change of form we test against the independently encoded target. For a change of policy we check the worlds that should switch and those that should keep their route.
 
-We trace that distinction from a question-free description to a native answer, then ask what one edit needs to pass to the next. We first let a controller write a bit. We then let Gemma report an action in words and test both the reader that uses the report and the model that produced it. The first-person frame supplies the policy. Matched third-person and impersonal descriptions would test an effect specific to self-attribution. The report experiments use visible action tables. Comparing direct continuation in raw slots with a language detour from the same intermediate state remains open.
+The paper's main contribution is a controlled edit in which the same action table has two possible histories. The next change depends on which action had been the exception. We show what an explicitly structured editor can learn to carry, then measure which information survives when it has to write a report. The earlier source probes explain the choice of interface. A reader for independently encoded raw states failed under changed wording, so the direct versus language comparison in raw slots remains untested. The first-person wording supplies the policy. A matched framing test found that a probe fitted on first-person descriptions read the first verdict correctly in 2,043/2,048 first-person, 1,809/2,048 third-person and 1,977/2,048 impersonal records. These counts measure transfer across grammatical frames. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/aa61e87bbeb857de43427aaca55d878bc9d50824/provenance/person_framing_20261202/RESULTS.md}{Grammatical framing}
 
 \section{What is read, and by whom?}
 
@@ -52,7 +52,7 @@ We trace that distinction from a question-free description to a native answer, t
 
 \textbf{Reading a choice.} Each native binary-choice question is presented twice, with the options exchanged. Native correctness requires the most likely token over the full vocabulary to be the requested letter. Other tokens count as errors. A strict unit in the conditional experiments fixes topic, flag-name pair, wording and representation stage. It passes only when both policies are correct in all four worlds, in every genuine source order and in both label orders. For example, a reader that always follows the last clause can score many individual decisions and still fail the entire unit. The original description and the table each have two orders. The reintegrated rule has one realization per wording family.
 
-\textbf{Reading a report.} In Sections 7.2 and 7.3 the reporter generates words from visible records. A later edit can use a saved report on many trajectories. We give the units for both the reporting tests and the decisions that reuse them. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/2f32a5f41b82a4e1cf1e86006c04f1a04c7e2ede/paper/REPORT_PANEL_COUNTS.md}{Report panels and shared inputs}
+\textbf{Reading a report.} The reporters in Section 7 read visible records. A single saved report can support many later decisions. We distinguish individual choices, reports, opposed pairs of reports, and distinct action tables throughout. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/2f32a5f41b82a4e1cf1e86006c04f1a04c7e2ede/paper/REPORT_PANEL_COUNTS.md}{Report panels and shared inputs}
 
 Earlier Mistral-7B-Instruct-v0.3 and Gemma-2-2B-IT probes explain the ordering of our tests. Both models answered 24/24 preference questions from literal descriptions. Twenty-four distinct updated slot tensors nevertheless produced one verbalization per checkpoint, and all 12 re-encoded donor contrasts tied. Replaying states from positions that had already processed both options could reproduce native lexical choices. A recurrence needs a state formed \emph{before} the question. The original tests of uncalibrated transport, output positions and stopping conditions are indexed in the supplement. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/paper/DEVELOPMENT_RECORD.md#study-1}{Development experiments 1--8}
 
@@ -188,9 +188,11 @@ The structured memory above assigns its own action meanings to case rows. We als
 
 On 64 held-out descriptions, four worlds and two label orders, the independently encoded description, case and rule teachers each gave 256/512 native choices. The complete feature-matched chain gave 255/512, and the native-gradient chain gave 252/512. Both had zero correctly reversed opposed-midpoint pairs and 0/16 strict units. Zero and mean states each gave 256/512. A nonzero downstream gradient reached the first updated state at every training step. Only 31/64 guided final states were closer to the correct rule teacher than to the opposed teacher.
 
-To localize the loss, a separate classifier read a state's topic and policy and rendered one of 16 canonical rule texts. The guided final states gave 251/512 native choices through this explicit decoder, whereas supplying the correct class to the same renderer gave 508/512. Knowing the canonical rule is enough for most decisions at that interface. Neither the separately encoded raw rule nor the learned two-step states supported the required native use on the new panel. The positive experiments in this paper use the explicitly structured action memory. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/provenance/stage_grammar_20261104/RESULTS.md#expansion-and-reintegration-on-a-frozen-native-reader}{Native, decoded and midpoint controls}
+To localize the loss, a separate classifier read a state's topic and policy and rendered one of 16 canonical rule texts. The guided final states gave 251/512 native choices through this explicit decoder, whereas supplying the correct class to the same renderer gave 508/512. Knowing the canonical rule is enough for most decisions at that interface. Neither the separately encoded raw rule nor the learned two-step states supported the required native use on the new panel. The successful state-only edits use the explicitly structured action memory. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/provenance/stage_grammar_20261104/RESULTS.md#expansion-and-reintegration-on-a-frozen-native-reader}{Native, decoded and midpoint controls}
 
 We next trained the Section 5.1 reader directly on independently encoded teachers for 192 updates and froze it. The test held the question wording familiar and changed the source grammar and lamp names. With matched slots, the native reader scored 254/512 on descriptions, 263/512 on cases and 123/256 on rules. Zero slots gave 256/512, 256/512 and 128/256. Across the three stages, zero of 1,280 original-and-opposed comparisons produced two correct choices with reversed margins. All three stages failed the registered requirement. The comparison that puts an intermediate state into words remains gated on a reader that can first use the independently encoded states. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/provenance/preprint_v1_20261104/RESULTS.md#independently-encoded-teachers}{New grammar and opposed teachers}
+
+A matched scale experiment trained raw-slot readers at 2B and 9B from zero-residual adapters for 192 updates. On the changed-grammar panel, 9B produced zero correct opposed reversals across all 1,280 comparisons, although literal text gave 491/512 correct description answers. The fitting checks for both readers were also near chance, leaving open where a usable raw midpoint can be learned. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/aa61e87bbeb857de43427aaca55d878bc9d50824/provenance/gemma_scale_20261202/RESULTS.md}{Matched raw-slot scale test}
 
 \section{Learning what the next edit will need}
 
@@ -218,7 +220,7 @@ All 1,296 in the follow-up & 331,776/663,552 (50\%) & 82,944/663,552 (12.5\%) \\
 
 {\footnotesize Each count is per seed and crosses 64 descriptions of 16 policies, four worlds and two label mappings with the stated strings. These trajectories reuse 196 distinct native Gemma inputs. An all-four success requires the correct choice at each edit for the same world and label mapping. Only the fourth answer on the 36 selected strings was the registered depth-four endpoint.\par}
 
-For the paired intervention we placed two soft action rows from the source compiler under one trigger. We gave this identical table to a second history with the roles exchanged and the first trigger complemented. Each writer saw its own trigger. Both readers received the same next instruction. Erasing the bit leaves identical inputs with opposite targets, so a deterministic reader cannot get both right. With the learned messages, both choices were correct and their A/B margins reversed on all 9,216 pairs per seed. Erasure gave 9,216/18,432 individual answers and zero correct pairs. Across all 14 nonconstant masks, the reward-trained writers coded whether the off/off world selected the switched action, the convention given to the supervised writers. That answer is one coordinate of the supplied instruction. The reward learner had to discover which coordinate to carry and how to read it on the next edit. An opposed donor from a separately encoded source also reversed all 18,432 judgments at each scored depth for both bit arms.
+For the paired intervention we placed two soft action rows from the source compiler under one trigger. We gave this identical table to a second history with the roles exchanged and the first trigger complemented. Each writer saw its own trigger. Both readers received the same next instruction. We then zeroed the carried bit for both histories and kept the learned controller weights fixed. The second editor now receives identical inputs with opposite targets, so a deterministic reader cannot get both right. With the learned messages, both choices were correct and their A/B margins reversed on all 9,216 pairs per seed. Erasure gave 9,216/18,432 individual answers and zero correct pairs. Across all 14 nonconstant masks, the reward-trained writers coded whether the off/off world selected the switched action, the convention given to the supervised writers. That answer is one coordinate of the supplied instruction. The reward learner had to discover which coordinate to carry and how to read it on the next edit. An opposed donor from a separately encoded source also reversed all 18,432 judgments at each scored depth for both bit arms.
 
 The preregistered comparison required a 25-point gain over the no-bit control at depths two and four. It failed at depth four in all seeds. The difference between reward and supervision was zero. Inspection showed why the selected strings were easy at the endpoint. In every one of the 36 strings the first three edits switched at off/off an even number of times. The control kept treating off/off as default, so two role exchanges could cancel.
 
@@ -262,7 +264,7 @@ We enumerated reachable output tables, including ones that differed from their i
 
 In a matched test we added a cue explicitly naming the requested record. Every answer used one of the two canonical names. On conflicting transitions, requiring correct answers to both questions in both record orders gave 50/112 without the cue and 57/112 with it. The 6.25-point improvement missed the registered 20-point threshold. The 1,792 generation calls used 1,152 distinct prompt strings. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/dbb4823f03f76f3aaa5a62270753e73a9c91e86b/provenance/message_boundary_20261106/write11/RESULTS.md}{Matched record-cue experiment}
 
-Finally, the program selected the correct record and showed its entire four-row table. The model had only to return the action at the coordinate named in the question. Four familiar menus supplied two actions apiece. Each of the six balanced tables placed each action in two rows, and cyclic rotation put each coordinate in every printed position equally often. Each coordinate was queried 96 times per question type.
+The program then selected the correct record and showed its entire four-row table. The model had only to return the action at the coordinate named in the question. Four familiar menus supplied two actions apiece. Each of the six balanced tables placed each action in two rows, and cyclic rotation put each coordinate in every printed position equally often. Each coordinate was queried 96 times per question type.
 
 \begin{center}
 \small\renewcommand{\arraystretch}{1.12}
@@ -284,19 +286,90 @@ Overall, 602/768 answers named the correct action. Neither question reached its 
 
 On 384 matched units with conflicting instruction and observation entries, both questions were correct on 261 units when each target record was shown alone. Showing all records gave 128 with instruction first and 175 with observation first. Agreeing active records yielded 660/768 and 678/768 correct individual answers in those orders. Adding records changes prompt length and target placement as well as the available evidence. Gemma reached EOS on all 3,840 distinct prompts. The single-record errors locate a failure that persists even after the relevant record has been selected. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/2f5ef4f377fa5aa13b5d1341e3373649d43fdb9a/provenance/message_boundary_20261106/write12/RESULTS.md}{Single-record prompts, responses and paired comparisons}
 
-\section{From a role bit to richer updates}
+\subsection{Learning to report the midpoint}
 
-An action table specifies what the policy does in each world. An edit can also require the role an action played, and producing a report requires the action at the named row. The controllers learned to retain a role or an action reference under specified routing rules. The record experiment located a further difficulty within a single table. A next test can show only the requested row and compare it with the intact table on fresh assignments, keeping the action names, questions and swaps paired. That would measure how much readout improves when the experimenter also locates the row.
+Gemma saw the four labeled action rows produced by the first edit and a phrase stating whether the off/off action was the default. The original description was removed and the next edit and question were withheld. The writer generated four coordinate--action lines and named the default. A fixed parser rebuilt the state from the report alone. Direct continuation and the report route used the same frozen second editor and Gemma recipient. Each report was used for 14 next-edit masks, four flag settings and both A/B orders, giving 112 scored choices.
 
-A separate one-step experiment shows why the distinction matters for richer updates. A structured updater applied a veto already stated in the source and made 672/768 policies needing a change newly correct in every world and both answer orders. It preserved 480/512 policies that should stay stable, falling to 396/512 under fresh wording. On a separate panel the raw eight-slot boundary update gave 507/1,024 choices and zero correctly reversed opposed pairs. The independent six-check qualification remains open. Confirmation requires the reserved evaluation and independent human judgments of the transitions. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/6cfa48a58b9dcb9693f10dfba7f14d6a9c248433/provenance/supported_g_20261104/RESULTS.md}{Structured veto update and raw-slot controls}
+On four menus, adapting the writer increased complete downstream success from 3/96 to 31/96 opposed pairs. Each pair has the same rows and opposite correct defaults. The 96 presentations are 24 distinct balanced tables shown in four cyclic orders. The fit trained a rank-eight adapter of 245,760 parameters on one-against-three or three-against-one tables for 128 updates. Direct continuation and an exact supplied report each completed 96/96. Replacing only the default name in the learned reports restored all 96 pairs. Replacing only the four rows left 31 pairs correct. For a parsed report that contains both actions, the second editor fills the supplied mask with the alternative to the reported default and puts the default everywhere else. This makes the final choices insensitive to some row errors. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/71917213c65576a8c4ee77244015f76fc7684236/provenance/structured_report_20261122/RESULTS.md}{Free reports and field interventions}
+
+\subsection{Preserving the rows when the default changes}
+
+We continued training on pairs with identical rows and opposite defaults. Two objectives started from the same fitted adapter and used the same examples for 256 updates. The adapted writer from Section 7.4 served as the starting checkpoint. Its earlier 31/96 used four menus from that first study. Here training covered eight menus, and the primary evaluation uses balanced tables on the four menus excluded from the earlier assay. The starting writer's scores below come from this same primary panel and generation schedule. Averaging the two donors' default penalties gave both correct defaults and all later choices in 87/96 pairs. Both reports also preserved all four rows in 64/96. The starting writer reached 2/96 for all later choices and 1/96 jointly. Taking the larger penalty within each pair gave 81/96 for later choices and 50/96 jointly. That fit missed the joint comparison with the mean-loss control and the floor of 164/192 exact four-row reports. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/382825021827f12729f9c6b587b75742fe31c77f/provenance/paired_writer_20261123/RESULTS.md}{Opposed-donor training}
+
+A follow-up held the initial adapter, training examples and update count fixed. We crossed extra supervision on the correct action in each row with a penalty for disagreement between the opposed donors' row predictions. Each of the four objectives used three batch orders. We reused the two development panels and the frozen recipient's native scores. Each display order repeats the same assignment and the runs share the same evaluation cases.
+
+Primary panel counts for the three batch orders, shown in order in each cell.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.46\linewidth}rr@{}}
+\toprule
+Endpoint & Mean-loss control & Both additions \\
+\midrule
+Both sets of 112 choices correct /96 pairs & 87, 93, 90 & 92, 91, 86 \\
+Four rows exact /192 reports & 155, 156, 160 & 160, 161, 160 \\
+Choices, rows and defaults all correct /96 pairs & 64, 68, 71 & 69, 73, 71 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Joint successes for all four objectives, by batch order within each panel.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Objective & Primary /96 & Secondary /96 \\
+\midrule
+Mean-loss control & 64, 68, 71 & 75, 75, 76 \\
+Extra row supervision & 66, 69, 72 & 76, 75, 70 \\
+Donor agreement & 71, 69, 72 & 75, 78, 77 \\
+Both additions & 69, 73, 71 & 74, 73, 74 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The combined objective improved joint success on the primary panel in two runs. All three missed the 164/192 row floor. Fewer pairs completed the next edit in the second and third runs. Joint success on the secondary panel fell in all three runs. Agreement alone also yielded at least one shared wrong row in 8, 7 and 10 primary pairs, compared with 7, 7 and 8 under the control.
+
+Display order had a larger effect. With the combined objective, both donors preserved all four rows on 24/24 primary assignments in canonical order in every run. Moving the first displayed row to the end while keeping the coordinates and their actions fixed reduced that count to 8, 9 and 9 of the same 24 assignments. All downstream choices for both donors were still correct on 21, 20 and 17 assignments in the shifted order. For example, for the table ridge, ridge, river, river, the river-default donor reported river at off/on in the shifted display in all three runs. Both reports still named the correct defaults, and the frozen reader made every later choice correctly. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/3bc33a41b1eda766c1f0d9eb56ea6ff271253e15/provenance/paired_row_objectives_20261124/run_20261130/RESULTS.md}{Four-objective run, rotations and replay}
+
+\subsection{Can a 9B writer preserve the rows on unseen input orders?}
+
+A larger writer let us ask whether training on more display orders would help it preserve the entire table. Three Gemma 2 9B writers started from the same initialization and each received 256 updates. One saw four cyclic input orders. A second saw twelve input orders with the same canonical output order and loss. A third used the twelve orders and added supervision on the correct row actions and agreement between donors. The evaluation used four input orders withheld from all three fits, the same 24 balanced development tables, and both donors. All later choices used the same frozen second editor and stored 2B native scores.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+9B writer training & \shortstack[r]{Exact four-row\\reports /192} &
+\shortstack[r]{Both defaults and\\all choices /96} & \shortstack[r]{Joint including\\rows /96} \\
+\midrule
+Four orders & 169 & 91 & 81 \\
+Twelve orders & 173 & 90 & 81 \\
+Twelve orders plus paired loss & 170 & 91 & 79 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each writer cleared the floor of 164 exact reports. Neither change met the registered gain of five joint pairs over its respective control. Adding the paired loss recovered four joint successes and lost six. Twelve of its pairs had every downstream choice correct despite at least one row error, compared with nine under the twelve-order control. Thus a correct sequence of choices can conceal an incorrect report even with a 9B writer. These are matched comparisons at one training schedule. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/aa61e87bbeb857de43427aaca55d878bc9d50824/provenance/input_order_only_20261202/RESULTS.md}{Input-order comparison} \href{https://github.com/RyoSpiralArchitect/self-fold/blob/aa61e87bbeb857de43427aaca55d878bc9d50824/provenance/paired_default_9b_20261202/RESULTS.md}{Paired-objective comparison}
+
+\section{Testing longer and less structured updates}
+
+The structured experiments establish that correct actions in every current world can leave the next edit underdetermined. A learned bit supplied the missing distinction at this interface. A learned report often carried the distinction too, even when it misreported an individual row.
+
+A follow-up can use the same learned writer and the same permuted table, asking for one labeled row or for the full five-line report. Crossing the requested coordinate with its displayed position and scoring matched action swaps would help locate the error. A second comparison can supply only the requested row to estimate what becomes recoverable when the lookup is given. Held-out table assignments and role swaps can then test whether training for exact reporting preserves the next-edit gain.
 
 The three-role test separates capacity from learning at a supplied interface. A wider test can withhold whole role assignments and replace the six-category writer input with the preceding observations or a textual edit. A supplied code establishes whether the reader can use enough bits. A learned writer on the same tasks then tests whether it can discover what each bit should carry.
 
-To extend the test beyond fixed masks, introduce textual edits with exceptions and balance histories at every prefix. Measure both changes of a previously wrong answer and damage to a previously correct one. Compare reward learning and supervised update training at matched training and inference budgets, including world verifiers and readouts. Unseen planning or language tasks and retention measures would be needed for a broader capability claim \citep{kumar2024score,gao2022overoptimization}.
+For longer structured training, start at depths two and four, then test depth six and hold out complete edit families. Balance role exchanges at every prefix. Compare an exact role code, a no-bit control, supervised role targets and reward from later choices at matched update and scoring budgets. Before increasing depth or moving from supplied masks to textual edits with exceptions, require a gain in decisions that should change and stable accuracy in worlds that should keep their action. Require correctness across the entire prefix rather than at its last step. A broader capability claim would require held-out tasks and measures of what the model retains after training. \citep{kumar2024score,gao2022overoptimization}.
 
-For the original eight-slot hypothesis, first test whether the reader can use independently encoded descriptions, case tables and rules under fresh wording. Substituting the opposed policy should reverse a correct answer in each form. Once this interface works, compare rewriting in words (\texttt{T}), continuing in slots (\texttt{L}), and verbalizing and re-encoding the same intermediate before continuing (\texttt{B}). The last two routes share their first updated state and their next updater. Record native end of sequence or censoring for each verbalization.
+Could the writer learn a local repair in a few updates while retaining other skills? On a pool reserved for learning, the model could generate opposed reports and request feedback on pairs whose rows disagree or whose defaults fail to switch. Randomly sampling some apparently consistent pairs would also expose shared errors. Each generating table supplies an independent target for the selected reports. Compare this selection rule with random selection at the same budget for generation, verification and updates. Use a separate validation set to select the smallest update count that meets a prespecified joint-success gain. Then evaluate once on fresh assignments and on untouched tasks covering other policy edits and unrelated language abilities. Stop if the validation gain is absent or a retention score drops beyond its prespecified tolerance.
+
+For raw-slot recurrence, first require correct native use of independently encoded descriptions, case tables and rules under fresh grammar. Keep both answer orders and require correct opposed-donor reversals as well as absolute accuracy at each stage. Only after that qualification should the same updated midpoint feed direct slot continuation (\texttt{L}) and verbalization followed by re-encoding (\texttt{B}), with rewriting in words (\texttt{T}) as a reference. Match the subsequent updater, reader and inference budget between L and B. Record native end of sequence and any time or token cutoff.
 
 \section*{Supporting material}
+
+A separate one-step diagnostic tested the application of an existing veto. A structured updater applied a veto already stated in the source and made 672/768 policies needing a change newly correct in every world and both answer orders. It preserved 480/512 policies that should stay stable, falling to 396/512 under fresh wording. On a separate panel the raw eight-slot boundary update gave 507/1,024 choices and zero correctly reversed opposed pairs. The independent six-check qualification remains open. Confirmation requires the reserved evaluation and independent human judgments of the transitions. \href{https://github.com/RyoSpiralArchitect/self-fold/blob/6cfa48a58b9dcb9693f10dfba7f14d6a9c248433/provenance/supported_g_20261104/RESULTS.md}{Structured veto update and raw-slot controls}
 
 The \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/paper/DEVELOPMENT_RECORD.md}{development record and experiment key} names each earlier experiment and preserves its run identifiers, results tables and links to the raw records. The \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/docs/REPRODUCING.md}{reproduction instructions} give the execution seals. The \href{https://github.com/RyoSpiralArchitect/self-fold/blob/v1.0.0/paper/REFERENCE_AUDIT.md}{reference audit} records source and version information.
 

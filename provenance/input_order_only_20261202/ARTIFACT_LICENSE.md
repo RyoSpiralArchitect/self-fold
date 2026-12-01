@@ -1,0 +1,1 @@
+The derived records and adapters use Google Gemma-2-9B-IT and Gemma-2-2B-IT. Gemma is provided under and subject to the Gemma Terms of Use. The standalone archive includes the terms, use policy and checkpoint notice. The experiment source and documentation use the repository's Apache-2.0 license.
