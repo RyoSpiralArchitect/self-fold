@@ -1,0 +1,9 @@
+id: gemma9b
+model_id: google/gemma-2-9b-it
+model_type: gemma2
+dtype: bfloat16
+attention: eager
+local_only: true
+trust_remote_code: false
+admission_free_vram_gib: 24
+admission_available_ram_gib: 25
