@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import re
+import statistics
 
 import numpy as np
 
@@ -151,6 +152,7 @@ def audit(out):
     selection = read(out / "selected.json")
     require(selection == {"ranking": ranks, "selected": winner}, "Development selection differs")
     records = {r: [] for r in ROUTES}
+    contrasts = {r: [] for r in ROUTES}
     hashes = set()
     report_texts = []
     identical_pairs = 0
@@ -162,6 +164,12 @@ def audit(out):
         identical_pairs += int(record["donors"][0]["report"]["text"] == record["donors"][1]["report"]["text"])
         for route in ROUTES:
             records[route].append(hits(p, record, route))
+            # Orient each margin toward donor zero's default action.
+            m0, m1 = (d["routes"][route]["post"] for d in record["donors"])
+            contrasts[route].append([
+                (m0[f"post-3-{o}"]["margin"] - m1[f"post-3-{o}"]["margin"]) * (1 - 2*o)
+                for o in range(2)
+            ])
         for donor in record["donors"]:
             require(set(donor["routes"]) == set(ROUTES), "Unknown or missing route")
             h = check_mid(out / "midpoints", donor)
@@ -206,6 +214,15 @@ def audit(out):
                      reports=dict(total=32, unique=len(set(report_texts)), eos=stops["eos"],
                                   donor_identical=identical_pairs))
     require(read(out / "summary.json") == reference, "Independent result differs from summary.json")
+    contrast_file = out / "donor_contrast.json"
+    if contrast_file.exists():
+        actual = {}
+        for route, margins in contrasts.items():
+            flat = [val for table in margins for val in table]
+            actual[route] = dict(positive=sum(x > 0 for x in flat), negative=sum(x < 0 for x in flat),
+                                 ties=flat.count(0), median=statistics.median(flat), paired=margins,
+                                 both_orders_positive=sum(a>0 and b>0 for a,b in margins))
+        require(actual == read(contrast_file), "Independent donor contrast differs")
     return dict(endpoint=winner, ranks=ranks, scores=scores, wins=wins, losses=losses,
                 ties=16-m, sign_p=pvalue, midpoint_files=len(hashes), stops=dict(stops),
                 unique_reports=len(set(report_texts)), candidate=candidate,
