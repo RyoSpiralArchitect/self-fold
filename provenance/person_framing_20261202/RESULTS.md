@@ -47,7 +47,8 @@ Run on the scientific source commit named in [source.json](produce/source.json),
 ```sh
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=src:scripts \
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-  python scripts/measure_person_framing.py --checkpoint "$GEMMA_LOCAL_CHECKPOINT" --out "$NEW_OUTPUT"
+  timeout 540s python scripts/measure_person_framing.py --wall-seconds 540 \
+    --checkpoint "$GEMMA_LOCAL_CHECKPOINT" --out "$NEW_OUTPUT"
 ```
 
 On an RTX 5090 the run used 8,065 model forwards and 1,708,238 processed tokens in 160 seconds. It captured 6,144 probe states and scored 7,680 ordinary literal choices. All 2,048 first-person state hashes and frozen probe predictions replayed exactly from the historical archive. All 2,560 first-person literal prompts, A/B log probabilities and full-vocabulary winners also replayed exactly. The [summary](produce/summary.json) includes matched gains, losses and intervals by stage. Run `python provenance/person_framing_20261202/verify.py` to verify the compressed raw records and reproduce the summary without loading Gemma.

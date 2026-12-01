@@ -35,7 +35,7 @@ The [closed archive](writer-order-run.tgz) contains the original reports, scored
 export PYTHONPATH=src:scripts OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 dest="$(mktemp -d)"
 tar -xzf provenance/writer_order_tags_20261202/writer-order-run.tgz -C "$dest"
-python scripts/fit_writer_order_tags.py --reduce "$dest"
+python scripts/fit_writer_order_tags.py --reduce "$dest/run"
 ```
 
 The execution seal is recorded in [binding.json](binding.json). The fit command and checkpoint are in the [plan](PLAN.md).
