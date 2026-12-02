@@ -14,6 +14,7 @@ One policy assignment can yield several source descriptions, answer orders and e
 | [9B attention cache](../provenance/kv_midpoint_20261202/RESULTS.md) | The native test requires 32 decisions per table (four rows × two A/B orders × two donors × before/after the edit), or 512 over 16 tables. On 16 further tables, the external default reader makes one classification per donor, or 32 per route. |
 | [Balanced mentions and reversed clause order](../provenance/role_order_20261202/RESULTS.md) | Four readings (both donors × both clause orders) give 56 presentations on 14 tables. A table passes only if all four defaults are correct. |
 | [Six report prompts](../provenance/report_sweep_20261202/RESULTS.md) | Each prompt uses 24 tables × four row displays × two donors × two clause orders = 384 reports. A table/display group requires four correct readings; a complete table requires all 16. The 2,304 reports cover 24 distinct assignments. The earlier 56 presentations are included in each arm. |
+| [Full-cache readers and faithful reports](../provenance/reader_challenge_20261202/RESULTS.md) | Three readers use the same 32 direct training states and 176 held-out route states (528 predictions). For faithful four-row reports, 384 repeated presentations reduce to 48 distinct texts from 24 opposed tables. Each menu holds out one complementary pair of assignments per fold. |
 
 ## Four updates and three report boundaries
 
