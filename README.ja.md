@@ -10,7 +10,7 @@
 | L・潜在状態 | 内部で1回更新した8個のスロット `G(Z)`。 |
 | B・言語化往復 | Lと同じ更新を行い、その結果を文章にしてもう一度符号化したスロット `E(D(G(Z)))`。 |
 
-12月2日の作業稿では、2Bでは学習した同一の8スロット、9Bでは同一の注意キャッシュから、直接更新する経路と、言語化して再符号化する経路に分岐させました。Ryo Higa（SpiralReality, Enginee, inc.）による11月30日の公開版には、構造化した方策の編集と報告生成の学習までを収録しています。[最新の作業稿（英語）](paper/working.md) · [作業稿PDF](paper/working.pdf) · [公開版 v1.1.0（Zenodo）](https://doi.org/10.5281/zenodo.24686505) · [実験プロトコル](docs/PROTOCOL.md)
+12月2日の改訂稿 *Same Actions, Different Defaults* は、条件付き方策を後で編集するには何を覚えておく必要があるかを問います。今日選ぶ道がまったく同じ二人でも、同じ変更を指示すると、明日選ぶ道が逆になることがあります。何を既定とし何を例外とするか、その区別を1ビットで引き継ぐ実験から、表を見て報告を書く実験、同じ内部状態を直接使う場合と言葉に戻す場合の比較へと進みます。Ryo Higa（SpiralReality, Enginee, inc.）による11月30日の公開版 v1.1.0 の題名は *Self Without a Transcript* です。[最新の改訂稿（英語）](paper/working.md) · [改訂稿PDF](paper/working.pdf) · [公開版 v1.1.0（Zenodo）](https://doi.org/10.5281/zenodo.24686505) · [実験プロトコル](docs/PROTOCOL.md)
 
 表を見ながら報告する9Bモデルは、学習例を選んで1回更新すると、32表中18表から23表で全条件に正答するようになりました。元の文を取り除くと、外部の読出し器が両ドナーの既定行動を回収できたのは、新しい16表のうち直接更新後が12表、言語経由が2表でした。別の14表で既定と代替を述べる順序を入れ替えると、両語順で通ったのは両経路とも0表でした。言語化の指示を6通りに変えた比較でも、全表示順で正答したのは各0/24表でした。[1回更新の効果](provenance/active9_20261202/RESULTS.md) · [2Bの8スロット](provenance/raw_fork_2b_20261202/RESULTS.md) · [9Bの注意キャッシュ](provenance/kv_midpoint_20261202/RESULTS.md) · [節順の入れ替え](provenance/role_order_20261202/RESULTS.md) · [言語化の6条件](provenance/report_sweep_20261202/RESULTS.md)
 
