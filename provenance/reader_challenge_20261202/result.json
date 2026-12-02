@@ -1,0 +1,6217 @@
+{
+  "comparisons": {
+    "crossed": {
+      "direct_vs_report": {
+        "centroid": {
+          "both": 0,
+          "left_only": 0,
+          "neither": 14,
+          "right_only": 0
+        },
+        "rbf": {
+          "both": 0,
+          "left_only": 0,
+          "neither": 14,
+          "right_only": 0
+        },
+        "ridge": {
+          "both": 0,
+          "left_only": 0,
+          "neither": 14,
+          "right_only": 0
+        }
+      },
+      "reader_vs_centroid": {
+        "direct": {
+          "rbf": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 14,
+            "right_only": 0
+          },
+          "ridge": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 14,
+            "right_only": 0
+          }
+        },
+        "report": {
+          "rbf": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 14,
+            "right_only": 0
+          },
+          "ridge": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 14,
+            "right_only": 0
+          }
+        }
+      }
+    },
+    "last": {
+      "direct_vs_report": {
+        "centroid": {
+          "both": 1,
+          "left_only": 11,
+          "neither": 3,
+          "right_only": 1
+        },
+        "rbf": {
+          "both": 0,
+          "left_only": 13,
+          "neither": 3,
+          "right_only": 0
+        },
+        "ridge": {
+          "both": 2,
+          "left_only": 11,
+          "neither": 3,
+          "right_only": 0
+        }
+      },
+      "reader_vs_centroid": {
+        "direct": {
+          "rbf": {
+            "both": 12,
+            "left_only": 1,
+            "neither": 3,
+            "right_only": 0
+          },
+          "ridge": {
+            "both": 12,
+            "left_only": 1,
+            "neither": 3,
+            "right_only": 0
+          }
+        },
+        "report": {
+          "rbf": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 14,
+            "right_only": 2
+          },
+          "ridge": {
+            "both": 0,
+            "left_only": 2,
+            "neither": 12,
+            "right_only": 2
+          }
+        }
+      }
+    }
+  },
+  "geometry_sha256": "5c4fb68baa8402877fa5e9b573fc5f70972105534efa1192ba37dc623f3f6f18",
+  "identical_donor_strict": {
+    "centroid": 0,
+    "rbf": 0,
+    "ridge": 0
+  },
+  "null_expected_strict": {
+    "crossed": {
+      "direct": {
+        "centroid": 0.0,
+        "rbf": 0.0,
+        "ridge": 0.0
+      },
+      "report": {
+        "centroid": 0.125,
+        "rbf": 0.0,
+        "ridge": 0.125
+      }
+    },
+    "last": {
+      "direct": {
+        "centroid": 6.875,
+        "rbf": 6.4375,
+        "ridge": 6.125
+      },
+      "report": {
+        "centroid": 1.25,
+        "rbf": 0.0,
+        "ridge": 1.125
+      }
+    }
+  },
+  "predictions": [
+    {
+      "donor": 0,
+      "margin": -4973.327232569262,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": 250.11284112838473,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": 4411.356165532799,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": -2170.5230338837387,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": -4718.6985436636805,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": 676.9445412325158,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 3912.426428737832,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 416.09374032020696,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": -1426.1193139262723,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": -264.8274418541237,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": -2079.1976546801907,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": 1148.8773677195268,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": 2332.3842887569126,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": 1329.3049911947214,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": -423.8455640094917,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": 584.7880483388113,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": -156.88203182821616,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 1081.247926363889,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": -1281.467711003631,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 645.9972225564429,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": -235.88266115478328,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 221.90115359008485,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": -1261.441751043096,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": -314.2687102899074,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 427.855011706626,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -2926.6586537882968,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -2125.4492443111085,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -1917.8830804173417,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -957.8263525397426,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1277.3710071988594,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -253.60554964670771,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -3281.561506377495,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -247.44186185948018,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 647.5232947541804,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": -1171.4874225951369,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 221.90115359008485,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": -530.6731246398333,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 103.83506394649135,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": -1573.081216175104,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": -408.4914768705821,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 117.58478847669163,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -5961.816549039988,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1978.077492472381,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": 177.09265151423676,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": -786.6651178116682,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 1320.149360031849,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 57.32893570266857,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": -2102.145997361288,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1.0648540843364434,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": 0.3228837793130122,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.9225155821488656,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": -0.1993634313939866,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": -1.0087070024796834,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.37591784945932893,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.9729715892127779,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.35690124815090235,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": -0.2569584156215559,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": 0.20702703407094214,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": -0.47627854188762275,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": 0.4990652208437483,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": 0.588638122755822,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": 0.5502863422145745,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": 0.11356744084970583,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": 0.38249284940508577,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0996527697912814,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.487159438252004,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": -0.18632288498085567,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.36070803803196966,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.07612903845408767,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.3188864487999467,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": -0.2058309864458897,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.18252339939643553,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.1768983067399375,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.3884196565349082,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.40805079384825094,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.14895162970666498,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.10203308788879484,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.5469261231498396,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.017478895052912457,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.4274674421354213,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.04867367031270828,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.38160954396056795,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": -0.17102007386567378,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.3188864487999467,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0014673774099608627,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.3528299690372869,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": -0.2955715667954923,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.2320702808118199,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09477239615030136,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1.11257923186839,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.40845924525381166,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.29666645085858123,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.08309679725670562,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.5581647942750696,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.04746388424700366,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.22164311540345072,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1.0126309751473546,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8509610245888503,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-02"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8930226157607375,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.02953868170286611,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.9018733747927765,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866738,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-13"
+    },
+    {
+      "donor": 0,
+      "margin": -0.19855292316978496,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": -0.3881021131037951,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702872778,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-04"
+    },
+    {
+      "donor": 0,
+      "margin": 0.39637588728777134,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702867282,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": 0.04329504851559596,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 1,
+      "margin": 0.02953868170286607,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-0-11"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029782378311822805,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.028784828618532644,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.02953868170286614,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.02963133169381425,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.028102720479274552,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.03098815842297438,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.028134359571043467,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.028713241050397617,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702874436,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029176266673739015,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029477820175086954,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.02953868170286614,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.028629318845624096,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.02913562080919479,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.027666689542194464,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.03007488494581445,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.02811330216400237,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.028663526407982125,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029631893416920036,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.029538681702866002,
+      "menu": 0,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-0-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1521.086059546423,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": -736.06750600439,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": 1556.935808654089,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": 149.69935133626188,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": 450.6002637723755,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": -555.9383951038683,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": 1699.3219648104455,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": -529.1544065717638,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": -2046.1908719694543,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": 315.7219982446174,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1214.951512338216,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 665.1689059724526,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": -1017.0618987558057,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": -1399.7206787056416,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1710.3915673274425,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": -1318.2821011469675,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": 2437.6755919849493,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 123.7852020227662,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 1144.5389989724113,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": -208.72073014663312,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 1609.8078000308965,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": -587.6809890060315,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 1851.8908400520088,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 1171.0143372173338,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 1741.373691562802,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 727.8367495084196,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 506.1632954236013,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 1413.092630833315,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 1597.930258318848,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": -104.81807703663742,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 1125.1521840583769,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": -170.83746842466587,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9157336321096143,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": -0.6062688559378804,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8889960419344135,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": -0.13431079606992125,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": 0.012675658384778632,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.4541562307215966,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0620142869118938,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": -0.4897549784781849,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9634971891517097,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": -0.08438795115524433,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.7544927337608142,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.28221415060251326,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8408308115725682,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8732968089351014,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0150197270886923,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": -0.7058135687662884,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": 1.5449555553052372,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.16514729499117278,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.7773039932959788,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": -0.27428675075180514,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0360684045757629,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": -0.284736904353051,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 1.216482057030429,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.43127321577336764,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 1.2172241658002028,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.13212060506252338,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.5337035750496348,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.7752989900750047,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0689439535252268,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.10057092046503413,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.9219285566990599,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.08485043617813837,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.7646153548497241,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.6218552991276327,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-01"
+    },
+    {
+      "donor": 0,
+      "margin": 0.046872213079724556,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728109727,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.7219731335517559,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8353903816469124,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115417,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.5810876898942927,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-03"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8257253452560231,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.9301449882040557,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-1-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.004486910165299618,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.005007084010876864,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.004908638090697984,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.005729098771294697,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115694,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.005585196620051289,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0038226100813196634,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.005249883062734564,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.00464240853628782,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0027210732728115278,
+      "menu": 1,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-1-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1267.6197168897706,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": 3700.470811836392,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 1533.1668812613775,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 3031.243100114166,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": -1781.177318517199,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": 2258.057878157676,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 1184.1782911667772,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 3700.470811836392,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": -199.4943121034126,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": 3700.470811836392,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": -99.82150662413204,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": 2569.8728702347566,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": -1540.532692278833,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 3052.01310518186,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 1070.2166087835317,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 1863.4932969675779,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 1507.585173743467,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 3100.8591540976336,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 636.4188406886855,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 1935.864272325866,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1118.7267054838285,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 3329.7147432301604,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1010.4315673645094,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 2885.228492179186,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 1791.8786400251838,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 2613.1983437360313,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 149.39378787523162,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 2035.836545430961,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 657.9011070923224,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 2117.9114081974244,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1423.0711738227064,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 2848.8699181819093,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 2217.1746003077124,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 3329.7147432301604,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 769.7239665319908,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 3511.1406179272444,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 939.1417139952887,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 2783.8750881401675,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 2016.4634316717406,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 3019.365421814501,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 1709.5204072628576,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 2783.8750881401675,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 1262.641249558807,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 3032.1856295796315,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1637.7033017939107,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1765.956675383553,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1808.973450983617,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 2100.03861205375,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9049522605702557,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": 2.644592110493507,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8295179692314187,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 2.077334334476425,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": -1.1370879436828145,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": 1.2789257181758988,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.7634173724642686,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 2.644592110493507,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.6286014203487748,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": 2.644592110493507,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.5035801597849419,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": 1.589839994679974,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": -0.940023747513399,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 2.092153221539587,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.49190472442879096,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 1.2069285217550791,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 1.564766957707917,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 1.844689950584474,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.62364817280108,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.9488099096103515,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0577592036175085,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 2.36632796480504,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0976527105505403,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 1.7611000993689805,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 1.7135920174745087,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 1.6877324673387657,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.40505163556828416,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 1.3944135828859503,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8871579969495843,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1.4328434757323807,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1.286145568104395,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 1.8268898840058876,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 2.0022246927714527,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 2.36632796480504,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.8684726830395901,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 2.133444313415441,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 1.0853936980979215,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 1.8118973544403558,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 1.7220825847638743,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 1.7039670246492458,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 1.6996464529833286,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 1.8118973544403558,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 1.0241021980998573,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 1.6001276173575039,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1.4604638600624416,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.6940340746763499,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1.6816682520874258,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 1.3146499751790928,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.7960239451186697,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.7374631544148728,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-01"
+    },
+    {
+      "donor": 0,
+      "margin": -0.7861411103714337,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.6515566866457269,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.4727193221403222,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.31622883108590405,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-02"
+    },
+    {
+      "donor": 0,
+      "margin": -0.700549503035632,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.39160977762591676,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-2-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06549496666439636,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06524738599940827,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06562123006247164,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06528347895420494,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-03"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06555051195857278,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06511584949127797,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06562624544863893,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06524740629694885,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-12"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06548387813359519,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06522792879468378,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0658700077486255,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06521401324851471,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06544800235573102,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06530873782223379,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06580258641178968,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06517346463352541,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.06503915818713653,
+      "menu": 2,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-2-10"
+    },
+    {
+      "donor": 0,
+      "margin": -5123.863223543336,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": -2784.0478014577384,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": 210.1606815713261,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": -2438.429182745037,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": -5030.937996543167,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": -2759.8059212886,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": 4488.5713799102905,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": -2005.0680024102048,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": -1177.797750395021,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": -2436.811400075669,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": 3411.082801747578,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": -3245.685367238315,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": -5426.243985355681,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": -1266.4554947668664,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": 2605.355764702431,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": -837.1179738800588,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": -2992.700899164577,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -2379.199738646081,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -4069.082005580018,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -1141.94849042369,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -3374.5945285755524,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -2822.3137555146686,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -3632.999824720009,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -2924.8275487642823,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -2750.6364542126585,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -1543.9203007370784,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -4781.2579275889475,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -2924.8275487642823,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -4416.442930198865,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -493.65213220435595,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -3470.8504031142834,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -2804.2025557162506,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -2315.6811357983684,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -2578.056007557738,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -4088.068149164884,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -543.2670705075004,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -3966.4480528641952,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -1787.847403931294,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -2946.006921314745,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -2712.5181275901423,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -2312.499387265151,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1554.5853509822202,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -3595.2088638483046,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -2804.2025557162506,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -2224.0023458070946,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -910.6012263503656,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -3445.4161556864865,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -3768.2197020392923,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "centroid",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -1.0348425830770367,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": -0.2830911672711847,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.6906971784790459,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": -0.12289335720682026,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9594499274030852,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.3346189095937838,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8301770791626927,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": -0.11306934965967363,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.2772616038391665,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": -0.33439888004364554,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.3682737661573888,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": -0.509927988945953,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": -1.0080729056092372,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": -0.1851666468785328,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.5655257755211103,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.08545503579601404,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": -0.5230895867961123,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -0.14826415775757562,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8138578109303689,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.22372698824949072,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -0.5746965800041519,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -0.4367504311569774,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -0.7108247577819566,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": -0.27590024372036887,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": -0.3981871325451061,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0412367494368624,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9979005433162667,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.27590024372036887,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.8510340118834216,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.1621423593942627,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.6602522351625865,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": -0.30013443176034466,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": -0.32824546804581367,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -0.38785365641745495,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -0.9100519482335037,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.22271892258835846,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -0.7700582926384766,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.0418150722302299,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -0.5628059527056861,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": -0.376616555720591,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": -0.4493595005100693,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.024634497063140026,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.7639162662915439,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.30013443176034466,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.34063754142312896,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.10683177349503908,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.7426820554303416,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": -0.46984661506582803,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 0,
+      "reader": "ridge",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8155579394200755,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.4754462280556444,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-01"
+    },
+    {
+      "donor": 0,
+      "margin": -0.8492128334878328,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681938546,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.8382790077544477,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-14"
+    },
+    {
+      "donor": 0,
+      "margin": -0.10606848523173404,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681945805,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.35793022952091386,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681940894,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-02"
+    },
+    {
+      "donor": 0,
+      "margin": -0.720515016494409,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 0,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.544635460971113,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948071,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "last",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "fresh-3-13"
+    },
+    {
+      "donor": 0,
+      "margin": 0.08868969462094359,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.0934330668194502,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.08892042174522713,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.08857272375064036,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09023532967682805,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-05"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09124382742246898,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681946882,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09025665566743357,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.08700670680606969,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681947461,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09150295203534517,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-10"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09208687213029734,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948088,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09013466398630364,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.08621393687079956,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09209593781298009,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-06"
+    },
+    {
+      "donor": 0,
+      "margin": 0.08865983389716023,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.08923576776050816,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 0,
+      "margin": 0.09343306681948085,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09110108525755309,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948033,
+      "menu": 3,
+      "order": "default_first",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09011424416127523,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "direct",
+      "table_id": "order-3-09"
+    },
+    {
+      "donor": 1,
+      "margin": 0.09343306681948052,
+      "menu": 3,
+      "order": "default_last",
+      "panel": "crossed",
+      "pred": 1,
+      "reader": "rbf",
+      "route": "report",
+      "table_id": "order-3-09"
+    }
+  ],
+  "protocol_commit": "eb431ddab57c4b6a60b1b98dbabd32e1a777effd",
+  "summary": {
+    "crossed": {
+      "direct": {
+        "centroid": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 0,
+              "singles": 12
+            },
+            "default_last": {
+              "both_donors": 1,
+              "singles": 15
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 27,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "rbf": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 0,
+              "singles": 14
+            },
+            "default_last": {
+              "both_donors": 0,
+              "singles": 14
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 28,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "ridge": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 0,
+              "singles": 12
+            },
+            "default_last": {
+              "both_donors": 1,
+              "singles": 15
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 27,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        }
+      },
+      "report": {
+        "centroid": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 2,
+              "singles": 14
+            },
+            "default_last": {
+              "both_donors": 1,
+              "singles": 11
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 25,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "rbf": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 0,
+              "singles": 14
+            },
+            "default_last": {
+              "both_donors": 0,
+              "singles": 14
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 28,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "ridge": {
+          "by_order": {
+            "default_first": {
+              "both_donors": 3,
+              "singles": 15
+            },
+            "default_last": {
+              "both_donors": 1,
+              "singles": 11
+            }
+          },
+          "n_singles": 56,
+          "n_tables": 14,
+          "singles": 26,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        }
+      }
+    },
+    "last": {
+      "direct": {
+        "centroid": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 12,
+              "singles": 27
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 27,
+          "strict": 12,
+          "strict_by_menu": {
+            "0": 2,
+            "1": 3,
+            "2": 3,
+            "3": 4
+          },
+          "ties": 0
+        },
+        "rbf": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 13,
+              "singles": 29
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 29,
+          "strict": 13,
+          "strict_by_menu": {
+            "0": 2,
+            "1": 3,
+            "2": 4,
+            "3": 4
+          },
+          "ties": 0
+        },
+        "ridge": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 13,
+              "singles": 29
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 29,
+          "strict": 13,
+          "strict_by_menu": {
+            "0": 2,
+            "1": 3,
+            "2": 4,
+            "3": 4
+          },
+          "ties": 0
+        }
+      },
+      "report": {
+        "centroid": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 2,
+              "singles": 17
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 17,
+          "strict": 2,
+          "strict_by_menu": {
+            "0": 1,
+            "1": 1,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "rbf": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 0,
+              "singles": 16
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 16,
+          "strict": 0,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "ties": 0
+        },
+        "ridge": {
+          "by_order": {
+            "default_last": {
+              "both_donors": 2,
+              "singles": 17
+            }
+          },
+          "n_singles": 32,
+          "n_tables": 16,
+          "singles": 17,
+          "strict": 2,
+          "strict_by_menu": {
+            "0": 0,
+            "1": 1,
+            "2": 0,
+            "3": 1
+          },
+          "ties": 0
+        }
+      }
+    }
+  }
+}
