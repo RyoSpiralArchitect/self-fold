@@ -6,9 +6,10 @@ ROOT=Path(__file__).resolve().parents[1]
 def test_bibliography_resolves_and_has_audit():
     bib=(ROOT/'paper/references.bib').read_text()
     keys=set(re.findall(r'@\w+\{([^,]+),',bib))
-    assert len(keys)==18
+    assert len(keys)==20
     assert {"babu2026quine", "feng2024propositional", "frasertaliente2026nla",
-            "kumar2024score", "gao2022overoptimization", "williams1992reinforce"} <= keys
+            "kumar2024score", "gao2022overoptimization", "williams1992reinforce",
+            "mu2023gist", "uesato2022process"} <= keys
     for name in ("main.tex", "working.tex"):
         tex = (ROOT / "paper" / name).read_text()
         citations = {k.strip() for group in re.findall(r'\\cite\w*\{([^}]+)\}', tex) for k in group.split(',')}

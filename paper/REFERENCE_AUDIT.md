@@ -139,3 +139,13 @@ The publisher records Ronald J. Williams, *Machine Learning* 8, pp. 229–256 (1
 ## Bibliographic limits
 
 Publication pages and author-provided citation metadata were preferred. For the NLA article, the author list follows its published citation block. No external paper PDF or copyrighted article body is bundled. A future submission must recheck title capitalization, venue-specific formatting, revisions, corrections and review status.
+
+## December 2 additions
+
+### `mu2023gist`
+
+Training with a restricted attention mask to compress prompts into reusable positions. The proposed 9B policy-edit experiment adds different downstream edits to the same state. [Primary source](https://arxiv.org/abs/2304.08467)
+
+### `uesato2022process`
+
+Distinguishes mathematical final-answer accuracy from reasoning-step correctness. The parity calculation here applies to the specified policy editor and mask family. [Primary source](https://arxiv.org/abs/2211.14275)

@@ -1,6 +1,6 @@
 # Which defaults can another reader recover?
 
-Two analyses revisit existing Gemma 2 9B measurements. Both change the external reader. The first fits new readouts to full direct-route caches. The second calibrates a single recorded score on faithful reports. The latter recovered both defaults for 15/24 tables just after report encoding and 12/24 after the edit. These are external predictions on complete, correct reports supplied by the experimenter. The native Gemma choices in manuscript Table 3 are unchanged.
+Two analyses revisit existing Gemma 2 9B measurements. Both change the external reader. The first fits new readouts to full direct-route caches. The second calibrates a single recorded score on faithful reports. The latter recovered both defaults for 15/24 tables just after report encoding and 12/24 after the edit. These are external predictions on complete, correct reports supplied by the experimenter. The native Gemma choices in [Table 3 of v1.2.0](https://github.com/RyoSpiralArchitect/self-fold/blob/v1.2.0/paper/working.md#51-can-the-model-use-the-state-itself) are unchanged.
 
 We fixed the data, hyperparameters, scoring and decision rules in [the development protocol](../../experiments/reader_challenge_20261202/PLAN.md) at commit `eb431ddab57c4b6a60b1b98dbabd32e1a777effd`. Earlier results on these panels were known. No new model inference, optimization of Gemma weights, or selection among alternative layers or hyperparameters was performed.
 
