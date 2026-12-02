@@ -2,13 +2,14 @@
 
 One policy assignment can yield several source descriptions, answer orders and edit sequences. This supplement gives the units used in *Same Actions, Different Defaults* and in the earlier report-writing studies. The saved records also identify which trajectories reused the same inputs to Gemma.
 
-## December 2 preprint (v1.2.0)
+## December 2 preprint (v1.2.1)
 
 | Evaluation | What counts once |
 | --- | --- |
 | [One edit from a known role layout](../provenance/state_only_20261104/RESULTS.md) | Each panel contains 16 menu–policy bindings. Each strict unit requires 96 choices across two policies, two clause orders, four worlds, three edit instructions and two answer orders. Familiar wording passed 32/32 units (3,072/3,072 choices); fresh wording passed 3/16 (1,140/1,536). |
 | [Bit erasure on paired histories](../provenance/role_memory_20261104/PLAN.md) | The 64 source realizations represent 16 policies. For each realization, three initial masks give 192 source–mask combinations in total. Each yields two histories sharing exactly the same four-row table. Six next edits × four worlds × two answer orders give 48 tests per combination, hence 9,216 paired or 18,432 individual decisions per seed. A pair requires both histories to choose correctly with reversed margins. |
-| [Fourth-edit endpoint and whole trajectories](../provenance/role_memory_20261104/RESULTS.md) | The preregistered endpoint scored the last edit on 36 four-edit sequences × 64 source realizations × four worlds × two answer orders. The no-bit control scored 18,432/18,432 at that endpoint and 4,608/18,432 when all four edits had to be correct on the very same trajectories. The later exhaustive run used all 1,296 sequences. |
+| [Fourth-edit endpoint and whole trajectories](../provenance/role_memory_20261104/RESULTS.md) | The preregistered endpoint scored the last edit on 36 four-edit sequences × 64 source realizations × four worlds × two answer orders. The no-bit control scored 18,432/18,432 at that endpoint and 4,608/18,432 when all four edits had to be correct on the very same trajectories. The later exhaustive run used all 1,296 sequences. With the no-bit control, 648 ended correctly and 162 were correct at every edit. |
+| [Six role assignments per table](../provenance/preprint_v1_20261104/RESULTS.md#six-histories-through-a-discrete-message) | Eight tables × six assignments give 48 histories. Each requires 12 correct answers (three roles, two alternatives per target and both A/B orders), or 576 individual choices in all. The 2-bit fit and the supplied 2-bit code were scored on the same histories. |
 | [9B adaptation with a visible table](../provenance/active9_20261202/RESULTS.md) | Each of 32 final assignments requires both donors’ four rows, opposed defaults and all later choices. The starting, active and random writers use the same 32 tables. |
 | [Learned 2B slots](../provenance/raw_fork_2b_20261202/RESULTS.md) | Each route starts from the same 64 midpoint tensors. Four worlds and two A/B orders give 512 native choices per route. |
 | [9B attention cache](../provenance/kv_midpoint_20261202/RESULTS.md) | The native test requires 32 decisions per table (four rows × two A/B orders × two donors × before/after the edit), or 512 over 16 tables. On 16 further tables, the external default reader makes one classification per donor, or 32 per route. |
