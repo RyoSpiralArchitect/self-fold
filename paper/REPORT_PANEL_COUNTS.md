@@ -2,7 +2,7 @@
 
 One policy assignment can yield several source descriptions, answer orders and edit sequences. This supplement gives the units used in *Same Actions, Different Defaults* and in the earlier report-writing studies. The saved records also identify which trajectories reused the same inputs to Gemma.
 
-## December 2 working manuscript
+## December 2 preprint (v1.2.0)
 
 | Evaluation | What counts once |
 | --- | --- |

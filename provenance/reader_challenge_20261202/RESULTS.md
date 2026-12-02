@@ -34,6 +34,15 @@ In each menu we held out one four-row assignment and its complement. Using the f
 | After the edit, original boundary | 24 | 0 | 0, 0, 0, 0 |
 | After the edit, recalibrated | 31 | 12 | 3, 3, 3, 3 |
 
+Eight of the 24 physical tables had contributed direct-route states under earlier wording to the original score axis. Within each calibration fold, the threshold and its orientation were fitted on other assignments. Each faithful report named both actions twice in the four rows, then named the default a third time in the final field. The scores can therefore reflect the identity of the last or most frequent action. [Faithful report construction](../../experiments/reader_challenge_20261202/faithful_report_calibration.py)
+
+| Physical tables | Both donors correct after encoding | Both donors correct after edit | Individual texts correct after encoding | Individual texts correct after edit |
+| --- | ---: | ---: | ---: | ---: |
+| Used to fit the original score axis | 5/8 | 4/8 | 11/16 | 11/16 |
+| Outside that support | 10/16 | 8/16 | 23/32 | 20/32 |
+
+To reproduce the split, match the menu and decimal mask in each `final-<menu>-<mask>` support ID (`menus[].support[].table_id`) to the corresponding `order-<menu>-<mask>` prediction ID (`predictions[].table`). The shared masks in menus 0, 1, 2 and 3 were respectively (03, 12), (05, 10), (06, 09) and (03, 12). At each stage, an individual text passes when `cross_fitted` equals `donor`. A table passes when both donor texts pass. [Original support IDs](geometry.json) · [Held-out predictions](faithful_report.json)
+
 All 96 unique stage/text predictions were scored without ties. On this report format, some role information remained accessible in the original scalar score even where the original decision boundary always chose one name within a menu. The counts come from overlapping training folds on a previously studied finite bank. The two stages have different scoring axes and fits. The difference between 15 and 12 does not measure how much information the edit erased. This test does not assess a generated report, a new report grammar, an unknown menu or a native decision. [Folds, thresholds, individual text predictions and input digests](faithful_report.json)
 
 ## Reproducing the scores
