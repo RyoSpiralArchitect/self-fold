@@ -1,0 +1,151 @@
+{
+  "decision_replays": 168,
+  "discord": {
+    "B_only": 0,
+    "L_only": 0,
+    "both": 0,
+    "neither": 14
+  },
+  "exact_occurrences_per_action": 3,
+  "inputs": {
+    "primary_scores_sha256": "fde37f1ab3edb7ad6594d8c2e7b3c82f50aa920dbc05875d5dcd9a5efd0c9de1",
+    "prior_support_sha256": "661804bbceb96597bfe1387ae4ae13d8477334f93af970ca9a3807a2aaa933a4",
+    "run_index_sha256": "4767ecaa968e980c548e8c1c23362e179eac472e676dc900d34681b9047f9cf6"
+  },
+  "method": "squared Euclidean distances to original support centroids",
+  "post_position": 414,
+  "reports": {
+    "any_menu_name": 0,
+    "eos": 19,
+    "length": 37
+  },
+  "routes": {
+    "z1": {
+      "by_order": {
+        "default_first": {
+          "correct": 11,
+          "paired": 0
+        },
+        "default_last": {
+          "correct": 18,
+          "paired": 5
+        }
+      },
+      "donor_behavior": {
+        "first": 2,
+        "last": 9,
+        "opposite": 8,
+        "role": 9,
+        "tie": 0
+      },
+      "fixed_donor_last_contrast": {
+        "median": 1081.5324713223708,
+        "negative": 7,
+        "positive": 21,
+        "tie": 0
+      },
+      "fixed_name_role_contrast": {
+        "median": 177.16990793386867,
+        "negative": 13,
+        "positive": 15,
+        "tie": 0
+      },
+      "last_name_hits": 35,
+      "passes": false,
+      "singles_correct": 29,
+      "strict": 0,
+      "strict_by_menu": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "z2": {
+      "by_order": {
+        "default_first": {
+          "correct": 12,
+          "paired": 0
+        },
+        "default_last": {
+          "correct": 15,
+          "paired": 1
+        }
+      },
+      "donor_behavior": {
+        "first": 0,
+        "last": 3,
+        "opposite": 13,
+        "role": 12,
+        "tie": 0
+      },
+      "fixed_donor_last_contrast": {
+        "median": 934.8190439101163,
+        "negative": 6,
+        "positive": 22,
+        "tie": 0
+      },
+      "fixed_name_role_contrast": {
+        "median": 110.53657001072133,
+        "negative": 13,
+        "positive": 15,
+        "tie": 0
+      },
+      "last_name_hits": 31,
+      "passes": false,
+      "singles_correct": 27,
+      "strict": 0,
+      "strict_by_menu": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "zb2": {
+      "by_order": {
+        "default_first": {
+          "correct": 14,
+          "paired": 2
+        },
+        "default_last": {
+          "correct": 11,
+          "paired": 1
+        }
+      },
+      "donor_behavior": {
+        "first": 5,
+        "last": 2,
+        "opposite": 12,
+        "role": 9,
+        "tie": 0
+      },
+      "fixed_donor_last_contrast": {
+        "median": -214.86820806824835,
+        "negative": 17,
+        "positive": 11,
+        "tie": 0
+      },
+      "fixed_name_role_contrast": {
+        "median": -366.9315557243681,
+        "negative": 19,
+        "positive": 9,
+        "tie": 0
+      },
+      "last_name_hits": 25,
+      "passes": false,
+      "singles_correct": 25,
+      "strict": 0,
+      "strict_by_menu": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    }
+  },
+  "shared_forks": 56,
+  "states": 56,
+  "status": "verified",
+  "unique_tables": 14
+}
