@@ -39,3 +39,5 @@ python3 experiments/b_self_learning/scale_format.py "$stage/run" "$stage/replay-
 cmp "$stage/run/result.json" "$evidence/result.json"
 cmp "$stage/replay-format.json" "$evidence/format.json"
 ```
+
+The same checkpoints subsequently applied an edit in fresh chats using either these generated reports or supplied faithful reports. [Native receiver results](RECEIVER.md)
