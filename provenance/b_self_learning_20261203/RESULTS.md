@@ -14,6 +14,20 @@ The archived Gemma 2 9B IT writer supplied its own targets at step zero. Each ar
 
 Both CPU arms and their baseline used the same BF16 host, frozen backbone, starting adapter and native stopping convention. The prespecified eight-prompt replay matched the historical CUDA token IDs and stops on 8/8. In the full final baseline comparison, 124/128 reports matched token for token, and 128/128 matched in stopping mode. The newly measured CPU starting scores were 17/32 target and 27/32 canonical tables; the historical CUDA scores were 18/32 and 26/32. All 32 skill-item statuses agreed. All adaptation effects use the measured CPU baseline. [Backend comparison](backend_replay.json)
 
+The same 32 held-out assignments were scored at each endpoint. A strict target table requires both donors’ exact four rows, opposite correct defaults and all downstream judgments on the withheld display. The canonical display and skill probes are retention checks.
+
+| Selection and updates | Wave 1 target /16 | Wave 2 target /16 | All target /32 | Exact target rows, both donors /32 | Strict canonical /32 | Strict skills /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Starting writer, 0 | 8 | 9 | 17 | 32 | 27 | 29 |
+| Disagreement, 2 | 10 | 14 | 24 | 31 | 29 | 29 |
+| Random, 2 | 11 | 14 | 25 | 32 | 30 | 29 |
+| Disagreement, 4 | 10 | 14 | 24 | 30 | 29 | 29 |
+| Random, 4 | 11 | 15 | 26 | 31 | 30 | 29 |
+
+Most of the wave-two gain arrived during wave one. Before a wave-two training example had appeared, both arms already passed 14/16 wave-two target tables, up from 9/16. During wave two each arm gained one wave-one table and lost a different one. The unchanged wave-one count thus concealed forgetting. All 32 skill-item outcomes stayed identical throughout, and both supplied-state and supplied-report controls passed 32/32. On the canonical display, active selection lost one initially correct table and gained three. Random selection gained three and lost none.
+
+Both writers improved on the starting target score while losing some exact four-row reports. The random arm passed all 24 tables passed by the active arm at step four and two more. Neither met the prespecified no-forgetting criterion. This one draw does not establish a general ranking of acquisition policies. After an interruption, the remaining evaluations used the saved adapters without additional training. Raw receipts cover 640 reports, 320 native skill choices and all eight optimizer updates. [Exact table transitions](9b-scores.json) · [Measured CPU replay and interruption record](9B_REPLAY.md)
+
 ## Does model scale help the text route?
 
 A separate fixed-weights test used the same Gemma 3 chat template and prompt token IDs for the official 4B IT and 12B IT models. On eight physical tables, the 12B writer reproduced 128/128 displayed row values and the 4B writer reproduced 108/128. Requiring both donors' correct opposite defaults on the same display gave 0/16 for 12B and 1/16 for 4B. Neither passed all checks on a physical table across both displays. All 64 reports ended with the model's turn-end token. A separate literal-format audit and the primary parser agree that row accuracy alone does not qualify a report for later edits. [Matched writer scores and format audit](scale/RESULTS.md)
