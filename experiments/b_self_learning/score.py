@@ -46,6 +46,36 @@ def transition(before, after):
     return change
 
 
+def verify_recovery(run):
+    """Authenticate the uninterrupted prefixes and all unchanged optimizer receipts."""
+    receipt = read(run / "interruption.json")
+    original = receipt["original_manifest"]
+    interrupted = run.parent / "interrupted"
+    counts = {"reports.jsonl": 384, "retention.jsonl": 128}
+    if receipt["extra_optimizer_updates"] != 0 or receipt["prefix_records"] != counts:
+        raise ValueError("Unexpected recovery boundary")
+    archived_script = run.parent / "resume_evaluation.py"
+    if file_sha(archived_script) != receipt["script_sha256"]:
+        raise ValueError("Recovery source differs from its recorded hash")
+    if read(interrupted / "failure.json") != receipt["failure"]:
+        raise ValueError("Original failure differs from recovery receipt")
+    expected = set(fit_active9.manifest(run)) - {"interruption.json", "backbone.json"}
+    if set(original) != expected | {"failure.json"}:
+        raise ValueError("Incomplete original training manifest")
+    for name, checksum in original.items():
+        path = (interrupted if name in {*counts, "failure.json"} else run) / name
+        if file_sha(path) != checksum:
+            raise ValueError(f"Original training evidence changed for {name}")
+    for name, count in counts.items():
+        prefix = (interrupted / name).read_bytes()
+        if len(prefix.splitlines()) != count or not (run / name).read_bytes().startswith(prefix):
+            raise ValueError(f"Changed reports at evaluation recovery boundary in {name}")
+    return dict(original_fit_completed_all_updates=True, original_fit_completed_final_backbone_check=False,
+                unchanged_original_records=counts, extra_optimizer_updates=0,
+                recovery_script_sha256=receipt["script_sha256"],
+                backbone_comparison_scope=read(run / "backbone.json")["scope"])
+
+
 def verify_training(run, archive, panels, seal):
     """Reconstruct self-targets and connect each eight-example update to its endpoint."""
     if read(run / "closed.json") != fit_active9.manifest(run) or (run / "failure.json").exists():
@@ -101,7 +131,8 @@ def verify_training(run, archive, panels, seal):
                 or not math.isfinite(r["loss"]) or not math.isfinite(r["grad_norm"])):
                 raise ValueError("Invalid endpoint, token budget or gradient receipt")
             chains[arm].append(dict(step=step, wave=wave, sha256=head, budget=budget))
-    return dict(parent_sha256=fit_active9.ENDPOINT_SHA, arms=chains, reports_per_arm=32,
+    recovery = verify_recovery(run) if (run / "interruption.json").exists() else None
+    return dict(parent_sha256=fit_active9.ENDPOINT_SHA, arms=chains, reports_per_arm=32, recovery=recovery,
                 updates_per_arm=4, selected_by_menu=acquisition["choices"],
                 exact_token_budgets_matched=True)
 
