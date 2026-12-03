@@ -56,10 +56,17 @@ def test_fitting_gate_resumes_and_uses_all_paired_decisions(tmp_path):
     run = tmp_path/"run"
     assert ev.evaluate(host, None, run, host_identity="toy", routes=["teacher","zero"]) is None
     assert host.reads == 3072
+    from experiments.relay_distillation.fit_compatibility import audit
+    interim = audit(run)
+    assert interim["ideal_independent_signs_can_pass"]
+    assert "trained_closed_sha256" not in interim
     result = ev.evaluate(host, path, run, host_identity="toy", routes=["trained"])
     assert host.reads == 4608
     assert torch.equal(host.offsets, torch.ones_like(host.offsets))
     assert result["trained_fitting_pass"]
+    final_audit = audit(run)
+    assert final_audit["teacher_closed_sha256"] == interim["teacher_closed_sha256"]
+    assert final_audit["teacher_to_trained_against_gold"]["source"]["correct"]["correct"] == 768
     assert result["final_opened"] is False
     for route in ("trained", "teacher"):
         info = result["routes"][route]
