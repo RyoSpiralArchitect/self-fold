@@ -6,17 +6,24 @@ from pathlib import Path
 import sys
 
 from scale import REVISIONS, checksum, table_panel
-from scale_receiver import cases, summarize
+from scale_receiver import PLAN, cases, summarize
 
 
 def verify(folder):
     panel = table_panel()
     result = {}
     shared_faithful = {}
+    runner_sha256 = checksum(Path(__file__).with_name("scale_receiver.py"))
     for model in REVISIONS:
         arm = folder / model
         ident = json.loads((arm/"host.json").read_text())
         summary = json.loads((arm/"receiver-summary.json").read_text())
+        closure = json.loads((arm/"completion.json").read_text())
+        if (summary["protocol"] != PLAN or summary["runner_sha256"] != runner_sha256
+                or summary["size"] != model or summary["device"] != "cpu" or summary["threads"] != 4
+                or summary["dtype"] != "bfloat16" or checksum(arm/"host.json") != closure["host_sha256"]
+                or closure["reports_sha256"] != summary["writer_receipt"]):
+            raise ValueError("Receiver protocol, source or execution identity changed")
         if checksum(arm/"reports.jsonl") != summary["writer_receipt"]:
             raise ValueError("Writer output changed")
         if checksum(arm/"receiver.jsonl") != summary["records_sha256"]:
@@ -67,6 +74,9 @@ if __name__ == "__main__":
     cli.add_argument("--repo",type=Path,required=True)
     args = cli.parse_args()
     sys.path[:0]=[str(args.repo/"scripts"),str(args.repo/"src")]
+    import torch
+    torch.set_default_device("cpu")
+    torch.set_num_threads(1)
     with args.out.open("x") as stream:
         json.dump(verify(args.folder),stream,sort_keys=True,indent=2)
         stream.write("\n")
