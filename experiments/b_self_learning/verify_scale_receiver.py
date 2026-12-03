@@ -13,6 +13,7 @@ def verify(folder):
     panel = table_panel()
     result = {}
     shared_faithful = {}
+    collisions = {}
     runner_sha256 = checksum(Path(__file__).with_name("scale_receiver.py"))
     for model in REVISIONS:
         arm = folder / model
@@ -29,6 +30,11 @@ def verify(folder):
         if checksum(arm/"receiver.jsonl") != summary["records_sha256"]:
             raise ValueError("Receiver logit stream changed")
         reports = {r["id"]:r["text"] for r in map(json.loads,(arm/"reports.jsonl").read_text().splitlines())}
+        by_table = {}
+        for q in panel:
+            if q["rotation"] == 0:
+                by_table.setdefault(q["table_id"], {})[q["default"]] = reports[q["id"]]
+        collisions[model] = sorted(t for t, pair in by_table.items() if pair[0] == pair[1])
         records = list(map(json.loads,(arm/"receiver.jsonl").read_text().splitlines()))
         a,b = summary["labels"]
         if (a == b or summary["revision"] != REVISIONS[model] or summary["revision"] != ident["revision"]
@@ -64,7 +70,9 @@ def verify(folder):
             s,t=[set(result[m]["summary"][metric]["arms"][route]["strict"]) for m in REVISIONS]
             comparison[metric][route]=dict(only_4b=sorted(s-t),only_12b=sorted(t-s),
                          both=sorted(s&t),neither=sorted(all_tables-(s|t)))
-    return dict(models=result,matched_strict_tables=comparison,identical_faithful_token_inputs=len(shared_faithful))
+    return dict(models=result, matched_strict_tables=comparison,
+                identical_faithful_token_inputs=len(shared_faithful),
+                posthoc_generated_text_identical_across_donors=collisions)
 
 
 if __name__ == "__main__":
