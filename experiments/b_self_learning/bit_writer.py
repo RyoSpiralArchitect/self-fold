@@ -113,7 +113,7 @@ def run(archive, out):
         old, new = (strict_ids(endpoints[f"{arm}/{step}"]["intact"], 1, "target") for step in (2, 4))
         retention[arm] = dict(prior=len(old), retained=len(old & new), lost=sorted(old - new))
     receipt = dict(archive_sha256=file_sha(archive), acquisition_choices=audit["choices"],
-                   started_from_zero=True, independent_table_count=32, printed_displays=2,
+                   started_from_zero=True, distinct_table_count=32, printed_displays=2,
                    per_table_donors=2, decisions_per_report=112,
                    old_wave_retention=retention, summary=summary, endpoints=endpoints)
     with out.open("x") as handle:
