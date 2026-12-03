@@ -119,11 +119,13 @@ class RelayHost:
             raise TypeError('The generated report must start from the cut relay state')
         return self.reference.report(state, request, max_new_tokens)
 
-    @torch.no_grad()
+    @torch.enable_grad()
     def parity(self, text, instruction, questions):
         """Check actual CPU bytes, absolute rotary positions, logits and greedy IDs."""
         if torch.count_nonzero(self.offsets):
             raise ValueError('Zero-offset qualification requires an untrained relay')
+        if torch.is_inference_mode_enabled():
+            raise ValueError('Qualification requires a gradient-enabled student path')
         ref = self.reference
         fixed = ref.capture(text)
         live = self.capture(text)
