@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from hashlib import sha256
 import json
+from itertools import product
 from pathlib import Path
 
 from experiments.relay_distillation import fit_compatibility as compatibility
@@ -21,6 +22,35 @@ def read(path):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def query_exposure(raw, schedule):
+    """Describe sampled versus unsampled row questions on these same fitting states."""
+    sampled = {(step["table"], step["family"], donor, step["clause"], read["operation"], row, order)
+               for step in schedule for read in step["reads"]
+               for row, donor, order in product(read["rows"], (0, 1), (0, 1))}
+    require(len(sampled) == 2560, "Unexpected number of sampled training questions")
+    teacher = {(r["table"], r["form"], r["donor"], r["clause"], r["op"], r["row"], r["order"]): r
+               for r in raw["teacher"]}
+    require(len(sampled.intersection(teacher)) == 640, "Unexpected training overlap on four fitting tables")
+    counts = {}
+    for route, rows in raw.items():
+        strata = {}
+        for row in rows:
+            key = tuple(row[k] for k in ("table", "form", "donor", "clause", "op", "row", "order"))
+            kind = row["form"].split("_")[0]
+            label = "sampled" if key in sampled else "unsampled"
+            total = strata.setdefault(kind, {}).setdefault(label, dict(count=0, gold_correct=0,
+                                      teacher_agreements=0, non_tied_teacher=0, stages={}))
+            total["count"] += 1
+            total["gold_correct"] += evaluator.correct(row)
+            total["teacher_agreements"] += row["margin"] * teacher[key]["margin"] > 0
+            total["non_tied_teacher"] += teacher[key]["margin"] != 0
+            stage = total["stages"].setdefault(evaluator.stage(row), dict(count=0, gold_correct=0))
+            stage["count"] += 1
+            stage["gold_correct"] += evaluator.correct(row)
+        counts[route] = strata
+    return counts
 
 
 def verify(directory, training_directory):
@@ -87,7 +117,9 @@ def verify(directory, training_directory):
     result = evaluator.reduction(raw, protocol["labels"])
     result.update(receipts_sha256=hashes, offset_sha256=expected_offsets)
     require(result == read(directory / "result.json"), "Raw judgments did not reproduce the stored evaluation")
-    return result, compatibility.audit(directory)
+    inputs = training_directory / "inputs.json"
+    require(train_lock["inputs"] == digest(inputs), "Training examples changed")
+    return result, compatibility.audit(directory), query_exposure(raw, read(inputs))
 
 
 if __name__ == "__main__":
@@ -95,9 +127,12 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path, help="Extracted fitting evaluation")
     parser.add_argument("training_directory", type=Path, help="Extracted sealed optimizer receipts including offsets.pt")
     parser.add_argument("--compatibility", type=Path, help="Optional independent-sign audit to compare")
+    parser.add_argument("--query-exposure", type=Path, help="Optional fitting-question exposure counts to compare")
     args = parser.parse_args()
-    result, audit = verify(args.directory, args.training_directory)
+    result, audit, exposure = verify(args.directory, args.training_directory)
     if args.compatibility:
         require(read(args.compatibility) == audit, "Compatibility audit differs")
+    if args.query_exposure:
+        require(read(args.query_exposure) == exposure, "Training-question exposure counts differ")
     print(f"Replayed {3 * result['count_per_route']} judgments. Trained fitting gate = {result['trained_fitting_pass']}.")
     print(f"Independent decision signs could meet both criteria = {audit['ideal_independent_signs_can_pass']}.")
