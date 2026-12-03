@@ -1,0 +1,251 @@
+{
+  "calibrated": false,
+  "counts": {
+    "decisions": 1536,
+    "decisions_per_rendering": 48,
+    "renderings_per_table": 8,
+    "tables": 4
+  },
+  "final_opened": false,
+  "form": {
+    "faithful_dev": {
+      "all": {
+        "correct": 761,
+        "greedy_correct": 760,
+        "ties": 0,
+        "total": 768
+      },
+      "opposed_target_tables": {
+        "set0": 4,
+        "set1": 3,
+        "set2": 4,
+        "set3": 4
+      },
+      "parts": {
+        "noop": {
+          "correct": 127,
+          "greedy_correct": 127,
+          "ties": 0,
+          "total": 128
+        },
+        "pre": {
+          "correct": 128,
+          "greedy_correct": 128,
+          "ties": 0,
+          "total": 128
+        },
+        "preserved": {
+          "correct": 379,
+          "greedy_correct": 378,
+          "ties": 0,
+          "total": 384
+        },
+        "target": {
+          "correct": 127,
+          "greedy_correct": 127,
+          "ties": 0,
+          "total": 128
+        }
+      },
+      "passes": false,
+      "strict": [
+        "dev-0-06"
+      ],
+      "tables": {
+        "dev-0-06": {
+          "all_checks": true,
+          "correct": 192,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": true,
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          }
+        },
+        "dev-0-09": {
+          "all_checks": false,
+          "correct": 190,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": true,
+            "set0": true,
+            "set1": true,
+            "set2": false,
+            "set3": true
+          }
+        },
+        "dev-1-03": {
+          "all_checks": false,
+          "correct": 191,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": true,
+            "set0": false,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          }
+        },
+        "dev-1-12": {
+          "all_checks": false,
+          "correct": 188,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": false,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": false,
+            "pre": true,
+            "set0": true,
+            "set1": false,
+            "set2": false,
+            "set3": false
+          }
+        }
+      }
+    },
+    "source_dev": {
+      "all": {
+        "correct": 745,
+        "greedy_correct": 745,
+        "ties": 0,
+        "total": 768
+      },
+      "opposed_target_tables": {
+        "set0": 4,
+        "set1": 4,
+        "set2": 4,
+        "set3": 4
+      },
+      "parts": {
+        "noop": {
+          "correct": 121,
+          "greedy_correct": 121,
+          "ties": 0,
+          "total": 128
+        },
+        "pre": {
+          "correct": 121,
+          "greedy_correct": 121,
+          "ties": 0,
+          "total": 128
+        },
+        "preserved": {
+          "correct": 375,
+          "greedy_correct": 375,
+          "ties": 0,
+          "total": 384
+        },
+        "target": {
+          "correct": 128,
+          "greedy_correct": 128,
+          "ties": 0,
+          "total": 128
+        }
+      },
+      "passes": false,
+      "strict": [
+        "dev-1-12"
+      ],
+      "tables": {
+        "dev-0-06": {
+          "all_checks": false,
+          "correct": 187,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": true,
+            "set0": true,
+            "set1": false,
+            "set2": false,
+            "set3": true
+          }
+        },
+        "dev-0-09": {
+          "all_checks": false,
+          "correct": 190,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": false,
+            "set0": true,
+            "set1": false,
+            "set2": true,
+            "set3": true
+          }
+        },
+        "dev-1-03": {
+          "all_checks": false,
+          "correct": 176,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": false,
+            "pre": false,
+            "set0": false,
+            "set1": true,
+            "set2": true,
+            "set3": false
+          }
+        },
+        "dev-1-12": {
+          "all_checks": true,
+          "correct": 192,
+          "opposed_reversals": {
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          },
+          "stages": {
+            "noop": true,
+            "pre": true,
+            "set0": true,
+            "set1": true,
+            "set2": true,
+            "set3": true
+          }
+        }
+      }
+    }
+  },
+  "jointly_strict": [],
+  "predictions_sha256": "be973711c0725e4d8487ce8e4fa716d7a6a1ee49174e6d8e5c0e059281e07a4b",
+  "wall_seconds": 3909.1282309559974
+}
