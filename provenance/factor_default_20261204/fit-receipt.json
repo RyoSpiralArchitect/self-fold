@@ -1,0 +1,505 @@
+{
+  "base_solver_sha256": "81121e108305db7083501510213b7c239ac832f1c4822d9bfb6e21bf077a337d",
+  "capture_closed_sha256": "b2dcb7e21fff4c7f2b9f5b0a033dc0f7adce67f3bff02f0041954ef6d5ba6b09",
+  "exact_replayed_margins": {
+    "capture_direct": 1536,
+    "cross_clause_direct": 1536,
+    "direct": 1536,
+    "last_default": 1536
+  },
+  "folds": 16,
+  "metadata_sha256": "1c22bd7d8461bcbe57cb8d67c9d14344b230ebe22969d9f5632ca158e7c58aa3",
+  "numpy_version": "2.2.3",
+  "predictions_sha256": "e01b11e728b234e79a948b4bb33b1a71949b593120bd672d0963ec889d61beaf",
+  "reference_predictions_sha256": "87346295ae367f57726fe807b8b8500111da502a906e228f5ba2653fd91f36b3",
+  "reserved_final_opened": false,
+  "source_sha256": "5510c1874a2049580eaefc05ae430bd2e9d17936faa3422b0caa9262a8e8dbb4",
+  "stage_fits": [
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-0-03",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-0-03",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-0-03",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-0-12",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-0-12",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-0-12",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-1-05",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-1-05",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-1-05",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-1-10",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-1-10",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-1-10",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-2-06",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-2-06",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-2-06",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-2-09",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-2-09",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-2-09",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-3-03",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-3-03",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-3-03",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-3-12",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-3-12",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-3-12",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-4-05",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-4-05",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-4-05",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-4-10",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-4-10",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-4-10",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-5-06",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-5-06",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-5-06",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-5-09",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-5-09",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-5-09",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-6-03",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-6-03",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-6-03",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-6-12",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-6-12",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-6-12",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-7-05",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-7-05",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-7-05",
+      "n_train": 32,
+      "stage": "set"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-7-10",
+      "n_train": 8,
+      "stage": "pre"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 8,
+        "last_default": 8,
+        "last_name": 8
+      },
+      "held_table": "train-7-10",
+      "n_train": 8,
+      "stage": "noop"
+    },
+    {
+      "correct_in_fit": {
+        "direct": 32,
+        "last_default": 32,
+        "last_name": 32
+      },
+      "held_table": "train-7-10",
+      "n_train": 32,
+      "stage": "set"
+    }
+  ],
+  "states": 1536,
+  "training_labels": [
+    "last_name",
+    "last_default",
+    "direct"
+  ]
+}
