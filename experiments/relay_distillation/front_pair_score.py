@@ -148,10 +148,20 @@ def analyze(old_path, new_path):
                 for k in ("name_flips", "exchanges", "strict_composed", "strict_edges",
                           "composed_correct", "states", "strict_all24", "table_form_operations")}
 
+    def all_four_edits(sc):
+        strict_forms = {f: [bool(sc.all24[post & (family == f) & (table == t)].all()) for t in table_ids]
+                        for f in FAMILIES}
+        both = [a and b for a, b in zip(strict_forms["source"], strict_forms["faithful"], strict=True)]
+        return dict(table_form_correct=sum(map(sum, strict_forms.values())), table_forms=2 * len(table_ids),
+                    physical_table_correct=sum(both), physical_tables=len(table_ids),
+                    table_flags_by_family=strict_forms)
+
     old = score(old_name, role, direct, edges)
     draws, contrasts = [], []
+    supplement = dict(table_ids=table_ids, frozen_name=all_four_edits(old), draws=[])
     for d in range(DRAWS):
         arms = {arm: score(predictions[i, d], role, direct, edges) for i, arm in enumerate(ARMS)}
+        supplement["draws"].append({arm: all_four_edits(sc) for arm, sc in arms.items()})
         a, b = arms["front"], arms["random"]
         target, control = a.totals(post), b.totals(post)
         contrast = dict(flips_reduced=control["name_flips"] - target["name_flips"],
@@ -168,9 +178,19 @@ def analyze(old_path, new_path):
     if (counts["exchanges"], counts["strict_edges"], counts["states"], counts["table_form_operations"]) != (
             4096, 1024, 12288, 128):
         raise ValueError("Wrong primary support")
-    return dict(old_predictions_sha256=OLD_HASH, new_predictions_sha256=sha256(new_path.read_bytes()).hexdigest(),
+    result = dict(old_predictions_sha256=OLD_HASH, new_predictions_sha256=sha256(new_path.read_bytes()).hexdigest(),
                 table_ids=table_ids, frozen_name=summarize(old), frozen_name_post_by_table=by_table_post(old),
                 draws=draws, decision=primary_decision(contrasts, counts["exchanges"], counts["strict_edges"], counts["states"]))
+
+    return result, supplement
+
+
+def write_once(path, data):
+    result = json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n"
+    if path.exists() and path.read_text() != result:
+        raise ValueError(f"Existing result differs at {path}")
+    if not path.exists():
+        path.write_text(result)
 
 
 if __name__ == "__main__":
@@ -178,9 +198,9 @@ if __name__ == "__main__":
     parser.add_argument("old", type=Path)
     parser.add_argument("new", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--all-edits-output", type=Path, help="Descriptive all-edit strict totals")
     args = parser.parse_args()
-    result = json.dumps(analyze(args.old, args.new), sort_keys=True, indent=2, allow_nan=False) + "\n"
-    if args.output.exists() and args.output.read_text() != result:
-        raise ValueError("Existing result differs")
-    if not args.output.exists():
-        args.output.write_text(result)
+    primary, supplement = analyze(args.old, args.new)
+    write_once(args.output, primary)
+    if args.all_edits_output:
+        write_once(args.all_edits_output, supplement)

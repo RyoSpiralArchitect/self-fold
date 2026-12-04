@@ -6,7 +6,8 @@ Run from the repository root with Python and NumPy. The scorer checks the digest
 python -m experiments.relay_distillation.front_pair_score \
   provenance/row_order_20261204/predictions.jsonl.gz \
   provenance/front_pair_20261204/predictions.jsonl.gz \
-  provenance/front_pair_20261204/result.json
+  provenance/front_pair_20261204/result.json \
+  --all-edits-output provenance/front_pair_20261204/all-four-edits.json
 ```
 
 The output enforces an exact match with any existing result. It records one historical baseline and eight matched acquisition draws. Each arm contains counts for the pre-edit state, the no-op and all four addressed edits pooled. Below each stage, `overall` includes both source families, `source` uses policy descriptions, and `faithful` uses faithful reports supplied by the experiment. The two forms for each physical table share its menu's previously fixed training vocabulary.
@@ -19,3 +20,5 @@ The output enforces an exact match with any existing result. It records one hist
 - `decision` uses only the two arms with pair consistency weight one after addressed edits. Every draw has 4,096 name comparisons, 1,024 strict edges and 12,288 individual choices. Repeated acquisition draws share the same development tables. The no-penalty fits use the same training endpoints as their respective weight-one arm.
 
 The immutable [protocol](PROTOCOL.md) specifies the comparison and thresholds. The two archives contain margins from the external readouts. A faithful report in this panel is rendered from the policy and supplied as an input, so accuracy on that family does not establish successful report generation.
+
+The supplementary [all-four-edits score](all-four-edits.json) was requested after the decision criteria were sealed. It joins the four addressed-edit units to score 384 individual default choices for each table and input form, then joins both forms to score 768 choices for each physical table. The flags identify each passing table in the listed order. This aggregation is descriptive.
