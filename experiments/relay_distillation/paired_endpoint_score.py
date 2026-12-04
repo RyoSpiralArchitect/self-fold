@@ -39,6 +39,16 @@ def load_current(directory, reference, training):
         route_dir = directory / arm
         sealed = earlier.read(route_dir / "closed.json")
         train = earlier.read(training / arm / "closed.json")
+        training_closure = earlier.read(training / "closed.json")
+        earlier.require(
+            training_closure["arms"][arm]
+            == earlier.digest(training / arm / "closed.json")
+            and training_closure["lock_sha256"]
+            == earlier.digest(training / "lock.json")
+            and training_closure["final_opened"] is False
+            and training_closure["updates_per_arm"] == 64,
+            "Training provenance differs",
+        )
         earlier.require(
             closure["routes"][arm] == earlier.digest(route_dir / "closed.json")
             and sealed["route"] == arm
@@ -111,8 +121,25 @@ def edited_units(rows):
         retained = all(
             base.correct(r) for (_, row, _), r in block.items() if row != target
         )
+        # In oriented physical-action coordinates a reversal needs d > |b| in each A/B order.
+        signs = []
+        for order in (0, 1):
+            pair = [
+                block[donor, target, order]["margin"] * (1 if order == 0 else -1)
+                for donor in (0, 1)
+            ]
+            b = (pair[0] + pair[1]) / 2
+            d = (pair[0] - pair[1]) / 2
+            signs.append(d > abs(b))
+        earlier.require(
+            all(signs) == delta["reversal"],
+            "Canonical margins disagree with formal target signs",
+        )
         result[key] = dict(
-            delta, preserved=retained, joint=retained and delta["reversal"]
+            delta,
+            preserved=retained,
+            rank_direction=all(v > 0 for v in delta["target"]),
+            joint=retained and delta["reversal"],
         )
     return result
 
@@ -130,7 +157,7 @@ def paired_changes(first, second):
     )
 
 
-def group_results(observations, selection, expected):
+def group_results(observations, selection, expected, eligible_fitted, menus):
     result = {}
     grouped = {}
     for arm, raw in observations.items():
@@ -143,8 +170,12 @@ def group_results(observations, selection, expected):
             donors=summarize(list(unit.values())),
             preserved_edits=sum(u["preserved"] for u in unit.values()),
             joint_edits=sum(u["joint"] for u in unit.values()),
+            joint_menu_ids=sorted({menus[k[0]] for k, u in unit.items() if u["joint"]}),
+            joint_forms=sorted(
+                {k[1].split("_")[0] for k, u in unit.items() if u["joint"]}
+            ),
         )
-    teacher_eligible = {k for k, u in grouped["teacher"].items() if u["reversal"]}
+    teacher_eligible = eligible_fitted.intersection(grouped["teacher"])
     comparisons = {}
     for first, second in (
         ("independent", "paired"),
@@ -156,7 +187,7 @@ def group_results(observations, selection, expected):
             key: paired_changes(
                 {k: u[key] for k, u in a.items()}, {k: u[key] for k, u in b.items()}
             )
-            for key in ("reversal", "preserved", "joint")
+            for key in ("rank_direction", "reversal", "preserved", "joint")
         }
         by_unit["teacher_eligible"] = {
             key: paired_changes(
@@ -174,7 +205,46 @@ def group_results(observations, selection, expected):
     return dict(
         routes=result,
         comparisons=comparisons,
-        teacher_reversal_eligible=len(teacher_eligible),
+        fitted_teacher_reversal_eligible=len(teacher_eligible),
+    )
+
+
+def screening(displays):
+    tests = {}
+    for display, arms in displays.items():
+        paired = arms["paired"]
+        controls = [arms["independent"], arms["trained"]]
+        checks = dict(
+            joint_floor=paired["joint_edits"] >= 16,
+            joint_net_gain=all(
+                paired["joint_edits"] - control["joint_edits"] >= 8
+                for control in controls
+            ),
+            preservation_floor=all(
+                paired["preserved_edits"] >= control["preserved_edits"]
+                for control in controls
+            ),
+            four_menus=len(paired["joint_menu_ids"]) >= 4,
+            both_forms=paired["joint_forms"] == ["faithful", "source"],
+        )
+        rank_gain = all(
+            paired["donors"]["expected_in_both_orders"]
+            - control["donors"]["expected_in_both_orders"]
+            >= 16
+            for control in controls
+        )
+        tests[display] = dict(
+            checks=checks, passes=all(checks.values()), rank_gain=rank_gain
+        )
+    earlier.require(set(tests) == set(earlier.DISPLAYS), "Expected both row displays")
+    passed = all(t["passes"] for t in tests.values())
+    rank = all(t["rank_gain"] for t in tests.values())
+    return dict(
+        by_display=tests,
+        development_pass=passed,
+        rank_gain_on_both=rank,
+        rank_signal_only=rank and not passed,
+        final_opened=False,
     )
 
 
@@ -192,6 +262,11 @@ def assess(directory, reference_dir, training):
     )
     panels = {}
     menu = {t["id"]: t["menu"] for t in tables("train")}
+    prior = edited_units(r for k, r in source["teacher"].items() if k[0] == "fitted")
+    eligible = {k for k, u in prior.items() if u["reversal"]}
+    earlier.require(
+        len(eligible) == 136, "Fitting-time eligibility differs from the teacher audit"
+    )
     for display in earlier.DISPLAYS:
         here = [k for k in source["zero"] if k[0] == display]
         for scope, subset in (
@@ -205,11 +280,18 @@ def assess(directory, reference_dir, training):
                 keys = [
                     k for k in subset if form == "both" or k[2].startswith(form + "_")
                 ]
-                panels[name][form] = group_results(source, keys, len(keys) // 24)
+                panels[name][form] = group_results(
+                    source, keys, len(keys) // 24, eligible, menu
+                )
         panels[f"{display}_menus"] = {
-            str(m): group_results(source, [k for k in here if menu[k[1]] == m], 32)
+            str(m): group_results(
+                source, [k for k in here if menu[k[1]] == m], 32, eligible, menu
+            )
             for m in range(8)
         }
+    result["screen"] = screening(
+        {d: panels[f"{d}_all16"]["both"]["routes"] for d in earlier.DISPLAYS}
+    )
     result["panels"] = panels
     return result
 

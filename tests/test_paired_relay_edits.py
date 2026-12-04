@@ -40,3 +40,24 @@ def test_gains_and_losses_preserve_physical_identity():
     assert score.paired_changes(
         {1: True, 2: False, 3: False, 4: True}, {1: False, 2: True, 3: False, 4: True}
     ) == {"count": 4, "both": 1, "gained": 1, "lost": 1, "neither": 1}
+
+
+def test_development_screen_requires_preservation_and_independent_controls_on_both_displays():
+    def route(joint, preserved, rank):
+        return dict(
+            joint_edits=joint,
+            preserved_edits=preserved,
+            joint_menu_ids=list(range(4)),
+            joint_forms=["faithful", "source"],
+            donors={"expected_in_both_orders": rank},
+        )
+
+    arms = dict(
+        paired=route(16, 5, 20), independent=route(8, 5, 4), trained=route(0, 5, 4)
+    )
+    displays = dict(fitted=arms, reversed=arms)
+    assert score.screening(displays)["development_pass"]
+    displays["reversed"] = dict(arms, paired=route(16, 4, 20))
+    assert score.screening(displays)["rank_signal_only"]
+    displays["reversed"] = dict(arms, paired=route(16, 4, 19))
+    assert not score.screening(displays)["rank_signal_only"]

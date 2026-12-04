@@ -97,6 +97,14 @@ def evaluate(args):
     offsets = {}
     for arm in ARMS:
         folder = args.training / arm
+        root_closure = read(args.training / "closed.json")
+        require(
+            root_closure["final_opened"] is False
+            and root_closure["updates_per_arm"] == 64
+            and root_closure["arms"][arm] == digest(folder / "closed.json")
+            and root_closure["lock_sha256"] == digest(args.training / "lock.json"),
+            "Inconsistent training closure",
+        )
         info = read(folder / "closed.json")
         require(
             info["arm"] == arm
