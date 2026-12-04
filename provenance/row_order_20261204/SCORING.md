@@ -1,0 +1,20 @@
+# Scoring the frozen readers on all matched row orders
+
+Each physical four-row table contains two copies of each of two action names. Starting from any of its 24 row orders, exchange the final row with one preceding row. One partner preserves the last action and two switch it. An edge and its reverse use the same two model states. The primary counts store the edge once, with its order tuples sorted. This gives 12 preserve edges and 24 switch edges per physical table. At each of the three possible swap distances each table contributes exactly four preserve and eight switch edges. See the [fixed experiment plan](PROTOCOL.md).
+
+The [replay](../../experiments/relay_distillation/row_order_score.py) validates all source text hashes by rendering each physical assignment, row order, role-clause order, donor and input form from the source templates. It requires a finite score for each of the three heads in each of the 18,432 states. A positive last-name or direct-default margin selects the second listed option. A positive final-role margin denotes that the last role clause is the default. The composed choice is the product of both predicted signs. Any zero is an abstention and fails accuracy. `name_changed` includes transitions between two different predictions, with an abstention treated as a third value. `name_tie_either_end` counts the edges touching one.
+
+Within each input form and operation each edge contains four matched single-state comparisons for the two donors crossed with the two clause orders. `name_instances` counts these undirected comparisons, while `edge_units` counts the distinct table/form/operation/edge combinations. Direct or composed strict success requires that all eight default choices at the two ends of one edge are correct. Fields `strict_direct_only`, `strict_composed_only`, and `strict_both` retain the paired overlap. The `all_four_edits` subgroup additionally requires success at all four addressed updates, yielding 32 decisions per edge. Overall rates weight each table equally because it contributes the same number of forms, contexts and edges to its arm. The same physical tables recur across edges and addresses.
+
+For the primary comparison each edge also supplies two oriented observations to the `oriented_states` counters, and two strict units to `oriented_units`. `correct_to_wrong/reference_name_correct` measures the risk of losing a previously correct name, conditional on a correct origin. This denominator weights each origin that was correct equally. Every order has equally many incoming and outgoing partners within its arm. Consequently, the overall wrong-name fraction at the destination, ignoring the origin, is exactly the same in the preserve and switch arms. Within each arm there are also exactly as many oriented correct-to-wrong as wrong-to-correct transitions. The scorer verifies both identities from the raw outcomes. Flip rates and joint strict rates can differ between arms.
+
+The secondary `fitted_all` comparison fixes the original training display as origin and evaluates the other 23 orders for each table. Eleven preserve its last action name and twelve switch it. `fitted_last_swap` restricts this origin to its three last-row transpositions. Here an edge has a single orientation, so the destination error need not be the same in the two arms. `by_swap_position` uses zero-based positions of the row exchanged with the last one. `single_and_all_orders` counts each state only once and reports the number of strict units that pass under every one of the 24 orders. All scores refer to the fixed external readers.
+
+From the checkout root, run with Python 3.11 or later. This scorer uses the standard library.
+
+```sh
+p=provenance/row_order_20261204
+PYTHONPATH=. python3 -S -m experiments.relay_distillation.row_order_score "$p/predictions.jsonl.gz" "$p/result.json"
+```
+
+The output is compared byte-for-byte if the [result](result.json) already exists. The uncompressed JSON preserves table, menu, source-versus-report and per-edit strata in both fixed-origin analyses and in the primary comparisons.
