@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter, defaultdict
 import hashlib
-import itertools
 import json
 from pathlib import Path
 import sys
@@ -58,7 +57,8 @@ def run(archive, old, features=None, old_features=None):
         def get(name):
             return bundle.extractfile("capture/" + name).read()
 
-        closure = json.loads(get("closed.json"))
+        root_raw = get("closed.json")
+        closure = json.loads(root_raw)
         protocol_raw = get("protocol.json")
         protocol = json.loads(protocol_raw)
         require(closure["protocol_sha256"] == sha(protocol_raw) and closure["final_opened"] is False
@@ -80,6 +80,7 @@ def run(archive, old, features=None, old_features=None):
             require(len(states) == 2304, "Wrong shard length")
             seen = set()
             parents = defaultdict(set)
+            text_hashes = defaultdict(set)
             stage_groups = Counter()
             expected_old = []
             for i, r in enumerate(states):
@@ -96,6 +97,7 @@ def run(archive, old, features=None, old_features=None):
                 fork = (*context, perm)
                 captured_forks.add(fork)
                 parents[fork].add(r["initial_sha256"])
+                text_hashes[fork].add(r["text_sha256"])
                 if op == "pre":
                     src = render(t, form, donor, clause, perm)
                     require(sha(src.encode()) == r["text_sha256"] and r["state_sha256"] == r["initial_sha256"],
@@ -107,7 +109,8 @@ def run(archive, old, features=None, old_features=None):
                     expected_old.append((i, original["index"]))
                 stage_groups[(*context, op)] += 1
             require(len(stage_groups) == 96 and set(stage_groups.values()) == {24}
-                    and len(parents) == 384 and all(len(v) == 1 for v in parents.values()),
+                    and len(parents) == 384 and all(len(v) == 1 for v in parents.values())
+                    and all(len(v) == 1 for v in text_hashes.values()),
                     "Expected all 24 orders and common pre-edit states")
             panels[str(menu)] = dict(states=len(seen), forks=len(parents), historical=len(expected_old))
             anchor_count += len(expected_old)
@@ -127,7 +130,7 @@ def run(archive, old, features=None, old_features=None):
                     layer_elements += len(new_idx) * int(np.prod(mat.shape[1:]))
     require(len(prior) == len(seen_anchors) == anchor_count == 1536 and len(captured_forks) == 3072,
             "Incomplete paired endpoint comparison")
-    return dict(archive_sha256=sha(archive.read_bytes()), capture_closure_sha256=sha(json.dumps(closure, sort_keys=True, separators=(",", ":")).encode()+b"\n"),
+    return dict(archive_sha256=sha(archive.read_bytes()), capture_closure_sha256=sha(root_raw),
                 states=cell_count, captures=len(captured_forks), historical_states=anchor_count, new_states=cell_count-anchor_count,
                 projected_coordinates_verified=layer_elements, menus=panels, final_opened=False)
 
