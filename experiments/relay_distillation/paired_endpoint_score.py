@@ -138,6 +138,7 @@ def edited_units(rows):
         result[key] = dict(
             delta,
             preserved=retained,
+            reversal_by_order=signs,
             rank_direction=all(v > 0 for v in delta["target"]),
             joint=retained and delta["reversal"],
         )
@@ -157,6 +158,23 @@ def paired_changes(first, second):
     )
 
 
+def edit_breakdown(units):
+    return dict(
+        units=len(units),
+        joint=sum(u["joint"] for u in units),
+        preserved=sum(u["preserved"] for u in units),
+        reversal=sum(u["reversal"] for u in units),
+        rank_direction=sum(u["rank_direction"] for u in units),
+        by_answer_order={
+            str(order): dict(
+                reversal=sum(u["reversal_by_order"][order] for u in units),
+                rank_direction=sum(u["target"][order] > 0 for u in units),
+            )
+            for order in (0, 1)
+        },
+    )
+
+
 def group_results(observations, selection, expected, eligible_fitted, menus):
     result = {}
     grouped = {}
@@ -167,6 +185,18 @@ def group_results(observations, selection, expected, eligible_fitted, menus):
         grouped[arm] = unit
         result[arm] = dict(
             scores=earlier.score_route(rows),
+            by_fitting_teacher={
+                label: edit_breakdown(
+                    [u for k, u in unit.items() if (k in eligible_fitted) == included]
+                )
+                for label, included in (("eligible", True), ("other", False))
+            },
+            by_clause_order={
+                str(clause): edit_breakdown(
+                    [u for k, u in unit.items() if k[2] == clause]
+                )
+                for clause in (0, 1)
+            },
             donors=summarize(list(unit.values())),
             preserved_edits=sum(u["preserved"] for u in unit.values()),
             joint_edits=sum(u["joint"] for u in unit.values()),
