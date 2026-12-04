@@ -124,6 +124,11 @@ def measure(cases):
         "terminal": ((0, 3), (1, 3), (2, 3)),
         "adjacent_terminal": ((2, 3),),
         "adjacent_middle": ((1, 2),),
+        # Descriptive follow-up to the registered terminal and adjacent comparisons.
+        "first_second": ((0, 1),),
+        "first_third": ((0, 2),),
+        "first_fourth": ((0, 3),),
+        "second_fourth": ((1, 3),),
     }
     totals = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     tables_by_arm = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
@@ -149,7 +154,9 @@ def measure(cases):
             k_expected = 384 * scale if position == "terminal" else 128 * scale
             if keep["edges"] != k_expected or switch["edges"] != 2 * keep["edges"]:
                 raise ValueError("Wrong number of matched interventions")
-            if switch["wrong_endpoints"] != 2 * keep["wrong_endpoints"]:
+            # A fixed adjacent position puts an order in only one arm. Regularity
+            # holds when the terminal row can exchange with all three partners.
+            if position == "terminal" and switch["wrong_endpoints"] != 2 * keep["wrong_endpoints"]:
                 raise ValueError("The regular graphs must give the same marginal name error rate")
     return clean(totals), clean(tables_by_arm), clean(forms_by_arm)
 
