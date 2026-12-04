@@ -126,6 +126,17 @@ def count_edge(left, right, symmetric):
             summary["target_name_wrong"] += not target.name_ok
             summary["correct_to_wrong"] += origin.name_ok and not target.name_ok
             summary["wrong_to_correct"] += not origin.name_ok and target.name_ok
+    for method in ("direct", "composed"):
+        attr = method + "_ok"
+        origin = all(getattr(a, attr) for a in left)
+        destination = all(getattr(b, attr) for b in right)
+        orientations = ((origin, destination), (destination, origin)) if symmetric else ((origin, destination),)
+        for start, end in orientations:
+            summary["strict_" + method + "_origin"] += start
+            summary["strict_" + method + "_destination"] += end
+            summary["strict_" + method + "_lost"] += start and not end
+            summary["strict_" + method + "_gained"] += end and not start
+    summary["oriented_units"] = 2 if symmetric else 1
     direct = all(a.direct_ok and b.direct_ok for a, b in zip(left, right, strict=True))
     composed = all(a.composed_ok and b.composed_ok for a, b in zip(left, right, strict=True))
     summary.update(strict_direct=direct, strict_composed=composed, strict_both=direct and composed,
@@ -209,6 +220,14 @@ def single_and_all_orders(data, bank):
                     c["single_" + k] += sum(getattr(x, k) for order in values for x in order)
                 c["single_states"] += sum(map(len, values))
                 c["both_wrong_cancelled"] += sum(x.cancelled for order in values for x in order)
+                c["name_only_wrong"] += sum(not x.name_ok and x.role_ok for order in values for x in order)
+                c["role_only_wrong"] += sum(x.name_ok and not x.role_ok for order in values for x in order)
+                c["both_components_wrong"] += sum(not x.name_ok and not x.role_ok for order in values for x in order)
+            all_edits = [x for op in EDITS for p in ORDERS for x in data[table["id"], form, op, p]]
+            full = counts["set"]
+            full["all_edits_all_orders_units"] += 1
+            full["all_edits_all_orders_direct"] += all(x.direct_ok for x in all_edits)
+            full["all_edits_all_orders_composed"] += all(x.composed_ok for x in all_edits)
     return dict(sorted(counts.items()))
 
 
