@@ -48,7 +48,10 @@ def contrast(pairs, target):
 
 def read_closed_route(root, route):
     directory = root/route
-    manifest = json.loads((directory/"closed.json").read_text())
+    closure = json.loads((directory/"closed.json").read_text())
+    if closure["route"]!=route or closure["count"]!=12288:
+        raise ValueError(f"Unexpected closed route {route}")
+    manifest = closure["files"]
     expected = {str(p.relative_to(directory)) for p in directory.glob("*/*.jsonl")}
     if len(expected)!=256 or expected!=set(manifest):
         raise ValueError(f"Incomplete observations for {route}")
