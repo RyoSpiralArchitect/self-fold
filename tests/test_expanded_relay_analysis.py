@@ -70,3 +70,18 @@ def test_backend_comparison_checks_query_identity(cpu_panel):
     altered["trained"][key] = dict(altered["trained"][key], prompt_sha256="changed")
     with pytest.raises(ValueError, match="differ between backends"):
         analysis.compare_backend(cpu_panel, altered, keys)
+
+
+def test_replay_rejects_changed_logit_bytes(tmp_path):
+    with tarfile.open(analysis.CPU_ARCHIVE) as archive:
+        archive.extractall(
+            tmp_path,
+            members=[m for m in archive if m.name.startswith("evaluation/")],
+            filter="data",
+        )
+    root = tmp_path / "evaluation"
+    raw = next((root / "teacher").glob("*.jsonl"))
+    with raw.open("ab") as out:
+        out.write(b"\n")
+    with pytest.raises(ValueError, match="Changed receipt"):
+        analysis.load_routes(root, cpu=True)
