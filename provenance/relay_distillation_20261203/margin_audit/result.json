@@ -1,5 +1,32 @@
 {
   "all": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6505994728830868,
+      "trained": 0.6537933249197978,
+      "zero": 0.9565381480822277
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.6848622088558107,
+        "trained": 0.6870788086714783,
+        "zero": 1.1370410938543478
+      },
+      "pre": {
+        "equal_probabilities": 0.6827121007606983,
+        "trained": 0.6863843569708322,
+        "zero": 0.9723225434854921
+      },
+      "preserved": {
+        "equal_probabilities": 0.6665867774501244,
+        "trained": 0.6682833232099021,
+        "zero": 0.9025482043974935
+      },
+      "target": {
+        "equal_probabilities": 0.5682368044657137,
+        "trained": 0.5734268108269786,
+        "zero": 0.8142407505915773
+      }
+    },
     "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6559285744054326,
     "teacher": {
       "correct_among_non_ties": 0.9263843648208469,
@@ -56,6 +83,33 @@
     }
   },
   "faithful": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6526094440729675,
+      "trained": 0.656391915582172,
+      "zero": 0.9941567182227965
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.6908167297670046,
+        "trained": 0.694719859860451,
+        "zero": 1.170614676051799
+      },
+      "pre": {
+        "equal_probabilities": 0.6801367304435393,
+        "trained": 0.6835625452621011,
+        "zero": 0.9130548015441547
+      },
+      "preserved": {
+        "equal_probabilities": 0.685074442485919,
+        "trained": 0.6872320497863331,
+        "zero": 0.9669321986293541
+      },
+      "target": {
+        "equal_probabilities": 0.5544098735954074,
+        "trained": 0.5600532074198028,
+        "zero": 0.926025196665878
+      }
+    },
     "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6634311102106181,
     "teacher": {
       "correct_among_non_ties": 0.9505208333333334,
@@ -112,6 +166,33 @@
     }
   },
   "source": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6485895016932061,
+      "trained": 0.6511947342574236,
+      "zero": 0.918919577941659
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.678907687944617,
+        "trained": 0.6794377574825056,
+        "zero": 1.1034675116568968
+      },
+      "pre": {
+        "equal_probabilities": 0.6852874710778573,
+        "trained": 0.6892061686795632,
+        "zero": 1.0315902854268295
+      },
+      "preserved": {
+        "equal_probabilities": 0.6480991124143298,
+        "trained": 0.6493345966334713,
+        "zero": 0.838164210165633
+      },
+      "target": {
+        "equal_probabilities": 0.5820637353360201,
+        "trained": 0.5868004142341542,
+        "zero": 0.7024563045172766
+      }
+    },
     "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6484260386002473,
     "teacher": {
       "correct_among_non_ties": 0.9022164276401564,

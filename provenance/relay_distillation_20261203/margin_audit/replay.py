@@ -50,6 +50,12 @@ def binary_kl(t, s):
     return total
 
 
+def stage(row):
+    if row["op"] in ("pre", "noop"):
+        return row["op"]
+    return "target" if row["op"] == f"set{row['row']}" else "preserved"
+
+
 def summarize(keys, routes):
     result = {}
     for route, observations in routes.items():
@@ -65,6 +71,16 @@ def summarize(keys, routes):
         }
     result["mean_binary_kl_teacher_to_equal_probabilities_nats_per_query"] = mean(
         binary_kl(routes["teacher"][k]["margin"], 0) for k in keys)
+    stage_kl = {}
+    for kind in ("pre", "noop", "target", "preserved"):
+        group = [k for k in keys if stage(routes["teacher"][k]) == kind]
+        stage_kl[kind] = {
+            name: mean(binary_kl(routes["teacher"][k]["margin"], 0 if name == "equal_probabilities"
+                                 else routes[name][k]["margin"]) for k in group)
+            for name in ("zero", "trained", "equal_probabilities")}
+    result["binary_kl_nats_per_stage"] = stage_kl
+    result["binary_kl_nats_equal_four_stage_weights"] = {
+        name: mean(group[name] for group in stage_kl.values()) for name in stage_kl["pre"]}
     changes = Counter((outcome(routes["zero"][k]), outcome(routes["trained"][k])) for k in keys)
     result["zero_to_trained"] = {a: {b: changes[a, b] for b in OUTCOMES} for a in OUTCOMES}
     return result
