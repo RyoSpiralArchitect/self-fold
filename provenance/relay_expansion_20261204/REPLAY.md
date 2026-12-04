@@ -28,6 +28,9 @@ for relative, expected in manifest.items():
 PY
 export PYTHONPATH=src:scripts:.
 python3 -m experiments.relay_distillation.expanded_analysis "$stage/expansion" --out "$stage/replayed.json"
+cmp "$stage/replayed.json" provenance/relay_expansion_20261204/result.json
 ```
+
+Replaying the extracted archive reproduced [the saved analysis](result.json) byte for byte (SHA-256 `63a9d0152b152b2d81012e5100c513c2de44da3bc158a7a0165d90e28ac46f9f`).
 
 The earlier [CPU comparison archive](../relay_distillation_20261203/fitting/fitting-receipts.tgz) supplies the matched observations on the first four fitted tables. The training archive pins the weights and the 64-update lineage. [Original training evidence](../relay_distillation_20261203/training/REPLAY.md)
