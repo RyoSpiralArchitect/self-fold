@@ -180,6 +180,40 @@ def count_panel(keys, cases, errors, displays):
     )
 
 
+def verify_report(audit, result):
+    checked = 0
+    for st, by_display in audit["panels"].items():
+        primary = result["panels"]["stage"][st]
+        for display, independent in by_display.items():
+            joint = display == "+".join(ORDER)
+            actual = primary["same_units_both_displays"] if joint else primary["displays"][display]["overall"]
+            expected = {
+                "units": independent["units"],
+                "direct": independent["strict_correct"]["direct"],
+                "composed": independent["strict_correct"]["composed"],
+                "both": independent["paired_strict"]["both"],
+                "gained": independent["paired_strict"]["composed_only"],
+                "lost": independent["paired_strict"]["direct_only"],
+                "neither": independent["paired_strict"]["neither"],
+            }
+            for k, v in expected.items():
+                check(actual[k] == v, f"{st}/{display}/{k} differs")
+                checked += 1
+            if joint:
+                continue
+            errors = independent["factor_errors"]
+            expected_errors = dict(both_correct=errors["both_correct"], name_wrong=errors["name_only_wrong"],
+                                   role_wrong=errors["role_only_wrong"], both_wrong_cancel=errors["both_wrong"],
+                                   tie=errors["tie"])
+            check(expected_errors == actual["individual"]["errors"], "Factor error decomposition differs")
+            checked += 1
+            for method in ("composed", "direct", "name", "role"):
+                check(independent["single_correct"][method] == actual["individual"]["correct"][method],
+                      "Single-state endpoint differs")
+                checked += 1
+    return checked
+
+
 def replay(path):
     cases, errors, prior_matches = load(path)
     out = {}
@@ -196,5 +230,9 @@ def replay(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
+    parser.add_argument("--recorded", type=Path, help="Check the primary scores against an independently generated report")
     args = parser.parse_args()
-    print(json.dumps(replay(args.predictions), indent=2, sort_keys=True, allow_nan=False))
+    results = replay(args.predictions)
+    if args.recorded:
+        results["matched_primary_counts"] = verify_report(results, json.loads(args.recorded.read_bytes()))
+    print(json.dumps(results, indent=2, sort_keys=True, allow_nan=False))
