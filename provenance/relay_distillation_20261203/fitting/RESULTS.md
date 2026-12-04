@@ -23,7 +23,7 @@ On the 640 exact question cells sampled in training, formal correctness fell fro
 
 ## Why could the student reduce its loss?
 
-As a descriptive check, we evaluated the teacher-to-student binary KL on the same fitting questions at both endpoints. We gave equal weight to initial reads, no-op reads, target rows and untouched rows, then averaged the questions within each category. Divergence fell from 0.9565 to 0.6538 nats. A fixed 50:50 distribution yields 0.6506 nats on this grid. The student's median absolute A/B margin shrank from 1.125 to 0.125. Among questions where both teacher and student margins were nonzero, their signs agreed on 738/1,498 before training and 493/993 afterwards. A move toward even A/B probabilities can account for the lower loss without successful role-sensitive answers. [Margin diagnostics](margins.json)
+Across the same fitting questions, the trained relay improved its teacher KL while bringing the A and B logits substantially closer together. Giving the four probe categories equal weight placed the endpoint at 0.6538 nats, close to the 0.6506 nats obtained by a fixed 50:50 distribution. [Margin, loss and transition audit](../margin_audit/RESULTS.md)
 
 The fitting screen required at least 95% sign agreement separately for each text type and formal correctness on at least the same three of four tables. An audit of all four possible triples found that descriptions alone require correcting at least 47 non-tied teacher errors on any such triple. Only 38 sign disagreements are permitted. Even independently chosen answers can therefore reach at most 720/767 description agreement while meeting the three-table condition. This exact upper bound limits the interpretation of the combined screen. The measured loss of positive-margin answers and the absence of donor reversals are separate observations about this student. The 16 final tables remained sealed after the development teacher missed its gate. [Compatibility and teacher-to-student transitions](compatibility.json)
 
@@ -41,6 +41,4 @@ tar -xzf "$ev/training/relay-distillation-training-20261203.tgz" -C "$work"
 export PYTHONPATH=src:scripts:.
 python -m experiments.relay_distillation.verify_fitting "$work/evaluation" "$work/training" \
   --compatibility "$ev/fitting/compatibility.json" --query-exposure "$ev/fitting/query-exposure.json"
-python "$ev/fitting/margin_diagnostics.py" "$work/evaluation" > "$work/margins.json"
-cmp "$ev/fitting/margins.json" "$work/margins.json"
 ```
