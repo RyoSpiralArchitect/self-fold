@@ -10,6 +10,7 @@ from experiments.relay_distillation import expanded_inference as expansion
 from experiments.relay_distillation.expanded_analysis import digest, read, require
 from experiments.relay_distillation.fit_evaluate import (
     check_manifest,
+    encoded,
     evaluate_fork,
     load_offsets,
     locked,
@@ -128,7 +129,7 @@ def evaluate(args):
     with locked(args.out, "evaluation"):
         host, identity = expansion.open_cuda_host(args.checkpoint)
         require(
-            identity == prior["archived_base"]
+            encoded(identity) == encoded(prior["archived_base"])
             and host.reference.label_ids == prior["label_ids"],
             "Evaluation checkpoint or tokenizer differs",
         )
