@@ -84,3 +84,25 @@ def test_end_to_end_synthetic_menu_table_split_strict_scores_and_erasure():
 def test_zero_variation_thresholds_are_genuine_ties():
     gram = np.ones((8, 8))
     np.testing.assert_array_equal(ridge_scores([(gram, 1)], [0, 1], [-1, 1]), 0)
+
+
+def test_screen_requires_all_three_predeclared_conditions():
+    from experiments.relay_distillation.paired_boundary_probe import screen
+
+    def unit(count, total):
+        return {"strict": count, "units": total}
+
+    panel = dict(
+        overall=unit(24, 32),
+        by_menu={str(i): unit(2 if i < 6 else 1, 4) for i in range(8)},
+        by_form={"source": unit(10, 16), "faithful": unit(14, 16)},
+    )
+    assert screen(panel)["passes"]
+    panel["overall"] = unit(23, 32)
+    assert not screen(panel)["passes"]
+    panel["overall"] = unit(24, 32)
+    panel["by_form"]["source"] = unit(9, 16)
+    assert not screen(panel)["passes"]
+    panel["by_form"]["source"] = unit(10, 16)
+    panel["by_menu"]["0"] = unit(1, 4)
+    assert not screen(panel)["passes"]
