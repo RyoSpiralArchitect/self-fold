@@ -1,0 +1,121 @@
+{
+  "name_accuracy_by_agreement_with_last_table_row": {
+    "noop/fitted/different": {
+      "correct": 55,
+      "states": 64
+    },
+    "noop/fitted/same": {
+      "correct": 51,
+      "states": 64
+    },
+    "noop/reversed/different": {
+      "correct": 45,
+      "states": 64
+    },
+    "noop/reversed/same": {
+      "correct": 34,
+      "states": 64
+    },
+    "pre/fitted/different": {
+      "correct": 54,
+      "states": 64
+    },
+    "pre/fitted/same": {
+      "correct": 54,
+      "states": 64
+    },
+    "pre/reversed/different": {
+      "correct": 45,
+      "states": 64
+    },
+    "pre/reversed/same": {
+      "correct": 34,
+      "states": 64
+    },
+    "set/fitted/different": {
+      "correct": 220,
+      "states": 256
+    },
+    "set/fitted/same": {
+      "correct": 200,
+      "states": 256
+    },
+    "set/reversed/different": {
+      "correct": 176,
+      "states": 256
+    },
+    "set/reversed/same": {
+      "correct": 124,
+      "states": 256
+    }
+  },
+  "name_prediction_under_row_reversal": {
+    "noop/changed": {
+      "correct_on_both": 39,
+      "correct_only_on_fitted": 37,
+      "correct_only_on_reverse": 12,
+      "pairs": 88,
+      "predicted_name_changed": 49
+    },
+    "noop/same": {
+      "correct_on_both": 28,
+      "correct_only_on_fitted": 2,
+      "correct_only_on_reverse": 0,
+      "pairs": 40,
+      "predicted_name_changed": 2
+    },
+    "pre/changed": {
+      "correct_on_both": 39,
+      "correct_only_on_fitted": 38,
+      "correct_only_on_reverse": 11,
+      "pairs": 88,
+      "predicted_name_changed": 49
+    },
+    "pre/same": {
+      "correct_on_both": 29,
+      "correct_only_on_fitted": 2,
+      "correct_only_on_reverse": 0,
+      "pairs": 40,
+      "predicted_name_changed": 2
+    },
+    "set/changed": {
+      "correct_on_both": 144,
+      "correct_only_on_fitted": 160,
+      "correct_only_on_reverse": 48,
+      "pairs": 352,
+      "predicted_name_changed": 208
+    },
+    "set/same": {
+      "correct_on_both": 108,
+      "correct_only_on_fitted": 8,
+      "correct_only_on_reverse": 0,
+      "pairs": 160,
+      "predicted_name_changed": 8
+    }
+  },
+  "physical_tables_by_last_entry_change": {
+    "changed": [
+      "train-0-03",
+      "train-1-05",
+      "train-1-10",
+      "train-2-09",
+      "train-3-12",
+      "train-4-05",
+      "train-4-10",
+      "train-5-06",
+      "train-6-03",
+      "train-7-05",
+      "train-7-10"
+    ],
+    "same": [
+      "train-0-12",
+      "train-2-06",
+      "train-3-03",
+      "train-5-09",
+      "train-6-12"
+    ]
+  },
+  "predictions_sha256": "e01b11e728b234e79a948b4bb33b1a71949b593120bd672d0963ec889d61beaf",
+  "raw_scores": "predictions.jsonl.gz",
+  "units": "single donor and fixed clause order, form, physical table and operation"
+}
