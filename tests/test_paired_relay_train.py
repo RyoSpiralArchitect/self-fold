@@ -56,7 +56,7 @@ def test_gap_loss_changes_coupling_and_half_stage_scaling():
             4
             * trainer.UPDATES
             / 272
-            * torch.nn.functional.softplus(torch.tensor(1.0)).item()
+            * (0.5 * torch.nn.functional.softplus(torch.tensor(1.0)).item() + 0.25)
         )
         # Donor 1 now has a strong correct answer; donor 0's unchanged logit
         # receives a different derivative only when coupled to donor 1.
@@ -70,6 +70,34 @@ def test_gap_loss_changes_coupling_and_half_stage_scaling():
             (grad_y,) = torch.autograd.grad(y, shifted)
             same = torch.equal(grad_x[0, 2, 0], grad_y[0, 2, 0])
             assert same == (arm == "independent")
+
+
+def test_independent_minus_paired_equals_clipped_teacher_center_penalty():
+    with torch.device("cpu"):
+        entry, sign, teacher, ab = example()
+        teacher[0, 2, 0, 0] = (
+            25  # this supported desired margin must be capped at eight
+        )
+        i, _ = trainer.objective(ab, teacher, sign, entry, "independent")
+        p, details = trainer.objective(ab, teacher, sign, entry, "paired")
+        assert details["target_margins"][0]["teacher0_correct_margins"][0] == 8
+        expected = 0.0
+        for j in range(4):
+            t = details["target_margins"][j]
+            a, b, u, v = [
+                torch.tensor(t[k])
+                for k in (
+                    "donor0_correct_margins",
+                    "donor1_correct_margins",
+                    "teacher0_correct_margins",
+                    "teacher1_correct_margins",
+                )
+            ]
+            center_error = (a - u - b + v) / 2
+            expected += float(center_error.square().mean()) / (4 * trainer.TARGET_SCALE)
+        assert float((i - p).detach()) == pytest.approx(
+            expected * 0.5 * trainer.UPDATES / trainer.SUPPORTED_TARGETS, abs=1e-6
+        )
 
 
 def test_streamed_pair_gradient_matches_direct_graph():

@@ -37,6 +37,8 @@ from selffold.records import file_sha
 
 LEARNING_RATE = 0.01
 SUPPORTED_TARGETS = 136
+TARGET_SCALE = 4.0
+TEACHER_MARGIN_CAP = 8.0
 ARMS = ("independent", "paired")
 OPS = ("pre", *OPERATIONS)
 REFERENCE_CLOSURE = "bcb9f8b03c4ab287206799bec613debeee25554f29f3e829053feff24611a1c5"
@@ -197,13 +199,23 @@ def objective(ab, teacher, sign, entry, arm):
         native = choice[..., 0] - choice[..., 1]
         direction = native.new_tensor([1.0, -1.0])
         a, b = native[0] * direction, -native[1] * direction
-        individual = (F.softplus(1.0 - a) + F.softplus(1.0 - b)) / 2.0
-        gap = F.softplus(1.0 - (a + b) / 2.0)
-        selected = individual if arm == "independent" else (individual + gap) / 2.0
+        anchor = (F.softplus(1.0 - a) + F.softplus(1.0 - b)) / 2.0
+        labels = teacher[:, i + 2, 2 * i : 2 * i + 2]
+        absolute = labels[..., 0] - labels[..., 1]
+        u = (absolute[0] * direction).clamp(max=TEACHER_MARGIN_CAP)
+        v = (-absolute[1] * direction).clamp(max=TEACHER_MARGIN_CAP)
+        if arm == "independent":
+            imitation = ((a - u).square() + (b - v).square()) / (4 * TARGET_SCALE)
+        else:
+            gap_error = (a + b - u - v) / 2.0
+            imitation = gap_error.square() / (2 * TARGET_SCALE)
+        selected = (anchor + imitation) / 2.0
         target = target + selected.mean()
         contrasts.append(
             dict(
                 address=i,
+                teacher0_correct_margins=small_numbers(u),
+                teacher1_correct_margins=small_numbers(v),
                 donor0_correct_margins=small_numbers(a),
                 donor1_correct_margins=small_numbers(b),
             )
@@ -398,6 +410,9 @@ def run(args):
                 parameter_count=host.offsets.numel(),
                 lr=LEARNING_RATE,
                 optimizer="Adam",
+                target_scale=TARGET_SCALE,
+                teacher_margin_cap=TEACHER_MARGIN_CAP,
+                objective="anchored_individual_margins_vs_opposed_teacher_gap",
                 clip=1.0,
                 updates_per_arm=UPDATES,
                 supported_targets=SUPPORTED_TARGETS,
