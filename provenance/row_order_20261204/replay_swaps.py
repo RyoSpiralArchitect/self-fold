@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 import gzip
 import hashlib
-from itertools import combinations, permutations
+from itertools import permutations
 import json
 import math
 from pathlib import Path
@@ -176,8 +176,37 @@ def assess(path):
                 - effect(focus["adjacent_middle"]))
 
 
+def compare_primary(audit, other):
+    if audit["predictions_sha256"] != other["predictions_sha256"]:
+        raise ValueError("Scorers used different predictions")
+    mapping = {
+        "edges": "edge_units", "name_pairs": "name_instances", "flips": "name_changed",
+        "strict_composed": "strict_composed", "strict_direct": "strict_direct",
+        "wrong_endpoints": "target_name_wrong", "directed_correct_origins": "reference_name_correct",
+        "directed_correct_to_wrong": "correct_to_wrong",
+    }
+    primary = other["comparisons"]["primary"]
+    checks = 0
+    for stage, block in audit["by_stage"].items():
+        groups = [(block["terminal"], primary[stage]["overall"]["all"])]
+        for subset in ("by_table", "by_family"):
+            for label, tally in audit[subset][stage].items():
+                groups.append((tally, primary[stage][subset][label]))
+        for first, second in groups:
+            for arm in ("keep", "switch"):
+                for ours, theirs in mapping.items():
+                    if first[arm].get(ours, 0) != second[arm].get(theirs, 0):
+                        raise ValueError(f"Primary counts disagree for {stage}/{arm}/{ours}")
+                    checks += 1
+    return checks
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("predictions", type=Path)
+    p.add_argument("--against", type=Path, help="Verify all primary table and form counts")
     args = p.parse_args()
-    print(json.dumps(assess(args.predictions), indent=2, sort_keys=True, allow_nan=False))
+    result = assess(args.predictions)
+    if args.against:
+        result["independent_checks"] = compare_primary(result, json.loads(args.against.read_bytes()))
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
