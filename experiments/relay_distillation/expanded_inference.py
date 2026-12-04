@@ -118,7 +118,10 @@ def run(args):
         inputs = list(forks())
         if len(inputs) != 256:
             raise ValueError("Expected 256 distinct renderings per route")
-        check_manifest(args.out/"protocol.json", dict(seal=seal, tables=tables("train"),
+        check_manifest(args.out/"protocol.json", dict(seal=seal,
+            protocol_commit="d06378dd389653c6ddda2cddce174ed6a68b16fb",
+            protocol_text_sha256=file_sha(ROOT/"provenance/relay_expansion_20261204/PROTOCOL.md"),
+            tables=tables("train"),
             displays=list(DISPLAYS), rendered_displays={t["id"]:{d:table_in_display(t,d)["display"]
                 for d in DISPLAYS} for t in tables("train")}, routes=ROUTES, offset_sha256=OFFSET_SHA,
             offset_tensor_sha256=tensor_sha(trained), archived_base=identity,
