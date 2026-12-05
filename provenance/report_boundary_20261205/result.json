@@ -1,0 +1,457 @@
+{
+  "both_menu_orders": {
+    "defaults": 0,
+    "full_fields": 0,
+    "n": 64,
+    "native_joint": 0,
+    "native_retained": 0,
+    "native_target": 0,
+    "native_units": 256,
+    "report_pairs": 64
+  },
+  "direct_and_faithful_common": {
+    "joint": 0,
+    "joint_generated_01_within_support": 0,
+    "joint_generated_10_within_support": 0,
+    "retained": 0,
+    "retained_generated_01_within_support": 0,
+    "retained_generated_10_within_support": 0,
+    "target": 0,
+    "target_generated_01_within_support": 0,
+    "target_generated_10_within_support": 0,
+    "units": 256
+  },
+  "donor_pairs": 64,
+  "matched_native": {
+    "generated_01_vs_direct": {
+      "joint": {
+        "neither": 256
+      },
+      "retained": {
+        "neither": 256
+      },
+      "target": {
+        "neither": 256
+      }
+    },
+    "generated_01_vs_faithful": {
+      "joint": {
+        "neither": 256
+      },
+      "retained": {
+        "neither": 256
+      },
+      "target": {
+        "neither": 256
+      }
+    },
+    "generated_01_vs_full_faithful": {
+      "joint": {
+        "neither": 138,
+        "reference_only": 118
+      },
+      "retained": {
+        "neither": 14,
+        "reference_only": 242
+      },
+      "target": {
+        "neither": 129,
+        "reference_only": 127
+      }
+    },
+    "generated_10_vs_direct": {
+      "joint": {
+        "neither": 256
+      },
+      "retained": {
+        "neither": 256
+      },
+      "target": {
+        "neither": 256
+      }
+    },
+    "generated_10_vs_faithful": {
+      "joint": {
+        "neither": 256
+      },
+      "retained": {
+        "neither": 256
+      },
+      "target": {
+        "neither": 256
+      }
+    },
+    "generated_10_vs_full_faithful": {
+      "joint": {
+        "neither": 138,
+        "reference_only": 118
+      },
+      "retained": {
+        "neither": 14,
+        "reference_only": 242
+      },
+      "target": {
+        "neither": 129,
+        "reference_only": 127
+      }
+    }
+  },
+  "native_by_donor_edit": {
+    "direct": {
+      "addressed_hits": 210,
+      "greedy_hits": 2043,
+      "joint": 0,
+      "n": 512,
+      "other_hits": 685,
+      "retained": 0,
+      "target": 14,
+      "ties_addressed": 587
+    },
+    "faithful": {
+      "addressed_hits": 223,
+      "greedy_hits": 2044,
+      "joint": 0,
+      "n": 512,
+      "other_hits": 691,
+      "retained": 0,
+      "target": 19,
+      "ties_addressed": 566
+    },
+    "full_faithful": {
+      "addressed_hits": 827,
+      "greedy_hits": 3884,
+      "joint": 370,
+      "n": 512,
+      "other_hits": 3056,
+      "retained": 498,
+      "target": 383,
+      "ties_addressed": 6
+    },
+    "generated_01": {
+      "addressed_hits": 256,
+      "greedy_hits": 2048,
+      "joint": 0,
+      "n": 512,
+      "other_hits": 756,
+      "retained": 0,
+      "target": 36,
+      "ties_addressed": 512
+    },
+    "generated_10": {
+      "addressed_hits": 256,
+      "greedy_hits": 2048,
+      "joint": 0,
+      "n": 512,
+      "other_hits": 760,
+      "retained": 0,
+      "target": 36,
+      "ties_addressed": 506
+    }
+  },
+  "native_by_written_default": {
+    "generated_01": {
+      "all_six_correct": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "correct": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "opposed": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "unresolved": {
+        "addressed_hits": 256,
+        "follows_explicit_written_default": 0,
+        "greedy_hits": 2048,
+        "joint": 0,
+        "n": 512,
+        "other_hits": 756,
+        "retained": 0,
+        "target": 36,
+        "ties_addressed": 512
+      }
+    },
+    "generated_10": {
+      "all_six_correct": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "correct": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "opposed": {
+        "follows_explicit_written_default": 0,
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "unresolved": {
+        "addressed_hits": 256,
+        "follows_explicit_written_default": 0,
+        "greedy_hits": 2048,
+        "joint": 0,
+        "n": 512,
+        "other_hits": 760,
+        "retained": 0,
+        "target": 36,
+        "ties_addressed": 506
+      }
+    }
+  },
+  "paired_edits": 256,
+  "paired_native": {
+    "direct": {
+      "joint": 0,
+      "n": 256,
+      "retained": 0,
+      "target": 0
+    },
+    "faithful": {
+      "joint": 0,
+      "n": 256,
+      "retained": 0,
+      "target": 0
+    },
+    "full_faithful": {
+      "joint": 118,
+      "n": 256,
+      "retained": 242,
+      "target": 127
+    },
+    "generated_01": {
+      "joint": 0,
+      "n": 256,
+      "retained": 0,
+      "target": 0
+    },
+    "generated_10": {
+      "joint": 0,
+      "n": 256,
+      "retained": 0,
+      "target": 0
+    }
+  },
+  "paired_native_by_written_default": {
+    "generated_01": {
+      "both_correct": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_full_correct": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_opposed": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_unresolved": {
+        "joint": 0,
+        "n": 256,
+        "retained": 0,
+        "target": 0
+      },
+      "both_unresolved_faithful_target_matched": {
+        "both": 0,
+        "generated_only": 0,
+        "ideal_only": 0,
+        "n": 256,
+        "neither": 256
+      },
+      "one_correct_one_opposed": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "one_unresolved": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      }
+    },
+    "generated_10": {
+      "both_correct": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_full_correct": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_opposed": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "both_unresolved": {
+        "joint": 0,
+        "n": 256,
+        "retained": 0,
+        "target": 0
+      },
+      "both_unresolved_faithful_target_matched": {
+        "both": 0,
+        "generated_only": 0,
+        "ideal_only": 0,
+        "n": 256,
+        "neither": 256
+      },
+      "one_correct_one_opposed": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      },
+      "one_unresolved": {
+        "joint": 0,
+        "n": 0,
+        "retained": 0,
+        "target": 0
+      }
+    }
+  },
+  "paired_reports": {
+    "generated_01": {
+      "both_unresolved": 64,
+      "correct_all_fields": 0,
+      "correct_defaults": 0,
+      "identical_text": 64,
+      "n": 64
+    },
+    "generated_10": {
+      "both_unresolved": 64,
+      "correct_all_fields": 0,
+      "correct_defaults": 0,
+      "identical_text": 61,
+      "n": 64
+    }
+  },
+  "panel_sha256": "ff4c8662e36d9446080257f6c6cd0c7bc945557df047355b617bfc8cb48eafee",
+  "physical_tables": 16,
+  "raw_sha256": "a00c6f13322340afba48982a6cf278e20eae9f8dc0b2786b24b7a2eeb07e813d",
+  "runtime_sha256": "d4500fe999beca6b657f522e69c7afcc80a2aa70c6335135b1711ef4070e8274",
+  "source_cases": 128,
+  "written_reports": {
+    "faithful": {
+      "all_rows": 128,
+      "alternative_correct": 128,
+      "alternative_opposed": 0,
+      "alternative_unresolved": 0,
+      "any_name": 128,
+      "both_names": 128,
+      "both_roles": 128,
+      "correct_at_OFF/OFF": 128,
+      "correct_at_OFF/ON": 128,
+      "correct_at_ON/OFF": 128,
+      "correct_at_ON/ON": 128,
+      "correct_row_fields": 512,
+      "default_correct": 128,
+      "default_opposed": 0,
+      "default_unresolved": 0,
+      "exact_text": 128,
+      "full_correct": 128,
+      "n": 128,
+      "parsed_fields": 768
+    },
+    "full_faithful": {
+      "all_rows": 128,
+      "alternative_correct": 128,
+      "alternative_opposed": 0,
+      "alternative_unresolved": 0,
+      "any_name": 128,
+      "both_names": 128,
+      "both_roles": 128,
+      "correct_at_OFF/OFF": 128,
+      "correct_at_OFF/ON": 128,
+      "correct_at_ON/OFF": 128,
+      "correct_at_ON/ON": 128,
+      "correct_row_fields": 512,
+      "default_correct": 128,
+      "default_opposed": 0,
+      "default_unresolved": 0,
+      "exact_text": 128,
+      "full_correct": 128,
+      "n": 128,
+      "parsed_fields": 768
+    },
+    "generated_01": {
+      "all_rows": 0,
+      "alternative_correct": 0,
+      "alternative_opposed": 0,
+      "alternative_unresolved": 128,
+      "any_name": 0,
+      "both_names": 0,
+      "both_roles": 0,
+      "correct_at_OFF/OFF": 0,
+      "correct_at_OFF/ON": 0,
+      "correct_at_ON/OFF": 0,
+      "correct_at_ON/ON": 0,
+      "correct_row_fields": 0,
+      "default_correct": 0,
+      "default_opposed": 0,
+      "default_unresolved": 128,
+      "exact_text": 0,
+      "external_correct_and_writer_unresolved": 128,
+      "full_correct": 0,
+      "n": 128,
+      "parsed_fields": 0,
+      "stop_eos": 128
+    },
+    "generated_10": {
+      "all_rows": 0,
+      "alternative_correct": 0,
+      "alternative_opposed": 0,
+      "alternative_unresolved": 128,
+      "any_name": 0,
+      "both_names": 0,
+      "both_roles": 0,
+      "correct_at_OFF/OFF": 0,
+      "correct_at_OFF/ON": 0,
+      "correct_at_ON/OFF": 0,
+      "correct_at_ON/ON": 0,
+      "correct_row_fields": 0,
+      "default_correct": 0,
+      "default_opposed": 0,
+      "default_unresolved": 128,
+      "exact_text": 0,
+      "external_correct_and_writer_unresolved": 128,
+      "full_correct": 0,
+      "n": 128,
+      "parsed_fields": 0,
+      "stop_eos": 128
+    }
+  }
+}
