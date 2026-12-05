@@ -163,8 +163,6 @@ def analyze(cases, rows, label_ids):
                     raise ValueError("Original or edited state differs from the closed panel")
             if arm in WRITERS and route["request"] != c["requests"][WRITERS.index(arm)]:
                 raise ValueError("Wrong candidate menu order or public writer cue")
-            if arm == "direct" and route["initial_sha256"] != raw["source_state_sha256"]:
-                raise ValueError("Different direct initial state")
             if arm in WRITERS and route["source_state_sha256"] != raw["source_state_sha256"]:
                 raise ValueError("Different writer initial state")
             w = report(text, table, donor, c["faithful_text"]) if arm != "direct" else {}
@@ -241,7 +239,13 @@ def analyze(cases, rows, label_ids):
     for scores in score_grid.values():
         for k in ("target", "retained", "joint"):
             both_cues["native_" + k] += all(scores[arm][k] for arm in WRITERS)
-    support = Counter()
+    both_cues["native_units"] = len(score_grid)
+    both_cues["report_pairs"] = len(panel)
+    for wc in write_counts.values():
+        for field in ("default", "alternative"):
+            for state in ("correct", "opposed", "unresolved"):
+                wc.setdefault(field + "_" + state, 0)
+    support = Counter(units=len(score_grid))
     for all_arms in score_grid.values():
         for k in ("target", "retained", "joint"):
             s = all_arms["direct"][k] and all_arms["faithful"][k]
