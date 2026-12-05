@@ -4,6 +4,7 @@ import gzip
 from hashlib import sha256
 from itertools import product
 import json
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +46,14 @@ def replay():
                          (panel_path, runtime["panel_sha256"]), (previous_path,runtime["reference_sha256"]),
                          (writer_path,runtime["writer_sha256"]), (HERE/"PROTOCOL.md",runtime["protocol_sha256"])]:
         check(digest(path) == target, f"Unexpected bytes in {path}")
+    root = HERE.parents[1]
+    sealed_sources = {}
+    for path in (HERE/"PROTOCOL.md", HERE/"QUERY_RESTORATION.md",
+                 root/"experiments/relay_distillation/report_cut_timing.py"):
+        relative = path.relative_to(root)
+        sealed = subprocess.check_output(["git", "show", runtime["seal"]+":"+str(relative)], cwd=root)
+        check(sealed==path.read_bytes(), f"Local experiment differs from native revision: {relative}")
+        sealed_sources[str(relative)] = sha256(sealed).hexdigest()
     bank = {r["id"]:r for r in json.loads(panel_path.read_bytes())["cases"]}
     # Selection is independent of every output. Confirm the original case list and the retained style.
     chosen_tables = {min(c["table"] for c in bank.values() if c["menu"] == m) for m in range(8)}
@@ -151,7 +160,8 @@ def replay():
         others_ok=all(v for (_,row,_),v in flags.items() if row!=target)
         scores[f"{mode}/{method}"].update(units=1,target=target_ok,retained=others_ok,joint=target_ok and others_ok)
     check(all(v["units"]==128 for v in scores.values()) and len(scores)==12, "Incomplete margins")
-    return dict(raw_sha256=digest(raw), reports=len(results), verbatim_report_types=len(unique_bodies),
+    return dict(raw_sha256=digest(raw), native_seal=runtime["seal"], sealed_sources=sealed_sources,
+                reports=len(results), verbatim_report_types=len(unique_bodies),
                 counts=measurements,geometry=geometry,length_ranges={k:[min(v),max(v)] for k,v in lengths.items()},
                 strict=scores, numerical_changes=sensitivity)
 
