@@ -264,10 +264,28 @@ def analyze(cases, rows, label_ids):
 
 
 def score_files(panel, raw, runtime):
-    with (gzip.open if raw.suffix == ".gz" else open)(raw, "rt") as stream:
-        data = analyze(json.loads(panel.read_bytes())["cases"], (json.loads(line) for line in stream), json.loads(runtime.read_bytes())["label_ids"])
-    return dict(data, panel_sha256=hashlib.sha256(panel.read_bytes()).hexdigest(),
-                raw_sha256=hashlib.sha256(raw.read_bytes()).hexdigest())
+    closed = json.loads((raw.parent / "closed.json").read_bytes())
+    raw_hash = hashlib.sha256(raw.read_bytes()).hexdigest()
+    runtime_hash = hashlib.sha256(runtime.read_bytes()).hexdigest()
+    panel_hash = hashlib.sha256(panel.read_bytes()).hexdigest()
+    identity = json.loads(runtime.read_bytes())
+    if (panel_hash != identity["panel_sha256"] or raw_hash != closed["records_sha256"]
+            or runtime_hash != closed["runtime_sha256"] or closed["native_judgments"] != 20480
+            or closed["model_updates"] != 0 or closed["final_opened"]):
+        raise ValueError("Source panel, executed endpoint or raw log differs from the closed run")
+    def checked_records(stream):
+        for line in stream:
+            record = json.loads(line)
+            if record["runtime_sha256"] != runtime_hash:
+                raise ValueError("Record was produced with a different model or runtime")
+            for route in record["routes"].values():
+                if digest(route["text"]) != route["text_sha256"]:
+                    raise ValueError("Route text differs from the recorded digest")
+            yield record
+
+    with gzip.open(raw, "rt") as stream:
+        data = analyze(json.loads(panel.read_bytes())["cases"], checked_records(stream), identity["label_ids"])
+    return dict(data, panel_sha256=panel_hash, raw_sha256=raw_hash, runtime_sha256=runtime_hash)
 
 
 if __name__ == "__main__":
