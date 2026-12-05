@@ -75,7 +75,9 @@ def donor_pair(first, second, op):
 
 
 def summarize(values):
-    counts = Counter()
+    counts = Counter(dict.fromkeys(("n", *OUTCOMES, "addressed_hits", "untouched_hits", "greedy_hits",
+                                   "single_donor_target", "target_ties", "any_target_tie", "all_target_ties",
+                                   "positive_shift_both"), 0))
     gaps = []
     for value in values:
         counts["n"] += 1
