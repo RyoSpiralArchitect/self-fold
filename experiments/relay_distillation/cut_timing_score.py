@@ -182,7 +182,12 @@ def score_files(root):
             or file_hash(raw) != closure["records_sha256"] or file_hash(directory/"runtime.json") != closure["runtime_sha256"]):
         raise ValueError("Changed native or historical record")
     label_ids = read(previous/"reuse/runtime.json")["runtime"]["label_ids"]
-    cases = {c["id"]:c for c in read(previous/"panel.json")["cases"]}
+    panel = previous / "panel.json"
+    if (runtime["writer_sha256"] != WRITER_SHA or runtime["reference_sha256"] != OLD_READER_SHA
+            or file_hash(panel) != runtime["panel_sha256"] or runtime["label_ids"] != label_ids
+            or (closure["reports"], closure["native_judgments"], closure["exact_historical_queries"]) != (64,24576,4096)):
+        raise ValueError("Wrong pinned reports, answer vocabulary, or evaluation budget")
+    cases = {c["id"]:c for c in read(panel)["cases"]}
     model_reports = {(r["id"],cue):g["text"] for r in rows(prefix_path) for cue,g in enumerate(r["generations"])}
     old = {(r["id"],r["menu_order"]):r["routes"] for r in rows(archived_path)}
     if len(model_reports) != 64 or set(model_reports) != set(old):
@@ -196,7 +201,7 @@ def score_files(root):
         case = cases[key[0]]
         text = model_reports[key]
         if (key in seen or r["text"] != text or r["text_sha256"] != hashlib.sha256(text.encode()).hexdigest()
-                or set(r["settings"]) != set(SETTINGS)):
+                or r["runtime_sha256"] != closure["runtime_sha256"] or set(r["settings"]) != set(SETTINGS)):
             raise ValueError("Unknown, duplicated or changed generated report")
         seen.add(key)
         group = (case["table"],case["clause"],key[1])
