@@ -9,9 +9,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "report_boundary_20261205"
 MODES = ("learned", "zero")
-METHODS = ("early8", "late8", "early_suffix", "late_suffix", "full")
+METHODS = ("early8", "late8", "early_suffix", "late_suffix", "restored", "full")
 CONTRASTS = (("early8", "late8"), ("early_suffix", "late_suffix"), ("late_suffix", "full"),
-             ("late8", "late_suffix"), ("early8", "early_suffix"), ("early8", "full"))
+             ("late8", "late_suffix"), ("early8", "early_suffix"), ("early8", "full"),
+             ("early_suffix","restored"), ("restored","full"))
 OPS = tuple(f"set{i}" for i in range(4))
 
 
@@ -86,15 +87,16 @@ def replay():
             lengths["report_and_wrapper_tokens"].add(p)
             answers = {}
             for method, v in views.items():
-                ref = "early8" if method.startswith("early") else "full"
+                early_edit = method.startswith("early") or method == "restored"
+                ref = "early8" if early_edit else "full"
                 check(v["initial_sha256"]==views[ref]["initial_sha256"], "A common source fork diverged")
-                check(v["initial_physical"]==(8 if method.startswith("early") else p+8) and
+                check(v["initial_physical"]==(8 if early_edit else p+8) and
                       v["initial_next_position"]==start, "Initial span/rotary mismatch")
                 for op in OPS:
                     end = case[f"source_{op}_next_position"]
                     edit_len = end-start  # instruction plus the new eight relay positions
                     check(edit_len>8, "Unexpected edit length")
-                    want = 8 if method.endswith("8") else 8+edit_len+(p if method=="full" else 0)
+                    want = 8 if method.endswith("8") else 8+edit_len+(p if method in ("restored","full") else 0)
                     check(v["physical"][op]==want and v["next_position"][op]==end, "Post-edit cut mismatch")
                     geometry["matched_edit_views"] += 1
                     lengths["instruction_tokens"].add(edit_len-8)
@@ -134,7 +136,7 @@ def replay():
                     tally["addressed_choices"] += 1
                     tally["different_logit_pairs"] += a[:2]!=b[:2]
                     tally["different_forced_sign"] += signed(a[0]-a[1])!=signed(b[0]-b[1])
-    check(seen==expected and measurements["unique_judgments"]==20480 and
+    check(seen==expected and measurements["unique_judgments"]==24576 and
           measurements["exact_historical_choices"]==4096, "Short or extra record file")
 
     scores = defaultdict(Counter)
@@ -144,7 +146,7 @@ def replay():
         target_ok=all(v for (_,row,_),v in flags.items() if row==target)
         others_ok=all(v for (_,row,_),v in flags.items() if row!=target)
         scores[f"{mode}/{method}"].update(units=1,target=target_ok,retained=others_ok,joint=target_ok and others_ok)
-    check(all(v["units"]==128 for v in scores.values()) and len(scores)==10, "Incomplete margins")
+    check(all(v["units"]==128 for v in scores.values()) and len(scores)==12, "Incomplete margins")
     return dict(raw_sha256=digest(raw), reports=len(results), verbatim_report_types=len(unique_bodies),
                 counts=measurements,geometry=geometry,length_ranges={k:[min(v),max(v)] for k,v in lengths.items()},
                 strict=scores, numerical_changes=sensitivity)
