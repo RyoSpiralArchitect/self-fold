@@ -72,11 +72,22 @@ def verify():
             assert c["edited_rows"][op] == edited
             assert c["expected_ab"][op] == [ab for bit in edited for ab in (("B", "A") if bit else ("A", "B"))]
     assert len(donors) == 64 and len(seen) == 128
+    cue_contexts = defaultdict(set)
+    for c in cases:
+        for cue in c["requests"]:
+            cue_contexts[cue].add((tuple(c["rows"]), c["donor"]))
+    assert len(cue_contexts) == 64
+    for configurations in cue_contexts.values():
+        row_patterns = sorted({rows for rows, _ in configurations})
+        assert len(row_patterns) == 2 and all(a != b for a, b in zip(*row_patterns, strict=True))
+        assert configurations == {(rows, d) for d in (0, 1) for rows in row_patterns}
     for a, b in donors.values():
         assert a["requests"] == b["requests"] and a["rows"] == b["rows"] and a["donor"] != b["donor"]
     return dict(panel_sha256=digest(panel), cases=len(seen), paired_donor_contexts=len(donors),
                 archived_state_checks=sum(v for k, v in counts.items() if k.endswith("_total")),
-                audited_draw0_complementary_heads=len(heads), external_default_correct=counts)
+                audited_draw0_complementary_heads=len(heads),
+                unique_requests_shared_across_both_donors_and_complementary_tables=len(cue_contexts),
+                external_default_correct=counts)
 
 
 if __name__ == "__main__":
