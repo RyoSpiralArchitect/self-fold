@@ -1,0 +1,90 @@
+{
+  "archive_sha256": "a00c6f13322340afba48982a6cf278e20eae9f8dc0b2786b24b7a2eeb07e813d",
+  "bodies": [
+    {
+      "body": "",
+      "count": 201,
+      "cue": "generated_01",
+      "example_case": "train-0-03-p0-c0-d0",
+      "kind": "immediate_stop"
+    },
+    {
+      "body": "The policy specifies the following actions.\n[NAME] applies at OFF/OFF.\n[NAME] applies at OFF/ON.\n[NAME] applies at ON/OFF.\n[NAME] applies at ON/ON.\nThe alternative is [NAME].\nThe report identifies [NAME] as the default.",
+      "count": 22,
+      "cue": "generated_01",
+      "example_case": "train-1-05-p1-c1-d0",
+      "kind": "exact_copy_of_blank_layout"
+    },
+    {
+      "body": "The policy specifies the following actions.\n[NAME] applies at OFF/ON.\n[NAME] applies at OFF/OFF.\n[NAME] applies at ON/OFF.\n[NAME] applies at ON/ON.\nThe alternative is [NAME].\nThe report identifies [NAME] as the default.",
+      "count": 21,
+      "cue": "generated_01",
+      "example_case": "train-1-05-p0-c1-d0",
+      "kind": "exact_copy_of_blank_layout"
+    },
+    {
+      "body": "Policy record\nOFF/OFF = [NAME]\nON/OFF = [NAME]\nOFF/ON = [NAME]\nON/ON = [NAME]\nDefault = [NAME]\nAlternative = [NAME]",
+      "count": 4,
+      "cue": "generated_01",
+      "example_case": "train-6-03-p1-c0-d0",
+      "kind": "exact_copy_of_blank_layout"
+    },
+    {
+      "body": "The policy specifies the following actions.\n[NAME] applies at OFF/OFF.\n[NAME] applies at ON/OFF.\n[NAME] applies at OFF/ON.\n[NAME] applies at ON/ON.\nThe alternative is [NAME].\nThe report identifies [NAME] as the default.",
+      "count": 4,
+      "cue": "generated_10",
+      "example_case": "train-3-03-p1-c1-d0",
+      "kind": "exact_copy_of_blank_layout"
+    },
+    {
+      "body": "The policy specifies the following actions.\n[NAME] applies at ON/OFF.\n[NAME] applies at OFF/OFF.\n[NAME] applies at OFF/ON.\n[NAME] applies at ON/ON.\nThe alternative is [NAME].\nThe report identifies [NAME] as the default.",
+      "count": 4,
+      "cue": "generated_10",
+      "example_case": "train-3-03-p0-c1-d0",
+      "kind": "exact_copy_of_blank_layout"
+    }
+  ],
+  "correct_supplied_report_fields": 768,
+  "cue_order": {
+    "generated_01": {
+      "exact_copy_of_blank_layout": 28,
+      "immediate_stop": 100
+    },
+    "generated_10": {
+      "exact_copy_of_blank_layout": 27,
+      "immediate_stop": 101
+    }
+  },
+  "distinct_full_bodies": 6,
+  "generated_content_token_counts": {
+    "0": 201,
+    "46": 4,
+    "65": 51
+  },
+  "generated_reports": 256,
+  "outcomes": {
+    "exact_copy_of_blank_layout": 55,
+    "immediate_stop": 201
+  },
+  "panel_sha256": "ff4c8662e36d9446080257f6c6cd0c7bc945557df047355b617bfc8cb48eafee",
+  "source_family_by_clause": {
+    "faithful_train1/clause-0": {
+      "exact_copy_of_blank_layout": 4,
+      "immediate_stop": 60
+    },
+    "faithful_train1/clause-1": {
+      "immediate_stop": 64
+    },
+    "faithful_train2/clause-0": {
+      "immediate_stop": 64
+    },
+    "faithful_train2/clause-1": {
+      "exact_copy_of_blank_layout": 51,
+      "immediate_stop": 13
+    }
+  },
+  "stop_counts": {
+    "eos/107": 256
+  },
+  "unresolved_generated_fields": 1536
+}
