@@ -47,3 +47,44 @@ def test_opposed_donors_across_answer_orders_and_collateral():
     assert scored["set1"]["target"] and not scored["set1"]["retained"]
     with pytest.raises(ValueError):
         score.validate_native({"judgments": [*data[:-1], data[0]]}, table, 0, [65,66])
+
+
+def test_report_loss_can_be_separated_from_downstream_failure():
+    table = tables("train")[0]
+    cases, raw = [], []
+    for donor in (0, 1):
+        source = render(table, "source_train1", donor, 0)
+        faithful = render(table, "faithful_train1", donor, 0)
+        post = {op: score.digest(op + faithful) for op in score.OPS}
+        initial = score.digest(source)
+        case = dict(id=str(donor), table=table["id"], donor=donor, clause=0,
+                    permutation=table["display"], source_text=source, faithful_text=faithful,
+                    source_state_sha256=initial, faithful_state_sha256=score.digest(faithful),
+                    source_post_sha256=post, faithful_post_sha256=post, requests=["first", "second"],
+                    archived_readout={"source_pre": {"front_draw0_composed_correct": True}})
+        cases.append(case)
+        routes = {}
+        for arm in score.ROUTES:
+            text = source if arm == "direct" else faithful
+            native = native_queries(table, donor)
+            new = dict(initial_sha256=initial if arm == "direct" else score.digest(faithful),
+                       updated_sha256=post, judgments=native)
+            if arm in score.WRITERS:
+                i = score.WRITERS.index(arm)
+                new.update(request=case["requests"][i], source_state_sha256=initial, stop="eos")
+                if i == 0:
+                    text = "No explicit default"
+                else:
+                    native[0]["a"] = native[0]["margin"] = 0  # Faithful generated text, failing reader.
+            routes[arm] = dict(new, text=text)
+        raw.append(dict(id=str(donor), table=table["id"], menu=table["menu"], donor=donor, clause=0,
+                        rows=table["rows"], options=table["options"], permutation=table["display"],
+                        source_state_sha256=initial, routes=routes))
+    results = score.analyze(cases, raw, [65, 66])
+    assert results["written_reports"]["generated_01"]["default_unresolved"] == 2
+    assert results["written_reports"]["generated_10"]["full_correct"] == 2
+    assert results["native_by_written_default"]["generated_01"]["all_six_correct"]["n"] == 0
+    assert results["paired_native_by_written_default"]["generated_10"]["both_full_correct"]["joint"] == 3
+    assert results["matched_native"]["generated_10_vs_faithful"]["target"] == {"both": 3,"reference_only": 1}
+    assert results["paired_reports"]["generated_01"]["identical_text"] == 1
+    assert results["direct_and_faithful_common"]["joint"] == 4
