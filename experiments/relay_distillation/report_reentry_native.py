@@ -101,8 +101,9 @@ def run(args):
     require(commit == args.seal and not subprocess.check_output(["git", "status", "--porcelain", "-uno"], cwd=ROOT),
             "Run from the sealed clean checkout")
     require(not args.out.resolve().is_relative_to(ROOT), "Keep live outputs outside the source checkout")
-    panel_path = ROOT / "provenance/report_reentry_20261205/panel.json"
+    panel_path = ROOT / "provenance/report_boundary_20261205/panel.json"
     study = panel_path.with_name("PROTOCOL.md")
+    require(digest(panel_path) == "ff4c8662e36d9446080257f6c6cd0c7bc945557df047355b617bfc8cb48eafee", "Panel differs from the sealed inputs")
     cases = read(panel_path)["cases"]
     require(len(cases) == len({c["id"] for c in cases}) == 128, "Expected all predeclared sources")
     args.out.mkdir(parents=True, exist_ok=True)
