@@ -17,7 +17,7 @@ from experiments.relay_distillation.report_prefix_writer import PANEL_HASH, STUD
 from experiments.relay_distillation.report_reentry_native import EDITS, open_endpoint
 from experiments.relay_distillation.train import ROOT
 
-METHODS = ("early8", "late8", "early_suffix", "late_suffix", "full")
+METHODS = ("early8", "late8", "early_suffix", "late_suffix", "full", "restored")
 WRITER_SHA = "8aff2a5a2dd05c95b0a439689de7eea41c1c07f465fc2c6ca15917231d61281d"
 OLD_REUSE_SHA = "dfd5036fca8be86fe7a164a0f3b912b8d43cf1861f0069007219bc84c0e8e757"
 
@@ -33,6 +33,21 @@ def suffix(full, length):
     layers = tuple(tuple(t[..., -length:, :].clone(memory_format=torch.contiguous_format)
                          for t in layer) for layer in full.layers)
     return FullSnapshot(layers, full.next_pos)
+
+
+def restore_prefix(report, early_suffix):
+    """Only add originally stored report positions. Keep the early update bytes and rotary start."""
+    layers = []
+    for original, updated in zip(report.layers, early_suffix.layers, strict=True):
+        layer = []
+        for captured, edited in zip(original, updated, strict=True):
+            prefix = captured[..., :-8, :]
+            restored = torch.cat((prefix, edited), dim=-2)
+            require(torch.equal(restored[..., :prefix.shape[-2], :], prefix)
+                    and torch.equal(restored[..., prefix.shape[-2]:, :], edited), "Prefix restoration changed data")
+            layer.append(restored)
+        layers.append(tuple(layer))
+    return FullSnapshot(tuple(layers), early_suffix.next_pos)
 
 
 def append(host, initial, ids, start, learned):
@@ -64,7 +79,7 @@ def examine(host, text, case, learned):
     started = {key: obj.sha256() for key, obj in states.items()}
     out = {}
     for method in METHODS:
-        key = "early" if method.startswith("early") else "late"
+        key = "early" if method.startswith("early") or method == "restored" else "late"
         initial = states[key]
         out[method] = dict(initial_sha256=started[key], initial_physical=physical(initial),
                            initial_next_position=initial.next_pos, updated_sha256={}, physical={},
@@ -77,7 +92,8 @@ def examine(host, text, case, learned):
         keep = 8 + len(input_ids)
         require(physical(early) == keep and physical(full) - keep == len(ids), "Wrong edit boundary")
         retained = dict(early8=suffix(early, 8), late8=suffix(full, 8), early_suffix=early,
-                        late_suffix=suffix(full, keep), full=full)
+                        late_suffix=suffix(full, keep), full=full, restored=restore_prefix(report, early))
+        require(physical(retained["restored"]) == physical(full), "Restoration gave different position count")
         for method, state in retained.items():
             features = out[method]
             features["updated_sha256"][op] = state.sha256()
@@ -174,7 +190,7 @@ def run(args):
         else:
             write_atomic(output,data)
         check_manifest(args.out/"closed.json",dict(records_sha256=digest(output),runtime_sha256=msha,
-                       reports=64,native_judgments=20480,exact_historical_queries=anchors,
+                       reports=64,native_judgments=24576,exact_historical_queries=anchors,
                        exact_historical_initial_states=128,exact_historical_post_states=512,
                        model_updates=0,new_generations=0,final_opened=False))
 
