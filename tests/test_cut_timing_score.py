@@ -25,3 +25,14 @@ def test_matched_transition_and_joint_across_orders():
     units = [Unit("t",cl,cue,"set0",True,{"early8": no if cl == cue == 1 else yes})
              for cl in range(2) for cue in range(2)]
     assert collapse(units,"early8",("table","op")) == dict(n=1,target=0,retained=1,joint=0)
+
+
+def test_factorial_preserves_the_outcome_of_each_matched_intervention():
+    from experiments.relay_distillation.cut_timing_score import factorial
+    routes = ("early_suffix","late_suffix","restored","full")
+    units = [Unit("t",0,0,op,True,{r:dict.fromkeys(("target","retained","joint"),b)
+                                    for r,b in zip(routes,pattern,strict=True)})
+             for op,pattern in (("set0",(0,0,1,1)),("set1",(0,0,0,1)))]
+    table = factorial(units)["metrics"]["target"]
+    assert table["patterns"]["0011"] == table["patterns"]["0001"] == 1
+    assert table["difference_in_differences_count"] == 1

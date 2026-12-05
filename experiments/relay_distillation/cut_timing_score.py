@@ -125,6 +125,22 @@ def collapse(units, route, shared_dims):
                                   for outcome in OUTCOMES})
 
 
+def factorial(units):
+    # Cell order is (edit prefix, query prefix) = (0,0), (1,0), (0,1), (1,1).
+    routes = ("early_suffix", "late_suffix", "restored", "full")
+    result = {}
+    for outcome in OUTCOMES:
+        counts = Counter({"".join(bits):0 for bits in itertools.product("01", repeat=4)})
+        interaction = 0
+        for unit in units:
+            none, edit, query, both = [int(unit.readings[r][outcome]) for r in routes]
+            counts[f"{none}{edit}{query}{both}"] += 1
+            interaction += both - edit - query + none
+        result[outcome] = dict(patterns=counts, difference_in_differences_count=interaction,
+                               n=len(units))
+    return dict(order=routes, metrics=result)
+
+
 def analyze_setting(units):
     if len(units) != 128 or sum(u.registered for u in units) != 96:
         raise ValueError("Missing or repeated preregistered units")
@@ -150,7 +166,8 @@ def analyze_setting(units):
     for label, dimensions in (("both_cues",("table","clause","op")), ("both_clauses",("table","cue","op")),
                               ("both_clauses_and_cues", ("table","op")), ("whole_table",("table",))):
         collapsed[label] = {r:collapse(units,r,dimensions) for r in ROUTES}
-    return dict(strata=summaries, paired_changes=paired, collapsed=collapsed)
+    return dict(strata=summaries, paired_changes=paired, collapsed=collapsed,
+                factorial={k:factorial(strata[k]) for k in ("all","registered","full_target_correct","full_joint_correct")})
 
 
 def score_files(root):
