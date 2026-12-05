@@ -127,7 +127,11 @@ def replay():
                 tally = sensitivity[f"{mode}/{src}_to_{dst}"]
                 for op in OPS:
                     tally["updated_states"] += 1
-                    tally["different_state_hash"] += views[src]["updated_sha256"][op] != views[dst]["updated_sha256"][op]
+                    if views[src]["physical"][op] == views[dst]["physical"][op]:
+                        tally["same_width_states"] += 1
+                        tally["different_state_hash_at_same_width"] += (
+                            views[src]["updated_sha256"][op] != views[dst]["updated_sha256"][op]
+                        )
                 for key, a in answers[src].items():
                     b=answers[dst][key]
                     check(a[3]==b[3], "Mismatched paired question")
