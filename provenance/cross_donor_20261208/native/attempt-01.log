@@ -1,0 +1,38 @@
+/home/ryospiralarchitect/.local/lib/python3.14/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 122] Disk quota exceeded.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/relay_distillation/cross_donor_native.py", line 163, in <module>
+    run(cli.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/relay_distillation/cross_donor_native.py", line 116, in run
+    host, native = open_endpoint(args)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/relay_distillation/report_reentry_native.py", line 37, in open_endpoint
+    host, identity = expansion.open_cuda_host(args.checkpoint)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/relay_distillation/expanded_inference.py", line 57, in open_cuda_host
+    host, identity = open_relay(checkpoint, THREADS)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/relay_distillation/train.py", line 44, in open_relay
+    base, identity = open_host(checkpoint, "cpu", threads)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/experiments/b_self_learning/fit.py", line 39, in open_host
+    host, ident = make_host(SimpleNamespace(
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^
+        backend="hf", profile=STUDY / "gemma9b.yaml", checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        max_new_tokens=None, wall_seconds=2700,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/src/selffold/cli.py", line 40, in make_host
+    admit(device=args.device, required_free_gib=profile["admission_free_vram_gib"],
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          host_free_gib=profile["admission_available_ram_gib"], disk_free_gib=2, path=ROOT)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-cross-donor-20261208-code/src/selffold/resources.py", line 52, in admit
+    raise RuntimeError("Host memory admission floor not met")
+RuntimeError: Host memory admission floor not met
