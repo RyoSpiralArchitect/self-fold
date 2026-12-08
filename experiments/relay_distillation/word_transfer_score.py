@@ -1,8 +1,9 @@
 """Freeze intact endpoint eligibility, then compare instruction-word exchanges on those units."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 import json
+from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
@@ -21,7 +22,8 @@ CONTRASTS = (("address2", "address_row"), ("address2", "address_default"),
              ("address_row", "address_default"))
 
 
-def receipt(base, native, stage):
+def receipt(root, native, stage):
+    base = root / STUDY
     run, closed = read(native / "runtime.json"), read(native / "closed.json")
     require(run["stage"] == closed["stage"] == stage
             and file_hash(native / "runtime.json") == closed["runtime_sha256"]
@@ -31,6 +33,26 @@ def receipt(base, native, stage):
             "Stage identity, locked panel, protocol or native closure differs")
     require(closed["model_updates"] == closed["generations"] == 0
             and closed["calibration_judgments"] == 8, "Wrong frozen budget or archive control count")
+    prior = read(root / ARCHIVE)
+    archive = root / "provenance/cross_donor_20261208/native/records.jsonl.gz"
+    require(closed["final_opened"] is False and run["model_updates"] == run["generations"] == 0
+            and run["menu_ids"] == [0] and run["relay_offsets"] == "zero"
+            and run["prior_runtime_sha256"] == file_hash(root / ARCHIVE) and run["model"] == prior["native"]
+            and run["address_tokens"] == prior["address_tokens"] and run["edit_token_ids"] == prior["edit_token_ids"]
+            and run["word_token_ids"] == prior["word_token_ids"]
+            and run["absolute_positions"] == {a: list(v) for a, v in MASKS.items()},
+            "Frozen native receiver, token identities, patch controls or evidence boundary differ")
+    calibration = read(native / "archive_control.json")
+    rid, menu, op = calibration["id"], calibration["menu_order"], calibration["op"]
+    require((rid, menu, op) == ("train-0-03-p0-c0-d0", 0, "set0")
+            and closed["archive_control_sha256"] == file_hash(native / "archive_control.json")
+            and run["archive_sha256"] == calibration["archive_sha256"] == file_hash(archive),
+            "Archived calibration identity differs")
+    old = indexed(rows(archive))[rid, menu]["routes"]["crossed"]
+    reference = dict(state_sha256=old["updated_sha256"][op], physical=old["physical"][op],
+                     next_position=old["next_position"][op], judgments=[q for q in old["judgments"] if q["op"] == op])
+    require(calibration["cell"] == reference and len(reference["judgments"]) == 8,
+            "Archived calibration state, queries or native decisions differ")
     return run, closed
 
 
@@ -98,7 +120,7 @@ def coverage(endpoints, units):
 
 def qualify(root, native):
     base = root / STUDY
-    run, closed = receipt(base, native, "qualify")
+    run, closed = receipt(root, native, "qualify")
     label_ids = read(root / ARCHIVE)["native"]["label_ids"]
     candidates = indexed(read(base / "candidates.json")["cases"])
     pairs = donor_pairs(candidates)
@@ -160,17 +182,27 @@ def score(root, qualification_dir, qualified_file, native):
     base = root / STUDY
     qualified = read(qualified_file)
     require(qualified == qualify(root, qualification_dir), "Locked units differ from independent intact qualification")
-    run, closed = receipt(base, native, "intervene")
+    run, closed = receipt(root, native, "intervene")
     for name in ("candidates_sha256", "qualification_records_sha256", "qualification_runtime_sha256",
                  "qualification_closed_sha256", "protocol_sha256"):
         require(qualified[name] == run[name], f"Intervention used different {name}")
     require(file_hash(qualified_file) == run["qualified_sha256"], "Intervention used a different unit lock")
-    require(run["model"] == read(root / ARCHIVE)["native"] and run["menu_ids"] == [0],
-            "Intervention native model or writer-menu cue differs")
     candidates = indexed(read(base / "candidates.json")["cases"])
     intact = indexed(rows(qualification_dir / "records.jsonl.gz"))
     expected = {(rid, u["menu_order"], u["recipient_op"], u["source_op"])
                 for u in qualified["units"] for rid in u["donor_ids"]}
+    endpoint_keys = {(rid, menu, op) for rid, menu, i, j in expected for op in (i, j)}
+    replays = read(native / "replay.json")
+    require(closed["directed_units"] == len(qualified["units"])
+            and closed["replay_sha256"] == file_hash(native / "replay.json")
+            and closed["replay_judgments"] == 8 * len(replays)
+            and len(replays) == len(endpoint_keys) and
+            {(r["id"], r["menu_order"], r["op"]) for r in replays} == endpoint_keys,
+            "Missing or extra intact replays in intervention stage")
+    for r in replays:
+        cell = intact[r["id"], r["menu_order"]]["cells"][r["op"]]
+        data = (json.dumps(cell, sort_keys=True, allow_nan=False, separators=(",", ":")) + "\n").encode()
+        require(r["cell_sha256"] == sha256(data).hexdigest(), "Intact endpoint state or decisions differ at replay")
     observed = {}
     for record in rows(native / "records.jsonl.gz"):
         k = key(record)
@@ -199,7 +231,7 @@ def score(root, qualification_dir, qualified_file, native):
         a, b = OPS.index(i), OPS.index(j)
         arm = {arm: score_votes(initial, a, b, [p[0][arm] for p in pair]) for arm in MASKS}
         marg = {arm: margins([p[1][arm] for p in pair], initial, a, b) for arm in MASKS}
-        result = dict(**u, arms=arm, margins=marg)
+        result = dict(**u, menu=tables[0]["menu"], arms=arm, margins=marg)
         units.append(result)
         physical_key = tuple((tuple(c["options"]), c["text"]) for c in tables), i, j
         raw = tuple(p[1] for p in pair)
@@ -208,7 +240,20 @@ def score(root, qualification_dir, qualified_file, native):
         else:
             unique[physical_key] = result, raw
     distinct = [x[0] for x in unique.values()]
-    return dict(provenance=dict(qualified_sha256=file_hash(qualified_file),
+    strict = {arm: {unit_key(u) for u in units if u["arms"][arm]["category"] == "source"} for arm in MASKS}
+    control, word_row, word_default = (strict[arm] for arm in MASKS)
+    def support(keys):
+        us = [u for u in units if unit_key(u) in keys]
+        return dict(n=len(us), tables=sorted({u["table"] for u in us}), menus=sorted({u["menu"] for u in us}),
+                    destinations=sorted({WORLDS[OPS.index(u["source_op"])] for u in us}),
+                    directions=[{k: u[k] for k in ("table", "clause", "menu_order", "recipient_op", "source_op")}
+                                for u in us])
+    patterns = dict(gains_row=word_row - control, gains_default=word_default - control,
+                    losses_row=control - word_row, losses_default=control - word_default,
+                    gains_both=(word_row & word_default) - control, gains_either=(word_row | word_default) - control,
+                    successes_all_three=control & word_row & word_default)
+    return dict(replication={k: support(keys) for k, keys in patterns.items()},
+                provenance=dict(qualified_sha256=file_hash(qualified_file),
                                 intervention_records_sha256=closed["records_sha256"],
                                 intervention_runtime_sha256=closed["runtime_sha256"],
                                 qualification_records_sha256=qualified["qualification_records_sha256"]),
