@@ -277,5 +277,5 @@ if __name__ == "__main__":
     if args.stage == "qualify":
         result = qualify(args.root, qualification)
     else:
-        result = score(args.root, qualification, args.qualified or base / "qualified.json", args.native_dir or base / "native")
+        result = score(args.root, qualification, args.qualified or base / "qualified.json", args.native_dir or base / "intervention")
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
