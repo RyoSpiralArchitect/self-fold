@@ -36,6 +36,8 @@ def check_seal(args):
     inputs = [Path(__file__), args.candidates, args.protocol]
     if args.stage == "intervene":
         inputs.append(args.panel)
+        if args.reverse_protocol:
+            inputs.append(args.reverse_protocol)
     for path in inputs:
         relative = path.resolve().relative_to(ROOT.resolve())
         require(git("rev-parse", f"HEAD:{relative}") == git("hash-object", str(path)),
@@ -107,6 +109,12 @@ def qualification_inputs(args, pairs):
         ("records", "records.jsonl.gz"), ("runtime", "runtime.json"), ("closed", "closed.json"))}
     require(all(panel[k] == v for k, v in hashes.items())
             and panel["candidates_sha256"] == digest(args.candidates), "Panel references different intact evidence")
+    destinations = DESTINATIONS
+    if args.reverse_protocol:
+        destinations = ("set1",)
+        hashes["reverse_protocol_sha256"] = digest(args.reverse_protocol)
+        require(panel["reverse_protocol_sha256"] == hashes["reverse_protocol_sha256"]
+                and len(panel["units"]) == 6, "Expected the six reverse directions")
     runtime = read(args.qualification / "runtime.json")
     closure = read(args.qualification / "closed.json")
     require(runtime["stage"] == closure["stage"] == "qualify" and runtime["protocol_sha256"] == digest(args.protocol)
@@ -135,7 +143,7 @@ def qualification_inputs(args, pairs):
         group = tuple(r["id"] for r in pair), pair[0]["menu_order"]
         shared = good[0] & good[1]
         for i in shared:
-            for j in shared.intersection(DESTINATIONS) - {i}:
+            for j in shared.intersection(destinations) - {i}:
                 expected.add((*group, i, j))
     require(len(raw) == len(endpoints) == 96, "Duplicate intact records")
     observed = set()
@@ -272,6 +280,7 @@ if __name__ == "__main__":
         path_args = ["checkpoint", "training", "evaluation", "candidates", "protocol", "out"]
         if stage == "intervene":
             path_args.extend(["panel", "qualification"])
+            cli.add_argument("--reverse-protocol", type=Path)
         for key in path_args:
             cli.add_argument("--" + key, type=Path, required=True)
         cli.add_argument("--seal", required=True)

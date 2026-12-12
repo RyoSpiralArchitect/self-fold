@@ -81,7 +81,7 @@ def verify_record(record, task, closed):
             and record["text_sha256"] == task["text_sha256"], "Wrong donor, report or acquired runtime")
 
 
-def endpoint_panel(pairs, decoded):
+def endpoint_panel(pairs, decoded, destinations=DESTINATIONS):
     """Use only opposed-prefix, intact native choices. Retain failures in the selection ledger."""
     endpoints, units = [], []
     for (table, clause, menu), pair in pairs:
@@ -96,7 +96,7 @@ def endpoint_panel(pairs, decoded):
                 passed.add(op)
             endpoints.append(dict(**base, op=op, donor_hits=hits, eligible=eligible))
         for i in OPS:
-            for j in DESTINATIONS:
+            for j in destinations:
                 if i == j or i not in passed or j not in passed:
                     continue
                 change = {1: "second", 2: "first", 3: "both"}[OPS.index(i) ^ OPS.index(j)]
@@ -104,21 +104,21 @@ def endpoint_panel(pairs, decoded):
     return endpoints, units
 
 
-def coverage(endpoints, units):
+def coverage(endpoints, units, destinations=DESTINATIONS):
     table_ids = sorted({e["table"] for e in endpoints})
     def counts(es, us, destination=None):
         n = len(es) // 4
         target = [e for e in es if not destination or e["op"] == destination]
         return dict(report_pairs=n, candidate_endpoints=len(target), qualified_endpoints=sum(e["eligible"] for e in target),
-                    candidate_directions=n * (3 if destination else 9), qualified_directions=len(us))
+                    candidate_directions=n * (3 if destination else 3 * len(destinations)), qualified_directions=len(us))
     return dict(overall=counts(endpoints, units),
                 by_table={t: counts([e for e in endpoints if e["table"] == t],
                                     [u for u in units if u["table"] == t]) for t in table_ids},
                 by_destination={op: counts(endpoints, [u for u in units if u["source_op"] == op], op)
-                                for op in DESTINATIONS})
+                                for op in destinations})
 
 
-def qualify(root, native):
+def qualify(root, native, destinations=DESTINATIONS):
     base = root / STUDY
     run, closed = receipt(root, native, "qualify")
     label_ids = read(root / ARCHIVE)["native"]["label_ids"]
@@ -142,11 +142,11 @@ def qualify(root, native):
                     and all(q["op"] == op for q in cell["judgments"]), "Bad intact endpoint receipt")
             judgments.extend(cell["judgments"])
         decoded[rkey] = validate_native(dict(judgments=judgments), task, task["donor"], label_ids)
-    endpoints, units = endpoint_panel(pairs, decoded)
+    endpoints, units = endpoint_panel(pairs, decoded, destinations)
     return dict(candidates_sha256=run["candidates_sha256"], protocol_sha256=run["protocol_sha256"],
                 qualification_records_sha256=closed["records_sha256"], qualification_runtime_sha256=closed["runtime_sha256"],
                 qualification_closed_sha256=file_hash(native / "closed.json"),
-                coverage=coverage(endpoints, units), endpoints=endpoints, units=units)
+                coverage=coverage(endpoints, units, destinations), endpoints=endpoints, units=units)
 
 
 def margins(pair, initial, i, j):
@@ -178,11 +178,17 @@ def summarize_group(units):
     return dict(n=len(units), arms=arm_totals(units), paired=gain_summary(units))
 
 
-def score(root, qualification_dir, qualified_file, native):
+def score(root, qualification_dir, qualified_file, native, reverse_protocol=None):
     base = root / STUDY
     qualified = read(qualified_file)
-    require(qualified == qualify(root, qualification_dir), "Locked units differ from independent intact qualification")
+    destinations = ("set1",) if reverse_protocol else DESTINATIONS
+    expected_panel = qualify(root, qualification_dir, destinations)
     run, closed = receipt(root, native, "intervene")
+    if reverse_protocol:
+        expected_panel["reverse_protocol_sha256"] = file_hash(reverse_protocol)
+        require(run["reverse_protocol_sha256"] == expected_panel["reverse_protocol_sha256"],
+                "Reverse protocol changed")
+    require(qualified == expected_panel, "Locked units differ from independent intact qualification")
     for name in ("candidates_sha256", "qualification_records_sha256", "qualification_runtime_sha256",
                  "qualification_closed_sha256", "protocol_sha256"):
         require(qualified[name] == run[name], f"Intervention used different {name}")
@@ -260,7 +266,7 @@ def score(root, qualification_dir, qualified_file, native):
                 coverage=qualified["coverage"], all=summarize_group(units), distinct_inputs=summarize_group(distinct),
                 by_table={t: summarize_group([u for u in units if u["table"] == t]) for t in table_ids},
                 by_destination={WORLDS[OPS.index(j)]: summarize_group([u for u in units if u["source_op"] == j])
-                                for j in DESTINATIONS},
+                                for j in destinations},
                 units=units)
 
 
