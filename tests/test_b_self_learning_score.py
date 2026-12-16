@@ -21,7 +21,12 @@ def test_paired_change_reports_forgotten_table_even_at_equal_totals():
 
 
 def test_archived_baseline_copied_in_memory_has_no_transfer_gain_and_passes_retention():
-    torch.set_default_device("cpu")
+    # A process-wide default also changes how later CPU replay tests dispatch operations.
+    with torch.device("cpu"):
+        _check_archived_baseline()
+
+
+def _check_archived_baseline():
     archive = score.DEFAULT_ARCHIVE
     with tarfile.open(archive) as ar:
         raw, probes = [
