@@ -20,7 +20,8 @@ do
     python3 -S "$study/audit.py" "$stage" | cmp - "$study/$stage/audit.json"
 done
 python3 -S -m "$pkg.active_edit_score" fit
-python3 -S -m unittest discover -s tests -p test_active_edit.py
+python3 -S "$study/fallback.py" | cmp - "$study/fallback.json"
+python3 -S -m unittest discover -s tests -p 'test_active_edit*.py'
 ```
 
 The panel verifier recomputes all 16 blocks from the defined action names,
@@ -105,6 +106,7 @@ prints every judgment in the stage.
 ```bash
 python3 -S "$study/choices.py" replicate --table word-transfer-bags-06
 python3 -S "$study/choices.py" replicate --arm layerwise_4 --errors-only | cmp - "$study/replicate/errors.csv"
+python3 -S "$study/choices.py" evaluate --arm layerwise_4 --errors-only | cmp - "$study/evaluate/archived-errors.csv"
 python3 -S "$study/choices.py" evaluate --arm north_121701_active --errors-only
 python3 -S "$study/draws.py" | cmp - "$study/draws.csv"
 python3 -S "$study/budget.py" | cmp - "$study/budget.json"
