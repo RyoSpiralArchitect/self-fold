@@ -93,7 +93,7 @@ def selection():
     fig, axes = plt.subplots(1, 3, figsize=(13.6, 7.6))
     fig.subplots_adjust(left=.125, right=.965, bottom=.182, top=.698, wspace=.21)
     title(fig, "Did selecting by answer-order reversals help?",
-          f"Each mark compares the same draw after four updates on 12 directions. "
+          f"Each pair used one seed, 12 directions per fit and four updates. "
           f"All fits used the same test set of {eligible} directions across {tables} tables.")
     labels = [Line2D([], [], marker=shape, color=color, label=name, linestyle="", markersize=7)
               for shape, color, name in (("o", TEAL, "Active minus random"),
