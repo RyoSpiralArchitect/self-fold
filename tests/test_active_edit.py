@@ -1,6 +1,7 @@
 """Tests of prospective eligibility, disagreement, equal budgets and paired endpoints."""
 
 from collections import Counter
+from copy import deepcopy
 import unittest
 
 from experiments.relay_distillation.active_edit_panel import (
@@ -9,6 +10,7 @@ from experiments.relay_distillation.active_edit_panel import (
 from experiments.relay_distillation.active_edit_score import (
     arm_summary, compare_draws, gain_values, inputs_for_fit, macro, signal_summary,
 )
+from provenance.active_edit_20261217.audit import signal
 
 
 def votes():
@@ -97,6 +99,22 @@ class ActiveEditTest(unittest.TestCase):
         self.assertEqual(audit["flips"], dict(n=1, copy_failed=1))
         self.assertEqual(audit["tied_only"], dict(n=1, copy_failed=1))
 
+    def test_donor_consistency_exposes_stable_errors_but_cannot_certify_truth(self):
+        pair = [[["red"]*2, ["blue"]*2, [d]*2, ["red"]*2] for d in ("blue", "red")]
+        # Swapping donors preserves this necessary relation even when each default becomes wrong.
+        for hypothesis in (pair, list(reversed(pair))):
+            self.assertEqual(signal(hypothesis, 2)["kind"], "consistent")
+        wrong = deepcopy(pair)
+        wrong[0][2] = ["red"]*2
+        self.assertEqual(signal(wrong, 2)["kind"], "stable_donor_error")
+        self.assertTrue(signal(wrong, 2)["collapse"])
+        self.assertFalse(signal(wrong, 2)["split"])
+        wrong[1][1] = ["red"]*2
+        self.assertTrue(signal(wrong, 2)["split"])
+        wrong[1][1][0] = None
+        self.assertEqual(signal(wrong, 2)["kind"], "tie_only")
+        wrong[0][0][1] = "blue"
+        self.assertEqual(signal(wrong, 2)["kind"], "order_flip")
 
     def test_active_comparison_cannot_ignore_collateral_damage_or_empty_pools(self):
         names = [model_id("north", seed, method) for seed in SEEDS for method in ("active", "random")]
