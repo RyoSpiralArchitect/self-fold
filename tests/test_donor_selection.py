@@ -1,0 +1,169 @@
+"""Stable collapse must be detectable without truth and separable from movement quotas."""
+
+from collections import Counter
+import unittest
+
+from experiments.relay_distillation import active_edit_panel as old
+from experiments.relay_distillation import donor_selection_panel as panel
+from experiments.relay_distillation import donor_selection_score as scores
+
+
+def stable(j, collapse):
+    def answer(d, r, o):
+        action = int(d == 1 and r == j and not collapse)
+        return dict(row=r, order=o, a=2 if o == action else 0, b=1, gold="ignored")
+    return [[answer(d, r, o) for r in range(4) for o in range(2)] for d in range(2)]
+
+
+def candidates(n, collapsed=13):
+    return [dict(id=str(k), stratum=str(k % 4), stable_collapse=k < collapsed,
+                 flips=int(k >= collapsed and k % 2 == 0)) for k in range(n)]
+
+
+class DonorSelectionTest(unittest.TestCase):
+    def test_partitions_are_disjoint_and_balanced(self):
+        banks = panel.candidates()
+        self.assertEqual(len(panel.ACQUISITION), 15)
+        self.assertEqual(len(panel.TEST), 12)
+        self.assertEqual(set(banks), set(panel.PHASES["screen"] + panel.TEST))
+        self.assertNotIn(panel.SENTINEL, banks)
+        old_nouns = {item.split()[-1] for b in old.candidates().values() for m in b["menus"] for item in m}
+        nouns = set()
+        for b in banks.values():
+            self.assertEqual(len(b["cases"]), 96)
+            self.assertEqual(len({c["text_sha256"] for c in b["cases"]}), 96)
+            self.assertEqual(Counter((c["donor"], c["clause"]) for c in b["cases"]),
+                             {(d, o): 24 for d in (0, 1) for o in (0, 1)})
+            nouns.update(c["menu"] for c in b["cases"])
+        self.assertEqual(len(nouns), 108)
+        self.assertFalse(nouns & old_nouns)
+        units, _, _ = panel.collect((panel.SENTINEL,))
+        self.assertEqual(len(units), 6)
+        self.assertEqual({u["table"] for u in units}, {panel.SENTINEL_TABLE})
+
+    def test_physical_actions_not_letters_confidence_or_truth(self):
+        for j in range(4):
+            pair = stable(j, True)
+            s = panel.signal(pair, j)
+            self.assertTrue(s["stable_collapse"])
+            self.assertFalse(s["stable_other_split"])
+            for donor in pair:
+                for q in donor:
+                    q["a"], q["b"] = 100 * q["a"], 100 * q["b"]
+                    q["gold"] = "B" if q["order"] else "A"
+                donor.reverse()
+            self.assertEqual(panel.signal(pair[::-1], j), s)
+            self.assertFalse(panel.signal(stable(j, False), j)["stable_collapse"])
+            self.assertFalse(panel.signal(stable(j, False)[::-1], j)["stable_collapse"])
+
+    def test_flip_or_tie_elsewhere_disqualifies_collapse(self):
+        pair = stable(2, True)
+        pair[0][0]["a"] = 0
+        self.assertEqual(panel.signal(pair, 2), dict(flips=1, tied_pairs=0, stable_collapse=False,
+                                                     stable_other_split=False))
+        pair[0][0]["a"] = 1
+        self.assertEqual(panel.signal(pair, 2), dict(flips=0, tied_pairs=1, stable_collapse=False,
+                                                     stable_other_split=False))
+        pair[0][0]["a"] = 0
+        pair[0][1]["a"] = 2
+        self.assertTrue(panel.signal(pair, 2)["stable_other_split"])
+        self.assertTrue(panel.signal(pair, 2)["stable_collapse"])
+        self.assertEqual(scores.stratum({"signal": panel.signal(pair, 2)}), "collapse")
+        self.assertEqual(scores.stratum({"signal": panel.signal(stable(1, False), 1)}), "consistent")
+
+    def test_reject_incomplete_nonfinite_or_duplicated_input(self):
+        pair = stable(2, True)
+        with self.assertRaises(ValueError):
+            panel.signal(pair, 4)
+        with self.assertRaises(ValueError):
+            panel.signal(pair[:1], 2)
+        with self.assertRaises(ValueError):
+            panel.signal([pair[0], pair[1][:-1]], 2)
+        pair[0][0]["b"] = float("nan")
+        with self.assertRaises(ValueError):
+            panel.signal(pair, 2)
+        with self.assertRaises(ValueError):
+            panel.select(candidates(21) + candidates(1), panel.SEEDS[0])
+
+    def test_crossed_quotas_and_tie_breaks(self):
+        all_rows = candidates(47)
+        by_id = {s["id"]: s for s in all_rows}
+        for seed in panel.SEEDS:
+            draw = panel.select(all_rows, seed)
+            self.assertEqual(draw, panel.select(list(reversed(all_rows)), seed))
+            self.assertEqual(set(draw), set(panel.METHODS))
+            self.assertEqual(draw["random"], old.select(all_rows, seed)["random"])
+            self.assertEqual(draw["flip"], old.select(all_rows, seed)["active"])
+            for chosen in draw.values():
+                self.assertEqual(len(chosen), 12)
+                self.assertEqual(sorted(set(chosen)), chosen)
+            for template, control in (("collapse", "matched"), ("within", "random")):
+                def quota(key):
+                    return Counter(by_id[x]["stratum"] for x in draw[key])
+                self.assertEqual(quota(template), quota(control))
+                for group, n in quota(template).items():
+                    eligible = [r for r in all_rows if r["stratum"] == group]
+                    used = [by_id[x] for x in draw[template] if by_id[x]["stratum"] == group]
+                    self.assertEqual(sum(r["stable_collapse"] for r in used),
+                                     min(n, sum(r["stable_collapse"] for r in eligible)))
+            self.assertTrue(all(by_id[x]["stable_collapse"] for x in draw["collapse"]))
+
+    def test_shortfalls_filled_without_replacement_and_no_spurious_advantage(self):
+        for n in (0, 7, 12, 41):
+            data = candidates(n, 0)
+            draw = panel.select(data, 7)
+            self.assertTrue(all(len(set(chosen)) == min(12, n) for chosen in draw.values()))
+            self.assertEqual(draw["collapse"], draw["random"])
+            self.assertEqual(draw["within"], draw["random"])
+            self.assertEqual(draw["matched"], draw["random"])
+        self.assertFalse(panel.plan({"ash": []}))
+        sets = panel.select(candidates(28, 2), 7)
+        self.assertTrue({"0", "1"}.issubset(sets["collapse"]))
+        inputs = {k: candidates(42) for k in panel.POOLS}
+        self.assertEqual(len(panel.plan(inputs)), 120)
+
+    def test_collapse_replicates_previous_error_census_without_seeing_the_keys(self):
+        # Counts motivating the study came from a locked archive of transfer judgments.
+        observed = old.rows(old.HERE / "screen/records.jsonl.gz")
+        grouped = {}
+        for record in observed:
+            key = record["id"][:-2], record["recipient_op"], record["source_op"]
+            votes = record["cells"]["copy"]["judgments"]
+            stripped = [{k: q[k] for k in ("a", "b", "row", "order")} for q in votes]
+            grouped.setdefault(key, []).append(stripped)
+        signals = [panel.signal(p, int(j[-1])) for (_, i, j), p in grouped.items()]
+        self.assertEqual(len(signals), 78)
+        self.assertEqual(sum(s["stable_collapse"] for s in signals), 32)
+        self.assertEqual(sum(s["flips"] > 0 for s in signals), 20)
+
+    def test_gate_requires_table_mean_and_retention_in_addition_to_full_count(self):
+        signals = {"ash": candidates(20)}
+        selection = dict(signals=signals, fits=panel.plan(signals))
+        labels = list(selection["fits"])
+
+        def compare(a, b, losses=0):
+            units = []
+            for n, (left, right) in enumerate(zip(a, b, strict=True)):
+                table = "one" if n < 6 else "two"
+                result = {k: {"category": "source" if (left if k.endswith("_collapse") else right)
+                              else "other"} for k in labels}
+                units.append(dict(table=table, options=["x " + table], arms=result))
+            arms = {k: dict(full=sum(a if k.endswith("_collapse") else b),
+                            retention_losses=[0]*losses if k.endswith("_collapse") else []) for k in labels}
+            return scores.contrast(units, arms, selection, "ash", "collapse", "random")
+
+        positive = [1]*6 + [0, 0]
+        self.assertTrue(compare(positive, [0]*8)["criterion"])
+        self.assertFalse(compare(positive, [0]*8, 1)["criterion"])
+        tied = compare(positive, [0]*6 + [1, 1])
+        self.assertGreater(tied["differences"]["full"], 0)
+        self.assertEqual(tied["differences"]["table_mean"], 0)
+        self.assertFalse(tied["criterion"])
+        self.assertFalse(compare([1]*4 + [0]*4, [0]*6 + [1, 1])["criterion"])
+        self.assertIsNone(scores.contrast([], {}, selection, "ash", "collapse", "random"))
+        selection["signals"]["ash"] = candidates(12)
+        self.assertIsNone(compare(positive, [0]*8))
+
+
+if __name__ == "__main__":
+    unittest.main()
