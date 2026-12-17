@@ -36,3 +36,19 @@ losses. Count both the number of different affected directions and their repeate
 occurrences across fits. The boards sentinel is excluded from all new-panel
 contrasts. No intervention on the test choices, additional gradient updates or
 threshold changes follow from these summaries.
+
+
+## Which donor was corrected?
+
+Additional readout specified during fitting, after observing that all 131 stable
+collapses on the acquisition bank kept the old action at j. No new learning.
+For the donor whose default differs from the original destination action, count
+whether both answer orders now require and receive a switch. For the other donor
+count whether both orders keep the action. Record their intersection, retention
+of i and the two untouched rows, and full success. Use all fresh directions and
+the copy strata separately. No action identity is used for acquisition.
+
+Attribute the difference in complete transfers to changes in the number of copy
+errors repaired in each stratum, minus any increase in previously complete
+directions lost. This identity is descriptive. Correctly choosing on the donor
+that needs a switch cannot by itself establish complete transfer.

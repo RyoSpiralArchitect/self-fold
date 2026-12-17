@@ -7,6 +7,7 @@ from unittest.mock import patch
 from experiments.relay_distillation import active_edit_panel as old
 from experiments.relay_distillation import donor_selection_panel as panel
 from experiments.relay_distillation import donor_selection_score as scores
+from provenance.donor_selection_20261217.donors import parts
 from provenance.donor_selection_20261217.screen_cost import costed_flag, draw
 from provenance.donor_selection_20261217.summaries import decomposition
 
@@ -202,6 +203,20 @@ class DonorSelectionTest(unittest.TestCase):
             self.assertIsNone(scores.tabulate("evaluate", sentinel)["comparison"]["primary"])
             signals["ash"] = candidates(12)
             self.assertIsNone(scores.tabulate("evaluate", bank+sentinel)["comparison"]["primary"])
+
+    def test_switches_require_the_other_donor_to_stay_and_the_old_edit_to_be_restored(self):
+        def count(switch, stay, protected, complete):
+            stats = dict(new_address_changed_hits=switch, new_address_hits=switch+stay,
+                         restored_old_address_hits=4 if protected else 3, other_two_hits=8,
+                         category="source" if complete else "other")
+            return parts(dict(id="example", arms={"model": stats}), "model")
+        self.assertTrue(count(0, 2, True, False)["stay"])
+        self.assertFalse(count(0, 2, True, False)["switch"])
+        self.assertFalse(count(2, 1, True, False)["both"])
+        self.assertTrue(count(2, 2, False, False)["target_only"])
+        self.assertTrue(count(2, 2, True, True)["full"])
+        with self.assertRaises(ValueError):
+            count(2, 2, False, True)
 
     def test_short_circuit_obeys_the_full_rule_even_when_the_shortcut_fails(self):
         def zeros():

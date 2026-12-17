@@ -31,6 +31,7 @@ do
         python3 -S -m "$archive.screen_cost" "$stage" | cmp - "$study/$stage/early.json"
     fi
 done
+python3 -S -m "$archive.donors"
 python3 -S -m unittest discover -s tests -p 'test_donor_selection*.py'
 python3 -S "$study/seals.py"
 ```
