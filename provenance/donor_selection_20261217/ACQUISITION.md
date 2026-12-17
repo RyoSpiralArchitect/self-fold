@@ -65,6 +65,12 @@ A/Bを行動名に戻し、2人 × 4行の8組すべてで同点がなく、
 既定が large baskets の人も small baskets の人も、ON/OFF で両順とも
 small baskets を選んだ。
 
+![同じ表で移動の向きを変えたときのコピーの誤り方](reversal.png)
+
+たとえば同じ72表で OFF/ON から ON/OFF へ移すと二人とも元の値を選ぶ安定した誤答が39件、
+逆向きでは11件だった。ON/ON へ移す61件はすべてコピーでは失敗した。
+このように、どこへ移すかによって失敗の頻度も種類も違う。
+
 [全290方向の回答と抽出回数](screen/movements.csv) · [判定元の得点](screen/records.jsonl.gz) ·
 [独立集計](screen/audit.json)
 

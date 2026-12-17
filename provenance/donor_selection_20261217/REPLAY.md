@@ -110,3 +110,16 @@ To recover an evaluated tensor use `traces[model][3]["gain"]` from
 layer, key/value, position order. The positions are 396, 398, 399 and 403.
 The full model stayed frozen. Each arm started at gain 1. No learned comparator
 was initialized from the historical reference.
+
+
+## Figures
+
+To regenerate the static figures, use a Python environment with Matplotlib
+(original rendering with 3.10.6). The acquisition plot takes its category
+counts from the movement export and verifies that the two directions of each
+pair used the same tables.
+
+```bash
+study=provenance/donor_selection_20261217
+python "$study/plot.py" reversal "$output/reversal.png"
+```
