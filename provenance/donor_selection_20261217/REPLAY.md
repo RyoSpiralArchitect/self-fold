@@ -32,6 +32,7 @@ do
     fi
 done
 python3 -S -m "$archive.donors"
+python3 -S -m "$archive.retention"
 python3 -S -m unittest discover -s tests -p 'test_donor_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -57,6 +58,23 @@ collapses, `kept` means both selected the pre-edit destination value and `opposi
 means both selected its alternative. The acquisition file counts selection across
 seeds. The evaluation file gives the fraction of eight draws with 16/16 correct
 for each pool and method.
+
+The [post-hoc retention check](retention.py) reconstructs the non-target decisions
+from the archived logits. It restricts the risk set to directions where all 12
+non-target answers were correct at copy. Each line in [damaged.csv](damaged.csv)
+is one affected row in one fit and direction. The final three fields count choices
+of the editing donor's default, choices of that donor's alternative and ties among
+the four previously correct judgments on that row. The [row summary](protected.csv)
+counts distinct directions per row separately from occurrences. A row's margin
+is the smallest absolute A/B logit difference across its four copy judgments.
+The medians weight each direction only once, grouping by whether that method
+ever damaged the row. A minimum shared with another row counts for both rows.
+
+[Allocation](allocation.csv) gives training slots summed across draws and mean
+complete transfers for all twelve movement types. [Cases](cases.csv) reports
+integer counts on the examples in [the panel note](PANEL.md) and on the older
+boards table. The `protected` field counts fits in which all three non-target
+rows pass on both donors and both answer orders.
 
 ## Native sequence
 

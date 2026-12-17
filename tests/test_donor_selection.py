@@ -7,6 +7,7 @@ from unittest.mock import patch
 from experiments.relay_distillation import active_edit_panel as old
 from experiments.relay_distillation import donor_selection_panel as panel
 from experiments.relay_distillation import donor_selection_score as scores
+from provenance.donor_selection_20261217 import retention
 from provenance.donor_selection_20261217.donors import parts
 from provenance.donor_selection_20261217.screen_cost import costed_flag, draw
 from provenance.donor_selection_20261217.summaries import decomposition
@@ -217,6 +218,22 @@ class DonorSelectionTest(unittest.TestCase):
         self.assertTrue(count(2, 2, True, True)["full"])
         with self.assertRaises(ValueError):
             count(2, 2, False, True)
+
+    def test_protected_errors_use_the_original_row_and_are_named_by_the_editing_donor(self):
+        rows = ("green", "blue", "blue", "green")
+        pair = [("green", {"fit": [["green", "blue"], ["blue", "blue"],
+                                   ["blue", "green"], ["green", "green"]]}),
+                ("blue", {"fit": [["green", "green"], ["green", None],
+                                  ["blue", "blue"], ["green", "green"]]})]
+        with (patch.object(retention, "policy", side_effect=lambda default: (rows, default)),
+              patch.object(retention, "actions", side_effect=lambda _, cell: cell)):
+            result = retention.readout(pair, 2, "fit")
+            self.assertEqual(result, {0: {"alternative": 1}, 1: {"alternative": 1, "tie": 1},
+                                      2: {"alternative": 1}})
+            # At row 2 the donor whose default is green must now keep blue in both orders.
+            result = retention.readout(pair, 3, "fit")
+            self.assertEqual(result[2], {"default": 1})
+            self.assertEqual(result[3], {"alternative": 2})
 
     def test_short_circuit_obeys_the_full_rule_even_when_the_shortcut_fails(self):
         def zeros():
