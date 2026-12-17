@@ -2,10 +2,12 @@
 
 from collections import Counter
 import unittest
+from unittest.mock import patch
 
 from experiments.relay_distillation import active_edit_panel as old
 from experiments.relay_distillation import donor_selection_panel as panel
 from experiments.relay_distillation import donor_selection_score as scores
+from provenance.donor_selection_20261217.summaries import decomposition
 
 
 def stable(j, collapse):
@@ -163,6 +165,48 @@ class DonorSelectionTest(unittest.TestCase):
         self.assertIsNone(scores.contrast([], {}, selection, "ash", "collapse", "random"))
         selection["signals"]["ash"] = candidates(12)
         self.assertIsNone(compare(positive, [0]*8))
+
+    def test_only_new_tables_can_decide_the_outcome_even_if_all_sentinel_results_reverse(self):
+        signals = {p: candidates(42) for p in panel.POOLS}
+        selection = dict(signals=signals, fits=panel.plan(signals))
+        labels = ["copy", "layerwise_4", *selection["fits"]]
+
+        def example(block, table, reverse=False, movement=0, destination=1):
+            arms, hits, margins = {}, {}, {}
+            for name in labels:
+                success = name.endswith(("_collapse", "_within")) != reverse
+                row_hits = [4]*4
+                row_hits[destination] = 4 if success else 2
+                arms[name] = dict(category="source" if success else "other", source_hits=sum(row_hits),
+                                  restored_old_address_hits=4, new_address_hits=row_hits[destination], other_two_hits=8)
+                hits[name] = row_hits
+                margins[name] = dict(new_row=[1, 2])
+            return dict(table=table, block=block, options=["x " + table, "y " + table], clause=1,
+                        recipient_op=f"set{movement}", source_op=f"set{destination}", arms=arms, row_hits=hits,
+                        margins=margins, signal=panel.signal(stable(destination, not reverse), destination))
+
+        bank = [example("east1", "one"), example("west2", "two")]
+        sentinel = [example("boards", panel.SENTINEL_TABLE, True, i, j)
+                    for i in (0, 2, 3) for j in (0, 2, 3) if i != j]
+        with (patch.object(scores, "read", return_value=selection),
+              patch.object(scores, "file_hash", return_value="offline"),
+              patch.object(scores.scoring, "coverage", return_value={})):
+            result = scores.tabulate("evaluate", bank+sentinel)
+            self.assertTrue(result["comparison"]["primary"])
+            self.assertTrue(result["comparison"]["ranking"])
+            self.assertEqual(result["directions"], 2)
+            self.assertEqual(result["sentinel"]["directions"], 6)
+            self.assertEqual(result["arms"]["copy"]["full"], 0)
+            self.assertEqual(result["sentinel"]["arms"]["copy"]["full"], 6)
+            self.assertIsNone(scores.tabulate("evaluate", sentinel)["comparison"]["primary"])
+            signals["ash"] = candidates(12)
+            self.assertIsNone(scores.tabulate("evaluate", bank+sentinel)["comparison"]["primary"])
+
+    def test_two_paths_agree_on_total_even_when_their_contributions_cancel(self):
+        self.assertEqual(decomposition(4, 6, 2, 4),
+                         dict(total=0, ranking=-2.0, quotas=2.0, interaction=0))
+        self.assertEqual(decomposition(7, 4, 3, 5),
+                         dict(total=2, ranking=0.5, quotas=1.5, interaction=5))
 
 
 if __name__ == "__main__":

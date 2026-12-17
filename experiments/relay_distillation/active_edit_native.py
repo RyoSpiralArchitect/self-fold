@@ -91,7 +91,7 @@ def run(args):
             gains = {key: torch.tensor(value, device=host.reference.device, dtype=torch.float32)
                      for key, value in values.items()}
             banks = ((block, panel.collect((block,))) for block in panel.PHASES[stage])
-            result = measure_banks(host, ids, out, gains, banks)
+            result = measure_banks(host, ids, out, gains, banks, journal=args.study == "donor")
             result["gains_sha256"] = sha(encoded(values))
         require(not torch.count_nonzero(host.offsets) and all(
             not p.requires_grad and p.grad is None for p in host.reference.model.parameters()),
