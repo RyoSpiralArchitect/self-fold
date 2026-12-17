@@ -28,6 +28,7 @@ do
     if [ "$stage" != fit ]; then
         python3 -S -m "$archive.summaries" "$stage"
         python3 -S -m "$archive.directions" "$stage" | cmp - "$study/$stage/movements.csv"
+        python3 -S -m "$archive.screen_cost" "$stage" | cmp - "$study/$stage/early.json"
     fi
 done
 python3 -S -m unittest discover -s tests -p 'test_donor_selection*.py'

@@ -7,6 +7,7 @@ from unittest.mock import patch
 from experiments.relay_distillation import active_edit_panel as old
 from experiments.relay_distillation import donor_selection_panel as panel
 from experiments.relay_distillation import donor_selection_score as scores
+from provenance.donor_selection_20261217.screen_cost import costed_flag, draw
 from provenance.donor_selection_20261217.summaries import decomposition
 
 
@@ -201,6 +202,40 @@ class DonorSelectionTest(unittest.TestCase):
             self.assertIsNone(scores.tabulate("evaluate", sentinel)["comparison"]["primary"])
             signals["ash"] = candidates(12)
             self.assertIsNone(scores.tabulate("evaluate", bank+sentinel)["comparison"]["primary"])
+
+    def test_short_circuit_obeys_the_full_rule_even_when_the_shortcut_fails(self):
+        def zeros():
+            return {(r, o, d): 0 for r in range(4) for o in range(2) for d in range(2)}
+        x = zeros()
+        full, target, used = costed_flag(x, 0, 3)
+        self.assertTrue(full and target)
+        self.assertEqual(len(used), 8)
+        x[0, 1, 0] = 1
+        self.assertEqual(costed_flag(x, 0, 3)[:2], (False, True))
+        x[3, 0, 1] = None
+        self.assertEqual(costed_flag(x, 0, 3), (False, False, {(3, 0)}))
+        for r in range(4):
+            for o in (0, 1):
+                for d in (0, 1):
+                    for changed in (1, None):
+                        x = zeros()
+                        x[r, o, d] = changed
+                        full, short, used = costed_flag(x, 0, 3)
+                        self.assertFalse(full)
+                        self.assertEqual(short, r != 3)
+                        self.assertIn((r, o), used)
+
+    def test_early_stop_returns_the_same_set_at_shortfall_and_at_surplus(self):
+        for n in (0, 1, 11, 12, 39, 49):
+            data = candidates(49, n)
+            flags = {s["id"]: (s["stable_collapse"], True, {(0, 1)}) for s in data}
+            for seed in panel.SEEDS:
+                sample, count, _ = draw(flags, seed, 12)
+                self.assertEqual(sample, panel.select(data, seed)["collapse"])
+                if n < 12:
+                    self.assertEqual(count, 49)
+                if n == 49:
+                    self.assertEqual(count, 12)
 
     def test_two_paths_agree_on_total_even_when_their_contributions_cancel(self):
         self.assertEqual(decomposition(4, 6, 2, 4),
