@@ -123,4 +123,5 @@ pair used the same tables.
 ```bash
 study=provenance/donor_selection_20261217
 python "$study/plot.py" reversal "$output/reversal.png"
+python "$study/plot.py" paired "$output/paired.png"
 ```
