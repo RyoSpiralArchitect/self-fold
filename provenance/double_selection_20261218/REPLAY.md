@@ -1,0 +1,132 @@
+# Replaying the matched double-collapse study
+
+Run at repository root in a complete checkout with its Git history. The
+[previous study](../reciprocal_selection_20261218/NEXT.md) ends at `fa7f07e`.
+The [protocol](PROTOCOL.md), candidate bank, learner entry point and primary
+scoring code were locked at `67350ae`. All previous observations are excluded.
+
+## Reconstruct the results without a model
+
+Use Python 3.11 or newer. These standard-library commands compare existing
+data byte for byte and refuse to replace different records. No gradient steps
+are repeated. The provenance check requires the original unsquashed commits.
+
+```bash
+set -euo pipefail
+study=provenance/double_selection_20261218
+pkg=experiments.relay_distillation
+archive=provenance.double_selection_20261218
+python3 -S -m "$pkg.double_selection_panel" prepare
+for stage in screen fit evaluate
+do
+    if [ "$stage" != fit ]; then
+        python3 -S -m "$pkg.double_selection_panel" "$stage" >/dev/null
+    fi
+    python3 -S -m "$pkg.double_selection_score" "$stage" | cut -c1-160
+    python3 -S -m "$archive.audit" "$stage" | cmp - "$study/$stage/audit.json"
+done
+python3 -S -m "$archive.acquisition"
+python3 -S -m "$archive.summaries"
+python3 -S -m "$archive.followup"
+python3 -S -m unittest discover -s tests -p 'test_double_selection*.py'
+python3 -S "$study/seals.py"
+```
+
+[The independent verifier](audit.py) parses the two policies from their literal
+English reports. It reconstructs actions from both A/B logits at each row, checks
+the prompt hashes, derives eligible ordered pairs and repeats the nested draws
+using the literal action pairs and table IDs. It checks slot order, flags,
+every fitted list, first-step loss, classifications of all tested directions,
+both directions per pair, retention, actual substitutions, exact table weighting
+and the two decisions in each pool. Identical sets of training examples must yield
+identical histories and identical native outputs under different labels.
+
+## Reading the records
+
+- [selection.json](selection.json) contains the permissible signals, ordered slots
+  and sorted 12-direction fit inputs. [The slot ledger](screen/slots.csv) records
+  which source pair was substituted and whether its two directions were flagged.
+- [acquisition.csv](acquisition.csv) reports actual per-draw exposure. A column
+  `write_and_restore_k` counts writes to k, equal to restorations of k.
+  [The query replay](acquisition.py) inspects compatible pairs in fixed order
+  and short-circuits on sufficient evidence. `scan_choices` counts full 16-choice
+  directions, charging a direction once per draw. Both inherits Either's queries.
+  [query_counts.json](screen/query_counts.json) also reports the union over seeds
+  if each method cached its own responses. This counts queries, not GPU time.
+- In [directions.csv](evaluate/directions.csv) a row is one arm for one i → j
+  direction with opposed donors. `from` is the old edit i. The separate j state
+  supplies the changed positions. Native `source_op` thus denotes the desired
+  destination and the raw question-level `gold` field still describes i. To score
+  transfer use each editing donor's default at j and the initial action elsewhere.
+  A tie fails. [draws.csv](draws.csv) contains whole-panel totals for each fit.
+- [paired.csv](paired.csv) gives first method minus second. The fields
+  `gain` and `loss` count directions completed by just the first or just the second.
+  `changed` counts replaced unordered pairs. [sensitivity.csv](sensitivity.csv)
+  gives both halves, the range after omitting one draw and the table mean range
+  after omitting one action pair. Table means are fractions. In
+  [by_replacement.csv](by_replacement.csv) the grouping is descriptive.
+- [pairs.csv](pairs.csv) reports average pair counts with zero, one or both
+  directions correct by the number of copy flags. [by_pair.csv](by_pair.csv)
+  sums the results for each pair across fits, with `both` counting correct
+  destination answers for both donors in a direction and `pair_full` counting
+  two complete directions. [movements.csv](movements.csv) separates all row moves.
+- [disagreements.csv](disagreements.csv) classifies sole winners by the loser's
+  missed switch, stay, both donors, other rows only, or mixed error. For each
+  comparison, sum net counts and divide by the number of draws once. Shared
+  failures still count toward the separate retention risk.
+- [followup.py](followup.py) checks errors on newly damaged rows from raw logits.
+  [protected.csv](protected.csv) uses one entry per protected row and direction.
+  Its minimum gap is across both donors and both presentations at copy.
+  [by_row.csv](by_row.csv) separates repeated losses from distinct directions.
+  Loss-only CSVs are omitted when there are no losses.
+
+## Native sequence
+
+The new runner reuses the [previous learner](../../experiments/relay_distillation/edit_learning_native.py).
+The local CUDA inputs are the [same as for the prior experiment](../donor_selection_20261217/REPLAY.md).
+Use the archived Gemma 2 9B IT snapshot
+`11c9b309abf73637e4b6f9a3fa1e92e615547819`, the paired writer training and
+evaluation archives and the pinned model environment. Set `checkpoint`,
+`training`, `evaluation` and an unused absolute `output` outside the checkout.
+The loader checks the host identity, token positions and calibration outputs.
+
+Read the five seal IDs in the **completed** archive before starting the sequence.
+For each step use a clean checkout of that specific revision, with previous stages
+already committed. Compare your newly measured outputs to the archived bytes
+before continuing. Keep any mismatches or interrupted work separate.
+
+```bash
+set -euo pipefail
+export PYTHONPATH=src:scripts:. HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+pkg=experiments.relay_distillation
+study=provenance/double_selection_20261218
+common=(--checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation")
+qualify_double_block() {
+    local block="$1"
+    python -u -m "$pkg.word_transfer_native" qualify "${common[@]}" \
+      --candidates "$study/$block/candidates.json" --protocol "$study/PROTOCOL.md" \
+      --out "$output/$block/qualification" --seal "$(git rev-parse HEAD)"
+}
+run_double_stage() {
+    local stage="$1"
+    python -u -m "$pkg.double_selection_native" "$stage" "${common[@]}" \
+      --out "$output/$stage" --seal "$(git rev-parse HEAD)"
+}
+```
+
+| Step | File containing `seal` under this directory | Command in Bash |
+| --- | --- | --- |
+| 1 | cedar1/qualification/runtime.json | `for b in cedar{1..5} maple{1..5} birch{1..5}; do qualify_double_block "$b"; done` |
+| 2 | screen/runtime.json | `run_double_stage screen` |
+| 3 | fit/runtime.json | `run_double_stage fit` |
+| 4 | north1/qualification/runtime.json | `for b in north{1..6} south{1..6}; do qualify_double_block "$b"; done` |
+| 5 | evaluate/runtime.json | `run_double_stage evaluate` |
+
+The per-case, per-pair and per-fit scratch journals are redundant copies of the
+recorded aggregate. The progress logs have wall-clock dependent loading speeds.
+A different compression runtime may also change gzip bytes. Use the same
+host to check exact native parity. To extract the evaluated gains, read
+`traces[arm][3]["gain"]` from [the fit archive](fit/traces.json) as FP32 with
+shape (42, 2, 4) in layer, key/value, position order. Losses are measured
+before their recorded update and gains after it.
