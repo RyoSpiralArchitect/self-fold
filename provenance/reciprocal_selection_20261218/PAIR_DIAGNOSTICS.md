@@ -53,3 +53,14 @@ one direction in 57. Directed collapse priority passed both in a mean of
 73.67. The earlier fits had no requirement to include both directions in a
 training batch. The current comparison uses new nouns and fits both directed
 references again. Only scores on a shared panel enter a comparison.
+
+## Overlap check added after observing the training selections
+
+The active and random reciprocal samples coincided in seven draws, differed
+by one pair in fourteen and by two pairs in three. Before opening the fresh
+panels, specify one descriptive breakdown by the number of substituted pairs.
+For each count include all draws in that group. Never drop identical draws
+from the primary contrast. Verify the training trajectories and native outputs
+of repeated batches, even across different policy labels. This breakdown
+describes the changes observed in these draws and does not randomize the number
+of replacements.

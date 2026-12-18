@@ -26,6 +26,8 @@ do
 done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
+python3 -S -m "$archive.overlap" screen
+python3 -S -m "$archive.overlap" evaluate
 python3 -S -m unittest discover -s tests -p 'test_reciprocal_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -47,6 +49,14 @@ judgments retain the original i task's `gold` field. For the required edited
 table use the editing donor's default at j and the initial action everywhere
 else. Resolve ties as errors. A pair can pass only if both i → j and j → i
 independently score 16/16.
+
+[The overlap check](overlap.py) reads the physical actions to determine whether
+a flagged direction at copy kept the original destination value. It also checks
+that all models with identical sets of 12 training directions produced exactly
+the same cached-state hashes, logits and choices during evaluation. In
+[by_replacement.csv](by_replacement.csv), each difference is the first method
+minus the second, averaged over the draws with the same number of substitutions.
+Smaller is better for both loss counts. The table mean is a fraction.
 
 ## Native sequence
 
