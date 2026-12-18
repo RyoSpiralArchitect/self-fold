@@ -26,6 +26,8 @@ do
 done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
+python3 -S -m "$archive.followup"
+python3 -S -m "$archive.double_priority"
 python3 -S -m "$archive.overlap" screen
 python3 -S -m "$archive.overlap" evaluate
 python3 -S -m unittest discover -s tests -p 'test_reciprocal_selection*.py'
@@ -136,3 +138,18 @@ for each fixed seed in order. `queries` counts all 16 judgments of a visited
 direction from a cold start. `uncached` charges a direction only once per
 method and pool, in ascending seed order. The actual run measured every copy
 direction. This calculation changes no selected examples or model outputs.
+
+## Exploratory checks after the primary comparison
+
+- [followup.py](followup.py) recovers the missed choices from the donor reports
+  and raw answers on each [newly damaged row](lost_choices.csv). Each entry in
+  [protected.csv](protected.csv) is a direction and one row outside the destination
+  with perfect retention at copy. `min_gap` is the minimum absolute A/B logit gap
+  of that row over both donors and both presentations. [by_row.csv](by_row.csv)
+  counts both repeated and distinct losses and uses one vote per direction for
+  the median gap.
+- [double_priority.py](double_priority.py) reads only the acquisition selections
+  and their signals to reconstruct the random base and [propose two constrained
+  variations](screen/proposed_draws.csv). The example IDs denote the direction
+  from the smaller to the larger row index. Each includes its reverse. Neither
+  new policy was trained. These rows have no performance scores.

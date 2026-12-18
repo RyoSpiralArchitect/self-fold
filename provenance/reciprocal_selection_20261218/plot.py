@@ -92,11 +92,13 @@ def results():
                for col, m, sz, lab in (("#8ea6b6", "o", 5, "One paired draw"),
                                         (INK, "D", 7, "Mean of eight draws"), (TEAL, "D", 7, "Primary comparison"))]
     fig.legend(handles=handles, loc="center left", bbox_to_anchor=(.027, .83), frameon=False, ncol=3, labelcolor=INK)
-    fig.text(.108, .756, "Subtracted control", color=INK, fontsize=10.5, weight="bold")
+    fig.text(.108, .756, "Comparison group", color=INK, fontsize=10.5, weight="bold")
     for col, (metric, scale, title, xlabel) in enumerate(metrics):
         ax = fig.add_axes((.29 + .237*col, .184, .17, .554))
         mx = max(abs(p[metric]*scale) for _, _, _, data in rows for p in data["paired"])
         ticks = MaxNLocator(nbins=5, symmetric=True, min_n_ticks=3).tick_values(-max(.2, mx), max(.2, mx))
+        if metric == "retention_losses" and mx == 2:
+            ticks = [-2, -1, 0, 1, 2]
         ax.set(yticks=[], ylim=(13.55, -.55), xticks=ticks, xlim=(ticks[0]*1.055, ticks[-1]*1.055))
         ax.spines[:].set_visible(False)
         ax.set_axisbelow(True)
@@ -122,7 +124,8 @@ def results():
                 raise ValueError((pool, metric))
             ax.scatter(vals, [y+(i-3.5)*.096 for i in range(8)], color="#8ea6b6", s=13, linewidths=0, zorder=2)
             ax.scatter([delta], [y], marker="D", s=55, color=color, edgecolor="white", linewidths=.9, zorder=3)
-            value = f"{delta:+.2f}".replace("-", "−") if delta else "0"
+            decimals = 2 if metric == "table_mean" else 3
+            value = f"{delta:+.{decimals}f}".replace("-", "−") if delta else "0"
             ax.text(1.04, y, value, transform=ax.get_yaxis_transform(), va="center", fontsize=9.5,
                     color=color, weight=weight)
     fig.text(.037, .06, "Right of zero favors reciprocal priority. The retention axis counts losses avoided relative to each control.",

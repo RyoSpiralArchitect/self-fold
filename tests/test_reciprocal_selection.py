@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from experiments.relay_distillation import reciprocal_selection_panel as panel
 from experiments.relay_distillation import reciprocal_selection_score as scores
-from provenance.reciprocal_selection_20261218 import audit, summaries
+from provenance.reciprocal_selection_20261218 import audit, double_priority, summaries
 from provenance.reciprocal_selection_20261218.acquisition import check_draw, opportunity, scan
 
 
@@ -115,6 +115,33 @@ class ReciprocalSelectionTest(unittest.TestCase):
         data = [dict(x, stable_collapse=True) for x in signals()]
         self.assertEqual(len(scan(data, 7, True)[1]), 6)
         self.assertEqual(len(scan(data, 7, False)[1]), 12)
+
+    def test_retrospective_upgrades_keep_repeated_tables_and_name_counts(self):
+        names = ["word-transfer-cabbages-09-c1-d0:0:set1:set2", "word-transfer-cabbages-10-c1-d0:0:set1:set3"]
+        self.assertEqual(double_priority.identity(names[0]), ("word-transfer-cabbages", "word-transfer-cabbages-09"))
+        original = panel.read(panel.HERE / "selection.json")
+        for pool in panel.POOLS:
+            data = original["signals"][pool]
+            pairs = panel.pairs(data)
+            for seed in panel.SEEDS:
+                draw, one, two, count = double_priority.propose(data, seed)
+                self.assertEqual((draw, one, two, count), double_priority.propose(data[::-1], seed))
+                self.assertEqual(sorted(uid for key in draw for uid in pairs[key]["ids"]),
+                                 original["fits"][panel.model_id(pool, seed, "random")])
+                self.assertEqual([count[k] > 0 for k in one], [count[k] > 0 for k in two])
+                for keys in (one, two):
+                    self.assertEqual(len(set(keys)), 6)
+                    for i, key in enumerate(keys):
+                        self.assertEqual(pairs[key]["stratum"], pairs[draw[i]]["stratum"])
+                        for j in range(2):
+                            def same(a, b):
+                                return double_priority.identity(a)[j] == double_priority.identity(b)[j]
+                            self.assertEqual([same(key, z) for z in keys], [same(draw[i], z) for z in draw])
+                for d, a, b in zip(draw, one, two):
+                    if d != a:
+                        self.assertEqual((count[d], count[a] > 0), (0, True))
+                    if a != b:
+                        self.assertEqual((count[a], count[b]), (1, 2))
 
     def test_shortfall_and_full_pool(self):
         for n in (0, 1, 6, 8, 24):
