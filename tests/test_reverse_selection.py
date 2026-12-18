@@ -2,12 +2,14 @@
 
 from collections import Counter
 import csv
-from itertools import permutations
+from itertools import permutations, product
 import unittest
 
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
-from provenance.reverse_selection_20261219 import acquisition, audit, protection, summaries
+from provenance.reverse_selection_20261219 import (
+    acquisition, audit, onset, priority_check, protection, relations, summaries,
+)
 
 
 def archived_inputs():
@@ -203,6 +205,50 @@ class ReverseSelectionTest(unittest.TestCase):
         row = protection.draw(full, damaged, total)
         self.assertEqual((row["wins_both"], row["wins_no_new"], row["random_reverse_only_loss"]), (1, 0, 1))
         self.assertEqual(protection.draw(dict(full, either=fuller), kept, total)["wins_no_new"], 0)
+
+    def test_two_donors_in_both_orders_exhaustive_with_ties(self):
+        # The target is not inspected. Its margins must have no effect, even if tied.
+        for j in range(4):
+            for r in set(range(4)) - {j}:
+                for values in product((-1, 0, 1), repeat=4):
+                    cells, answers = [], []
+                    for donor in (0, 1):
+                        gaps = [[1, 1] for _ in range(4)]
+                        gaps[j] = [0, 0]
+                        gaps[r] = list(values[2*donor:2*donor+2])
+                        cells.append(dict(judgments=[
+                            dict(row=i, order=o, a=gaps[i][o]*(1-2*o), b=0)
+                            for i in range(4) for o in (0, 1)]))
+                        answers.append([[v or None for v in x] for x in gaps])
+                    unanimous = values in ((1,)*4, (-1,)*4)
+                    flags = relations.alert(answers, [i for i in range(4) if i != j])
+                    self.assertEqual(flags["combined"], not unanimous)
+                    self.assertEqual(onset.inspect_pair(*cells, j), set() if unanimous else {r})
+                    self.assertEqual(flags["within_donor"], 0 in values or
+                                     values[0] != values[1] or values[2] != values[3])
+                    self.assertEqual(flags["across_donors"], 0 in values or values[:2] != values[2:])
+
+    def test_a_shared_stable_wrong_answer_is_invisible_to_relation_checks(self):
+        wrong = [[["red", "red"]] * 4 for _ in (0, 1)]
+        self.assertNotEqual(wrong[0][0][0], "blue")
+        self.assertFalse(any(relations.alert(wrong, [0, 1, 2]).values()))
+
+    def test_exploratory_weights_do_not_consult_the_destination_or_prefer_an_action_name(self):
+        gaps = {0: [10, 9, 6, 8], 1: [3, 0, 7, 9], 3: [-3, -3, -3, -3]}
+        w = priority_check.weights(gaps, 2)
+        self.assertEqual(w, (.5, 2, 1, .5))
+        self.assertEqual(w, priority_check.weights({r: [-v for v in group] for r, group in gaps.items()}, 2))
+        self.assertEqual(priority_check.weights({**gaps, 0: gaps[1]}, 2), (1.25, 1.25, 1, .5))
+        self.assertEqual(priority_check.weights({k: gaps[0] for k in gaps}, 2), (1, 1, 1, 1))
+        with self.assertRaises(ValueError):
+            priority_check.weights({**gaps, 2: gaps[1]}, 2)
+
+    def test_priority_dry_run_changes_the_assignment_within_matched_edits(self):
+        a, b = "one:0:set0:set1", "two:0:set0:set1"
+        c, d = "one:0:set1:set0", "two:0:set1:set0"
+        weights = {a: (2, 1, .5, .5), b: (.5, 1, 2, .5), c: (1, .5, 2, .5), d: (1, .5, 2, .5)}
+        swapped = priority_check.rotation([a, b, d, c], weights)
+        self.assertEqual(swapped, {a: weights[b], b: weights[a], c: weights[c], d: weights[d]})
 
     def test_requires_beating_both_controls(self):
         self.assertTrue(self.compare({"reverse"})["primary"])

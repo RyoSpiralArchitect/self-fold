@@ -34,6 +34,10 @@ python3 -S -m "$archive.followup"
 python3 -S -m "$archive.protection"
 python3 -S -m "$archive.breakdown"
 python3 -S -m "$archive.known"
+python3 -S -m "$archive.relations"
+python3 -S -m "$archive.onset"
+python3 -S -m "$archive.exceptions"
+python3 -S -m "$archive.priority_check"
 python3 -S -m unittest discover -s tests -p 'test_reverse_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -138,6 +142,32 @@ the four full copy cells and reports all outcomes for the two historical cases
 in [known_summary.csv](known_summary.csv) and [known_draws.csv](known_draws.csv).
 The four signed margins favor the initial answer on the protected row when
 positive. Old and new labels refer to separate training draws.
+
+## Retrospective error diagnostics
+
+[The question and analysis order](RELATION_CHECK.md) are separate from the
+[original plan](PROTOCOL.md). [relations.csv](relations.csv) compares checks
+across donors and presentations. `unseen_loss` counts directions with a new
+error in the other presentation among those protected at copy.
+`unseen_caught` counts those also flagged in the inspected presentation.
+[onset.csv](onset.csv) requires a clean copy check followed by a failed one.
+[onset_by_direction.csv](onset_by_direction.csv) lists only directions with
+an alert at either stage or an actual new loss. In these two files `fits`
+counts evaluated direction and fit combinations.
+[exception_search.csv](exception_search.csv) checks the rule across five
+development archives. There, `fits` counts trained arms, while `fit_directions`
+counts direction and fit combinations. [consistent_errors.csv](consistent_errors.csv)
+records shared wrong answers in the absence of an alert. The separate
+historical cases were excluded from the five-archive search.
+
+## Training-only feasibility
+
+[priority_check.py](priority_check.py) reads the acquisition outputs only.
+It produces [a check on the original draws](screen/priority_check.csv)
+and [prospective matched batches](screen/priority_matched.csv).
+No model was run on these proposed weights. For each adjacent pair of
+slots in the second file, the control swaps the two weighting vectors
+separately for each direction. See [the proposal](NEXT.md).
 
 ## Optional figure
 

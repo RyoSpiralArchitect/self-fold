@@ -71,6 +71,22 @@ def breakdown():
     export(HERE / "protected.csv", protected)
     export(HERE / "by_row.csv", summary)
     export(HERE / "lost_choices.csv", losses)
+    # A single failed direction can lose more than one protected row.
+    transition = {}
+    for loss in losses:
+        key = tuple(loss[k] for k in ("method", "pool", "seed", "table", "clause", "source", "destination"))
+        change = loss["target_before"], loss["target_after"]
+        check(change == transition.setdefault(key, change), key)
+    totals = Counter((k[0], *before_after) for k, before_after in transition.items())
+    summary = []
+    for m in METHODS:
+        check(sum(v for (method, _, _), v in totals.items() if m == method) ==
+              sum(len(r["retention_losses"]) for arm, r in report["arms"].items() if arm.endswith("_"+m)), m)
+        for before in (0, 1):
+            for after in (0, 1):
+                summary.append(dict(method=m, target_before=before, target_after=after,
+                                    newly_lost=totals[m, before, after]))
+    export(HERE / "target_transitions.csv", summary)
 
 
 if __name__ == "__main__":
