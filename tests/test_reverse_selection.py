@@ -7,6 +7,7 @@ import unittest
 
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
+from provenance.reverse_selection_20261219 import acquisition, audit
 
 
 def archived_inputs():
@@ -73,6 +74,70 @@ class ReverseSelectionTest(unittest.TestCase):
                 self.assertEqual(Counter(k.split(":")[-1] for k in row["ids"]),
                                  Counter(k.split(":")[-2] for k in row["ids"]))
         self.assertEqual(changes, 19)
+
+    def test_independent_draw_and_partial_screen_on_archived_inputs(self):
+        points, layouts = archived_inputs()
+        cases = [c for b in panel.archived.ACQUISITION
+                 for c in panel.read(panel.archived.HERE / b / "candidates.json")["cases"]]
+        names = {c["table"]: tuple(c["options"]) for c in cases}
+        rows = {c["table"]: tuple(c["rows"]) for c in cases}
+        for sample in points.values():
+            flags, stable = {}, {}
+            for s in sample:
+                rid, _, i, j = s["id"].split(":")
+                table, clause = rid.rsplit("-c", 1)
+                k = table, int(clause[0]), int(i[-1]), int(j[-1])
+                flags[k] = s["stable_collapse"]
+                stable[k] = acquisition.clean(s)
+            for seed in panel.SEEDS:
+                exact = audit.draw(flags, names, seed, rows, stable)
+                self.assertEqual(exact, panel.select(sample, seed, layouts))
+                visits = acquisition.scan(sample, seed, layouts)
+                for m, (slots, queried) in visits.items():
+                    self.assertEqual(slots, exact[m]["slots"])
+                    self.assertLessEqual(len(queried), len(sample))
+                self.assertFalse(visits["random"][1])
+                self.assertLessEqual(visits["either"][1], visits["reverse"][1])
+                self.assertLessEqual(set(exact["reverse"]["ids"]), visits["reverse"][1])
+
+    def test_only_a_clean_reverse_with_the_same_flag_and_layout_can_replace(self):
+        seed = panel.SEEDS[0]
+        movements = {}
+        assignments = {}
+        for noun in ("red", "orange", "green", "teal", "blue", "purple", "gray"):
+            rid = f"word-transfer-{noun}-03-c1-d0"
+            assignments[rid] = (0, 0, 1, 1)
+            rows = [dict(id=f"{rid}:0:set{i}:set{j}", stratum=f"1/set{i}/set{j}", stable_collapse=True,
+                         tied_pairs=0, flips=0, stable_other_split=False) for i, j in ((0, 2), (2, 0))]
+            movements[rows[0]["id"]] = rows
+        order = sorted(movements, key=lambda uid: acquisition.ranking(seed, "pair/"+uid))
+        old, spare = order[0], order[-1]
+        movements[old][1].update(stable_collapse=False, flips=1)
+        movements[spare][1]["stable_collapse"] = False
+
+        def verify(expected, adjustments=None, mismatch=False):
+            signals = [dict(item) for k in order for item in movements[k]]
+            for index, fields in (adjustments or {}).items():
+                signals[index].update(fields)
+            layouts = assignments.copy()
+            if mismatch:
+                layouts[spare.split(":")[0]] = (1, 1, 0, 0)
+            result = panel.select(signals, seed, layouts)
+            self.assertEqual(result["either"]["slots"], order[:6])
+            self.assertEqual(result["reverse"]["slots"], [expected, *order[1:6]])
+            scans = acquisition.scan(signals, seed, layouts)
+            self.assertEqual(scans["reverse"][0], result["reverse"]["slots"])
+            if mismatch:
+                self.assertNotIn(spare, scans["reverse"][1])
+
+        verify(spare)
+        verify(old, mismatch=True)
+        verify(old, {-2: dict(stable_collapse=False), -1: dict(stable_collapse=True)})
+        verify(old, {-1: dict(tied_pairs=1)})
+        verify(old, {-1: dict(flips=1)})
+        for index in (-1, -2):
+            verify(old, {index: dict(stable_other_split=True)})
+        verify(old, {1: dict(flips=0)})
 
     def test_separate_the_two_exposed_directions(self):
         known = [dict(block=k, **panel.load_block(k)[0]["units"][0]) for k in panel.KNOWN]
