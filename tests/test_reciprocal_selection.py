@@ -1,12 +1,14 @@
 """Pair both directions before fitting and separate selection, coverage and retention."""
 
 from collections import Counter
+from itertools import combinations
 import unittest
 from unittest.mock import patch
 
 from experiments.relay_distillation import reciprocal_selection_panel as panel
 from experiments.relay_distillation import reciprocal_selection_score as scores
 from provenance.reciprocal_selection_20261218 import audit
+from provenance.reciprocal_selection_20261218.acquisition import check_draw, opportunity
 
 
 def signals(n=30, flagged=12, pool="x"):
@@ -89,6 +91,15 @@ class ReciprocalSelectionTest(unittest.TestCase):
             self.assertEqual(draw["uniform"], panel.prior.select(data, seed)["random"])
             self.assertEqual(set(draw), set(panel.METHODS))
 
+    def test_expected_number_of_changed_pairs_agrees_with_enumeration(self):
+        for n in range(10):
+            k = min(n, 6)
+            for f in range(n + 1):
+                obs = opportunity(n, f, k)
+                deficits = [min(f, k) - sum(v < f for v in sample) for sample in combinations(range(n), k)]
+                self.assertAlmostEqual(obs["same_probability"], deficits.count(0) / len(deficits))
+                self.assertAlmostEqual(obs["expected_replaced"], sum(deficits) / len(deficits))
+
     def test_shortfall_and_full_pool(self):
         for n in (0, 1, 6, 8, 24):
             data = signals(n, 0)
@@ -113,7 +124,11 @@ class ReciprocalSelectionTest(unittest.TestCase):
                 self.assertEqual(sum(set(p["ids"]).issubset(selected) for p in pairs.values()), 6)
                 self.assertEqual(Counter(s.split(":")[2] for s in selected),
                                  Counter(s.split(":")[3] for s in selected))
+            self.assertEqual(2*check_draw(pairs, draw["active"], draw["random"], False),
+                             len(set(draw["active"]) - set(draw["random"])))
             for active, control in (("active", "matched"), ("within", "random")):
+                self.assertEqual(2*check_draw(pairs, draw[active], draw[control], True),
+                                 len(set(draw[active]) - set(draw[control])))
                 def frequencies(m):
                     return Counter(s["stratum"] for s in data if s["id"] in draw[m])
                 self.assertEqual(frequencies(active), frequencies(control))

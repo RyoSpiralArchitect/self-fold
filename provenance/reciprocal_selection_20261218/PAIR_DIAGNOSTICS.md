@@ -1,0 +1,45 @@
+# How much opportunity does the priority rule have to change a draw?
+
+Secondary summaries specified during the acquisition endpoint run. No copy
+responses on the new panels, gain fitting or test judgments have been collected
+at this point. [The protocol](PROTOCOL.md) determines the decisions.
+
+## Does pairing dilute the selection signal?
+
+Pairing can restore the exposure balance and also make priority less selective.
+A pair enters the priority class when just one direction is flagged. Count how
+many pairs have zero, one or two flagged directions. For single-flag pairs, record
+how often the other direction already passed, had a tie or flipped with option
+order. A successful reverse direction can supply a reason to protect an answer,
+but a smaller initial loss on these examples does not show generalization.
+
+For each pool let N be the number of eligible pairs, F the number flagged and
+k the number sampled. Under an ideal uniform shuffle, active and random choose
+the same set whenever the random draw contains exactly min(F,k) flags. Write
+m = min(F,k). The probability of that event is
+
+    choose(F,m) × choose(N−F,k−m) / choose(N,k).
+
+With the shared shuffle, the size of the set difference from the random draw
+equals the number of missing flags, with expectation m − kF/N. Record the
+actual differences for the eight fixed seeds too. For the two controls that
+fix counts within each kind of row pair, check the analogous deficit inside
+each kind. Exact overlap leaves no room for any gain in that comparison.
+Preserve repeated draws and check that identical batches have identical traces.
+
+## Which differences survive testing?
+
+Report the two directions of each eligible fresh pair as two separate decisions
+and their intersection. Count pairs with zero, one and two complete directions.
+Compare performance conditional on the number of flagged directions at copy.
+Each pair contributes one vote to the two-direction score. The earlier exposed
+directions stay outside all these comparisons.
+
+For each fit report both donors' success at the destination, restoration of the
+old row, protection of the two uninvolved rows and complete transfer. Report
+protected opportunities for each physical row and the number of distinct
+directions affected across the eight draws. For the ten prior failures check
+whether the vulnerable row is lost again and whether the destination is correct.
+These are checks of failure recurrence on selected examples, separate from the
+new-panel comparison. No secondary quantity changes a selection, training
+objective, threshold or gate.
