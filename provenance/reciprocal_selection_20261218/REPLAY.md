@@ -123,3 +123,10 @@ figures="$(mktemp -d)"
 python "$study/plot.py" exposure "$figures/exposure.png"
 python "$study/plot.py" results "$figures/results.png"
 ```
+
+[disagreements.csv](disagreements.csv) counts cases where exactly one method
+completed a transfer, partitioned by [the losing method's error](PAIR_DIAGNOSTICS.md).
+Each pool uses eight paired draws. Cells with no disagreements are omitted.
+`gain` counts directions won by the first method and `loss` by the second.
+Sum `net` within a contrast and pool and divide once by eight to recover the
+reported mean change. These counts repeat directions across draws.

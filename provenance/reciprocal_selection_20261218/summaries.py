@@ -4,7 +4,8 @@ from collections import Counter, defaultdict
 import csv
 from statistics import mean
 
-from experiments.relay_distillation.active_edit_panel import OPS, read, require, save_once
+from experiments.relay_distillation.active_edit_panel import OPS, model_id, read, require, save_once
+from experiments.relay_distillation.donor_selection_score import stratum
 from experiments.relay_distillation.pilot_panel import WORLDS
 from experiments.relay_distillation.reciprocal_selection_panel import (
     ACQUISITION, HERE, METHODS, SENTINEL, TEST, prior,
@@ -131,6 +132,45 @@ def sentinel(units, names):
                        on_off_lost=sum(u["row_hits"][k][2] < 4 for k in models))
 
 
+def failure(cells):
+    """Where the losing method missed, counting a direction in exactly one category."""
+    if cells["full"]:
+        return None
+    if not cells["protected"]:
+        return "off_target" if cells["both"] else "mixed"
+    if cells["stay"]:
+        return "switch"
+    return "stay" if cells["switch"] else "both_donors"
+
+
+def disagreements(units, report):
+    """Decompose each paired difference in complete transfers. Only a sole winner contributes."""
+    require(all(u["block"] in TEST for u in units), "Only fresh directions enter paired contrasts")
+    for pool, data in report["comparison"]["pools"].items():
+        for contrast, comparison in data["contrasts"].items():
+            if comparison is None:
+                continue
+            left, right = contrast.split("_vs_")
+            counts = defaultdict(Counter)
+            for draw in comparison["paired"]:
+                names = [model_id(pool, draw["seed"], m) for m in (left, right)]
+                total = Counter()
+                for u in units:
+                    a, b = [failure(parts(u, name)) for name in names]
+                    if (a is None) == (b is None):
+                        continue
+                    side = "gain" if a is None else "loss"
+                    ref = parts(u, "copy")
+                    initial = "original_success" if ref["full"] else stratum(u)
+                    counts[initial, ref["protected"], a or b][side] += 1
+                    total[side] += 1
+                require(all(total[k] == draw[k] for k in ("gain", "loss")), (pool, contrast, draw["seed"]))
+            for (initial, protected, why), count in sorted(counts.items()):
+                yield dict(pool=pool, contrast=contrast, draws=len(comparison["paired"]), copy_group=initial,
+                           copy_retained=int(protected), missed_by_loser=why, gain=count["gain"], loss=count["loss"],
+                           net=count["gain"]-count["loss"])
+
+
 def contrasts(report):
     for pool, props in report["comparison"]["pools"].items():
         arms = props["methods"]
@@ -176,6 +216,7 @@ def summarize():
     export(HERE / "damage.csv", list(damage(report)))
     export(HERE / "recurrence.csv", list(sentinel(exposed, names)))
     export(HERE / "contrasts.csv", list(contrasts(report)))
+    export(HERE / "disagreements.csv", list(disagreements(fresh, report)))
     save_once(HERE / "budget.json", budget(report))
 
 

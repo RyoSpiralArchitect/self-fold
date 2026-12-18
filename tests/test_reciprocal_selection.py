@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from experiments.relay_distillation import reciprocal_selection_panel as panel
 from experiments.relay_distillation import reciprocal_selection_score as scores
-from provenance.reciprocal_selection_20261218 import audit
+from provenance.reciprocal_selection_20261218 import audit, summaries
 from provenance.reciprocal_selection_20261218.acquisition import check_draw, opportunity
 
 
@@ -207,6 +207,28 @@ class ReciprocalSelectionTest(unittest.TestCase):
         self.assertEqual(result["opportunities"]["set2"], 0)
         self.assertTrue(result["comparison"]["primary"])
         self.assertIsNone(result["comparison"]["reduction"])
+
+    def test_disagreements_partition_the_actual_losing_donor(self):
+        names = ["copy", "fir_121711_active", "fir_121711_random"]
+        rows = []
+        for k, (switch, stay, protected) in enumerate(((0, 2, True), (2, 1, True), (1, 0, True),
+                                                       (2, 2, False), (2, 0, False))):
+            winner, loser = ("active", "random") if k % 2 == 0 else ("random", "active")
+            u = sample_unit(names, str(k), 0, 1, {winner}, damage=() if protected else {loser})
+            for name, a in u["arms"].items():
+                a["new_address_changed_hits"] = a["new_address_hits"] - 2
+                if name.endswith(loser):
+                    a.update(new_address_changed_hits=switch, new_address_hits=switch+stay)
+            rows.append(u)
+        data = {"active_vs_random": {"paired": [dict(seed=121711, gain=3, loss=2)]}}
+        result = dict(comparison=dict(pools={"fir": dict(contrasts=data)}))
+        differences = list(summaries.disagreements(rows, result))
+        self.assertEqual({d["missed_by_loser"]: d["net"] for d in differences},
+                         dict(switch=1, stay=-1, both_donors=1, off_target=-1, mixed=1))
+        with self.assertRaises(ValueError):
+            list(summaries.disagreements(rows + [dict(rows[0], block=panel.SENTINEL)], result))
+        with self.assertRaises(ValueError):
+            list(summaries.disagreements(rows[1:], result))
 
     def test_exposed_directions_cannot_change_the_primary(self):
         points = {p: signals(pool=p) for p in panel.POOLS}

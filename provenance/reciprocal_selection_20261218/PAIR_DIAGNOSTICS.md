@@ -64,3 +64,22 @@ from the primary contrast. Verify the training trajectories and native outputs
 of repeated batches, even across different policy labels. This breakdown
 describes the changes observed in these draws and does not randomize the number
 of replacements.
+
+## Where the paired methods disagree
+
+During fitting, before opening the fresh panel, specify a breakdown of the
+already defined complete-transfer contrast. Include every fresh direction on
+which just one method scores 16/16. At the new destination one donor must
+switch from the original action and the other must stay. Count the losing
+method's failure in exactly one category.
+
+- If it kept all three other rows, it missed the required switch, the required
+  stay, or both donors. Each donor has to pass both A/B presentations.
+- If the destination was correct for both, it missed only a non-target row.
+- If it missed the destination and an additional row, call the failure mixed.
+
+Record the type of copy outcome and whether copy preserved the other three rows.
+Sum signed differences across these cells to recover the full contrast. Shared
+successes and shared failures contribute zero. For this reason the off-target
+subset of disagreements cannot measure the overall risk of damage. The primary
+retention test includes directions on which neither method scores 16/16.
