@@ -28,6 +28,7 @@ do
 done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.substitutions"
+python3 -S -m "$archive.availability"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.followup"
 python3 -S -m "$archive.protection"
@@ -48,6 +49,9 @@ identical histories and identical native outputs under different labels.
 
 ## Reading the records
 
+- [screen_coverage.csv](screen_coverage.csv) and [evaluate_coverage.csv](evaluate_coverage.csv)
+  include every offered endpoint. A table can qualify under both clause orders.
+  The rows marked `all` count each table once.
 - [selection.json](selection.json) contains the permissible signals, ordered slots
   and sorted 12-direction fit inputs. [The slot ledger](screen/slots.csv) records
   which source pair was substituted and whether its two directions were flagged.
@@ -55,6 +59,15 @@ identical histories and identical native outputs under different labels.
   Each entry gives the flagged direction and the observed reverse outcomes. The four digits in a layout
   are action indices in OFF/OFF, OFF/ON, ON/OFF, ON/ON order. Equal digits at
   the two endpoints mean the same donor must switch actions in both directions.
+- [available.csv](screen/available.csv) shows how many candidates remain after
+  successively matching clause and rows, flag direction, initial layout, current
+  membership and the pattern of repeated tables and options. The first empty
+  set determines the reason code. [substitution_loss.csv](screen/substitution_loss.csv)
+  compares the 16 unweighted contributions for a direction at unit gains.
+  For signed teacher margin s, loss is log(1 + exp(1 − s)) and slope is
+  1/(1 + exp(s − 1)), its absolute derivative with respect to s. The slope
+  does not measure a gradient with respect to the trainable gains. Neither
+  quantity determines selection. These diagnostics were introduced during fitting.
 - [acquisition.csv](acquisition.csv) reports actual per-draw exposure. A column
   `write_and_restore_k` counts writes to k, equal to restorations of k.
   [The query replay](acquisition.py) inspects compatible pairs in fixed order
