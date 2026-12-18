@@ -30,6 +30,8 @@ python3 -S -m "$archive.substitutions"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.followup"
 python3 -S -m "$archive.protection"
+python3 -S -m "$archive.breakdown"
+python3 -S -m "$archive.reverse_check"
 python3 -S -m unittest discover -s tests -p 'test_double_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -92,6 +94,28 @@ identical histories and identical native outputs under different labels.
   perfect protection of every non-target row. The columns for losses split the
   at-risk directions into losses unique to Both, unique to the control, and
   common to both methods. This check does not change the primary decisions.
+
+## Descriptive follow-up
+
+[breakdown.py](breakdown.py) was added after the primary result. In
+[by_side.csv](by_side.csv) all counts except `directions` and `fits` are totals
+over fits. A flag is assigned by copy on the test direction. If there is exactly
+one flag in a pair, the reverse is split by its original success or failure.
+[lost_margins.csv](lost_margins.csv) records both presentations and donors for
+each row that was ever lost, including rows that survived in some methods.
+A positive gap favors the original action on that row.
+
+[ceilings.csv](ceilings.csv) keeps the measured destination answers fixed.
+It counts how many complete directions could result from repairing the new
+retention losses alone and then from making every non-target row correct.
+Neither is an evaluated model. [layout_coverage.csv](layout_coverage.csv)
+counts candidates that match each evaluation pair on clause order, row pair
+and the four initial action indices. The three method columns count training
+slots with repeats, summed across draws.
+
+[reverse_check.py](reverse_check.py) is a retrospective feasibility check of
+an untrained selection rule. [Its draws](reverse_check.csv) are separate from
+the sealed training batches. No fresh outputs enter the algorithm.
 
 ## Optional figure
 

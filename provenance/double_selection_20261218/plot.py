@@ -47,7 +47,7 @@ def results():
     rows = list(materialize(data))
     n = sum(r[-1]["criterion"] for r in rows)
     fig = plt.figure(figsize=(13.1, 6.35))
-    fig.text(.035, .924, "Prioritizing same answers in both directions", fontsize=18, color=INK, weight="bold")
+    fig.text(.035, .924, "Prioritizing donor agreement in both directions", fontsize=18, color=INK, weight="bold")
     fig.text(.035, .86,
              f"Both compared with each control on {data['directions']} test directions on {data['tables']} new tables."
              f"  All three requirements met in {n} of 6 comparisons.", fontsize=11, color=MUTED)

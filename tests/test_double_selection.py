@@ -7,7 +7,7 @@ import unittest
 
 from experiments.relay_distillation import double_selection_panel as panel
 from experiments.relay_distillation import double_selection_score as scores
-from provenance.double_selection_20261218 import acquisition, audit, protection, summaries
+from provenance.double_selection_20261218 import acquisition, audit, breakdown, protection, reverse_check, summaries
 
 
 def synthetic(n=30, prefix="case", binary_only=False):
@@ -235,6 +235,37 @@ class ProtectionTests(unittest.TestCase):
         kept = {k: all_dirs for k in ("copy", *panel.METHODS)}
         row = protection.draw(filled, kept, all_dirs)
         self.assertEqual((row["random_delta"], row["random_table_delta"], row["wins_both"]), (2, 0, 0))
+
+
+class ReadbackTests(unittest.TestCase):
+    def test_reverse_success_belongs_to_single_collapse_only(self):
+        flagged = dict(collapse=True, flips=0, tied=False, full=False)
+        passed = dict(flagged, collapse=False, full=True)
+        for unstable in (dict(flagged, flips=1), dict(flagged, tied=True)):
+            self.assertEqual(breakdown.bucket(unstable, flagged), "one_flag_reverse_failed")
+            self.assertEqual(breakdown.bucket(unstable, passed), "no_flags")
+        self.assertEqual(breakdown.bucket(passed, flagged), "one_flag_reverse_correct")
+        self.assertEqual(breakdown.bucket(flagged, passed), "one_flag_marked")
+        self.assertEqual(breakdown.bucket(flagged, flagged), "two_flags")
+
+    def test_proposed_reverse_must_keep_layout_and_direction_and_avoid_splits(self):
+        keys = [f"word-transfer-{m}-06-c1-d0" for m in ("old", "new")]
+        layouts = {k: (0, 1, 1, 0) for k in keys}
+        units = [dict(id=f"{k}:0:set{i}:set{j}", stratum=f"1/set{i}/set{j}",
+                      stable_collapse=i == 1, stable_other_split=False,
+                      flips=int(k == keys[0] and i == 2), tied_pairs=0)
+                 for k in keys for i, j in ((1, 2), (2, 1))]
+
+        def changed(values, arrangement=layouts):
+            return reverse_check.diagnose(values, arrangement, [units[0]["id"]], 123)["changed"]
+
+        self.assertEqual(changed(units), 1)
+        self.assertEqual(changed(units, {**layouts, keys[1]: (1, 0, 0, 1)}), 0)
+        self.assertEqual(changed([*units[:2], dict(units[2], stable_collapse=False),
+                                  dict(units[3], stable_collapse=True)]), 0)
+        for d in (dict(flips=1), dict(tied_pairs=1), dict(stable_other_split=True)):
+            self.assertEqual(changed([*units[:3], dict(units[3], **d)]), 0)
+        self.assertEqual(changed([*units[:2], dict(units[2], stable_other_split=True), units[3]]), 0)
 
 
 if __name__ == "__main__":
