@@ -130,3 +130,9 @@ Each pool uses eight paired draws. Cells with no disagreements are omitted.
 `gain` counts directions won by the first method and `loss` by the second.
 Sum `net` within a contrast and pool and divide once by eight to recover the
 reported mean change. These counts repeat directions across draws.
+
+The acquisition replay also counts [prefix query costs](screen/prefix_costs.csv)
+for each fixed seed in order. `queries` counts all 16 judgments of a visited
+direction from a cold start. `uncached` charges a direction only once per
+method and pool, in ascending seed order. The actual run measured every copy
+direction. This calculation changes no selected examples or model outputs.

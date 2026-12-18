@@ -6,7 +6,7 @@ from fractions import Fraction
 from math import comb
 from statistics import mean
 
-from experiments.relay_distillation.active_edit_panel import model_id, read, require, save_once
+from experiments.relay_distillation.active_edit_panel import model_id, ranking, read, require, save_once
 from experiments.relay_distillation.reciprocal_selection_panel import (
     HERE, METHODS, PAIRS, POOLS, RECIPROCAL, SEEDS, pairs,
 )
@@ -40,8 +40,28 @@ def check_draw(data, a, b, by_kind):
     return len(active - baseline)
 
 
+def scan(signals, seed, reciprocal):
+    """Replay one sequential acquisition, spending all 16 judgments per visited direction."""
+    passed = {x["id"]: x["stable_collapse"] for x in signals}
+    groups = {"pair/"+k: v["ids"] for k, v in pairs(signals).items()} if reciprocal else {k: [k] for k in passed}
+    chosen, remaining, visits = [], [], []
+    for key in sorted(groups, key=lambda uid: ranking(seed, uid)):
+        ids = groups[key]
+        for uid in ids:
+            visits.append(uid)
+            if passed[uid]:
+                chosen.extend(ids)
+                break
+        else:
+            remaining.extend(ids)
+        if len(chosen) == 2*PAIRS:
+            break
+    return sorted((chosen+remaining)[:2*PAIRS]), visits
+
+
 def summarize():
     selection = read(HERE / "selection.json")
+    costs = []
     stats = read(HERE / "screen/result.json")["selection"]
     draws, items, pools, pairs_log = [], [], {}, []
     with (HERE / "screen/directions.csv").open(newline="") as stream:
@@ -77,10 +97,17 @@ def summarize():
                                   low_to_high=status[0], high_to_low=status[1],
                                   **{m: selected[m][key] for m in RECIPROCAL}))
         state["other_direction"] = dict(singles)
+        cache = {"single": set(), "active": set()}
         for seed in SEEDS:
             if not n:
                 break
             batch = {m: selection["fits"][model_id(pool, seed, m)] for m in METHODS}
+            for method, seen in cache.items():
+                sample_ids, visits = scan(signals, seed, method == "active")
+                require(sample_ids == batch[method] and len(set(visits)) == len(visits), "Changed draw")
+                costs.append(dict(pool=pool, seed=seed, method=method, candidates=len(signals),
+                                  queried=len(visits), queries=16*len(visits), uncached=16*len(set(visits)-seen)))
+                seen.update(visits)
             items.append(dict(pool=pool, seed=seed,
                               active_vs_random=check_draw(data, batch["active"], batch["random"], False),
                               active_vs_matched=check_draw(data, batch["active"], batch["matched"], True),
@@ -99,6 +126,7 @@ def summarize():
             state.update(observed_replaced=mean(values), identical=values.count(0))
         pools[pool] = state
     export(HERE / "screen/pairs.csv", pairs_log)
+    export(HERE / "screen/prefix_costs.csv", costs)
     export(HERE / "acquisition.csv", draws)
     export(HERE / "replacements.csv", items)
     save_once(HERE / "screen/opportunity.json", pools)

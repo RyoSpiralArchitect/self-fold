@@ -8,7 +8,7 @@ from unittest.mock import patch
 from experiments.relay_distillation import reciprocal_selection_panel as panel
 from experiments.relay_distillation import reciprocal_selection_score as scores
 from provenance.reciprocal_selection_20261218 import audit, summaries
-from provenance.reciprocal_selection_20261218.acquisition import check_draw, opportunity
+from provenance.reciprocal_selection_20261218.acquisition import check_draw, opportunity, scan
 
 
 def signals(n=30, flagged=12, pool="x"):
@@ -99,6 +99,22 @@ class ReciprocalSelectionTest(unittest.TestCase):
                 deficits = [min(f, k) - sum(v < f for v in sample) for sample in combinations(range(n), k)]
                 self.assertAlmostEqual(obs["same_probability"], deficits.count(0) / len(deficits))
                 self.assertAlmostEqual(obs["expected_replaced"], sum(deficits) / len(deficits))
+
+    def test_early_scan_stops_only_after_enough_flags_and_preserves_selection(self):
+        for n in (0, 3, 10, 32):
+            for f in (0, 4, 6, 12, 32):
+                data = signals(n, f)
+                for seed in panel.SEEDS:
+                    expected = panel.select(data, seed)
+                    for method in ("active", "single"):
+                        choice, visits = scan(data, seed, method == "active")
+                        self.assertEqual(choice, expected[method])
+                        self.assertEqual(len(visits), len(set(visits)))
+                        if f == 0:
+                            self.assertEqual(len(visits), 2*n)
+        data = [dict(x, stable_collapse=True) for x in signals()]
+        self.assertEqual(len(scan(data, 7, True)[1]), 6)
+        self.assertEqual(len(scan(data, 7, False)[1]), 12)
 
     def test_shortfall_and_full_pool(self):
         for n in (0, 1, 6, 8, 24):
