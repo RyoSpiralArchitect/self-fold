@@ -26,6 +26,7 @@ do
     python3 -S -m "$archive.audit" "$stage" | cmp - "$study/$stage/audit.json"
 done
 python3 -S -m "$archive.acquisition"
+python3 -S -m "$archive.substitutions"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.followup"
 python3 -S -m "$archive.protection"
@@ -47,6 +48,10 @@ identical histories and identical native outputs under different labels.
 - [selection.json](selection.json) contains the permissible signals, ordered slots
   and sorted 12-direction fit inputs. [The slot ledger](screen/slots.csv) records
   which source pair was substituted and whether its two directions were flagged.
+  [substitutions.csv](substitutions.csv) lists only changes from Either to Both.
+  Each entry gives the formerly unflagged direction. The four digits in a layout
+  are action indices in OFF/OFF, OFF/ON, ON/OFF, ON/ON order. Equal digits at
+  the two endpoints mean the same donor must switch actions in both directions.
 - [acquisition.csv](acquisition.csv) reports actual per-draw exposure. A column
   `write_and_restore_k` counts writes to k, equal to restorations of k.
   [The query replay](acquisition.py) inspects compatible pairs in fixed order
@@ -87,6 +92,13 @@ identical histories and identical native outputs under different labels.
   perfect protection of every non-target row. The columns for losses split the
   at-risk directions into losses unique to Both, unique to the control, and
   common to both methods. This check does not change the primary decisions.
+
+## Optional figure
+
+With Matplotlib 3.10.6, run `python "$study/plot.py" /path/to/figure.png`.
+The dots are the observed eight paired draws per row. The last column changes
+the sign of the difference in new retention losses, so positive always favors Both.
+Means use all eight draws including overlaps. The thresholds use unrounded values.
 
 ## Native sequence
 
