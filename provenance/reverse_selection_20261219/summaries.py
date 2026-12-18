@@ -191,7 +191,7 @@ def single_flag_pairs(units, names):
             require(sum(counts[k] for k in ("both_full", "flag_only", "reverse_only", "neither_full")) == len(pairs),
                     "Missing outcome for a one-flag pair")
             yield dict(arm=arm, method=arm.split("_")[-1], initial_reverse_full=int(initially_correct),
-                       pairs=len(pairs), **counts)
+                       pairs=len(pairs), **{k: int(v) for k, v in counts.items()})
 
 
 def summarize():

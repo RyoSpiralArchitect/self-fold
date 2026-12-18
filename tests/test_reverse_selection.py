@@ -7,7 +7,7 @@ import unittest
 
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
-from provenance.reverse_selection_20261219 import acquisition, audit
+from provenance.reverse_selection_20261219 import acquisition, audit, protection, summaries
 
 
 def archived_inputs():
@@ -28,7 +28,8 @@ def sample_unit(labels, table, i, j, good, block="coast1", damage=(), clause=1):
         if label.split("_")[-1] in damage and j != 2:
             per_row[2] = 3
         arms[label] = dict(category="source" if sum(per_row) == 16 else "other", source_hits=sum(per_row),
-                           new_address_hits=target, restored_old_address_hits=per_row[i],
+                           new_address_hits=target, new_address_changed_hits=target-2,
+                           restored_old_address_hits=per_row[i],
                            other_two_hits=sum(per_row[r] for r in range(4) if r not in (i, j)))
         hits[label] = per_row
         margins[label] = dict(new_row=[1, 2], old_row=[1, 2])
@@ -177,6 +178,31 @@ class ReverseSelectionTest(unittest.TestCase):
 
     def test_unchanged_across_every_draw_is_unmeasured(self):
         self.assertIsNone(self.compare(set(), same=True)["primary"])
+
+    def test_a_recovered_switch_does_not_imply_preservation_of_the_reverse(self):
+        names = ["copy", "p_1_reverse"]
+        flagged = sample_unit(names, "x", 0, 1, {"reverse"})
+        other = sample_unit(names, "x", 1, 0, {"copy", "reverse"}, damage={"reverse"})
+        other["signal"]["stable_collapse"] = False
+        copy, learner = summaries.single_flag_pairs([other, flagged], names)
+        self.assertEqual((copy["flag_switch"], copy["reverse_full"]), (0, 1))
+        self.assertEqual((learner["flag_new_switch"], learner["flag_full"], learner["reverse_switch"]), (1, 1, 1))
+        self.assertEqual((learner["initial_reverse_full"], learner["reverse_protected"], learner["both_full"]),
+                         (1, 0, 0))
+        self.assertEqual(list(summaries.single_flag_pairs([flagged, flagged | {"recipient_op": "set1",
+                                                                             "source_op": "set0"}], names)), [])
+
+    def test_best_per_draw_needs_both_metrics_and_no_new_retention_loss(self):
+        total = {(t, i) for t in ("a", "b") for i in range(2)}
+        base = {("b", 1)}
+        fuller = base | {("a", 0)}
+        full = dict(random=base, either=base, reverse=fuller)
+        kept = {k: total for k in ("copy", *full)}
+        self.assertEqual(protection.draw(full, kept, total)["wins_no_new"], 1)
+        damaged = dict(kept, reverse=total-{("a", 1)})
+        row = protection.draw(full, damaged, total)
+        self.assertEqual((row["wins_both"], row["wins_no_new"], row["random_reverse_only_loss"]), (1, 0, 1))
+        self.assertEqual(protection.draw(dict(full, either=fuller), kept, total)["wins_no_new"], 0)
 
     def test_requires_beating_both_controls(self):
         self.assertTrue(self.compare({"reverse"})["primary"])
