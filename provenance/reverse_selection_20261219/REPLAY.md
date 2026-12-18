@@ -38,6 +38,7 @@ python3 -S -m "$archive.relations"
 python3 -S -m "$archive.onset"
 python3 -S -m "$archive.exceptions"
 python3 -S -m "$archive.priority_check"
+python3 -S -m "$archive.precheck"
 python3 -S -m unittest discover -s tests -p 'test_reverse_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -168,6 +169,11 @@ and [prospective matched batches](screen/priority_matched.csv).
 No model was run on these proposed weights. For each adjacent pair of
 slots in the second file, the control swaps the two weighting vectors
 separately for each direction. See [the proposal](NEXT.md).
+After these proposed weights were fixed, [precheck.py](precheck.py) tested
+their association with historical damage. [precheck.csv](precheck.csv)
+retains fractional credits exactly. [precheck_rows.csv](precheck_rows.csv)
+includes each distinct damaged direction and row. It lists a blank control
+if there is no matched action menu.
 
 ## Optional figure
 

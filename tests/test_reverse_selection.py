@@ -8,7 +8,7 @@ import unittest
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
 from provenance.reverse_selection_20261219 import (
-    acquisition, audit, onset, priority_check, protection, relations, summaries,
+    acquisition, audit, onset, precheck, priority_check, protection, relations, summaries,
 )
 
 
@@ -249,6 +249,14 @@ class ReverseSelectionTest(unittest.TestCase):
         weights = {a: (2, 1, .5, .5), b: (.5, 1, 2, .5), c: (1, .5, 2, .5), d: (1, .5, 2, .5)}
         swapped = priority_check.rotation([a, b, d, c], weights)
         self.assertEqual(swapped, {a: weights[b], b: weights[a], c: weights[c], d: weights[d]})
+
+    def test_precheck_excludes_unmatched_rows_only_for_its_matched_scores(self):
+        sparse = dict(matches=0, repetitions=2, votes=1, old=1, control=None)
+        supported = dict(matches=2, repetitions=3, votes=0, old=1, control=.5)
+        once, counted = [precheck.summary("test", [sparse, supported], rep) for rep in (False, True)]
+        self.assertEqual((once["cases"], once["priority"], once["matched"], once["expected_credit"]), (2, 1, 1, .5))
+        self.assertEqual((counted["cases"], counted["priority"], counted["matched"], counted["matched_priority"],
+                          counted["expected_credit"]), (5, 2, 3, 0, 1.5))
 
     def test_requires_beating_both_controls(self):
         self.assertTrue(self.compare({"reverse"})["primary"])
