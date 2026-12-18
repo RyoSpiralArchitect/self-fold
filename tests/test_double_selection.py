@@ -7,7 +7,7 @@ import unittest
 
 from experiments.relay_distillation import double_selection_panel as panel
 from experiments.relay_distillation import double_selection_score as scores
-from provenance.double_selection_20261218 import acquisition, audit, summaries
+from provenance.double_selection_20261218 import acquisition, audit, protection, summaries
 
 
 def synthetic(n=30, prefix="case", binary_only=False):
@@ -209,6 +209,32 @@ class DoubleSelectionTest(unittest.TestCase):
         self.assertIsNone(self.compare(set(), binary_only=True)["primary"])
         self.assertIsNone(self.compare(set(), n=6)["primary"])
         self.assertIsNone(self.compare(set(), n=0)["primary"])
+
+
+class ProtectionTests(unittest.TestCase):
+    def test_equal_damage_can_hide_two_different_losses(self):
+        a, b, c, d = [(t, 1, 0, 3) for t in "abcd"]
+        all_dirs = {a, b, c, d}
+        filled = {"random": {b}, "either": {c}, "both": {a, b}}
+        kept = {"copy": all_dirs, "both": {a, b, c}, "random": {b, c, d}, "either": {a, b, c}}
+        row = protection.draw(filled, kept, all_dirs)
+        self.assertEqual((row["random_both_only_loss"], row["random_control_only_loss"],
+                          row["either_common_loss"]), (1, 1, 1))
+        self.assertEqual((row["wins_both"], row["wins_no_new"]), (1, 0))
+        kept["copy"] = {a, b, c}
+        row = protection.draw(filled, kept, all_dirs)
+        self.assertEqual((row["wins_no_new"], row["wins_all_kept"]), (1, 0))
+        kept["both"] = all_dirs
+        row = protection.draw(filled, kept, all_dirs)
+        self.assertEqual((row["wins_all_kept"], row["restored"]), (1, 1))
+
+    def test_each_control_must_lose_on_both_scales(self):
+        a, b, c, d = [(t, 1, i, 3) for i, t in enumerate("xxxy")]
+        all_dirs = {a, b, c, d}
+        filled = {"random": {d}, "either": {a}, "both": {a, b, c}}
+        kept = {k: all_dirs for k in ("copy", *panel.METHODS)}
+        row = protection.draw(filled, kept, all_dirs)
+        self.assertEqual((row["random_delta"], row["random_table_delta"], row["wins_both"]), (2, 0, 0))
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.followup"
+python3 -S -m "$archive.protection"
 python3 -S -m unittest discover -s tests -p 'test_double_selection*.py'
 python3 -S "$study/seals.py"
 ```
@@ -79,6 +80,13 @@ identical histories and identical native outputs under different labels.
   Its minimum gap is across both donors and both presentations at copy.
   [by_row.csv](by_row.csv) separates repeated losses from distinct directions.
   Loss-only CSVs are omitted when there are no losses.
+- [protection.csv](protection.csv) is an extra descriptive check specified during
+  intake, before sample selection. Within each draw, `wins_both` requires Both to
+  beat each control in complete directions and equal-table mean. `wins_no_new`
+  also requires zero newly lost directions versus copy. `wins_all_kept` requires
+  perfect protection of every non-target row. The columns for losses split the
+  at-risk directions into losses unique to Both, unique to the control, and
+  common to both methods. This check does not change the primary decisions.
 
 ## Native sequence
 
