@@ -43,3 +43,13 @@ whether the vulnerable row is lost again and whether the destination is correct.
 These are checks of failure recurrence on selected examples, separate from the
 new-panel comparison. No secondary quantity changes a selection, training
 objective, threshold or gate.
+
+## Reference on the previous panel
+
+A new [retrospective count](historical_pairs.csv) from the previous archived
+directions gives 112 pairs. Copy passed both directions in 6 pairs and just
+one direction in 57. Directed collapse priority passed both in a mean of
+73.54 pairs, directed random in 70.08 and directed quota-matched random in
+73.67. The earlier fits had no requirement to include both directions in a
+training batch. The current comparison uses new nouns and fits both directed
+references again. Only scores on a shared panel enter a comparison.
