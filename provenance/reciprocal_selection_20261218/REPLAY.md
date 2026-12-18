@@ -108,3 +108,18 @@ host to check exact native parity. To extract the evaluated gains, read
 `traces[arm][3]["gain"]` from [the fit archive](fit/traces.json) as FP32 with
 shape (42, 2, 4) in layer, key/value, position order. Losses are measured
 before their recorded update and gains after it.
+
+## Figures
+
+Use [plot.py](plot.py) with Matplotlib 3.10.6 and a noninteractive backend.
+The exposure figure uses the 24 draws per method in [acquisition.csv](acquisition.csv).
+The comparison figure reads the eight paired differences per acquisition pool
+and their means in [the scored archive](evaluate/result.json). It reverses the
+sign of the loss contrast so that rightward movement means improvement in all
+three panels. Write to a new directory to keep the archived images intact.
+
+```bash
+figures="$(mktemp -d)"
+python "$study/plot.py" exposure "$figures/exposure.png"
+python "$study/plot.py" results "$figures/results.png"
+```
