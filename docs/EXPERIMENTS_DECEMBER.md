@@ -47,3 +47,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 16. **[Could the row address undo the old edit and install the new one?](../provenance/address_token_20261208/RESULTS.md)** On 16 directions whose endpoints both worked alone, the address tokens restored the original row on 13. Adding the last eight positions raised this to 14. Neither condition installed the new default in both answer orders on any direction.
 
 17. **[Did a neighboring word help install the new default?](../provenance/instruction_word_20261208/RESULTS.md)** Complete transfers rose from 0/16 with the address alone to 2/16 with `row` and 1/16 with `default`. Both successes with `row` ended at OFF/ON on the same ribbon table.
+
+18. **[Did the instruction-word result extend to new destinations?](../provenance/word_transfer_20261208/RESULTS.md)** Only eight directed moves on five tables had two working endpoints. Each restored the old row and preserved the two untouched rows. None installed the destination default across answer orders with any of the three exchanges.
