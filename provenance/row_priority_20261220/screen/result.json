@@ -1,0 +1,166 @@
+{
+  "arms": {
+    "copy": {
+      "by_target": {
+        "set0": {
+          "correct": 276,
+          "full": 1,
+          "n": 19,
+          "old": 19,
+          "others": 19,
+          "retained": 19,
+          "target": 1
+        },
+        "set1": {
+          "correct": 2317,
+          "full": 94,
+          "n": 150,
+          "old": 150,
+          "others": 150,
+          "retained": 150,
+          "target": 94
+        },
+        "set2": {
+          "correct": 1903,
+          "full": 10,
+          "n": 133,
+          "old": 133,
+          "others": 133,
+          "retained": 133,
+          "target": 10
+        },
+        "set3": {
+          "correct": 1517,
+          "full": 6,
+          "n": 106,
+          "old": 103,
+          "others": 106,
+          "retained": 103,
+          "target": 6
+        }
+      },
+      "complete_tables": [
+        "word-transfer-beets-09",
+        "word-transfer-cradles-09",
+        "word-transfer-gears-06",
+        "word-transfer-helicopters-06",
+        "word-transfer-magpies-09",
+        "word-transfer-noodles-09",
+        "word-transfer-tentacles-09"
+      ],
+      "correct": 6013,
+      "full": 111,
+      "gain": 0,
+      "gain_tables": 0,
+      "individual_row_losses": [],
+      "loss": 0,
+      "n": 408,
+      "old": 405,
+      "others": 408,
+      "pair_full": 7,
+      "retained": 405,
+      "retention_losses": [],
+      "row_losses": {
+        "set0": 0,
+        "set1": 0,
+        "set2": 0,
+        "set3": 0
+      },
+      "table_mean": 0.30634920634920637,
+      "target": 111
+    }
+  },
+  "by_clause": [
+    0,
+    408
+  ],
+  "by_movement": {
+    "1/set0/set1": 8,
+    "1/set0/set2": 5,
+    "1/set0/set3": 6,
+    "1/set1/set0": 8,
+    "1/set1/set2": 85,
+    "1/set1/set3": 57,
+    "1/set2/set0": 5,
+    "1/set2/set1": 85,
+    "1/set2/set3": 43,
+    "1/set3/set0": 6,
+    "1/set3/set1": 57,
+    "1/set3/set2": 43
+  },
+  "by_target": {
+    "set0": 19,
+    "set1": 150,
+    "set2": 133,
+    "set3": 106
+  },
+  "closure_sha256": "fad8539bf57dfb83316d162178a5e28a28f4ef157988102a6e459125f024c5c1",
+  "composition": {
+    "collapse": 208,
+    "consistent": 111,
+    "flip": 82,
+    "tie": 7
+  },
+  "coverage": {
+    "by_clause": [
+      18,
+      354
+    ],
+    "by_op": {
+      "set0": 12,
+      "set1": 159,
+      "set2": 118,
+      "set3": 83
+    },
+    "candidate_directions": 8640,
+    "endpoints": 2880,
+    "intact_choices": 46080,
+    "qualified": 372,
+    "tables": 360
+  },
+  "directions": 408,
+  "failed": 297,
+  "fits": 72,
+  "menus": 51,
+  "opportunities": {
+    "set0": 386,
+    "set1": 255,
+    "set2": 272,
+    "set3": 302
+  },
+  "pairs": 204,
+  "stable_other_split": 0,
+  "support": {
+    "aspen": [
+      8,
+      6,
+      6,
+      8,
+      6,
+      8,
+      8,
+      6
+    ],
+    "beech": [
+      8,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "hazel": [
+      6,
+      8,
+      6,
+      6,
+      8,
+      6,
+      6,
+      8
+    ]
+  },
+  "tables": 105
+}
