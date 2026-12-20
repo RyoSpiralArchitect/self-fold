@@ -1,0 +1,5243 @@
+{
+  "acquisition": {
+    "criterion": false,
+    "pools": {
+      "north": {
+        "methods": {
+          "active": {
+            "correct": 1440.5,
+            "full": 69.5,
+            "old": 90.16666666666667,
+            "others": 90,
+            "retained": 89.16666666666667,
+            "retention_losses": 2,
+            "strict_passes": 0,
+            "table_mean": 0.7926587301587302,
+            "target": 71,
+            "unique_samples": 6
+          },
+          "matched": {
+            "correct": 1442.1666666666667,
+            "full": 70.16666666666667,
+            "old": 89.83333333333333,
+            "others": 90,
+            "retained": 88.83333333333333,
+            "retention_losses": 2.1666666666666665,
+            "strict_passes": 0,
+            "table_mean": 0.8125,
+            "target": 72.16666666666667,
+            "unique_samples": 6
+          },
+          "random": {
+            "correct": 1439.1666666666667,
+            "full": 68,
+            "old": 89.66666666666667,
+            "others": 90,
+            "retained": 88.5,
+            "retention_losses": 2.5,
+            "strict_passes": 0,
+            "table_mean": 0.7876984126984127,
+            "target": 69.66666666666667,
+            "unique_samples": 6
+          }
+        },
+        "vs_matched": {
+          "criterion": false,
+          "differences": {
+            "full": -0.6666666666666666,
+            "retention_losses": -0.16666666666666666,
+            "table_mean": -0.019841269841269826
+          },
+          "losses": 3,
+          "omit_menu_table_delta": {
+            "banners": -0.020576131687242778,
+            "benches": -0.00888888888888889,
+            "blocks": -0.016203703703703703,
+            "boards": -0.030092592592592615,
+            "boots": -0.022435897435897467,
+            "cars": -0.021367521367521403,
+            "chains": -0.021367521367521364,
+            "clocks": -0.020576131687242778,
+            "grapes": -0.022222222222222237,
+            "lamps": -0.020576131687242816,
+            "leaves": -0.0205761316872428,
+            "mats": -0.0205761316872428,
+            "vases": -0.020576131687242816,
+            "wires": -0.011752136752136766
+          },
+          "paired": [
+            {
+              "active": "north_121701_active",
+              "control": "north_121701_matched",
+              "full": -1,
+              "gain": 1,
+              "loss": 2,
+              "retention_losses": 0,
+              "table_mean": -0.017857142857142794
+            },
+            {
+              "active": "north_121702_active",
+              "control": "north_121702_matched",
+              "full": 1,
+              "gain": 4,
+              "loss": 3,
+              "retention_losses": -1,
+              "table_mean": -0.005952380952380931
+            },
+            {
+              "active": "north_121703_active",
+              "control": "north_121703_matched",
+              "full": -2,
+              "gain": 1,
+              "loss": 3,
+              "retention_losses": 0,
+              "table_mean": -0.011904761904761862
+            },
+            {
+              "active": "north_121704_active",
+              "control": "north_121704_matched",
+              "full": 0,
+              "gain": 3,
+              "loss": 3,
+              "retention_losses": 0,
+              "table_mean": -0.023809523809523836
+            },
+            {
+              "active": "north_121705_active",
+              "control": "north_121705_matched",
+              "full": -2,
+              "gain": 0,
+              "loss": 2,
+              "retention_losses": 0,
+              "table_mean": -0.0357142857142857
+            },
+            {
+              "active": "north_121706_active",
+              "control": "north_121706_matched",
+              "full": 0,
+              "gain": 2,
+              "loss": 2,
+              "retention_losses": 0,
+              "table_mean": -0.023809523809523836
+            }
+          ],
+          "ties": 2,
+          "wins": 1
+        },
+        "vs_random": {
+          "criterion": true,
+          "differences": {
+            "full": 1.5,
+            "retention_losses": -0.5,
+            "table_mean": 0.00496031746031748
+          },
+          "losses": 2,
+          "omit_menu_table_delta": {
+            "banners": 0.005144032921810741,
+            "benches": 0.00888888888888889,
+            "blocks": 0.013888888888888895,
+            "boards": -0.00347222222222221,
+            "boots": 0.0010683760683760461,
+            "cars": 0.0032051282051281937,
+            "chains": 0.005341880341880341,
+            "clocks": 0.010288065843621389,
+            "grapes": 0.003333333333333318,
+            "lamps": 0.002057613168724252,
+            "leaves": 0.003086419753086415,
+            "mats": 0.003086419753086415,
+            "vases": 0.002057613168724252,
+            "wires": 0.011752136752136747
+          },
+          "paired": [
+            {
+              "active": "north_121701_active",
+              "control": "north_121701_random",
+              "full": -7,
+              "gain": 3,
+              "loss": 10,
+              "retention_losses": 0,
+              "table_mean": -0.07738095238095233
+            },
+            {
+              "active": "north_121702_active",
+              "control": "north_121702_random",
+              "full": 13,
+              "gain": 18,
+              "loss": 5,
+              "retention_losses": 0,
+              "table_mean": 0.11309523809523814
+            },
+            {
+              "active": "north_121703_active",
+              "control": "north_121703_random",
+              "full": -3,
+              "gain": 3,
+              "loss": 6,
+              "retention_losses": 0,
+              "table_mean": -0.04166666666666663
+            },
+            {
+              "active": "north_121704_active",
+              "control": "north_121704_random",
+              "full": 4,
+              "gain": 7,
+              "loss": 3,
+              "retention_losses": -2,
+              "table_mean": 0.0357142857142857
+            },
+            {
+              "active": "north_121705_active",
+              "control": "north_121705_random",
+              "full": 2,
+              "gain": 6,
+              "loss": 4,
+              "retention_losses": 0,
+              "table_mean": 0.0
+            },
+            {
+              "active": "north_121706_active",
+              "control": "north_121706_random",
+              "full": 0,
+              "gain": 4,
+              "loss": 4,
+              "retention_losses": -1,
+              "table_mean": 0.0
+            }
+          ],
+          "ties": 1,
+          "wins": 3
+        }
+      },
+      "south": {
+        "methods": {
+          "active": {
+            "correct": 1439.5,
+            "full": 68.66666666666667,
+            "old": 90,
+            "others": 90,
+            "retained": 89,
+            "retention_losses": 2,
+            "strict_passes": 0,
+            "table_mean": 0.7896825396825397,
+            "target": 69.5,
+            "unique_samples": 6
+          },
+          "matched": {
+            "correct": 1440.6666666666667,
+            "full": 69.33333333333333,
+            "old": 90.16666666666667,
+            "others": 90,
+            "retained": 89.16666666666667,
+            "retention_losses": 2,
+            "strict_passes": 0,
+            "table_mean": 0.8075396825396826,
+            "target": 70.5,
+            "unique_samples": 6
+          },
+          "random": {
+            "correct": 1438.8333333333333,
+            "full": 67.5,
+            "old": 90,
+            "others": 90.16666666666667,
+            "retained": 89.16666666666667,
+            "retention_losses": 1.8333333333333333,
+            "strict_passes": 0,
+            "table_mean": 0.7827380952380952,
+            "target": 69,
+            "unique_samples": 6
+          }
+        },
+        "vs_matched": {
+          "criterion": false,
+          "differences": {
+            "full": -0.6666666666666666,
+            "retention_losses": 0,
+            "table_mean": -0.01785714285714285
+          },
+          "losses": 3,
+          "omit_menu_table_delta": {
+            "banners": -0.021604938271604923,
+            "benches": -0.020000000000000018,
+            "blocks": -0.009259259259259264,
+            "boards": -0.020833333333333297,
+            "boots": -0.019230769230769235,
+            "cars": -0.019230769230769256,
+            "chains": -0.019230769230769256,
+            "clocks": -0.01748971193415642,
+            "grapes": -0.01999999999999998,
+            "lamps": -0.018518518518518545,
+            "leaves": -0.0174897119341564,
+            "mats": -0.018518518518518507,
+            "vases": -0.015432098765432112,
+            "wires": -0.01282051282051285
+          },
+          "paired": [
+            {
+              "active": "south_121701_active",
+              "control": "south_121701_matched",
+              "full": -3,
+              "gain": 1,
+              "loss": 4,
+              "retention_losses": 0,
+              "table_mean": -0.029761904761904767
+            },
+            {
+              "active": "south_121702_active",
+              "control": "south_121702_matched",
+              "full": -6,
+              "gain": 0,
+              "loss": 6,
+              "retention_losses": 0,
+              "table_mean": -0.08333333333333337
+            },
+            {
+              "active": "south_121703_active",
+              "control": "south_121703_matched",
+              "full": -2,
+              "gain": 2,
+              "loss": 4,
+              "retention_losses": 0,
+              "table_mean": -0.011904761904761862
+            },
+            {
+              "active": "south_121704_active",
+              "control": "south_121704_matched",
+              "full": 2,
+              "gain": 2,
+              "loss": 0,
+              "retention_losses": 0,
+              "table_mean": 0.011904761904761862
+            },
+            {
+              "active": "south_121705_active",
+              "control": "south_121705_matched",
+              "full": 0,
+              "gain": 1,
+              "loss": 1,
+              "retention_losses": 0,
+              "table_mean": -0.011904761904761862
+            },
+            {
+              "active": "south_121706_active",
+              "control": "south_121706_matched",
+              "full": 5,
+              "gain": 7,
+              "loss": 2,
+              "retention_losses": 0,
+              "table_mean": 0.017857142857142905
+            }
+          ],
+          "ties": 1,
+          "wins": 2
+        },
+        "vs_random": {
+          "criterion": false,
+          "differences": {
+            "full": 1.1666666666666667,
+            "retention_losses": 0.16666666666666666,
+            "table_mean": 0.00694444444444442
+          },
+          "losses": 2,
+          "omit_menu_table_delta": {
+            "banners": 0.004115226337448559,
+            "benches": 0.0011111111111110998,
+            "blocks": 0.012731481481481455,
+            "boards": 0.010416666666666704,
+            "boots": 0.007478632478632489,
+            "cars": 0.005341880341880341,
+            "chains": 0.010683760683760646,
+            "clocks": 0.008230452674897082,
+            "grapes": 0.0077777777777777906,
+            "lamps": 0.004115226337448523,
+            "leaves": 0.00617283950617283,
+            "mats": 0.005144032921810667,
+            "vases": 0.007201646090534956,
+            "wires": 0.00747863247863247
+          },
+          "paired": [
+            {
+              "active": "south_121701_active",
+              "control": "south_121701_random",
+              "full": -4,
+              "gain": 0,
+              "loss": 4,
+              "retention_losses": 0,
+              "table_mean": -0.04761904761904767
+            },
+            {
+              "active": "south_121702_active",
+              "control": "south_121702_random",
+              "full": -3,
+              "gain": 2,
+              "loss": 5,
+              "retention_losses": 0,
+              "table_mean": -0.0535714285714286
+            },
+            {
+              "active": "south_121703_active",
+              "control": "south_121703_random",
+              "full": 1,
+              "gain": 5,
+              "loss": 4,
+              "retention_losses": 0,
+              "table_mean": 0.04166666666666663
+            },
+            {
+              "active": "south_121704_active",
+              "control": "south_121704_random",
+              "full": 10,
+              "gain": 11,
+              "loss": 1,
+              "retention_losses": 1,
+              "table_mean": 0.1071428571428571
+            },
+            {
+              "active": "south_121705_active",
+              "control": "south_121705_random",
+              "full": 2,
+              "gain": 3,
+              "loss": 1,
+              "retention_losses": 0,
+              "table_mean": 0.011904761904761862
+            },
+            {
+              "active": "south_121706_active",
+              "control": "south_121706_random",
+              "full": 1,
+              "gain": 7,
+              "loss": 6,
+              "retention_losses": 0,
+              "table_mean": -0.017857142857142794
+            }
+          ],
+          "ties": 0,
+          "wins": 4
+        }
+      }
+    }
+  },
+  "archived_vs_copy": {
+    "counts": {
+      "new_row_default_4": {
+        "both": 19,
+        "gained": 50,
+        "lost": 1,
+        "neither": 22
+      },
+      "old_row_restored_4": {
+        "both": 90,
+        "gained": 0,
+        "lost": 1,
+        "neither": 1
+      },
+      "recipient_16": {
+        "both": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 92
+      },
+      "source_16": {
+        "both": 19,
+        "gained": 48,
+        "lost": 1,
+        "neither": 24
+      },
+      "unaffected_two_8": {
+        "both": 90,
+        "gained": 0,
+        "lost": 2,
+        "neither": 0
+      }
+    },
+    "criterion": false,
+    "gain_destinations": {
+      "set1": 13,
+      "set2": 19,
+      "set3": 16
+    },
+    "gain_menus": [
+      [
+        "clay vases",
+        "plastic vases"
+      ],
+      [
+        "gold chains",
+        "silver chains"
+      ],
+      [
+        "green leaves",
+        "yellow leaves"
+      ],
+      [
+        "orange blocks",
+        "purple blocks"
+      ],
+      [
+        "red cars",
+        "blue cars"
+      ],
+      [
+        "red grapes",
+        "green grapes"
+      ],
+      [
+        "round clocks",
+        "square clocks"
+      ],
+      [
+        "round mats",
+        "square mats"
+      ],
+      [
+        "small lamps",
+        "large lamps"
+      ],
+      [
+        "steel wires",
+        "copper wires"
+      ],
+      [
+        "thin boards",
+        "thick boards"
+      ],
+      [
+        "white boots",
+        "black boots"
+      ],
+      [
+        "wood benches",
+        "stone benches"
+      ],
+      [
+        "yellow banners",
+        "blue banners"
+      ]
+    ],
+    "gain_tables": [
+      "word-transfer-banners-12",
+      "word-transfer-benches-03",
+      "word-transfer-benches-12",
+      "word-transfer-blocks-03",
+      "word-transfer-blocks-06",
+      "word-transfer-blocks-09",
+      "word-transfer-blocks-12",
+      "word-transfer-boards-03",
+      "word-transfer-boards-10",
+      "word-transfer-boots-03",
+      "word-transfer-cars-06",
+      "word-transfer-cars-12",
+      "word-transfer-chains-03",
+      "word-transfer-chains-12",
+      "word-transfer-clocks-12",
+      "word-transfer-grapes-03",
+      "word-transfer-grapes-06",
+      "word-transfer-grapes-12",
+      "word-transfer-lamps-12",
+      "word-transfer-leaves-03",
+      "word-transfer-mats-12",
+      "word-transfer-vases-03",
+      "word-transfer-wires-06",
+      "word-transfer-wires-12"
+    ],
+    "gained": [
+      [
+        "word-transfer-cars-06",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-cars-12",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-cars-12",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-cars-12",
+        1,
+        "set2",
+        "set3"
+      ],
+      [
+        "word-transfer-cars-12",
+        1,
+        "set3",
+        "set2"
+      ],
+      [
+        "word-transfer-leaves-03",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-leaves-03",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-leaves-03",
+        1,
+        "set2",
+        "set3"
+      ],
+      [
+        "word-transfer-mats-12",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-mats-12",
+        1,
+        "set3",
+        "set1"
+      ],
+      [
+        "word-transfer-mats-12",
+        1,
+        "set3",
+        "set2"
+      ],
+      [
+        "word-transfer-blocks-03",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-blocks-03",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-blocks-03",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-blocks-03",
+        1,
+        "set2",
+        "set3"
+      ],
+      [
+        "word-transfer-blocks-03",
+        1,
+        "set3",
+        "set1"
+      ],
+      [
+        "word-transfer-blocks-06",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-blocks-09",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-blocks-12",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-blocks-12",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-blocks-12",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-blocks-12",
+        1,
+        "set2",
+        "set3"
+      ],
+      [
+        "word-transfer-boots-03",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-boots-03",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-boots-03",
+        1,
+        "set2",
+        "set3"
+      ],
+      [
+        "word-transfer-boots-03",
+        1,
+        "set3",
+        "set2"
+      ],
+      [
+        "word-transfer-wires-06",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-wires-06",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-wires-12",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-boards-03",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-boards-03",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-boards-10",
+        1,
+        "set3",
+        "set2"
+      ],
+      [
+        "word-transfer-chains-03",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-chains-03",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-chains-12",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-lamps-12",
+        1,
+        "set0",
+        "set1"
+      ],
+      [
+        "word-transfer-benches-03",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-benches-12",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-grapes-03",
+        1,
+        "set0",
+        "set1"
+      ],
+      [
+        "word-transfer-grapes-03",
+        1,
+        "set0",
+        "set3"
+      ],
+      [
+        "word-transfer-grapes-03",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-grapes-06",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-grapes-06",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-grapes-12",
+        1,
+        "set1",
+        "set3"
+      ],
+      [
+        "word-transfer-banners-12",
+        1,
+        "set1",
+        "set2"
+      ],
+      [
+        "word-transfer-clocks-12",
+        1,
+        "set2",
+        "set1"
+      ],
+      [
+        "word-transfer-clocks-12",
+        1,
+        "set3",
+        "set1"
+      ],
+      [
+        "word-transfer-vases-03",
+        1,
+        "set1",
+        "set3"
+      ]
+    ],
+    "lost": [
+      [
+        "word-transfer-vases-03",
+        1,
+        "set3",
+        "set1"
+      ]
+    ],
+    "lost_perfect_non_target_rows": [
+      [
+        "word-transfer-boards-10",
+        1,
+        "set0",
+        "set3",
+        0
+      ],
+      [
+        "word-transfer-boards-10",
+        1,
+        "set0",
+        "set3",
+        2
+      ],
+      [
+        "word-transfer-boards-10",
+        1,
+        "set2",
+        "set3",
+        0
+      ]
+    ],
+    "lost_three_row_retention": [
+      [
+        "word-transfer-boards-10",
+        1,
+        "set0",
+        "set3"
+      ],
+      [
+        "word-transfer-boards-10",
+        1,
+        "set2",
+        "set3"
+      ]
+    ],
+    "weaker_order_delta_median": 3.75
+  },
+  "arms": {
+    "copy": {
+      "by_target": {
+        "set0": {
+          "correct": 71,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 535,
+          "full": 17,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 17
+        },
+        "set2": {
+          "correct": 434,
+          "full": 3,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 3
+        },
+        "set3": {
+          "correct": 310,
+          "full": 0,
+          "n": 22,
+          "old": 22,
+          "others": 22,
+          "retained": 22,
+          "target": 0
+        }
+      },
+      "complete_tables": [
+        "word-transfer-benches-09",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09"
+      ],
+      "correct": 1350,
+      "criterion": false,
+      "full": 20,
+      "gain": 0,
+      "gain_tables": 0,
+      "individual_row_losses": [],
+      "loss": 0,
+      "n": 92,
+      "old": 91,
+      "others": 92,
+      "retained": 91,
+      "retention_losses": [],
+      "table_mean": 0.2738095238095238,
+      "target": 20
+    },
+    "layerwise_4": {
+      "by_target": {
+        "set0": {
+          "correct": 75,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 552,
+          "full": 29,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 29
+        },
+        "set2": {
+          "correct": 469,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1440,
+      "criterion": false,
+      "full": 67,
+      "gain": 48,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7678571428571429,
+      "target": 69
+    },
+    "north_121701_active": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 558,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 463,
+          "full": 19,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 19
+        },
+        "set3": {
+          "correct": 338,
+          "full": 11,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 12
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1435,
+      "criterion": false,
+      "full": 65,
+      "gain": 46,
+      "gain_tables": 22,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7678571428571429,
+      "target": 66
+    },
+    "north_121701_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 75,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 558,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 466,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 338,
+          "full": 11,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 13
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1437,
+      "criterion": false,
+      "full": 66,
+      "gain": 47,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7857142857142857,
+      "target": 68
+    },
+    "north_121701_random": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 557,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 466,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 343,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1443,
+      "criterion": false,
+      "full": 72,
+      "gain": 54,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8452380952380952,
+      "target": 73
+    },
+    "north_121702_active": {
+      "by_target": {
+        "set0": {
+          "correct": 75,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 556,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 464,
+          "full": 19,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 19
+        },
+        "set3": {
+          "correct": 343,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1438,
+      "criterion": false,
+      "full": 67,
+      "gain": 49,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7678571428571429,
+      "target": 68
+    },
+    "north_121702_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 75,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 556,
+          "full": 32,
+          "n": 35,
+          "old": 34,
+          "others": 35,
+          "retained": 34,
+          "target": 33
+        },
+        "set2": {
+          "correct": 465,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 341,
+          "full": 14,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 15
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1437,
+      "criterion": false,
+      "full": 66,
+      "gain": 47,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 89,
+      "others": 90,
+      "retained": 88,
+      "retention_losses": [
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7738095238095238,
+      "target": 68
+    },
+    "north_121702_random": {
+      "by_target": {
+        "set0": {
+          "correct": 74,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 557,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 468,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 321,
+          "full": 0,
+          "n": 22,
+          "old": 22,
+          "others": 20,
+          "retained": 20,
+          "target": 0
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1420,
+      "criterion": false,
+      "full": 54,
+      "gain": 36,
+      "gain_tables": 19,
+      "individual_row_losses": [
+        [
+          "word-transfer-boots-03",
+          1,
+          "set2",
+          "set3",
+          1
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 91,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boots-03",
+          1,
+          "set2",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.6547619047619048,
+      "target": 54
+    },
+    "north_121703_active": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 557,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 461,
+          "full": 18,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 18
+        },
+        "set3": {
+          "correct": 343,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1438,
+      "criterion": false,
+      "full": 69,
+      "gain": 51,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7797619047619048,
+      "target": 70
+    },
+    "north_121703_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 79,
+          "full": 4,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 4
+        },
+        "set1": {
+          "correct": 557,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 459,
+          "full": 17,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 17
+        },
+        "set3": {
+          "correct": 346,
+          "full": 17,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 19
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1441,
+      "criterion": false,
+      "full": 71,
+      "gain": 53,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7916666666666666,
+      "target": 73
+    },
+    "north_121703_random": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 559,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 467,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 342,
+          "full": 14,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 16
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1446,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8214285714285714,
+      "target": 74
+    },
+    "north_121704_active": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 557,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 464,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1443,
+      "criterion": false,
+      "full": 72,
+      "gain": 54,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8095238095238095,
+      "target": 74
+    },
+    "north_121704_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 558,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 463,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1443,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8333333333333334,
+      "target": 74
+    },
+    "north_121704_random": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 556,
+          "full": 32,
+          "n": 35,
+          "old": 33,
+          "others": 35,
+          "retained": 33,
+          "target": 34
+        },
+        "set2": {
+          "correct": 460,
+          "full": 17,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 17
+        },
+        "set3": {
+          "correct": 346,
+          "full": 18,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 19
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1438,
+      "criterion": false,
+      "full": 68,
+      "gain": 49,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-blocks-06",
+          1,
+          "set2",
+          "set1",
+          2
+        ],
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 88,
+      "others": 90,
+      "retained": 87,
+      "retention_losses": [
+        [
+          "word-transfer-blocks-06",
+          1,
+          "set2",
+          "set1"
+        ],
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7738095238095238,
+      "target": 71
+    },
+    "north_121705_active": {
+      "by_target": {
+        "set0": {
+          "correct": 79,
+          "full": 4,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 4
+        },
+        "set1": {
+          "correct": 557,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 464,
+          "full": 19,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 19
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1444,
+      "criterion": false,
+      "full": 72,
+      "gain": 54,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8095238095238095,
+      "target": 74
+    },
+    "north_121705_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 79,
+          "full": 4,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 4
+        },
+        "set1": {
+          "correct": 558,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 466,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1448,
+      "criterion": false,
+      "full": 74,
+      "gain": 55,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8452380952380952,
+      "target": 76
+    },
+    "north_121705_random": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 555,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 465,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1442,
+      "criterion": false,
+      "full": 70,
+      "gain": 51,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8095238095238095,
+      "target": 71
+    },
+    "north_121706_active": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 557,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 466,
+          "full": 20,
+          "n": 30,
+          "old": 30,
+          "others": 30,
+          "retained": 30,
+          "target": 20
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06"
+      ],
+      "correct": 1445,
+      "criterion": false,
+      "full": 72,
+      "gain": 54,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 91,
+      "others": 90,
+      "retained": 90,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8214285714285714,
+      "target": 74
+    },
+    "north_121706_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 558,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 467,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1447,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8452380952380952,
+      "target": 74
+    },
+    "north_121706_random": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 554,
+          "full": 31,
+          "n": 35,
+          "old": 34,
+          "others": 35,
+          "retained": 34,
+          "target": 32
+        },
+        "set2": {
+          "correct": 469,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1446,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 89,
+      "others": 90,
+      "retained": 88,
+      "retention_losses": [
+        [
+          "word-transfer-wires-06",
+          1,
+          "set2",
+          "set1"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8214285714285714,
+      "target": 75
+    },
+    "south_121701_active": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 555,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 466,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 343,
+          "full": 15,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 16
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1440,
+      "criterion": false,
+      "full": 69,
+      "gain": 51,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7916666666666666,
+      "target": 70
+    },
+    "south_121701_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 554,
+          "full": 31,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 31
+        },
+        "set2": {
+          "correct": 467,
+          "full": 23,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 23
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1443,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8214285714285714,
+      "target": 74
+    },
+    "south_121701_random": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 556,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 469,
+          "full": 23,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 23
+        },
+        "set3": {
+          "correct": 345,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1447,
+      "criterion": false,
+      "full": 73,
+      "gain": 54,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8392857142857143,
+      "target": 75
+    },
+    "south_121702_active": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 552,
+          "full": 28,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 28
+        },
+        "set2": {
+          "correct": 469,
+          "full": 23,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 23
+        },
+        "set3": {
+          "correct": 342,
+          "full": 15,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1440,
+      "criterion": false,
+      "full": 68,
+      "gain": 50,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7619047619047619,
+      "target": 70
+    },
+    "south_121702_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 555,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 470,
+          "full": 24,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 24
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1446,
+      "criterion": false,
+      "full": 74,
+      "gain": 55,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8452380952380952,
+      "target": 76
+    },
+    "south_121702_random": {
+      "by_target": {
+        "set0": {
+          "correct": 78,
+          "full": 3,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 3
+        },
+        "set1": {
+          "correct": 554,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 468,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1444,
+      "criterion": false,
+      "full": 71,
+      "gain": 53,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8154761904761905,
+      "target": 73
+    },
+    "south_121703_active": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 557,
+          "full": 32,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 32
+        },
+        "set2": {
+          "correct": 465,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 17
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1443,
+      "criterion": false,
+      "full": 71,
+      "gain": 53,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8392857142857143,
+      "target": 72
+    },
+    "south_121703_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 558,
+          "full": 33,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 33
+        },
+        "set2": {
+          "correct": 465,
+          "full": 21,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 21
+        },
+        "set3": {
+          "correct": 347,
+          "full": 18,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 20
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1446,
+      "criterion": false,
+      "full": 73,
+      "gain": 54,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8511904761904762,
+      "target": 75
+    },
+    "south_121703_random": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 554,
+          "full": 31,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 31
+        },
+        "set2": {
+          "correct": 464,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 347,
+          "full": 18,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 20
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1441,
+      "criterion": false,
+      "full": 70,
+      "gain": 51,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7976190476190477,
+      "target": 72
+    },
+    "south_121704_active": {
+      "by_target": {
+        "set0": {
+          "correct": 74,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 556,
+          "full": 31,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 31
+        },
+        "set2": {
+          "correct": 472,
+          "full": 25,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 25
+        },
+        "set3": {
+          "correct": 334,
+          "full": 10,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 10
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1436,
+      "criterion": false,
+      "full": 66,
+      "gain": 48,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7619047619047619,
+      "target": 66
+    },
+    "south_121704_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 74,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 555,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 472,
+          "full": 25,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 25
+        },
+        "set3": {
+          "correct": 333,
+          "full": 9,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 9
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1434,
+      "criterion": false,
+      "full": 64,
+      "gain": 46,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.75,
+      "target": 64
+    },
+    "south_121704_random": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 554,
+          "full": 29,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 29
+        },
+        "set2": {
+          "correct": 472,
+          "full": 25,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 25
+        },
+        "set3": {
+          "correct": 321,
+          "full": 1,
+          "n": 22,
+          "old": 21,
+          "others": 21,
+          "retained": 21,
+          "target": 1
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06"
+      ],
+      "correct": 1423,
+      "criterion": false,
+      "full": 56,
+      "gain": 38,
+      "gain_tables": 20,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 91,
+      "retained": 90,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.6547619047619048,
+      "target": 56
+    },
+    "south_121705_active": {
+      "by_target": {
+        "set0": {
+          "correct": 74,
+          "full": 1,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 1
+        },
+        "set1": {
+          "correct": 559,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 466,
+          "full": 22,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 22
+        },
+        "set3": {
+          "correct": 332,
+          "full": 8,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 8
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1431,
+      "criterion": false,
+      "full": 65,
+      "gain": 46,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7797619047619048,
+      "target": 65
+    },
+    "south_121705_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 73,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 559,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 469,
+          "full": 22,
+          "n": 30,
+          "old": 30,
+          "others": 30,
+          "retained": 30,
+          "target": 22
+        },
+        "set3": {
+          "correct": 334,
+          "full": 9,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 9
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1435,
+      "criterion": false,
+      "full": 65,
+      "gain": 46,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 91,
+      "others": 90,
+      "retained": 90,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7916666666666666,
+      "target": 65
+    },
+    "south_121705_random": {
+      "by_target": {
+        "set0": {
+          "correct": 74,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 559,
+          "full": 34,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 34
+        },
+        "set2": {
+          "correct": 465,
+          "full": 20,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 20
+        },
+        "set3": {
+          "correct": 336,
+          "full": 9,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 10
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1434,
+      "criterion": false,
+      "full": 63,
+      "gain": 44,
+      "gain_tables": 22,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7678571428571429,
+      "target": 64
+    },
+    "south_121706_active": {
+      "by_target": {
+        "set0": {
+          "correct": 76,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 555,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 474,
+          "full": 26,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 26
+        },
+        "set3": {
+          "correct": 342,
+          "full": 15,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 16
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-03",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1447,
+      "criterion": false,
+      "full": 73,
+      "gain": 55,
+      "gain_tables": 24,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8035714285714286,
+      "target": 74
+    },
+    "south_121706_matched": {
+      "by_target": {
+        "set0": {
+          "correct": 73,
+          "full": 0,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 0
+        },
+        "set1": {
+          "correct": 556,
+          "full": 31,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 31
+        },
+        "set2": {
+          "correct": 473,
+          "full": 26,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 26
+        },
+        "set3": {
+          "correct": 338,
+          "full": 11,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 12
+        }
+      },
+      "complete_tables": [
+        "word-transfer-banners-12",
+        "word-transfer-benches-03",
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1440,
+      "criterion": false,
+      "full": 68,
+      "gain": 50,
+      "gain_tables": 23,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 2,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.7857142857142857,
+      "target": 69
+    },
+    "south_121706_random": {
+      "by_target": {
+        "set0": {
+          "correct": 77,
+          "full": 2,
+          "n": 5,
+          "old": 5,
+          "others": 5,
+          "retained": 5,
+          "target": 2
+        },
+        "set1": {
+          "correct": 553,
+          "full": 30,
+          "n": 35,
+          "old": 35,
+          "others": 35,
+          "retained": 35,
+          "target": 30
+        },
+        "set2": {
+          "correct": 470,
+          "full": 24,
+          "n": 30,
+          "old": 29,
+          "others": 30,
+          "retained": 29,
+          "target": 24
+        },
+        "set3": {
+          "correct": 344,
+          "full": 16,
+          "n": 22,
+          "old": 21,
+          "others": 20,
+          "retained": 20,
+          "target": 18
+        }
+      },
+      "complete_tables": [
+        "word-transfer-benches-09",
+        "word-transfer-benches-12",
+        "word-transfer-blocks-06",
+        "word-transfer-blocks-09",
+        "word-transfer-blocks-12",
+        "word-transfer-boards-03",
+        "word-transfer-boards-09",
+        "word-transfer-boots-03",
+        "word-transfer-boots-09",
+        "word-transfer-cars-06",
+        "word-transfer-cars-12",
+        "word-transfer-chains-03",
+        "word-transfer-chains-12",
+        "word-transfer-grapes-06",
+        "word-transfer-grapes-12",
+        "word-transfer-wires-06",
+        "word-transfer-wires-12"
+      ],
+      "correct": 1444,
+      "criterion": false,
+      "full": 72,
+      "gain": 53,
+      "gain_tables": 25,
+      "individual_row_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          0
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3",
+          2
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3",
+          0
+        ]
+      ],
+      "loss": 1,
+      "n": 92,
+      "old": 90,
+      "others": 90,
+      "retained": 89,
+      "retention_losses": [
+        [
+          "word-transfer-boards-10",
+          1,
+          "set0",
+          "set3"
+        ],
+        [
+          "word-transfer-boards-10",
+          1,
+          "set2",
+          "set3"
+        ]
+      ],
+      "table_mean": 0.8214285714285714,
+      "target": 74
+    }
+  },
+  "by_clause": [
+    0,
+    92
+  ],
+  "by_menu": {
+    "banners": {
+      "copy": {
+        "correct": 28,
+        "full": 0,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 0
+      },
+      "layerwise_4": {
+        "correct": 31,
+        "full": 1,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 1
+      }
+    },
+    "benches": {
+      "copy": {
+        "correct": 90,
+        "full": 3,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 3
+      },
+      "layerwise_4": {
+        "correct": 94,
+        "full": 5,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 5
+      }
+    },
+    "blocks": {
+      "copy": {
+        "correct": 237,
+        "full": 2,
+        "n": 16,
+        "old": 16,
+        "others": 16,
+        "retained": 16,
+        "target": 2
+      },
+      "layerwise_4": {
+        "correct": 253,
+        "full": 13,
+        "n": 16,
+        "old": 16,
+        "others": 16,
+        "retained": 16,
+        "target": 13
+      }
+    },
+    "boards": {
+      "copy": {
+        "correct": 175,
+        "full": 2,
+        "n": 12,
+        "old": 11,
+        "others": 12,
+        "retained": 11,
+        "target": 2
+      },
+      "layerwise_4": {
+        "correct": 182,
+        "full": 5,
+        "n": 12,
+        "old": 10,
+        "others": 10,
+        "retained": 9,
+        "target": 7
+      }
+    },
+    "boots": {
+      "copy": {
+        "correct": 120,
+        "full": 4,
+        "n": 8,
+        "old": 8,
+        "others": 8,
+        "retained": 8,
+        "target": 4
+      },
+      "layerwise_4": {
+        "correct": 128,
+        "full": 8,
+        "n": 8,
+        "old": 8,
+        "others": 8,
+        "retained": 8,
+        "target": 8
+      }
+    },
+    "cars": {
+      "copy": {
+        "correct": 121,
+        "full": 3,
+        "n": 8,
+        "old": 8,
+        "others": 8,
+        "retained": 8,
+        "target": 3
+      },
+      "layerwise_4": {
+        "correct": 128,
+        "full": 8,
+        "n": 8,
+        "old": 8,
+        "others": 8,
+        "retained": 8,
+        "target": 8
+      }
+    },
+    "chains": {
+      "copy": {
+        "correct": 58,
+        "full": 1,
+        "n": 4,
+        "old": 4,
+        "others": 4,
+        "retained": 4,
+        "target": 1
+      },
+      "layerwise_4": {
+        "correct": 64,
+        "full": 4,
+        "n": 4,
+        "old": 4,
+        "others": 4,
+        "retained": 4,
+        "target": 4
+      }
+    },
+    "clocks": {
+      "copy": {
+        "correct": 84,
+        "full": 0,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 0
+      },
+      "layerwise_4": {
+        "correct": 90,
+        "full": 2,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 2
+      }
+    },
+    "grapes": {
+      "copy": {
+        "correct": 147,
+        "full": 2,
+        "n": 10,
+        "old": 10,
+        "others": 10,
+        "retained": 10,
+        "target": 2
+      },
+      "layerwise_4": {
+        "correct": 158,
+        "full": 8,
+        "n": 10,
+        "old": 10,
+        "others": 10,
+        "retained": 10,
+        "target": 8
+      }
+    },
+    "lamps": {
+      "copy": {
+        "correct": 29,
+        "full": 0,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 0
+      },
+      "layerwise_4": {
+        "correct": 31,
+        "full": 1,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 1
+      }
+    },
+    "leaves": {
+      "copy": {
+        "correct": 87,
+        "full": 1,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 1
+      },
+      "layerwise_4": {
+        "correct": 94,
+        "full": 4,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 4
+      }
+    },
+    "mats": {
+      "copy": {
+        "correct": 84,
+        "full": 0,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 0
+      },
+      "layerwise_4": {
+        "correct": 92,
+        "full": 3,
+        "n": 6,
+        "old": 6,
+        "others": 6,
+        "retained": 6,
+        "target": 3
+      }
+    },
+    "vases": {
+      "copy": {
+        "correct": 30,
+        "full": 1,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 1
+      },
+      "layerwise_4": {
+        "correct": 31,
+        "full": 1,
+        "n": 2,
+        "old": 2,
+        "others": 2,
+        "retained": 2,
+        "target": 1
+      }
+    },
+    "wires": {
+      "copy": {
+        "correct": 60,
+        "full": 1,
+        "n": 4,
+        "old": 4,
+        "others": 4,
+        "retained": 4,
+        "target": 1
+      },
+      "layerwise_4": {
+        "correct": 64,
+        "full": 4,
+        "n": 4,
+        "old": 4,
+        "others": 4,
+        "retained": 4,
+        "target": 4
+      }
+    }
+  },
+  "closure_sha256": "3260e0f7c995e5a9ef0fc823999e5d0c722b78b7126a26774cda1a14e0fecdf6",
+  "coverage": {
+    "by_clause": [
+      7,
+      105
+    ],
+    "by_op": {
+      "set0": 5,
+      "set1": 66,
+      "set2": 23,
+      "set3": 18
+    },
+    "candidate_directions": 3456,
+    "endpoints": 1152,
+    "intact_choices": 18432,
+    "qualified": 112,
+    "tables": 144
+  },
+  "directions": 92,
+  "menus": 14,
+  "signals": {
+    "flips": {
+      "copy_failed": 22,
+      "n": 22
+    },
+    "histogram": {
+      "0": 70,
+      "1": 22
+    },
+    "stable": {
+      "copy_failed": 47,
+      "n": 67
+    },
+    "tied_only": {
+      "copy_failed": 3,
+      "n": 3
+    }
+  },
+  "tables": 28
+}
