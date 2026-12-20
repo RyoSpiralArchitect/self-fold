@@ -1,0 +1,284 @@
+{
+  "teacher": {
+    "faithful": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 296,
+        "non_tied_teacher": 320,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 32
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 31
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 125
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 108
+          }
+        },
+        "teacher_agreements": 320
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 434,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 92
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 90
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 252
+          }
+        },
+        "teacher_agreements": 448
+      }
+    },
+    "source": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 274,
+        "non_tied_teacher": 319,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 30
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 29
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 116
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 99
+          }
+        },
+        "teacher_agreements": 319
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 418,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 90
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 89
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 239
+          }
+        },
+        "teacher_agreements": 448
+      }
+    }
+  },
+  "trained": {
+    "faithful": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 103,
+        "non_tied_teacher": 320,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 11
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 10
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 40
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 42
+          }
+        },
+        "teacher_agreements": 99
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 152,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 38
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 37
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 77
+          }
+        },
+        "teacher_agreements": 153
+      }
+    },
+    "source": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 101,
+        "non_tied_teacher": 319,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 14
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 8
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 40
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 39
+          }
+        },
+        "teacher_agreements": 96
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 144,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 36
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 31
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 77
+          }
+        },
+        "teacher_agreements": 145
+      }
+    }
+  },
+  "zero": {
+    "faithful": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 156,
+        "non_tied_teacher": 320,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 16
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 16
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 62
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 62
+          }
+        },
+        "teacher_agreements": 150
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 220,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 48
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 47
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 125
+          }
+        },
+        "teacher_agreements": 219
+      }
+    },
+    "source": {
+      "sampled": {
+        "count": 320,
+        "gold_correct": 150,
+        "non_tied_teacher": 319,
+        "stages": {
+          "noop": {
+            "count": 32,
+            "gold_correct": 16
+          },
+          "pre": {
+            "count": 32,
+            "gold_correct": 15
+          },
+          "preserved": {
+            "count": 128,
+            "gold_correct": 60
+          },
+          "target": {
+            "count": 128,
+            "gold_correct": 59
+          }
+        },
+        "teacher_agreements": 151
+      },
+      "unsampled": {
+        "count": 448,
+        "gold_correct": 221,
+        "non_tied_teacher": 448,
+        "stages": {
+          "noop": {
+            "count": 96,
+            "gold_correct": 48
+          },
+          "pre": {
+            "count": 96,
+            "gold_correct": 48
+          },
+          "preserved": {
+            "count": 256,
+            "gold_correct": 125
+          }
+        },
+        "teacher_agreements": 218
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "all": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6505994728830868,
+      "trained": 0.6537933249197978,
+      "zero": 0.9565381480822277
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.6848622088558107,
+        "trained": 0.6870788086714783,
+        "zero": 1.1370410938543478
+      },
+      "pre": {
+        "equal_probabilities": 0.6827121007606983,
+        "trained": 0.6863843569708322,
+        "zero": 0.9723225434854921
+      },
+      "preserved": {
+        "equal_probabilities": 0.6665867774501244,
+        "trained": 0.6682833232099021,
+        "zero": 0.9025482043974935
+      },
+      "target": {
+        "equal_probabilities": 0.5682368044657137,
+        "trained": 0.5734268108269786,
+        "zero": 0.8142407505915773
+      }
+    },
+    "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6559285744054326,
+    "teacher": {
+      "correct_among_non_ties": 0.9263843648208469,
+      "count": 1536,
+      "mean_abs_margin": 8.598063151041666,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.0,
+      "median_abs_margin": 9.125,
+      "outcomes": {
+        "correct": 1422,
+        "tie": 1,
+        "wrong": 113
+      }
+    },
+    "trained": {
+      "correct_among_non_ties": 0.5030181086519114,
+      "count": 1536,
+      "mean_abs_margin": 0.10270182291666667,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.6586233243498326,
+      "median_abs_margin": 0.125,
+      "outcomes": {
+        "correct": 500,
+        "tie": 542,
+        "wrong": 494
+      }
+    },
+    "zero": {
+      "correct_among_non_ties": 0.4983322214809873,
+      "count": 1536,
+      "mean_abs_margin": 1.351806640625,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.9385415001873163,
+      "median_abs_margin": 1.125,
+      "outcomes": {
+        "correct": 747,
+        "tie": 37,
+        "wrong": 752
+      }
+    },
+    "zero_to_trained": {
+      "correct": {
+        "correct": 199,
+        "tie": 262,
+        "wrong": 286
+      },
+      "tie": {
+        "correct": 12,
+        "tie": 13,
+        "wrong": 12
+      },
+      "wrong": {
+        "correct": 289,
+        "tie": 267,
+        "wrong": 196
+      }
+    }
+  },
+  "faithful": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6526094440729675,
+      "trained": 0.656391915582172,
+      "zero": 0.9941567182227965
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.6908167297670046,
+        "trained": 0.694719859860451,
+        "zero": 1.170614676051799
+      },
+      "pre": {
+        "equal_probabilities": 0.6801367304435393,
+        "trained": 0.6835625452621011,
+        "zero": 0.9130548015441547
+      },
+      "preserved": {
+        "equal_probabilities": 0.685074442485919,
+        "trained": 0.6872320497863331,
+        "zero": 0.9669321986293541
+      },
+      "target": {
+        "equal_probabilities": 0.5544098735954074,
+        "trained": 0.5600532074198028,
+        "zero": 0.926025196665878
+      }
+    },
+    "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6634311102106181,
+    "teacher": {
+      "correct_among_non_ties": 0.9505208333333334,
+      "count": 768,
+      "mean_abs_margin": 8.803466796875,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.0,
+      "median_abs_margin": 9.21875,
+      "outcomes": {
+        "correct": 730,
+        "tie": 0,
+        "wrong": 38
+      }
+    },
+    "trained": {
+      "correct_among_non_ties": 0.49902152641878667,
+      "count": 768,
+      "mean_abs_margin": 0.11442057291666667,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.6666719603168924,
+      "median_abs_margin": 0.125,
+      "outcomes": {
+        "correct": 255,
+        "tie": 257,
+        "wrong": 256
+      }
+    },
+    "zero": {
+      "correct_among_non_ties": 0.4973544973544973,
+      "count": 768,
+      "mean_abs_margin": 1.4290364583333333,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.9850818783583156,
+      "median_abs_margin": 1.125,
+      "outcomes": {
+        "correct": 376,
+        "tie": 12,
+        "wrong": 380
+      }
+    },
+    "zero_to_trained": {
+      "correct": {
+        "correct": 88,
+        "tie": 126,
+        "wrong": 162
+      },
+      "tie": {
+        "correct": 3,
+        "tie": 5,
+        "wrong": 4
+      },
+      "wrong": {
+        "correct": 164,
+        "tie": 126,
+        "wrong": 90
+      }
+    }
+  },
+  "source": {
+    "binary_kl_nats_equal_four_stage_weights": {
+      "equal_probabilities": 0.6485895016932061,
+      "trained": 0.6511947342574236,
+      "zero": 0.918919577941659
+    },
+    "binary_kl_nats_per_stage": {
+      "noop": {
+        "equal_probabilities": 0.678907687944617,
+        "trained": 0.6794377574825056,
+        "zero": 1.1034675116568968
+      },
+      "pre": {
+        "equal_probabilities": 0.6852874710778573,
+        "trained": 0.6892061686795632,
+        "zero": 1.0315902854268295
+      },
+      "preserved": {
+        "equal_probabilities": 0.6480991124143298,
+        "trained": 0.6493345966334713,
+        "zero": 0.838164210165633
+      },
+      "target": {
+        "equal_probabilities": 0.5820637353360201,
+        "trained": 0.5868004142341542,
+        "zero": 0.7024563045172766
+      }
+    },
+    "mean_binary_kl_teacher_to_equal_probabilities_nats_per_query": 0.6484260386002473,
+    "teacher": {
+      "correct_among_non_ties": 0.9022164276401564,
+      "count": 768,
+      "mean_abs_margin": 8.392659505208334,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.0,
+      "median_abs_margin": 9.0625,
+      "outcomes": {
+        "correct": 692,
+        "tie": 1,
+        "wrong": 75
+      }
+    },
+    "trained": {
+      "correct_among_non_ties": 0.5072463768115942,
+      "count": 768,
+      "mean_abs_margin": 0.09098307291666667,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.6505746883827728,
+      "median_abs_margin": 0.125,
+      "outcomes": {
+        "correct": 245,
+        "tie": 285,
+        "wrong": 238
+      }
+    },
+    "zero": {
+      "correct_among_non_ties": 0.4993270524899058,
+      "count": 768,
+      "mean_abs_margin": 1.2745768229166667,
+      "mean_binary_kl_teacher_to_route_nats_per_query": 0.892001122016317,
+      "median_abs_margin": 1.125,
+      "outcomes": {
+        "correct": 371,
+        "tie": 25,
+        "wrong": 372
+      }
+    },
+    "zero_to_trained": {
+      "correct": {
+        "correct": 111,
+        "tie": 136,
+        "wrong": 124
+      },
+      "tie": {
+        "correct": 9,
+        "tie": 8,
+        "wrong": 8
+      },
+      "wrong": {
+        "correct": 125,
+        "tie": 141,
+        "wrong": 106
+      }
+    }
+  }
+}

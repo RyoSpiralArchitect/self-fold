@@ -1,0 +1,196 @@
+{
+  "assumption": "Each individual decision may choose its own sign independently of every other decision.",
+  "ideal_independent_signs_can_pass": false,
+  "rule": "A strict-table triple forces disagreement on its non-tied teacher errors. On all other decisions the ideal reader can match every non-tied teacher sign. Ties in the teacher have no sign-agreement cost.",
+  "scope": "Post-hoc feasibility bound for the fixed fitting screen",
+  "teacher_by_type_and_table": {
+    "faithful": {
+      "train-0-03": {
+        "correct": 175,
+        "tie": 0,
+        "wrong": 17
+      },
+      "train-0-12": {
+        "correct": 190,
+        "tie": 0,
+        "wrong": 2
+      },
+      "train-1-05": {
+        "correct": 185,
+        "tie": 0,
+        "wrong": 7
+      },
+      "train-1-10": {
+        "correct": 180,
+        "tie": 0,
+        "wrong": 12
+      }
+    },
+    "source": {
+      "train-0-03": {
+        "correct": 163,
+        "tie": 1,
+        "wrong": 28
+      },
+      "train-0-12": {
+        "correct": 172,
+        "tie": 0,
+        "wrong": 20
+      },
+      "train-1-05": {
+        "correct": 178,
+        "tie": 0,
+        "wrong": 14
+      },
+      "train-1-10": {
+        "correct": 179,
+        "tie": 0,
+        "wrong": 13
+      }
+    }
+  },
+  "teacher_closed_sha256": "87a01f584c959af51b09199740eeeb753718c32b1e71a6b19910e5a9db3b59c7",
+  "teacher_to_trained_against_gold": {
+    "faithful": {
+      "correct": {
+        "correct": 241,
+        "tie": 244,
+        "wrong": 245
+      },
+      "tie": {
+        "correct": 0,
+        "tie": 0,
+        "wrong": 0
+      },
+      "wrong": {
+        "correct": 14,
+        "tie": 13,
+        "wrong": 11
+      }
+    },
+    "source": {
+      "correct": {
+        "correct": 219,
+        "tie": 257,
+        "wrong": 216
+      },
+      "tie": {
+        "correct": 1,
+        "tie": 0,
+        "wrong": 0
+      },
+      "wrong": {
+        "correct": 25,
+        "tie": 28,
+        "wrong": 22
+      }
+    }
+  },
+  "trained_closed_sha256": "b050635e1550c0d0cd402c1bf49846ae9607e8045fdaabe102146c64289b2612",
+  "triples": [
+    {
+      "feasible": false,
+      "tables": [
+        "train-0-03",
+        "train-0-12",
+        "train-1-05"
+      ],
+      "types": {
+        "faithful": {
+          "allowed_disagreements": 38,
+          "feasible": true,
+          "forced_disagreements": 26,
+          "maximum_agreements": 742,
+          "non_tied": 768,
+          "teacher_ties": 0
+        },
+        "source": {
+          "allowed_disagreements": 38,
+          "feasible": false,
+          "forced_disagreements": 62,
+          "maximum_agreements": 705,
+          "non_tied": 767,
+          "teacher_ties": 1
+        }
+      }
+    },
+    {
+      "feasible": false,
+      "tables": [
+        "train-0-03",
+        "train-0-12",
+        "train-1-10"
+      ],
+      "types": {
+        "faithful": {
+          "allowed_disagreements": 38,
+          "feasible": true,
+          "forced_disagreements": 31,
+          "maximum_agreements": 737,
+          "non_tied": 768,
+          "teacher_ties": 0
+        },
+        "source": {
+          "allowed_disagreements": 38,
+          "feasible": false,
+          "forced_disagreements": 61,
+          "maximum_agreements": 706,
+          "non_tied": 767,
+          "teacher_ties": 1
+        }
+      }
+    },
+    {
+      "feasible": false,
+      "tables": [
+        "train-0-03",
+        "train-1-05",
+        "train-1-10"
+      ],
+      "types": {
+        "faithful": {
+          "allowed_disagreements": 38,
+          "feasible": true,
+          "forced_disagreements": 36,
+          "maximum_agreements": 732,
+          "non_tied": 768,
+          "teacher_ties": 0
+        },
+        "source": {
+          "allowed_disagreements": 38,
+          "feasible": false,
+          "forced_disagreements": 55,
+          "maximum_agreements": 712,
+          "non_tied": 767,
+          "teacher_ties": 1
+        }
+      }
+    },
+    {
+      "feasible": false,
+      "tables": [
+        "train-0-12",
+        "train-1-05",
+        "train-1-10"
+      ],
+      "types": {
+        "faithful": {
+          "allowed_disagreements": 38,
+          "feasible": true,
+          "forced_disagreements": 21,
+          "maximum_agreements": 747,
+          "non_tied": 768,
+          "teacher_ties": 0
+        },
+        "source": {
+          "allowed_disagreements": 38,
+          "feasible": false,
+          "forced_disagreements": 47,
+          "maximum_agreements": 720,
+          "non_tied": 767,
+          "teacher_ties": 1
+        }
+      }
+    }
+  ]
+}

@@ -13,3 +13,7 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 3. **[Did the 9B writer keep what it learned?](../provenance/b_self_learning_20261203/RESULTS.md)** Starting from 17/32 complete tables on CPU, four updates reached 24 with disagreement selection and 26 with random selection. Unchanged totals on the first wave concealed losses on individual tables. Neither trajectory passed the retention criterion.
 
 4. **[Does a larger writer recover both opposite defaults?](../provenance/b_self_learning_20261203/scale/RESULTS.md)** On eight tables the 12B writer copied 128/128 row fields but recovered the pair of opposite defaults on 0/16 displays. The 4B writer copied 108/128 and recovered 1/16. Supplying a correct report restored the edited row on 8/8 tables at both sizes.
+
+## What survives a compact state?
+
+5. **[Did matching teacher logits preserve the choice?](../provenance/relay_distillation_20261203/RESULTS.md)** Positive-margin answers fell from 747 to 500 of 1,536 on four fitting tables. Ties rose from 37 to 542. The trained relay’s divergence from the teacher fell, but equal probabilities scored slightly better still.
