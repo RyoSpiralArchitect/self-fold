@@ -1,0 +1,4049 @@
+{
+  "collapsed": {
+    "all_table": {
+      "capture_only": {
+        "joint": 0,
+        "n": 8,
+        "retained": 5,
+        "target": 0
+      },
+      "edit_only": {
+        "joint": 0,
+        "n": 8,
+        "retained": 4,
+        "target": 0
+      },
+      "learned": {
+        "joint": 0,
+        "n": 8,
+        "retained": 0,
+        "target": 0
+      },
+      "zero": {
+        "joint": 0,
+        "n": 8,
+        "retained": 6,
+        "target": 0
+      }
+    },
+    "both_clauses_and_cues": {
+      "capture_only": {
+        "joint": 0,
+        "n": 32,
+        "retained": 24,
+        "target": 0
+      },
+      "edit_only": {
+        "joint": 10,
+        "n": 32,
+        "retained": 25,
+        "target": 11
+      },
+      "learned": {
+        "joint": 0,
+        "n": 32,
+        "retained": 5,
+        "target": 0
+      },
+      "zero": {
+        "joint": 18,
+        "n": 32,
+        "retained": 29,
+        "target": 20
+      }
+    },
+    "both_cues": {
+      "capture_only": {
+        "joint": 5,
+        "n": 64,
+        "retained": 53,
+        "target": 5
+      },
+      "edit_only": {
+        "joint": 28,
+        "n": 64,
+        "retained": 53,
+        "target": 30
+      },
+      "learned": {
+        "joint": 0,
+        "n": 64,
+        "retained": 15,
+        "target": 1
+      },
+      "zero": {
+        "joint": 43,
+        "n": 64,
+        "retained": 59,
+        "target": 46
+      }
+    }
+  },
+  "original_sha256": "3b758280710255e8989bffe1b142a587921f06aa798dddefa8c35cc4a4c91f33",
+  "raw_sha256": "e92d85c9c084951ffecf57537b91227d0b3b155f3a97049fdc21e68636d46a0f",
+  "strata": {
+    "all": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 128,
+            "neither": 39,
+            "net": -79
+          },
+          "retained": {
+            "both": 110,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 1,
+            "n": 128,
+            "neither": 9,
+            "net": -9
+          },
+          "target": {
+            "both": 11,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 83,
+            "loss_with_target_tie_after": 1,
+            "n": 128,
+            "neither": 34,
+            "net": -83
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 8,
+            "gain": 51,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 128,
+            "neither": 67,
+            "net": 49
+          },
+          "retained": {
+            "both": 105,
+            "gain": 4,
+            "gain_with_target_tie_before": 0,
+            "loss": 5,
+            "loss_with_target_tie_after": 0,
+            "n": 128,
+            "neither": 14,
+            "net": -1
+          },
+          "target": {
+            "both": 9,
+            "gain": 55,
+            "gain_with_target_tie_before": 1,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 128,
+            "neither": 62,
+            "net": 53
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 56,
+            "gain": 3,
+            "gain_with_target_tie_before": 0,
+            "loss": 33,
+            "loss_with_target_tie_after": 2,
+            "n": 128,
+            "neither": 36,
+            "net": -30
+          },
+          "retained": {
+            "both": 108,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 11,
+            "loss_with_target_tie_after": 0,
+            "n": 128,
+            "neither": 8,
+            "net": -10
+          },
+          "target": {
+            "both": 62,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 32,
+            "loss_with_target_tie_after": 2,
+            "n": 128,
+            "neither": 32,
+            "net": -30
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 128,
+            "neither": 118,
+            "net": -10
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 80,
+            "loss_with_target_tie_after": 6,
+            "n": 128,
+            "neither": 18,
+            "net": -80
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 11,
+            "loss_with_target_tie_after": 2,
+            "n": 128,
+            "neither": 115,
+            "net": -9
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 59,
+            "loss_with_target_tie_after": 10,
+            "n": 128,
+            "neither": 69,
+            "net": -59
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 4,
+            "n": 128,
+            "neither": 19,
+            "net": -79
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 62,
+            "loss_with_target_tie_after": 10,
+            "n": 128,
+            "neither": 64,
+            "net": -62
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 10,
+            "n": 128,
+            "neither": 39,
+            "net": -89
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 6,
+            "n": 128,
+            "neither": 9,
+            "net": -89
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 92,
+            "loss_with_target_tie_after": 12,
+            "n": 128,
+            "neither": 34,
+            "net": -92
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 36,
+          "0010": 3,
+          "1000": 31,
+          "1010": 48,
+          "1100": 2,
+          "1110": 8
+        },
+        "retained": {
+          "0000": 8,
+          "0010": 1,
+          "1000": 6,
+          "1010": 3,
+          "1100": 5,
+          "1110": 75,
+          "1111": 30
+        },
+        "target": {
+          "0000": 32,
+          "0010": 2,
+          "1000": 30,
+          "1010": 51,
+          "1011": 2,
+          "1100": 2,
+          "1110": 9
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 306,
+          "all_choices": 2048,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 256,
+          "greedy_hits": 1801,
+          "joint": 10,
+          "median_donor_margin_change": 2.625,
+          "n": 128,
+          "positive_donor_margin_changes": 245,
+          "positive_shift_both": 119,
+          "retained": 110,
+          "single_donor_target": 137,
+          "target": 11,
+          "target_choices": 512,
+          "target_ties": 1,
+          "untouched_choices": 1536,
+          "untouched_hits": 1494
+        },
+        "edit_only": {
+          "addressed_hits": 405,
+          "all_choices": 2048,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 256,
+          "greedy_hits": 1889,
+          "joint": 59,
+          "median_donor_margin_change": 7.59375,
+          "n": 128,
+          "positive_donor_margin_changes": 254,
+          "positive_shift_both": 126,
+          "retained": 109,
+          "single_donor_target": 192,
+          "target": 64,
+          "target_choices": 512,
+          "target_ties": 2,
+          "untouched_choices": 1536,
+          "untouched_hits": 1488
+        },
+        "learned": {
+          "addressed_hits": 343,
+          "all_choices": 2048,
+          "all_target_ties": 0,
+          "any_target_tie": 14,
+          "donor_margin_comparisons": 256,
+          "greedy_hits": 500,
+          "joint": 0,
+          "median_donor_margin_change": 2.125,
+          "n": 128,
+          "positive_donor_margin_changes": 252,
+          "positive_shift_both": 124,
+          "retained": 30,
+          "single_donor_target": 126,
+          "target": 2,
+          "target_choices": 512,
+          "target_ties": 14,
+          "untouched_choices": 1536,
+          "untouched_hits": 1333
+        },
+        "zero": {
+          "addressed_hits": 466,
+          "all_choices": 2048,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 256,
+          "greedy_hits": 1949,
+          "joint": 89,
+          "median_donor_margin_change": 13.5,
+          "n": 128,
+          "positive_donor_margin_changes": 256,
+          "positive_shift_both": 128,
+          "retained": 119,
+          "single_donor_target": 222,
+          "target": 94,
+          "target_choices": 512,
+          "target_ties": 0,
+          "untouched_choices": 1536,
+          "untouched_hits": 1509
+        }
+      }
+    },
+    "registered": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 54,
+            "loss_with_target_tie_after": 1,
+            "n": 96,
+            "neither": 32,
+            "net": -54
+          },
+          "retained": {
+            "both": 80,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 7,
+            "loss_with_target_tie_after": 1,
+            "n": 96,
+            "neither": 9,
+            "net": -7
+          },
+          "target": {
+            "both": 11,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 58,
+            "loss_with_target_tie_after": 1,
+            "n": 96,
+            "neither": 27,
+            "net": -58
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 8,
+            "gain": 34,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 96,
+            "neither": 52,
+            "net": 32
+          },
+          "retained": {
+            "both": 77,
+            "gain": 4,
+            "gain_with_target_tie_before": 0,
+            "loss": 3,
+            "loss_with_target_tie_after": 0,
+            "n": 96,
+            "neither": 12,
+            "net": 1
+          },
+          "target": {
+            "both": 9,
+            "gain": 37,
+            "gain_with_target_tie_before": 1,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 96,
+            "neither": 48,
+            "net": 35
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 39,
+            "gain": 3,
+            "gain_with_target_tie_before": 0,
+            "loss": 25,
+            "loss_with_target_tie_after": 2,
+            "n": 96,
+            "neither": 29,
+            "net": -22
+          },
+          "retained": {
+            "both": 80,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 7,
+            "loss_with_target_tie_after": 0,
+            "n": 96,
+            "neither": 8,
+            "net": -6
+          },
+          "target": {
+            "both": 44,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 25,
+            "loss_with_target_tie_after": 2,
+            "n": 96,
+            "neither": 25,
+            "net": -23
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 96,
+            "neither": 86,
+            "net": -10
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 50,
+            "loss_with_target_tie_after": 6,
+            "n": 96,
+            "neither": 16,
+            "net": -50
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 11,
+            "loss_with_target_tie_after": 2,
+            "n": 96,
+            "neither": 83,
+            "net": -9
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 42,
+            "loss_with_target_tie_after": 10,
+            "n": 96,
+            "neither": 54,
+            "net": -42
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 51,
+            "loss_with_target_tie_after": 4,
+            "n": 96,
+            "neither": 15,
+            "net": -51
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 44,
+            "loss_with_target_tie_after": 10,
+            "n": 96,
+            "neither": 50,
+            "net": -44
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 64,
+            "loss_with_target_tie_after": 10,
+            "n": 96,
+            "neither": 32,
+            "net": -64
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 57,
+            "loss_with_target_tie_after": 6,
+            "n": 96,
+            "neither": 9,
+            "net": -57
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 67,
+            "loss_with_target_tie_after": 12,
+            "n": 96,
+            "neither": 27,
+            "net": -67
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 29,
+          "0010": 3,
+          "1000": 23,
+          "1010": 31,
+          "1100": 2,
+          "1110": 8
+        },
+        "retained": {
+          "0000": 8,
+          "0010": 1,
+          "1000": 4,
+          "1010": 3,
+          "1100": 3,
+          "1110": 47,
+          "1111": 30
+        },
+        "target": {
+          "0000": 25,
+          "0010": 2,
+          "1000": 23,
+          "1010": 33,
+          "1011": 2,
+          "1100": 2,
+          "1110": 9
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 242,
+          "all_choices": 1536,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 192,
+          "greedy_hits": 1357,
+          "joint": 10,
+          "median_donor_margin_change": 3.09375,
+          "n": 96,
+          "positive_donor_margin_changes": 184,
+          "positive_shift_both": 90,
+          "retained": 80,
+          "single_donor_target": 107,
+          "target": 11,
+          "target_choices": 384,
+          "target_ties": 1,
+          "untouched_choices": 1152,
+          "untouched_hits": 1114
+        },
+        "edit_only": {
+          "addressed_hits": 300,
+          "all_choices": 1536,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 192,
+          "greedy_hits": 1408,
+          "joint": 42,
+          "median_donor_margin_change": 7.21875,
+          "n": 96,
+          "positive_donor_margin_changes": 190,
+          "positive_shift_both": 94,
+          "retained": 81,
+          "single_donor_target": 142,
+          "target": 46,
+          "target_choices": 384,
+          "target_ties": 2,
+          "untouched_choices": 1152,
+          "untouched_hits": 1112
+        },
+        "learned": {
+          "addressed_hits": 254,
+          "all_choices": 1536,
+          "all_target_ties": 0,
+          "any_target_tie": 14,
+          "donor_margin_comparisons": 192,
+          "greedy_hits": 488,
+          "joint": 0,
+          "median_donor_margin_change": 2.125,
+          "n": 96,
+          "positive_donor_margin_changes": 188,
+          "positive_shift_both": 92,
+          "retained": 30,
+          "single_donor_target": 98,
+          "target": 2,
+          "target_choices": 384,
+          "target_ties": 14,
+          "untouched_choices": 1152,
+          "untouched_hits": 1011
+        },
+        "zero": {
+          "addressed_hits": 349,
+          "all_choices": 1536,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 192,
+          "greedy_hits": 1448,
+          "joint": 64,
+          "median_donor_margin_change": 13.5,
+          "n": 96,
+          "positive_donor_margin_changes": 192,
+          "positive_shift_both": 96,
+          "retained": 87,
+          "single_donor_target": 165,
+          "target": 69,
+          "target_choices": 384,
+          "target_ties": 0,
+          "untouched_choices": 1152,
+          "untouched_hits": 1125
+        }
+      }
+    },
+    "table=train-0-03": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 4,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -10
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 4,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -10
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 4,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 6,
+            "net": 6
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 4,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 6,
+            "net": 6
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -4
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -4
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 12,
+            "net": -4
+          },
+          "retained": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -6
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 12,
+            "net": -4
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 4,
+            "n": 16,
+            "neither": 6,
+            "net": -10
+          },
+          "retained": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -6
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 4,
+            "n": 16,
+            "neither": 6,
+            "net": -10
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 4,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          },
+          "retained": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -6
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 4,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 2,
+          "1000": 4,
+          "1010": 6,
+          "1110": 4
+        },
+        "retained": {
+          "1110": 6,
+          "1111": 10
+        },
+        "target": {
+          "0000": 2,
+          "1000": 4,
+          "1010": 6,
+          "1110": 4
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 46,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 238,
+          "joint": 4,
+          "median_donor_margin_change": 6.15625,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 20,
+          "target": 4,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "edit_only": {
+          "addressed_hits": 54,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 246,
+          "joint": 10,
+          "median_donor_margin_change": 11.40625,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 26,
+          "target": 10,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "learned": {
+          "addressed_hits": 38,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 4,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 140,
+          "joint": 0,
+          "median_donor_margin_change": 1.875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 10,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 4,
+          "untouched_choices": 192,
+          "untouched_hits": 186
+        },
+        "zero": {
+          "addressed_hits": 62,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 254,
+          "joint": 14,
+          "median_donor_margin_change": 16.3125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 30,
+          "target": 14,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "table=train-1-05": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 8,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 8
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 8,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 8
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 8,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 1,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -1
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 8,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 1,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -1
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 16,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -16
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 16,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -16
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 16,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -16
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 7,
+          "1000": 1,
+          "1010": 8
+        },
+        "retained": {
+          "1110": 16
+        },
+        "target": {
+          "0000": 7,
+          "1000": 1,
+          "1010": 8
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 32,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 224,
+          "joint": 0,
+          "median_donor_margin_change": 2.0625,
+          "n": 16,
+          "positive_donor_margin_changes": 31,
+          "positive_shift_both": 15,
+          "retained": 16,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "edit_only": {
+          "addressed_hits": 48,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 238,
+          "joint": 8,
+          "median_donor_margin_change": 8.03125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 24,
+          "target": 8,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "learned": {
+          "addressed_hits": 45,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 54,
+          "joint": 0,
+          "median_donor_margin_change": 2.34375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 0,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 166
+        },
+        "zero": {
+          "addressed_hits": 51,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 243,
+          "joint": 9,
+          "median_donor_margin_change": 12.8125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 25,
+          "target": 9,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "table=train-2-06": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -6
+          },
+          "retained": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -2
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -10
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": 0
+          },
+          "retained": {
+            "both": 6,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 2
+          },
+          "target": {
+            "both": 2,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 12,
+            "net": 2
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -6
+          },
+          "retained": {
+            "both": 8,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 0
+          },
+          "target": {
+            "both": 4,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -8
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 12,
+            "net": -4
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 8,
+          "1000": 6,
+          "1110": 2
+        },
+        "retained": {
+          "0000": 8,
+          "1010": 2,
+          "1110": 6
+        },
+        "target": {
+          "0000": 4,
+          "1000": 8,
+          "1010": 2,
+          "1110": 2
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 38,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 198,
+          "joint": 2,
+          "median_donor_margin_change": 2.3125,
+          "n": 16,
+          "positive_donor_margin_changes": 28,
+          "positive_shift_both": 12,
+          "retained": 6,
+          "single_donor_target": 18,
+          "target": 2,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 160
+        },
+        "edit_only": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 202,
+          "joint": 2,
+          "median_donor_margin_change": 4.5625,
+          "n": 16,
+          "positive_donor_margin_changes": 30,
+          "positive_shift_both": 14,
+          "retained": 8,
+          "single_donor_target": 20,
+          "target": 4,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 160
+        },
+        "learned": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 36,
+          "joint": 0,
+          "median_donor_margin_change": 1.4375,
+          "n": 16,
+          "positive_donor_margin_changes": 30,
+          "positive_shift_both": 14,
+          "retained": 0,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 140
+        },
+        "zero": {
+          "addressed_hits": 58,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 224,
+          "joint": 8,
+          "median_donor_margin_change": 12.125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 8,
+          "single_donor_target": 28,
+          "target": 12,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 166
+        }
+      }
+    },
+    "table=train-3-03": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 1,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          },
+          "retained": {
+            "both": 12,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 3,
+            "loss_with_target_tie_after": 1,
+            "n": 16,
+            "neither": 1,
+            "net": -3
+          },
+          "target": {
+            "both": 1,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 1,
+            "n": 16,
+            "neither": 3,
+            "net": -12
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": 6
+          },
+          "retained": {
+            "both": 9,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 3,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": -2
+          },
+          "target": {
+            "both": 1,
+            "gain": 8,
+            "gain_with_target_tie_before": 1,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": 8
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 5,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 7,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": -6
+          },
+          "retained": {
+            "both": 9,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -5
+          },
+          "target": {
+            "both": 9,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": -4
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 1,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 15,
+            "net": -1
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 6,
+            "net": -10
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 15,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 1,
+            "net": -15
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 13,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": -13
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 3,
+          "0010": 1,
+          "1000": 7,
+          "1010": 5
+        },
+        "retained": {
+          "0010": 1,
+          "1000": 3,
+          "1100": 3,
+          "1110": 9
+        },
+        "target": {
+          "0000": 3,
+          "1000": 4,
+          "1010": 8,
+          "1110": 1
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 38,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 227,
+          "joint": 0,
+          "median_donor_margin_change": 3.125,
+          "n": 16,
+          "positive_donor_margin_changes": 31,
+          "positive_shift_both": 15,
+          "retained": 12,
+          "single_donor_target": 17,
+          "target": 1,
+          "target_choices": 64,
+          "target_ties": 1,
+          "untouched_choices": 192,
+          "untouched_hits": 188
+        },
+        "edit_only": {
+          "addressed_hits": 55,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 236,
+          "joint": 6,
+          "median_donor_margin_change": 7.6875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 10,
+          "single_donor_target": 25,
+          "target": 9,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 183
+        },
+        "learned": {
+          "addressed_hits": 48,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 24,
+          "joint": 0,
+          "median_donor_margin_change": 2.5625,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 0,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 154
+        },
+        "zero": {
+          "addressed_hits": 61,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 226,
+          "joint": 12,
+          "median_donor_margin_change": 12.28125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 15,
+          "single_donor_target": 29,
+          "target": 13,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 191
+        }
+      }
+    },
+    "table=train-4-05": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -10
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -10
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 2,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 6
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 2,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 8,
+            "net": 6
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 8,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 4,
+            "net": -4
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 8,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 4,
+            "net": -4
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          },
+          "retained": {
+            "both": 12,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          },
+          "retained": {
+            "both": 12,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 8,
+            "net": -8
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          },
+          "retained": {
+            "both": 12,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 4,
+          "1000": 4,
+          "1010": 6,
+          "1110": 2
+        },
+        "retained": {
+          "1110": 4,
+          "1111": 12
+        },
+        "target": {
+          "0000": 4,
+          "1000": 4,
+          "1010": 6,
+          "1110": 2
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 234,
+          "joint": 2,
+          "median_donor_margin_change": 2.75,
+          "n": 16,
+          "positive_donor_margin_changes": 28,
+          "positive_shift_both": 14,
+          "retained": 16,
+          "single_donor_target": 18,
+          "target": 2,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "edit_only": {
+          "addressed_hits": 52,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 244,
+          "joint": 8,
+          "median_donor_margin_change": 11.1875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 24,
+          "target": 8,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "learned": {
+          "addressed_hits": 40,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 52,
+          "joint": 0,
+          "median_donor_margin_change": 2.0,
+          "n": 16,
+          "positive_donor_margin_changes": 30,
+          "positive_shift_both": 14,
+          "retained": 12,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 188
+        },
+        "zero": {
+          "addressed_hits": 60,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 252,
+          "joint": 12,
+          "median_donor_margin_change": 15.09375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 28,
+          "target": 12,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "table=train-5-06": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          },
+          "retained": {
+            "both": 12,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": 6
+          },
+          "retained": {
+            "both": 12,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": 1
+          },
+          "target": {
+            "both": 0,
+            "gain": 6,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": 6
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": 0
+          },
+          "retained": {
+            "both": 13,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 3,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -3
+          },
+          "target": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": 0
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": -12
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 13,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 3,
+            "net": -13
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          },
+          "retained": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 16,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -16
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 10,
+            "net": -6
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 10,
+          "1010": 6
+        },
+        "retained": {
+          "1000": 3,
+          "1010": 1,
+          "1110": 12
+        },
+        "target": {
+          "0000": 10,
+          "1010": 6
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 36,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 222,
+          "joint": 0,
+          "median_donor_margin_change": 2.46875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 12,
+          "single_donor_target": 14,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 186
+        },
+        "edit_only": {
+          "addressed_hits": 46,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 233,
+          "joint": 6,
+          "median_donor_margin_change": 5.1875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 13,
+          "single_donor_target": 22,
+          "target": 6,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 187
+        },
+        "learned": {
+          "addressed_hits": 46,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 49,
+          "joint": 0,
+          "median_donor_margin_change": 2.375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 0,
+          "single_donor_target": 14,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 151
+        },
+        "zero": {
+          "addressed_hits": 50,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 242,
+          "joint": 6,
+          "median_donor_margin_change": 10.34375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 22,
+          "target": 6,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "table=train-6-03": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -12
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -12
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 10,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": 8
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 10,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 4,
+            "net": 8
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 8,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 8,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 6,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -4
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 14,
+            "net": -2
+          },
+          "retained": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -10
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 12,
+            "net": 0
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 6,
+            "net": -10
+          },
+          "retained": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -10
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 8,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 6,
+            "net": -8
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          },
+          "retained": {
+            "both": 6,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -10
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 2,
+            "net": -12
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0010": 2,
+          "1000": 4,
+          "1010": 8,
+          "1100": 2
+        },
+        "retained": {
+          "1110": 10,
+          "1111": 6
+        },
+        "target": {
+          "0010": 2,
+          "1000": 4,
+          "1010": 6,
+          "1011": 2,
+          "1100": 2
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 234,
+          "joint": 2,
+          "median_donor_margin_change": 3.125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 18,
+          "target": 2,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "edit_only": {
+          "addressed_hits": 54,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 246,
+          "joint": 10,
+          "median_donor_margin_change": 7.34375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 26,
+          "target": 10,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "learned": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 74,
+          "joint": 0,
+          "median_donor_margin_change": 1.75,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 6,
+          "single_donor_target": 18,
+          "target": 2,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 174
+        },
+        "zero": {
+          "addressed_hits": 62,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 254,
+          "joint": 14,
+          "median_donor_margin_change": 15.4375,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 30,
+          "target": 14,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "table=train-7-05": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          },
+          "retained": {
+            "both": 16,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 9,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": 9
+          },
+          "retained": {
+            "both": 14,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -2
+          },
+          "target": {
+            "both": 0,
+            "gain": 9,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": 9
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 9,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 5,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -5
+          },
+          "retained": {
+            "both": 14,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 0,
+            "net": -2
+          },
+          "target": {
+            "both": 9,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 5,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -5
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          },
+          "retained": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -14
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 0,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 16,
+            "net": 0
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          },
+          "retained": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 12,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -12
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 7,
+            "net": -9
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          },
+          "retained": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 2,
+            "n": 16,
+            "neither": 0,
+            "net": -14
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 14,
+            "loss_with_target_tie_after": 0,
+            "n": 16,
+            "neither": 2,
+            "net": -14
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 2,
+          "1000": 5,
+          "1010": 9
+        },
+        "retained": {
+          "1100": 2,
+          "1110": 12,
+          "1111": 2
+        },
+        "target": {
+          "0000": 2,
+          "1000": 5,
+          "1010": 9
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 32,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 224,
+          "joint": 0,
+          "median_donor_margin_change": 1.9375,
+          "n": 16,
+          "positive_donor_margin_changes": 31,
+          "positive_shift_both": 15,
+          "retained": 16,
+          "single_donor_target": 16,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        },
+        "edit_only": {
+          "addressed_hits": 54,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 244,
+          "joint": 9,
+          "median_donor_margin_change": 7.1875,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 14,
+          "single_donor_target": 25,
+          "target": 9,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 190
+        },
+        "learned": {
+          "addressed_hits": 42,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 71,
+          "joint": 0,
+          "median_donor_margin_change": 2.8125,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 2,
+          "single_donor_target": 14,
+          "target": 0,
+          "target_choices": 64,
+          "target_ties": 2,
+          "untouched_choices": 192,
+          "untouched_hits": 174
+        },
+        "zero": {
+          "addressed_hits": 62,
+          "all_choices": 256,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 32,
+          "greedy_hits": 254,
+          "joint": 14,
+          "median_donor_margin_change": 13.0,
+          "n": 16,
+          "positive_donor_margin_changes": 32,
+          "positive_shift_both": 16,
+          "retained": 16,
+          "single_donor_target": 30,
+          "target": 14,
+          "target_choices": 64,
+          "target_ties": 0,
+          "untouched_choices": 192,
+          "untouched_hits": 192
+        }
+      }
+    },
+    "zero_joint_correct": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 89,
+            "neither": 0,
+            "net": -79
+          },
+          "retained": {
+            "both": 85,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 1,
+            "n": 89,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 89,
+            "neither": 0,
+            "net": -79
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 8,
+            "gain": 48,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 89,
+            "neither": 31,
+            "net": 46
+          },
+          "retained": {
+            "both": 83,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 89,
+            "neither": 2,
+            "net": 0
+          },
+          "target": {
+            "both": 8,
+            "gain": 51,
+            "gain_with_target_tie_before": 1,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 89,
+            "neither": 28,
+            "net": 49
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 56,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 33,
+            "loss_with_target_tie_after": 2,
+            "n": 89,
+            "neither": 0,
+            "net": -33
+          },
+          "retained": {
+            "both": 85,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 89,
+            "neither": 0,
+            "net": -4
+          },
+          "target": {
+            "both": 59,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 30,
+            "loss_with_target_tie_after": 2,
+            "n": 89,
+            "neither": 0,
+            "net": -30
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 89,
+            "neither": 79,
+            "net": -10
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 61,
+            "loss_with_target_tie_after": 4,
+            "n": 89,
+            "neither": 4,
+            "net": -61
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 89,
+            "neither": 77,
+            "net": -8
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 56,
+            "loss_with_target_tie_after": 10,
+            "n": 89,
+            "neither": 33,
+            "net": -56
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 61,
+            "loss_with_target_tie_after": 4,
+            "n": 89,
+            "neither": 4,
+            "net": -61
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 57,
+            "loss_with_target_tie_after": 10,
+            "n": 89,
+            "neither": 30,
+            "net": -57
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 10,
+            "n": 89,
+            "neither": 0,
+            "net": -89
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 65,
+            "loss_with_target_tie_after": 4,
+            "n": 89,
+            "neither": 0,
+            "net": -65
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 87,
+            "loss_with_target_tie_after": 10,
+            "n": 89,
+            "neither": 0,
+            "net": -87
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "1000": 31,
+          "1010": 48,
+          "1100": 2,
+          "1110": 8
+        },
+        "retained": {
+          "1000": 2,
+          "1010": 2,
+          "1100": 2,
+          "1110": 59,
+          "1111": 24
+        },
+        "target": {
+          "1000": 28,
+          "1010": 49,
+          "1011": 2,
+          "1100": 2,
+          "1110": 8
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 220,
+          "all_choices": 1424,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 178,
+          "greedy_hits": 1285,
+          "joint": 10,
+          "median_donor_margin_change": 3.125,
+          "n": 89,
+          "positive_donor_margin_changes": 176,
+          "positive_shift_both": 87,
+          "retained": 85,
+          "single_donor_target": 97,
+          "target": 10,
+          "target_choices": 356,
+          "target_ties": 1,
+          "untouched_choices": 1068,
+          "untouched_hits": 1064
+        },
+        "edit_only": {
+          "addressed_hits": 311,
+          "all_choices": 1424,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 178,
+          "greedy_hits": 1373,
+          "joint": 56,
+          "median_donor_margin_change": 9.46875,
+          "n": 89,
+          "positive_donor_margin_changes": 178,
+          "positive_shift_both": 89,
+          "retained": 85,
+          "single_donor_target": 148,
+          "target": 59,
+          "target_choices": 356,
+          "target_ties": 2,
+          "untouched_choices": 1068,
+          "untouched_hits": 1062
+        },
+        "learned": {
+          "addressed_hits": 243,
+          "all_choices": 1424,
+          "all_target_ties": 0,
+          "any_target_tie": 10,
+          "donor_margin_comparisons": 178,
+          "greedy_hits": 350,
+          "joint": 0,
+          "median_donor_margin_change": 2.25,
+          "n": 89,
+          "positive_donor_margin_changes": 176,
+          "positive_shift_both": 87,
+          "retained": 24,
+          "single_donor_target": 87,
+          "target": 2,
+          "target_choices": 356,
+          "target_ties": 10,
+          "untouched_choices": 1068,
+          "untouched_hits": 954
+        },
+        "zero": {
+          "addressed_hits": 356,
+          "all_choices": 1424,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 178,
+          "greedy_hits": 1410,
+          "joint": 89,
+          "median_donor_margin_change": 14.6875,
+          "n": 89,
+          "positive_donor_margin_changes": 178,
+          "positive_shift_both": 89,
+          "retained": 89,
+          "single_donor_target": 178,
+          "target": 89,
+          "target_choices": 356,
+          "target_ties": 0,
+          "untouched_choices": 1068,
+          "untouched_hits": 1068
+        }
+      }
+    },
+    "zero_retained_correct": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 119,
+            "neither": 30,
+            "net": -79
+          },
+          "retained": {
+            "both": 110,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 9,
+            "loss_with_target_tie_after": 1,
+            "n": 119,
+            "neither": 0,
+            "net": -9
+          },
+          "target": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 119,
+            "neither": 30,
+            "net": -79
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 8,
+            "gain": 50,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 119,
+            "neither": 59,
+            "net": 48
+          },
+          "retained": {
+            "both": 105,
+            "gain": 3,
+            "gain_with_target_tie_before": 0,
+            "loss": 5,
+            "loss_with_target_tie_after": 0,
+            "n": 119,
+            "neither": 6,
+            "net": -2
+          },
+          "target": {
+            "both": 8,
+            "gain": 53,
+            "gain_with_target_tie_before": 1,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 119,
+            "neither": 56,
+            "net": 51
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 56,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 33,
+            "loss_with_target_tie_after": 2,
+            "n": 119,
+            "neither": 28,
+            "net": -31
+          },
+          "retained": {
+            "both": 108,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 11,
+            "loss_with_target_tie_after": 0,
+            "n": 119,
+            "neither": 0,
+            "net": -11
+          },
+          "target": {
+            "both": 59,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 30,
+            "loss_with_target_tie_after": 2,
+            "n": 119,
+            "neither": 28,
+            "net": -28
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 119,
+            "neither": 109,
+            "net": -10
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 80,
+            "loss_with_target_tie_after": 6,
+            "n": 119,
+            "neither": 9,
+            "net": -80
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 119,
+            "neither": 107,
+            "net": -8
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 58,
+            "loss_with_target_tie_after": 10,
+            "n": 119,
+            "neither": 61,
+            "net": -58
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 78,
+            "loss_with_target_tie_after": 4,
+            "n": 119,
+            "neither": 11,
+            "net": -78
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 59,
+            "loss_with_target_tie_after": 10,
+            "n": 119,
+            "neither": 58,
+            "net": -59
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 10,
+            "n": 119,
+            "neither": 30,
+            "net": -89
+          },
+          "retained": {
+            "both": 30,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 6,
+            "n": 119,
+            "neither": 0,
+            "net": -89
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 87,
+            "loss_with_target_tie_after": 10,
+            "n": 119,
+            "neither": 30,
+            "net": -87
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 28,
+          "0010": 2,
+          "1000": 31,
+          "1010": 48,
+          "1100": 2,
+          "1110": 8
+        },
+        "retained": {
+          "1000": 6,
+          "1010": 3,
+          "1100": 5,
+          "1110": 75,
+          "1111": 30
+        },
+        "target": {
+          "0000": 28,
+          "0010": 2,
+          "1000": 28,
+          "1010": 49,
+          "1011": 2,
+          "1100": 2,
+          "1110": 8
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 284,
+          "all_choices": 1904,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 238,
+          "greedy_hits": 1702,
+          "joint": 10,
+          "median_donor_margin_change": 2.6875,
+          "n": 119,
+          "positive_donor_margin_changes": 231,
+          "positive_shift_both": 114,
+          "retained": 110,
+          "single_donor_target": 127,
+          "target": 10,
+          "target_choices": 476,
+          "target_ties": 1,
+          "untouched_choices": 1428,
+          "untouched_hits": 1417
+        },
+        "edit_only": {
+          "addressed_hits": 379,
+          "all_choices": 1904,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 238,
+          "greedy_hits": 1787,
+          "joint": 58,
+          "median_donor_margin_change": 7.75,
+          "n": 119,
+          "positive_donor_margin_changes": 238,
+          "positive_shift_both": 119,
+          "retained": 108,
+          "single_donor_target": 180,
+          "target": 61,
+          "target_choices": 476,
+          "target_ties": 2,
+          "untouched_choices": 1428,
+          "untouched_hits": 1412
+        },
+        "learned": {
+          "addressed_hits": 322,
+          "all_choices": 1904,
+          "all_target_ties": 0,
+          "any_target_tie": 12,
+          "donor_margin_comparisons": 238,
+          "greedy_hits": 476,
+          "joint": 0,
+          "median_donor_margin_change": 2.125,
+          "n": 119,
+          "positive_donor_margin_changes": 236,
+          "positive_shift_both": 117,
+          "retained": 30,
+          "single_donor_target": 117,
+          "target": 2,
+          "target_choices": 476,
+          "target_ties": 12,
+          "untouched_choices": 1428,
+          "untouched_hits": 1260
+        },
+        "zero": {
+          "addressed_hits": 436,
+          "all_choices": 1904,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 238,
+          "greedy_hits": 1845,
+          "joint": 89,
+          "median_donor_margin_change": 13.625,
+          "n": 119,
+          "positive_donor_margin_changes": 238,
+          "positive_shift_both": 119,
+          "retained": 119,
+          "single_donor_target": 208,
+          "target": 89,
+          "target_choices": 476,
+          "target_ties": 0,
+          "untouched_choices": 1428,
+          "untouched_hits": 1428
+        }
+      }
+    },
+    "zero_target_correct": {
+      "paired": {
+        "capture_only-vs-zero": {
+          "joint": {
+            "both": 10,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 79,
+            "loss_with_target_tie_after": 1,
+            "n": 94,
+            "neither": 5,
+            "net": -79
+          },
+          "retained": {
+            "both": 85,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 1,
+            "n": 94,
+            "neither": 5,
+            "net": -4
+          },
+          "target": {
+            "both": 11,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 83,
+            "loss_with_target_tie_after": 1,
+            "n": 94,
+            "neither": 0,
+            "net": -83
+          }
+        },
+        "edit_only-vs-capture_only": {
+          "joint": {
+            "both": 8,
+            "gain": 49,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 94,
+            "neither": 35,
+            "net": 47
+          },
+          "retained": {
+            "both": 83,
+            "gain": 3,
+            "gain_with_target_tie_before": 0,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 94,
+            "neither": 6,
+            "net": 1
+          },
+          "target": {
+            "both": 9,
+            "gain": 53,
+            "gain_with_target_tie_before": 1,
+            "loss": 2,
+            "loss_with_target_tie_after": 0,
+            "n": 94,
+            "neither": 30,
+            "net": 51
+          }
+        },
+        "edit_only-vs-zero": {
+          "joint": {
+            "both": 56,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 33,
+            "loss_with_target_tie_after": 2,
+            "n": 94,
+            "neither": 4,
+            "net": -32
+          },
+          "retained": {
+            "both": 85,
+            "gain": 1,
+            "gain_with_target_tie_before": 0,
+            "loss": 4,
+            "loss_with_target_tie_after": 0,
+            "n": 94,
+            "neither": 4,
+            "net": -3
+          },
+          "target": {
+            "both": 62,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 32,
+            "loss_with_target_tie_after": 2,
+            "n": 94,
+            "neither": 0,
+            "net": -32
+          }
+        },
+        "learned-vs-capture_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 10,
+            "loss_with_target_tie_after": 2,
+            "n": 94,
+            "neither": 84,
+            "net": -10
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 61,
+            "loss_with_target_tie_after": 4,
+            "n": 94,
+            "neither": 9,
+            "net": -61
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "gain_with_target_tie_before": 0,
+            "loss": 11,
+            "loss_with_target_tie_after": 2,
+            "n": 94,
+            "neither": 81,
+            "net": -9
+          }
+        },
+        "learned-vs-edit_only": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 57,
+            "loss_with_target_tie_after": 10,
+            "n": 94,
+            "neither": 37,
+            "net": -57
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 62,
+            "loss_with_target_tie_after": 4,
+            "n": 94,
+            "neither": 8,
+            "net": -62
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 60,
+            "loss_with_target_tie_after": 10,
+            "n": 94,
+            "neither": 32,
+            "net": -60
+          }
+        },
+        "learned-vs-zero": {
+          "joint": {
+            "both": 0,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 89,
+            "loss_with_target_tie_after": 10,
+            "n": 94,
+            "neither": 5,
+            "net": -89
+          },
+          "retained": {
+            "both": 24,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 65,
+            "loss_with_target_tie_after": 4,
+            "n": 94,
+            "neither": 5,
+            "net": -65
+          },
+          "target": {
+            "both": 2,
+            "gain": 0,
+            "gain_with_target_tie_before": 0,
+            "loss": 92,
+            "loss_with_target_tie_after": 12,
+            "n": 94,
+            "neither": 0,
+            "net": -92
+          }
+        }
+      },
+      "pattern_order": [
+        "zero",
+        "capture_only",
+        "edit_only",
+        "learned"
+      ],
+      "patterns": {
+        "joint": {
+          "0000": 4,
+          "0010": 1,
+          "1000": 31,
+          "1010": 48,
+          "1100": 2,
+          "1110": 8
+        },
+        "retained": {
+          "0000": 4,
+          "0010": 1,
+          "1000": 2,
+          "1010": 2,
+          "1100": 2,
+          "1110": 59,
+          "1111": 24
+        },
+        "target": {
+          "1000": 30,
+          "1010": 51,
+          "1011": 2,
+          "1100": 2,
+          "1110": 9
+        }
+      },
+      "totals": {
+        "capture_only": {
+          "addressed_hits": 234,
+          "all_choices": 1504,
+          "all_target_ties": 0,
+          "any_target_tie": 1,
+          "donor_margin_comparisons": 188,
+          "greedy_hits": 1344,
+          "joint": 10,
+          "median_donor_margin_change": 3.125,
+          "n": 94,
+          "positive_donor_margin_changes": 186,
+          "positive_shift_both": 92,
+          "retained": 85,
+          "single_donor_target": 103,
+          "target": 11,
+          "target_choices": 376,
+          "target_ties": 1,
+          "untouched_choices": 1128,
+          "untouched_hits": 1109
+        },
+        "edit_only": {
+          "addressed_hits": 329,
+          "all_choices": 1504,
+          "all_target_ties": 0,
+          "any_target_tie": 2,
+          "donor_margin_comparisons": 188,
+          "greedy_hits": 1435,
+          "joint": 57,
+          "median_donor_margin_change": 9.46875,
+          "n": 94,
+          "positive_donor_margin_changes": 188,
+          "positive_shift_both": 94,
+          "retained": 86,
+          "single_donor_target": 156,
+          "target": 62,
+          "target_choices": 376,
+          "target_ties": 2,
+          "untouched_choices": 1128,
+          "untouched_hits": 1106
+        },
+        "learned": {
+          "addressed_hits": 256,
+          "all_choices": 1504,
+          "all_target_ties": 0,
+          "any_target_tie": 12,
+          "donor_margin_comparisons": 188,
+          "greedy_hits": 368,
+          "joint": 0,
+          "median_donor_margin_change": 2.25,
+          "n": 94,
+          "positive_donor_margin_changes": 186,
+          "positive_shift_both": 92,
+          "retained": 24,
+          "single_donor_target": 92,
+          "target": 2,
+          "target_choices": 376,
+          "target_ties": 12,
+          "untouched_choices": 1128,
+          "untouched_hits": 997
+        },
+        "zero": {
+          "addressed_hits": 376,
+          "all_choices": 1504,
+          "all_target_ties": 0,
+          "any_target_tie": 0,
+          "donor_margin_comparisons": 188,
+          "greedy_hits": 1472,
+          "joint": 89,
+          "median_donor_margin_change": 14.75,
+          "n": 94,
+          "positive_donor_margin_changes": 188,
+          "positive_shift_both": 94,
+          "retained": 89,
+          "single_donor_target": 188,
+          "target": 94,
+          "target_choices": 376,
+          "target_ties": 0,
+          "untouched_choices": 1128,
+          "untouched_hits": 1117
+        }
+      }
+    }
+  },
+  "writer_sha256": "8aff2a5a2dd05c95b0a439689de7eea41c1c07f465fc2c6ca15917231d61281d"
+}
