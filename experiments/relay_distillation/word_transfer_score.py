@@ -22,8 +22,8 @@ CONTRASTS = (("address2", "address_row"), ("address2", "address_default"),
              ("address_row", "address_default"))
 
 
-def receipt(root, native, stage):
-    base = root / STUDY
+def receipt(root, native, stage, study=STUDY):
+    base = root / study
     run, closed = read(native / "runtime.json"), read(native / "closed.json")
     require(run["stage"] == closed["stage"] == stage
             and file_hash(native / "runtime.json") == closed["runtime_sha256"]
@@ -118,9 +118,9 @@ def coverage(endpoints, units, destinations=DESTINATIONS):
                                 for op in destinations})
 
 
-def qualify(root, native, destinations=DESTINATIONS):
-    base = root / STUDY
-    run, closed = receipt(root, native, "qualify")
+def qualify(root, native, destinations=DESTINATIONS, study=STUDY):
+    base = root / study
+    run, closed = receipt(root, native, "qualify", study)
     label_ids = read(root / ARCHIVE)["native"]["label_ids"]
     candidates = indexed(read(base / "candidates.json")["cases"])
     pairs = donor_pairs(candidates)

@@ -28,7 +28,7 @@ def render(rows, options, donor, clause):
     return "\n".join([*lines, *(reversed(roles) if clause else roles)])
 
 
-def build():
+def build(menus=FRESH_OPTIONS, destinations=DESTINATIONS):
     archive = PRIOR_PANEL.read_bytes()
     if sha256(archive).hexdigest() != PRIOR_SHA:
         raise ValueError("Changed comparison panel")
@@ -37,13 +37,13 @@ def build():
     if render(example["rows"], example["options"], example["donor"], example["clause"]) != example["text"]:
         raise ValueError("Archived ribbon report does not match the selected layout")
 
-    names = {name for pair in FRESH_OPTIONS for name in pair}
+    names = {name for pair in menus for name in pair}
     archive_names = {name for case in prior for name in case["options"]}
     if len(names) != 8 or names.intersection(archive_names.union(*MENUS)):
         raise ValueError("Action-name overlap with an earlier menu")
     prior_ids = {case["table"] for case in prior}
     cases = []
-    for options, positions in product(FRESH_OPTIONS, combinations(range(4), 2)):
+    for options, positions in product(menus, combinations(range(4), 2)):
         mask = sum(1 << i for i in positions)
         rows = [(mask >> i) & 1 for i in range(4)]
         menu = options[0].split()[-1]
@@ -70,7 +70,7 @@ def build():
             or unique_reports.intersection(case["text_sha256"] for case in prior)):
         raise ValueError("Duplicate or missing report")
     return dict(
-        cases=cases, menus=FRESH_OPTIONS, row_display=DISPLAY, destination_operations=DESTINATIONS,
+        cases=cases, menus=menus, row_display=DISPLAY, destination_operations=destinations,
         source_operations=[f"set{i}" for i in range(4)], prior_panel_sha256=PRIOR_SHA,
         clause_orders=["default then alternative", "alternative then default"],
         report_origin="Constructed six-line reports in the archived ribbon report layout",

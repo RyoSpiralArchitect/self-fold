@@ -51,3 +51,7 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 18. **[Did the instruction-word result extend to new destinations?](../provenance/word_transfer_20261208/RESULTS.md)** Only eight directed moves on five tables had two working endpoints. Each restored the old row and preserved the two untouched rows. None installed the destination default across answer orders with any of the three exchanges.
 
 19. **[Did transfer depend on the direction?](../provenance/reverse_transfer_20261212/RESULTS.md)** Reversing the six qualified moves that originally started at OFF/ON gave 1/6 complete transfers with address tokens alone and 2/6 for each extra word. The additional successes came from different tables, flags for `row` and pens for `default`.
+
+## How much should the model learn from a successful edit?
+
+20. **[Would learning the copy strength move the edit?](../provenance/edit_learning_20261212/RESULTS.md)** On 26 qualified directions across seven new tables, exact transfers rose from 7 with plain copying to 21 after 16 updates of 336 gains. The registered endpoint broke one original-row check. The intermediate four-update checkpoint reached 23/26 and kept all original and untouched rows.
