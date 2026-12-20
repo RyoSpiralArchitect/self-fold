@@ -30,12 +30,15 @@ def bindings(stage):
 
 
 def receipt(stage):
-    folder = HERE / stage
+    return verify_receipt(stage, HERE / stage, PROTOCOL, bindings(stage))
+
+
+def verify_receipt(stage, folder, protocol, inputs):
     runtime = read(folder / "runtime.json")
     closed = read(folder / "closed.json")
     require(runtime["stage"] == closed["stage"] == stage
-            and runtime["protocol_sha256"] == file_hash(PROTOCOL)
-            and runtime["input_sha256"] == bindings(stage)
+            and runtime["protocol_sha256"] == file_hash(protocol)
+            and runtime["input_sha256"] == inputs
             and runtime["model"] == read(DEV / "qualification/runtime.json")["model"]
             and runtime["relay_offsets"] == "zero" and runtime["positions"] == list(POSITIONS)
             and runtime["archive_control_sha256"] == file_hash(DEV / "qualification/archive_control.json")
@@ -63,13 +66,16 @@ def checked_selection():
 def trained_gains():
     folder = HERE / "fit"
     proof = receipt("fit")
-    selection = checked_selection()
+    return verify_histories(folder, proof, checked_selection(), collect(ACQUISITION))
+
+
+def verify_histories(folder, proof, selection, bank):
     histories = read(folder / "traces.json")
     replays = read(folder / "replay.json")
     require(file_hash(folder / "traces.json") == proof["traces_sha256"]
             and histories.keys() == replays.keys() == proof["budgets"].keys() == selection["fits"].keys(),
             "Missing fits or altered training trajectory")
-    units, _, cells = collect(ACQUISITION)
+    units, _, cells = bank
     by_id = {identify(u): u for u in units}
     total = 0
     gains = {}
@@ -112,9 +118,11 @@ def gain_values(stage):
 
 def measurements(stage):
     """Check all donor records and return one scored unit per eligible direction."""
-    folder = HERE / stage
-    proof = receipt(stage)
-    gains = gain_values(stage)
+    return decode_measurements(HERE / stage, receipt(stage), gain_values(stage), PHASES[stage],
+                               collect, lambda pair, j: order_signal(pair))
+
+
+def decode_measurements(folder, proof, gains, blocks, load, signal_fn):
     labels = tuple(gains)
     require(proof["records_sha256"] == file_hash(folder / "records.jsonl.gz")
             and proof["gains_sha256"] == digest(gains), "Different native records or gain vectors")
@@ -125,16 +133,16 @@ def measurements(stage):
         require(tag not in raw, "Duplicate donor record")
         raw[tag] = r
     require(len(raw) == proof["donor_records"] and 8*len(raw)*len(labels) == proof["judgments"]
-            and set(replays) == set(PHASES[stage]), "Wrong evaluation budget or replay bank")
+            and set(replays) == set(blocks), "Wrong evaluation budget or replay bank")
     total = 0
     scored = []
-    for block in PHASES[stage]:
-        units, cases, cells = collect((block,))
+    for block in blocks:
+        units, cases, cells = load((block,))
         total += verify_replays(replays[block], units, cells)
         for u in units:
             ids, cue, i, j = unit_key(u)
             paired = [raw[block, rid, cue, i, j]["cells"]["copy"]["judgments"] for rid in ids]
-            signal = order_signal(paired)
+            signal = signal_fn(paired, OPS.index(j))
             unit = score_unit(block, u, cases, cells, raw, checkpoints=labels)
             scored.append(dict(block=block, id=identify(u), signal=signal, **unit))
     require(not raw and len({u["id"] for u in scored}) == len(scored) and total == proof["replay_judgments"],
@@ -183,8 +191,8 @@ def arm_summary(units, label):
                 by_target={op: subset([u for u in units if u["source_op"] == op], label) for op in OPS})
 
 
-def coverage(blocks):
-    endpoints = [e for b in blocks for e in read(HERE / b / "qualified.json")["endpoints"]]
+def coverage(blocks, here=HERE):
+    endpoints = [e for b in blocks for e in read(here / b / "qualified.json")["endpoints"]]
     eligible = [e for e in endpoints if e["eligible"]]
     return dict(tables=len(endpoints)//8, endpoints=len(endpoints), qualified=len(eligible),
                 by_op={op: sum(e["op"] == op for e in eligible) for op in OPS},

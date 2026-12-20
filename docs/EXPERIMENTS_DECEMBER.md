@@ -61,3 +61,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 ## Which answers should determine the training set?
 
 22. **[Did prioritizing answer-order disagreement improve learning?](../provenance/active_edit_20261217/RESULTS.md)** Across 36 fits on two pools, active selection gained slightly over uniform sampling on the same 92 directions. Matching random samples by origin and destination did better in both pools. The registered selection criterion failed.
+
+23. **[Were failures with two stable, identical answers better training examples?](../provenance/donor_selection_20261217/RESULTS.md)** On 224 directions, prioritizing identical answers averaged 182.29 complete transfers against 177.42 for uniform sampling. Random sampling with matched move counts reached 181.83. New retention failures increased from 1.54 to 3.13 compared with uniform sampling.
