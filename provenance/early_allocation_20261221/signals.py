@@ -78,9 +78,45 @@ def audit(step):
                        **single, multiple=multiple)
 
 
+def location(j, donors):
+    """Report where the alarm occurred. Never use these counts to rank candidates."""
+    stable = [len(set(d[2*j:2*j+2])) == 1 and -1 not in d[2*j:2*j+2] for d in donors]
+    target = not all(stable) or donors[0][2*j] == donors[1][2*j]
+    other = False
+    for r in range(4):
+        if r != j:
+            choices = {v for d in donors for v in d[2*r:2*r+2]}
+            other |= -1 in choices or len(choices) > 1
+    require((target or other) == violation(j, donors), "Disjoint row classification")
+    if target:
+        return "both" if other else "destination_only"
+    return "protected_only" if other else "clean"
+
+
+def split_by_row(step):
+    path = HERE / f"look{step}" / "records.jsonl.gz"
+    labels = {(r["id"].rsplit("-d", 1)[0], r["recipient_op"], r["source_op"]): r["bank"]
+              for r in rows(path)}
+    inputs = list(project((stripped(r) for r in rows(path)), labels, step))
+    early, late = [{x["fit"] for x in json.loads(
+        (HERE / f"look{k}" / "decision.json").read_bytes())["choices"].values()} for k in (1, 4)]
+    for seed in SEEDS:
+        for pool in POOLS:
+            model = fit_id(pool, seed)
+            counts = Counter(location(j, votes[model]) for j, votes in inputs)
+            yield dict(step=step, seed=seed, pool=pool, early=int(model in early), late=int(model in late),
+                       clean=counts["clean"], destination_only=counts["destination_only"],
+                       protected_only=counts["protected_only"], both=counts["both"])
+
+
 if __name__ == "__main__":
     data = [record for step in (1, 4) for record in audit(step)]
     export("signals", data)
+    locations = [record for step in (1, 4) for record in split_by_row(step)]
+    for loc, issue in zip(locations, data, strict=True):
+        require(all(loc[k] == issue[k] for k in ("step", "seed", "pool")) and
+                loc["clean"] + issue["flagged"] == issue["directions"], "Incomplete row coverage")
+    export("inspection_rows", locations)
     for step in (1, 4):
         print(step, {k: sum(q[k] for q in data if q["step"] == step)
                      for k in ("directions", "flagged", *REASONS, "multiple")})

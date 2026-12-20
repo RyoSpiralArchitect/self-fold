@@ -50,7 +50,8 @@ gains and both optimizer moments by applying the stored gradients to fresh
 Adam instances without interruption. No model is involved. It checks the
 recorded step sequence and arithmetic and cannot verify the gradients'
 origin. Floating-point kernels may differ on other devices. The exact
-comparison does not relax its tolerances. The optional figure can be
+comparison does not relax its tolerances. The archived [CUDA check](optimizer-replay.json)
+matched every entry in all 96 steps. The optional figure can be
 rebuilt using `python "$study/plot.py" --out /path/to/figure.png` with
 Matplotlib installed.
 
@@ -99,7 +100,9 @@ Matplotlib installed.
   disagreement elsewhere. Causes may overlap within a direction. The
   `only_` columns plus `multiple` give a partition. This supplementary check
   was added after the initial update, before either selection. It has no
-  effect on the decisions.
+  effect on the decisions. The [row breakdown](inspection_rows.csv) was
+  added after both choices were recorded to identify the location of each
+  flag. Its counts can include errors already present in the copy baseline.
 * [Assignment bounds](BOUNDS.md) use the candidate scores after the
   primary comparisons. They never enter either choice.
 * [Independent audit](audit.py) parses the report text, recomputes
