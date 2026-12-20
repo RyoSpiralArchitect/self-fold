@@ -29,6 +29,7 @@ done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.protection"
+python3 -S -m "$archive.examples"
 python3 -S -m "$archive.quarter"
 python3 -S -m "$archive.effects" fit
 python3 -S -m "$archive.effects" evaluate
@@ -39,6 +40,7 @@ python3 -S -m "$archive.sensitivity"
 python3 -S -m "$archive.relations"
 python3 -S -m "$archive.choose_fit"
 python3 -S -m "$archive.pool_control"
+python3 -S -m "$archive.selection_audit"
 python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
 python3 -S "$study/seals.py"
 ```
@@ -92,7 +94,8 @@ grouped example order, objective and copy parity checks.
   identity. The ledger contains every initially protected row, including
   rows that never fail. A blank matched control denotes no eligible peer.
   [Events](events.csv) lists new damage, false alarms and shared errors.
-  Files containing only exceptions are omitted if empty.
+  [Signed margins](damage_margins.csv) align every newly damaged row
+  to physical option zero. Files containing only exceptions are omitted if empty.
 - [Movement support](screen/matching_support.csv) describes which structural
   matches could change weights. [Movement scores](movement_scores.csv)
   split new test transfers by the two rows. A seen move occurred in at least
@@ -131,7 +134,11 @@ grouped example order, objective and copy parity checks.
   `fixed_mix` uses each training pool at that frequency independently of
   seed. The `within` control samples uniformly from the same three draws
   within a single pool. Here `d_` is relative to the indicated control.
-  All three retrospective scripts reuse only the archived answers.
+  [Seed omissions](selection_omissions.csv) recompute the expected
+  training-pool frequencies after each deletion. [The additional audit](selection_audit.py)
+  reconstructs the scored counts from the old exception ledger and separate
+  direction exports and compares every batch choice. It uses labels for
+  verification only. All retrospective scripts reuse archived answers.
 - [The independent audit](audit.py) parses the literal reports and checks
   prompts, eligibility, physical action names, matched allocations, initial
   losses, paired scores and the decision. It does not rerun gradients.
