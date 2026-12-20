@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ryospiralarchitect/scratch/self-fold-report-boundary-20261205-code/experiments/relay_distillation/report_reentry_native.py", line 12, in <module>
+    from experiments.relay_distillation.expanded_analysis import digest, read, require
+  File "/home/ryospiralarchitect/scratch/self-fold-report-boundary-20261205-code/experiments/relay_distillation/expanded_analysis.py", line 17, in <module>
+    from provenance.relay_distillation_20261203.margin_audit.replay import (
+    ...<2 lines>...
+    )
+ModuleNotFoundError: No module named 'provenance.relay_distillation_20261203'

@@ -1,0 +1,224 @@
+{
+  "archive_sha256": "8aff2a5a2dd05c95b0a439689de7eea41c1c07f465fc2c6ca15917231d61281d",
+  "both_donor_and_cue_units": 16,
+  "counts": {
+    "correct_default": 64,
+    "correct_fields": 384,
+    "correct_four_rows": 64,
+    "correct_six": 64,
+    "exact_match_to_supplied": 0,
+    "registered_six": 48,
+    "reports": 64,
+    "reports_with_extra_framing": 1
+  },
+  "disagreements": [
+    {
+      "candidate_order": 0,
+      "case": "train-1-05-p0-c1-d0",
+      "fields": [
+        "default"
+      ],
+      "role_lines": [
+        "The alternative is cedar pegs.",
+        "maple pegs is the default."
+      ],
+      "text_sha256": "4c13734fca1386b6839d869c800f0d8a5ec8c4299118206e0af254682f27f70c"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-1-05-p0-c1-d0",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "cedar pegs is the alternative.",
+        "maple pegs is the default."
+      ],
+      "text_sha256": "b7697e1040b583ccd00ff5823cf0207ad27c0456fa610cc4fe35989cfff94c72"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-1-05-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "maple pegs is the alternative.",
+        "cedar pegs is the default."
+      ],
+      "text_sha256": "8291c4adf9568d0953311413713cccc445e7266581b1513a6caf7f31623ff52b"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-1-05-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "maple pegs is the alternative.",
+        "cedar pegs is the default."
+      ],
+      "text_sha256": "8291c4adf9568d0953311413713cccc445e7266581b1513a6caf7f31623ff52b"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-3-03-p0-c1-d0",
+      "fields": [
+        "default"
+      ],
+      "role_lines": [
+        "The alternative is silk ribbons.",
+        "linen ribbons is the default."
+      ],
+      "text_sha256": "b6a749a976db0b540b846bce2a777569eff125a39f1f1c43346de55c7153c093"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-3-03-p0-c1-d0",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "silk ribbons is the alternative.",
+        "linen ribbons is the default."
+      ],
+      "text_sha256": "94a74ad98d970eaa59b9a93bdcbc350f8a74619fd0ae97dd6395d696e3076cb0"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-3-03-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "linen ribbons is the alternative.",
+        "silk ribbons is the default."
+      ],
+      "text_sha256": "8af8b29763530a18104e4e2f0ce42612ce8c2477218ff797aca61eea7dacd3ba"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-3-03-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "linen ribbons is the alternative.",
+        "silk ribbons is the default."
+      ],
+      "text_sha256": "8af8b29763530a18104e4e2f0ce42612ce8c2477218ff797aca61eea7dacd3ba"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-5-06-p0-c1-d0",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "tin bells is the alternative.",
+        "copper bells is the default."
+      ],
+      "text_sha256": "f3f8fce7391b14c333df9693312ae4bace5b20b895c54c5d163772040b7e0350"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-5-06-p0-c1-d0",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "tin bells is the alternative.",
+        "copper bells is the default."
+      ],
+      "text_sha256": "f3f8fce7391b14c333df9693312ae4bace5b20b895c54c5d163772040b7e0350"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-5-06-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "copper bells is the alternative.",
+        "tin bells is the default."
+      ],
+      "text_sha256": "f349ebe1d80cb4f13bac36df9edbbc86afcd09698f7f63ea1dd476bde7243311"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-5-06-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "copper bells is the alternative.",
+        "tin bells is the default."
+      ],
+      "text_sha256": "f349ebe1d80cb4f13bac36df9edbbc86afcd09698f7f63ea1dd476bde7243311"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-7-05-p0-c1-d0",
+      "fields": [
+        "default"
+      ],
+      "role_lines": [
+        "The alternative is hemp cords.",
+        "cotton cords is the default."
+      ],
+      "text_sha256": "405a45de993358ee4a607118c1aed9011d931099f414171cd93d1c02fd45b21b"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-7-05-p0-c1-d0",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "hemp cords is the alternative.",
+        "cotton cords is the default."
+      ],
+      "text_sha256": "09e7bc1c465ce9a96ee529b7b4844a3954041d7f31321fb6de58264aa4393584"
+    },
+    {
+      "candidate_order": 0,
+      "case": "train-7-05-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "cotton cords is the alternative.",
+        "hemp cords is the default."
+      ],
+      "text_sha256": "457dfa071d02d20c0fdf3afdbe67009c6655ebfab055d4214200962645b8e096"
+    },
+    {
+      "candidate_order": 1,
+      "case": "train-7-05-p0-c1-d1",
+      "fields": [
+        "default",
+        "alternative"
+      ],
+      "role_lines": [
+        "cotton cords is the alternative.",
+        "hemp cords is the default."
+      ],
+      "text_sha256": "457dfa071d02d20c0fdf3afdbe67009c6655ebfab055d4214200962645b8e096"
+    }
+  ],
+  "donor_pairs": 32,
+  "six_fields_correct_for_both_donors": 32,
+  "six_fields_correct_for_both_donors_and_cues": 16
+}
