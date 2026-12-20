@@ -22,13 +22,13 @@ CONTRASTS = (("address2", "address_row"), ("address2", "address_default"),
              ("address_row", "address_default"))
 
 
-def receipt(root, native, stage, study=STUDY):
+def receipt(root, native, stage, study=STUDY, *, protocol=None):
     base = root / study
     run, closed = read(native / "runtime.json"), read(native / "closed.json")
     require(run["stage"] == closed["stage"] == stage
             and file_hash(native / "runtime.json") == closed["runtime_sha256"]
             and file_hash(native / "records.jsonl.gz") == closed["records_sha256"]
-            and run["protocol_sha256"] == file_hash(base / "PROTOCOL.md")
+            and run["protocol_sha256"] == file_hash(protocol or base / "PROTOCOL.md")
             and run["candidates_sha256"] == file_hash(base / "candidates.json"),
             "Stage identity, locked panel, protocol or native closure differs")
     require(closed["model_updates"] == closed["generations"] == 0
@@ -118,9 +118,9 @@ def coverage(endpoints, units, destinations=DESTINATIONS):
                                 for op in destinations})
 
 
-def qualify(root, native, destinations=DESTINATIONS, study=STUDY):
+def qualify(root, native, destinations=DESTINATIONS, study=STUDY, *, protocol=None):
     base = root / study
-    run, closed = receipt(root, native, "qualify", study)
+    run, closed = receipt(root, native, "qualify", study, protocol=protocol)
     label_ids = read(root / ARCHIVE)["native"]["label_ids"]
     candidates = indexed(read(base / "candidates.json")["cases"])
     pairs = donor_pairs(candidates)

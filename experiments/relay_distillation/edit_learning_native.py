@@ -72,8 +72,8 @@ def replay_pair(host, ids, cases, ref, group, directions, replay):
     return pair, states
 
 
-def training_examples(host, ids, replay):
-    units, cases, ref = split("fit")
+def training_examples(host, ids, replay, bank=None):
+    units, cases, ref = split("fit") if bank is None else bank
     examples = []
     device = host.reference.device
     for group, directions in grouped(units).items():
@@ -91,7 +91,8 @@ def training_examples(host, ids, replay):
                 copied = patch(initial, selected, torch.ones(1, device=device), idx)
                 require(as_cpu(copied).sha256() == control.sha256(), "Initial state differs from direct copy")
                 examples.append((initial, selected, idx, prompts, signs))
-    require(len(examples) == 24, "Expected both donors for 12 exchanges")
+    require(len(examples) == 2 * len(units) and (bank is not None or len(units) == 12),
+            "Expected both donors for every selected exchange")
     return examples
 
 
@@ -110,12 +111,12 @@ def answer_logits(host, state, prompts):
     return torch.stack(logits)
 
 
-def train(host, examples, arm):
+def train(host, examples, arm, updates=STEPS[-1]):
     size = (1,) if arm == "shared" else (host.reference.depth, 2, len(POSITIONS))
     gain = torch.nn.Parameter(torch.ones(size, dtype=torch.float32, device=host.reference.device))
     optimizer = torch.optim.Adam([gain], lr=0.1, foreach=False)
     history = []
-    for step in range(1, STEPS[-1] + 1):
+    for step in range(1, updates + 1):
         optimizer.zero_grad(set_to_none=True)
         losses = []
         for initial, selected, idx, prompts, target in examples:
@@ -170,11 +171,10 @@ def checkpoints(fit_dir, device):
 
 
 @torch.no_grad()
-def evaluate(host, ids, out, fit_dir):
-    gains = checkpoints(fit_dir, host.reference.device)
+def measure_banks(host, ids, out, gains, banks):
+    """Replay intact endpoints before each bank of frozen, paired transfer measurements."""
     results, replays = [], {}
-    for name in ("fit", "dev", "fresh"):
-        units, cases, ref = split(name)
+    for name, (units, cases, ref) in banks:
         replays[name] = []
         for group, directions in grouped(units).items():
             pair, states = replay_pair(host, ids, cases, ref, group, directions, replays[name])
@@ -202,7 +202,13 @@ def evaluate(host, ids, out, fit_dir):
     else:
         write_atomic(path, data)
     return dict(records_sha256=file_hash(path), replay_judgments=sum(map(len, replays.values())) * 8,
-                donor_records=len(results), judgments=len(results) * 8 * len(gains),
+                donor_records=len(results), judgments=len(results) * 8 * len(gains))
+
+
+def evaluate(host, ids, out, fit_dir):
+    gains = checkpoints(fit_dir, host.reference.device)
+    banks = ((name, split(name)) for name in ("fit", "dev", "fresh"))
+    return dict(**measure_banks(host, ids, out, gains, banks),
                 fit_closed_sha256=file_hash(fit_dir / "closed.json"),
                 fresh_panel_sha256=file_hash(HERE / "qualified.json"))
 
