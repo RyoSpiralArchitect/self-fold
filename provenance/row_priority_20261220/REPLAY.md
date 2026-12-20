@@ -1,0 +1,144 @@
+# Replaying the row-weight comparison
+
+Run from the root of a complete SELF-FOLD checkout. The previous study
+ends at `4cf6f19`. The [protocol](PROTOCOL.md), menus, learner and primary
+scoring rule for this experiment were committed together at `7d41a72`.
+Replaying the Git ancestry check needs the original unsquashed commits.
+
+## Model-free replay
+
+Python 3.11 or newer can check the experiment from the recorded answers.
+These commands regenerate in memory or compare with the stored files.
+A different file fails validation. No training or inference runs.
+
+```bash
+set -euo pipefail
+pkg=experiments.relay_distillation
+study=provenance/row_priority_20261220
+archive=provenance.row_priority_20261220
+python3 -S -m "$pkg.row_priority_panel" prepare
+for stage in screen fit evaluate
+do
+    if [ "$stage" != fit ]; then
+        python3 -S -m "$pkg.row_priority_panel" "$stage" >/dev/null
+        python3 -S -m "$archive.coverage" "$stage"
+    fi
+    python3 -S -m "$pkg.row_priority_score" "$stage"
+    python3 -S -m "$archive.audit" "$stage" | cmp - "$study/$stage/audit.json"
+done
+python3 -S -m "$archive.acquisition"
+python3 -S -m "$archive.summaries"
+python3 -S -m "$archive.protection"
+python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
+python3 -S "$study/seals.py"
+```
+
+The optional tensor tests skip under `-S`. To include them, run
+`PYTHONPATH=src:scripts:. python -m pytest -q tests/test_row_priority*.py`
+with the project and Hugging Face test dependencies installed. These use
+tiny CPU tensors without opening the real model. They check the archived
+learner against uniform weights through all four updates and exercise the
+grouped example order, objective and copy parity checks.
+
+### Evidence and units
+
+- Each block has `candidates.json`, five native files in `qualification/`
+  and a complete `qualified.json` ledger. Each endpoint row represents
+  16 decisions. [Training coverage](screen_coverage.csv) and
+  [test coverage](evaluate_coverage.csv) count both clause orders. A table
+  that qualifies under both appears once in its pool's all-clause count.
+- [Selection](selection.json) stores every matched draw, its direction IDs
+  and the four row weights in OFF/OFF, OFF/ON, ON/OFF, ON/ON order. For each
+  adjacent pair of slots, Swap exchanges same-direction priority vectors.
+  [Exposure](screen/exposure.csv) sums weights over both donors and both
+  answer orders within each clause, layout, source, destination and row.
+  [Per-direction weights](screen/weights.csv) include the initial mean
+  unweighted loss for each row. [Per-draw values](screen/acquisition.csv)
+  include the initial weighted objectives. [Support](screen/support.csv)
+  counts overlap. A matched pair of slots contains two reciprocal pairs,
+  each of which supplies two directions and both donors.
+- An arm label contains a training pool, seed and weighting method. In
+  [traces](fit/traces.json), losses and gradient norms precede each update.
+  The gain tensor follows it. The final tensor is `traces[arm][3]["gain"]`
+  with axes layer, key/value, selected position. Each update uses all
+  12 directions. Neither the criterion nor the test results select a step.
+- In the native donor records, `recipient_op` is the old row i and
+  `source_op` is the new row j. The raw prompt's `gold` field still refers
+  to i. Reconstruct the intended result from the report and j. A/B names
+  must be mapped back according to the answer order before scoring.
+  [Directions](evaluate/directions.csv) and [draws](draws.csv) describe
+  the same measurements. A reciprocal success requires two independent
+  16/16 outcomes. It does not involve applying the second edit to the
+  output of the first.
+- [Paired changes](paired.csv) and [averages](contrasts.csv) use left minus
+  right. A negative change in losses favors the left method. Table
+  differences use exact fractions on [0, 1]. [Test halves](halves.csv)
+  repeat those contrasts on disjoint test menus. [Menu contributions](menu_deltas.csv)
+  sum counts across the fitted draws. The table column sums within-table
+  differences before division by the number of tables and draws.
+- [Detection](detection.csv) uses the fitted answers to flag newly
+  contradictory rows. [Forecasts](forecasts.csv) and [the protected-row
+  ledger](protected_rows.csv) use only pre-update scores to predict row
+  identity. The ledger contains every initially protected row, including
+  rows that never fail. A blank matched control denotes no eligible peer.
+  [Events](events.csv) lists new damage, false alarms and shared errors.
+  Files containing only exceptions are omitted if empty.
+- [The independent audit](audit.py) parses the literal reports and checks
+  prompts, eligibility, physical action names, matched allocations, initial
+  losses, paired scores and the decision. It does not rerun gradients.
+  [Git checks](seals.py) compare the sealed inputs, staged order and native
+  evidence bytes against the recorded revisions. [The budget](budget.json)
+  separates qualification, repeated checks, training and transfer counts.
+
+## Native sequence
+
+The frozen model and paired endpoint archives use the
+[previous native environment](../reverse_selection_20261219/REPLAY.md).
+Use the local Gemma 2 9B IT snapshot
+`11c9b309abf73637e4b6f9a3fa1e92e615547819`, the archived training and
+evaluation directories, PyTorch 2.13.0+cu132, Transformers 4.57.1 and the
+same RTX 5090 host. The loader checks model identity and an intact
+calibration record. It verifies the archived offset tensor at load, then
+zeros the offsets for every measurement. The base model is frozen.
+
+Read the five seal IDs from the completed archive with `seals.py`.
+Use a separate clean checkout at the indicated seal for each phase.
+Set `checkpoint`, `training`, `evaluation` and an unused absolute `output`
+outside the checkout. Compare each new phase with the archived evidence
+before proceeding. Retain any mismatches and partial work separately.
+
+```bash
+set -euo pipefail
+export PYTHONPATH=src:scripts:. HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+pkg=experiments.relay_distillation
+study=provenance/row_priority_20261220
+common=(--checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation")
+qualify_priority_block() {
+    local block="$1"
+    mkdir -p "$output/$block/qualification"
+    python -u -m "$pkg.word_transfer_native" qualify "${common[@]}" \
+      --candidates "$study/$block/candidates.json" --protocol "$study/PROTOCOL.md" \
+      --out "$output/$block/qualification" --seal "$(git rev-parse HEAD)" \
+      >"$output/$block/qualification/run.log" 2>&1
+}
+run_priority_stage() {
+    local phase="$1"
+    mkdir -p "$output/$phase"
+    python -u -m "$pkg.row_priority_native" "$phase" "${common[@]}" \
+      --out "$output/$phase" --seal "$(git rev-parse HEAD)" >"$output/$phase/run.log" 2>&1
+}
+```
+
+| Phase | Revision in the corresponding runtime record | Command in Bash |
+| --- | --- | --- |
+| Candidate qualification | [Hazel](hazel1/qualification/runtime.json) | `for b in hazel{1..5} aspen{1..5} beech{1..5}; do qualify_priority_block "$b"; done` |
+| Copy measurement | [Screen](screen/runtime.json) | `run_priority_stage screen` |
+| Four updates | [Fit](fit/runtime.json) | `run_priority_stage fit` |
+| Fresh qualification | [Glen](glen1/qualification/runtime.json) | `for b in glen{1..6} delta{1..6}; do qualify_priority_block "$b"; done` |
+| All frozen readers | [Evaluation](evaluate/runtime.json) | `run_priority_stage evaluate` |
+
+The per-case and per-pair journals duplicate the published aggregate.
+The fit journals combine the saved selection vectors, histories and replays.
+Progress messages include variable loading times. Gzip bytes may depend
+on the compression runtime. Preserve original bytes for the Git check.
