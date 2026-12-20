@@ -7,3 +7,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 ## Which self-generated labels can a writer use?
 
 1. **[Do stable answers identify opposite policies?](../provenance/b_self_learning_20261203/native/RESULTS.md)** On 339 of 384 cached inputs the same name survived a change in candidate order. Whenever both donors were stable, they named the same action (159/159). None of the 96 table displays supplied a usable training pair.
+
+2. **[Can a role bit learned from reports support the next edit?](../provenance/b_self_learning_20261203/STRUCTURED.md)** With the table and role cue visible, 34/48 tables supplied coherent labels. A student with a supplied row copier learned the two familiar cue words. Both selection methods passed 32/32 held-out assignments. Erasing or inverting the bit left 0/32.
