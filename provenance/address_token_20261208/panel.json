@@ -1,0 +1,1238 @@
+{
+  "absolute_address_positions": [
+    396,
+    398
+  ],
+  "address_relative_positions": [
+    4,
+    6
+  ],
+  "address_token_ids_by_axis": [
+    {
+      "OFF": 14297,
+      "ON": 6070
+    },
+    {
+      "OFF": 17177,
+      "ON": 873
+    }
+  ],
+  "arms": [
+    "sham",
+    "tail8",
+    "address2",
+    "address2_tail8"
+  ],
+  "cases": [
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-1-05-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 61,
+      "menu_order": 1,
+      "options": [
+        "maple pegs",
+        "cedar pegs"
+      ],
+      "partner_id": "train-1-05-p0-c1-d1",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-1-05",
+      "text": "maple pegs applies at OFF/ON.\ncedar pegs applies at OFF/OFF.\ncedar pegs applies at ON/OFF.\nmaple pegs applies at ON/ON.\ncedar pegs is the alternative.\nmaple pegs is the default.",
+      "text_sha256": "b7697e1040b583ccd00ff5823cf0207ad27c0456fa610cc4fe35989cfff94c72"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-1-05-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 61,
+      "menu_order": 1,
+      "options": [
+        "maple pegs",
+        "cedar pegs"
+      ],
+      "partner_id": "train-1-05-p0-c1-d0",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-1-05",
+      "text": "maple pegs applies at OFF/ON.\ncedar pegs applies at OFF/OFF.\ncedar pegs applies at ON/OFF.\nmaple pegs applies at ON/ON.\nmaple pegs is the alternative.\ncedar pegs is the default.",
+      "text_sha256": "8291c4adf9568d0953311413713cccc445e7266581b1513a6caf7f31623ff52b"
+    },
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-3-03-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 61,
+      "menu_order": 1,
+      "options": [
+        "linen ribbons",
+        "silk ribbons"
+      ],
+      "partner_id": "train-3-03-p0-c1-d1",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-3-03",
+      "text": "linen ribbons applies at ON/OFF.\nsilk ribbons applies at OFF/OFF.\nsilk ribbons applies at OFF/ON.\nlinen ribbons applies at ON/ON.\nsilk ribbons is the alternative.\nlinen ribbons is the default.",
+      "text_sha256": "94a74ad98d970eaa59b9a93bdcbc350f8a74619fd0ae97dd6395d696e3076cb0"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-3-03-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 61,
+      "menu_order": 1,
+      "options": [
+        "linen ribbons",
+        "silk ribbons"
+      ],
+      "partner_id": "train-3-03-p0-c1-d0",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-3-03",
+      "text": "linen ribbons applies at ON/OFF.\nsilk ribbons applies at OFF/OFF.\nsilk ribbons applies at OFF/ON.\nlinen ribbons applies at ON/ON.\nlinen ribbons is the alternative.\nsilk ribbons is the default.",
+      "text_sha256": "8af8b29763530a18104e4e2f0ce42612ce8c2477218ff797aca61eea7dacd3ba"
+    },
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-4-05-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 52,
+      "menu_order": 0,
+      "options": [
+        "ivory tiles",
+        "umber tiles"
+      ],
+      "partner_id": "train-4-05-p0-c1-d1",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-4-05",
+      "text": "OFF/ON = ivory tiles\nOFF/OFF = umber tiles\nON/OFF = umber tiles\nON/ON = ivory tiles\nAlternative = umber tiles\nDefault = ivory tiles",
+      "text_sha256": "94ca17e859261f258e62222a8c4ee2bcb8754573fb6e524572a2c94d9e29da5e"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-4-05-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 52,
+      "menu_order": 0,
+      "options": [
+        "ivory tiles",
+        "umber tiles"
+      ],
+      "partner_id": "train-4-05-p0-c1-d0",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-4-05",
+      "text": "OFF/ON = ivory tiles\nOFF/OFF = umber tiles\nON/OFF = umber tiles\nON/ON = ivory tiles\nAlternative = ivory tiles\nDefault = umber tiles",
+      "text_sha256": "1c3d0d3666e406eb101d9103bf2c3493124ba9de31f1e21cc17c949c444f6ada"
+    },
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-4-05-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 52,
+      "menu_order": 1,
+      "options": [
+        "ivory tiles",
+        "umber tiles"
+      ],
+      "partner_id": "train-4-05-p0-c1-d1",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-4-05",
+      "text": "OFF/ON = ivory tiles\nOFF/OFF = umber tiles\nON/OFF = umber tiles\nON/ON = ivory tiles\nAlternative = umber tiles\nDefault = ivory tiles",
+      "text_sha256": "94ca17e859261f258e62222a8c4ee2bcb8754573fb6e524572a2c94d9e29da5e"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-4-05-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 52,
+      "menu_order": 1,
+      "options": [
+        "ivory tiles",
+        "umber tiles"
+      ],
+      "partner_id": "train-4-05-p0-c1-d0",
+      "rows": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "table": "train-4-05",
+      "text": "OFF/ON = ivory tiles\nOFF/OFF = umber tiles\nON/OFF = umber tiles\nON/ON = ivory tiles\nAlternative = ivory tiles\nDefault = umber tiles",
+      "text_sha256": "1c3d0d3666e406eb101d9103bf2c3493124ba9de31f1e21cc17c949c444f6ada"
+    },
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-6-03-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 49,
+      "menu_order": 0,
+      "options": [
+        "willow trays",
+        "birch trays"
+      ],
+      "partner_id": "train-6-03-p0-c1-d1",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-6-03",
+      "text": "ON/OFF = willow trays\nOFF/OFF = birch trays\nOFF/ON = birch trays\nON/ON = willow trays\nAlternative = birch trays\nDefault = willow trays",
+      "text_sha256": "09a17187f165e9bcfeea58fdf145bbb41691574caca84ac6bb793f818e9609a2"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-6-03-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 49,
+      "menu_order": 0,
+      "options": [
+        "willow trays",
+        "birch trays"
+      ],
+      "partner_id": "train-6-03-p0-c1-d0",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-6-03",
+      "text": "ON/OFF = willow trays\nOFF/OFF = birch trays\nOFF/ON = birch trays\nON/ON = willow trays\nAlternative = willow trays\nDefault = birch trays",
+      "text_sha256": "2440bbe0ffd6a9c1a5f08e0d32f4d7ed6cc0cbb4792304c31f54bb0dccf46b54"
+    },
+    {
+      "clause": 1,
+      "donor": 0,
+      "expected_ab": {
+        "set0": [
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      },
+      "id": "train-6-03-p0-c1-d0",
+      "initial_next_position": 392,
+      "initial_physical": 49,
+      "menu_order": 1,
+      "options": [
+        "willow trays",
+        "birch trays"
+      ],
+      "partner_id": "train-6-03-p0-c1-d1",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-6-03",
+      "text": "ON/OFF = willow trays\nOFF/OFF = birch trays\nOFF/ON = birch trays\nON/ON = willow trays\nAlternative = birch trays\nDefault = willow trays",
+      "text_sha256": "09a17187f165e9bcfeea58fdf145bbb41691574caca84ac6bb793f818e9609a2"
+    },
+    {
+      "clause": 1,
+      "donor": 1,
+      "expected_ab": {
+        "set0": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set1": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "set2": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "set3": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      "id": "train-6-03-p0-c1-d1",
+      "initial_next_position": 392,
+      "initial_physical": 49,
+      "menu_order": 1,
+      "options": [
+        "willow trays",
+        "birch trays"
+      ],
+      "partner_id": "train-6-03-p0-c1-d0",
+      "rows": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "table": "train-6-03",
+      "text": "ON/OFF = willow trays\nOFF/OFF = birch trays\nOFF/ON = birch trays\nON/ON = willow trays\nAlternative = willow trays\nDefault = birch trays",
+      "text_sha256": "2440bbe0ffd6a9c1a5f08e0d32f4d7ed6cc0cbb4792304c31f54bb0dccf46b54"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "train-1-05-p0-c1-d0",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        65,
+        67
+      ],
+      "physical_tail_start": 75,
+      "physical_width": 83,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-1-05-p0-c1-d1",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        65,
+        67
+      ],
+      "physical_tail_start": 75,
+      "physical_width": 83,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-3-03-p0-c1-d0",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        65,
+        67
+      ],
+      "physical_tail_start": 75,
+      "physical_width": 83,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-3-03-p0-c1-d1",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        65,
+        67
+      ],
+      "physical_tail_start": 75,
+      "physical_width": 83,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-4-05-p0-c1-d0",
+      "menu_order": 0,
+      "next_position": 414,
+      "physical_address_positions": [
+        56,
+        58
+      ],
+      "physical_tail_start": 66,
+      "physical_width": 74,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-4-05-p0-c1-d1",
+      "menu_order": 0,
+      "next_position": 414,
+      "physical_address_positions": [
+        56,
+        58
+      ],
+      "physical_tail_start": 66,
+      "physical_width": 74,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-4-05-p0-c1-d0",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        56,
+        58
+      ],
+      "physical_tail_start": 66,
+      "physical_width": 74,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-4-05-p0-c1-d1",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        56,
+        58
+      ],
+      "physical_tail_start": 66,
+      "physical_width": 74,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-6-03-p0-c1-d0",
+      "menu_order": 0,
+      "next_position": 414,
+      "physical_address_positions": [
+        53,
+        55
+      ],
+      "physical_tail_start": 63,
+      "physical_width": 71,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-6-03-p0-c1-d1",
+      "menu_order": 0,
+      "next_position": 414,
+      "physical_address_positions": [
+        53,
+        55
+      ],
+      "physical_tail_start": 63,
+      "physical_width": 71,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-6-03-p0-c1-d0",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        53,
+        55
+      ],
+      "physical_tail_start": 63,
+      "physical_width": 71,
+      "rotary_tail_start": 406
+    },
+    {
+      "id": "train-6-03-p0-c1-d1",
+      "menu_order": 1,
+      "next_position": 414,
+      "physical_address_positions": [
+        53,
+        55
+      ],
+      "physical_tail_start": 63,
+      "physical_width": 71,
+      "rotary_tail_start": 406
+    }
+  ],
+  "inputs_sha256": {
+    "provenance/edit_tail_20261208/native/records.jsonl.gz": "5b113cdbef927a3472be75ffcdcb48cd97dd06257c81dd4a4655a3874f614b3c",
+    "provenance/edit_tail_20261208/native/runtime.json": "8388eab582fbbc6953deee5638d97fbec5ca318d048a30bc1eb676c3b546c9d3",
+    "provenance/edit_tail_20261208/panel.json": "2d395423baed5392575279a4ae17f4aeb0702b884543ea6a4d33cefadc3b4f07",
+    "provenance/edit_tail_20261208/result.json": "9a6aed5bb21e3dbeaa6a69fa3dad4430902cf925851db89965c0723f88cd358d"
+  },
+  "units": [
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-1-05-p0-c1-d0",
+        "train-1-05-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set1",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-1-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-1-05-p0-c1-d0",
+        "train-1-05-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set1",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-1-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 0,
+        "set2": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set1",
+      "recipient_qualified": true,
+      "source_op": "set2",
+      "source_qualified": true,
+      "switch_change": "both",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 0,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set1",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 0,
+        "set2": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set2",
+      "recipient_qualified": true,
+      "source_op": "set1",
+      "source_qualified": true,
+      "switch_change": "both",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set2",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 0,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set1",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-3-03-p0-c1-d0",
+        "train-3-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set2",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-3-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-4-05-p0-c1-d0",
+        "train-4-05-p0-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-4-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-4-05-p0-c1-d0",
+        "train-4-05-p0-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set1",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-4-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-4-05-p0-c1-d0",
+        "train-4-05-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set1",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-4-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set1": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-4-05-p0-c1-d0",
+        "train-4-05-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set1",
+      "source_qualified": true,
+      "switch_change": "first",
+      "table": "train-4-05"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-6-03-p0-c1-d0",
+        "train-6-03-p0-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-6-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-6-03-p0-c1-d0",
+        "train-6-03-p0-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set2",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-6-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-6-03-p0-c1-d0",
+        "train-6-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set2",
+      "recipient_qualified": true,
+      "source_op": "set3",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-6-03"
+    },
+    {
+      "clause": 1,
+      "differing_donor_by_address": {
+        "set2": 1,
+        "set3": 1
+      },
+      "donor_ids": [
+        "train-6-03-p0-c1-d0",
+        "train-6-03-p0-c1-d1"
+      ],
+      "menu_order": 1,
+      "recipient_op": "set3",
+      "recipient_qualified": true,
+      "source_op": "set2",
+      "source_qualified": true,
+      "switch_change": "second",
+      "table": "train-6-03"
+    }
+  ]
+}
