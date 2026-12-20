@@ -16,6 +16,8 @@ With the table visible, one update on selected examples improved the 9B writer f
 
 ## Experiments
 
+[Follow the December studies](docs/EXPERIMENTS_DECEMBER.md) on how to test the model’s own answers before learning from them.
+
 On four input orders withheld from training, expanding the 9B writer's training displays yielded 81/96 complete donor pairs under both curricula. Adding paired row supervision yielded 79/96 on the same panel. Each success requires both donors' four rows, opposed defaults and all subsequent choices. [9B input orders](provenance/input_order_only_20261202/RESULTS.md) · [Paired objective](provenance/paired_default_9b_20261202/RESULTS.md)
 
 [December 2 research note on model size, report order, and grammatical framing](docs/REVIEWER_CONTROLS_20261202.md)
