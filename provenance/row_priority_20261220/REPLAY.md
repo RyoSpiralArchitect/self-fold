@@ -36,6 +36,9 @@ python3 -S -m "$archive.disjoint"
 python3 -S -m "$archive.support" screen
 python3 -S -m "$archive.support" evaluate
 python3 -S -m "$archive.sensitivity"
+python3 -S -m "$archive.relations"
+python3 -S -m "$archive.choose_fit"
+python3 -S -m "$archive.pool_control"
 python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
 python3 -S "$study/seals.py"
 ```
@@ -112,6 +115,23 @@ grouped example order, objective and copy parity checks.
   use layout. [The inspection comparison](quarter.csv) counts expected
   true and false alerts for one follow-up subset per panel shared by
   all fits. A fractional value is an expectation over selection.
+- After the primary comparison, the [retrospective plan](RELATION_PLAN.md)
+  was saved at `fbc0f88`. [The four-row test](relations.py) checks six
+  archives. Its [counts](relation_counts.csv) partition the destination
+  failures. [Misses](relation_misses.csv) list a direction and fit once
+  even if the stored row also contributed to a method-specific count.
+  [The fit selector](choose_fit.py) compares inspection on each original
+  half in turn. [Triplets](fit_choices.csv) preserve the inspected fit
+  order, counts, exact probabilities and other-half scores.
+  [Averages](fit_choices_summary.csv) use the same triplets in all arms.
+  In both files `d_` is the difference from a blind uniform choice.
+- [Controls for pool choice](POOL_CHECK.md) were specified at `bdcc130`
+  after seeing those triplet results. [Frequencies](pool_frequency.csv)
+  include partial selections on ties. In [the comparisons](pool_control.csv),
+  `fixed_mix` uses each training pool at that frequency independently of
+  seed. The `within` control samples uniformly from the same three draws
+  within a single pool. Here `d_` is relative to the indicated control.
+  All three retrospective scripts reuse only the archived answers.
 - [The independent audit](audit.py) parses the literal reports and checks
   prompts, eligibility, physical action names, matched allocations, initial
   losses, paired scores and the decision. It does not rerun gradients.

@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import product
 import unittest
 
-from provenance.row_priority_20261220 import choose_fit, relations
+from provenance.row_priority_20261220 import choose_fit, pool_control, relations
 
 
 class RelationTests(unittest.TestCase):
@@ -47,6 +47,20 @@ class RelationTests(unittest.TestCase):
     def test_same_noun_different_assignment_is_not_disjoint(self):
         with self.assertRaises(ValueError):
             choose_fit.partition(["x", "y"], {("table-apple-12",): "x1", ("table-apple-03",): "y2"})
+
+    def test_fixed_mix_is_the_exact_average_over_reassigned_seeds(self):
+        from itertools import permutations
+        selections = [pool_control.pick(x) for x in [{"x": 1, "z": 2}, {"x": 0, "z": 0}, {"x": 0, "z": 1}]]
+        mixed = pool_control.fixed_mix(selections)
+        self.assertEqual(mixed, {"x": Fraction(5, 6), "z": Fraction(1, 6)})
+        scores = [{"x": 4, "z": 7}, {"x": 3, "z": 2}, {"x": 8, "z": 0}]
+        expected = sum(c[k]*s[k] for perm in permutations(selections)
+                       for c, s in zip(perm, scores, strict=True) for k in s)/6
+        self.assertEqual(expected, sum(mixed[k]*s[k] for s in scores for k in s))
+
+    def test_no_mix_across_different_candidate_pools(self):
+        with self.assertRaises(ValueError):
+            pool_control.fixed_mix([{"x": 1, "y": 0}, {"x": 0, "z": 1}])
 
     def test_performance_cannot_trade_off_against_new_damage(self):
         good = dict(full=1, table=Fraction(1, 20), target=0, losses=0)
