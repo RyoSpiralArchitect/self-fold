@@ -1,8 +1,11 @@
 """Account for every unstable one-flag slot in the sealed Either draws. No test cases or fit outcomes."""
 
+import argparse
 from collections import Counter
+from hashlib import sha256
+from io import StringIO
 import csv
-from math import exp, log1p
+from math import exp, isfinite, log1p, nextafter
 from statistics import mean
 
 from experiments.relay_distillation.active_edit_panel import model_id, ranking
@@ -98,7 +101,29 @@ def contrast(available, plan):
                                loss=mean(v for v, _ in subset), slope=mean(w for _, w in subset))
 
 
-def summarize():
+LOSS_DIGEST = "38b8370bd4b842c7ac574cb7d99a8fb59506174b7f232cff82e7b958c5a13ae5"
+
+
+def compare_losses(expected, observed):
+    """Only computed loss and slope can differ, by at most one adjacent float."""
+    changes = []
+    check(bool(observed) and len(expected) == len(observed), "substitution row count")
+    for line, (before, after) in enumerate(zip(expected, observed, strict=True), 2):
+        check(list(before) == list(after), f"substitution columns at line {line}")
+        for key, text in before.items():
+            value = after[key]
+            if key not in ("loss", "slope"):
+                check(text == str(value), f"{key} at line {line}")
+                continue
+            original = float(text)
+            check(isfinite(original) and isfinite(value), f"nonfinite {key} at line {line}")
+            if value != original:
+                check(nextafter(original, value) == value, f"{key} at line {line}")
+                changes.append((line, key, original, value))
+    return changes
+
+
+def summarize(portable=False):
     plan = read(HERE / "selection.json")
     assignments = layouts()
     available = [x for p in POOLS for x in opportunities(p, plan, assignments)]
@@ -109,8 +134,23 @@ def summarize():
     check(len(available) == n("either") and sum(x["reason"] != "replaced" for x in available) == n("reverse"),
           "incomplete opportunity ledger")
     export(HERE / "screen/available.csv", available)
-    export(HERE / "screen/substitution_loss.csv", list(contrast(available, plan)))
+    path = HERE / "screen/substitution_loss.csv"
+    rows = list(contrast(available, plan))
+    if not portable:
+        export(path, rows)
+        return
+    raw = path.read_bytes()
+    check(sha256(raw).hexdigest() == LOSS_DIGEST, "archived substitution CSV digest")
+    expected = list(csv.DictReader(StringIO(raw.decode("utf-8"))))
+    changes = compare_losses(expected, rows)
+    print(f"Verified {len(rows)} substitution rows, {len(changes)} adjacent-float differences")
+    for line, field, original, value in changes:
+        print(f"line {line} {field} {original!r} -> {value!r}")
 
 
 if __name__ == "__main__":
-    summarize()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--portable", action="store_true", help=(
+        "Verify the original CSV hash and report one-step rounding differences in loss and slope"
+    ))
+    summarize(portable=cli.parse_args().portable)

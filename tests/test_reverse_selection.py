@@ -2,14 +2,31 @@
 
 from collections import Counter
 import csv
+import math
 from itertools import permutations, product
 import unittest
 
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
 from provenance.reverse_selection_20261219 import (
-    acquisition, audit, onset, precheck, priority_check, protection, relations, summaries,
+    acquisition, audit, availability, onset, precheck, priority_check, protection, relations, summaries,
 )
+
+
+class SubstitutionReplayTests(unittest.TestCase):
+    def test_only_one_step_in_computed_values_is_portable(self):
+        row = dict(uid="x", n=16, loss=0.25, slope=0.1)
+        reference = [{k: str(v) for k, v in row.items()}]
+        verify = availability.compare_losses
+        self.assertEqual(verify(reference, [row]), [])
+        loss = math.nextafter(row["loss"], 0.0)
+        self.assertEqual(verify(reference, [dict(row, loss=loss)]), [(2, "loss", 0.25, loss)])
+        for change in (dict(uid="y"), dict(n=15), dict(loss=math.nextafter(loss, 0.0)),
+                       dict(loss=math.nan), dict(slope=math.inf), dict(extra=0)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify(reference, [dict(row, **change)])
+        with self.assertRaises(ValueError):
+            verify(reference, [])
 
 
 def archived_inputs():

@@ -8,7 +8,7 @@ scoring code were locked at `ffbde42`. Two old failures are measured separately 
 ## Reconstruct the results without a model
 
 Use Python 3.11 or newer. These standard-library commands compare existing
-data byte for byte and refuse to replace different records. No gradient steps
+data byte for byte and refuse to replace different records by default. No gradient steps
 are repeated. The provenance check requires the original unsquashed commits.
 
 ```bash
@@ -51,6 +51,21 @@ every fitted list, first-step loss, classifications of all tested directions,
 both directions per pair, retention, actual substitutions, exact table weighting
 and the two decisions in each pool. Identical sets of training examples must yield
 identical histories and identical native outputs under different labels.
+
+### Checking the same loss table across platforms
+
+The default replay matches the archived [auxiliary loss table](screen/substitution_loss.csv)
+byte for byte on macOS with Python 3.12.6. On Linux with Python 3.14.4, nine loss
+or slope cells out of 320 differed by one adjacent floating-point value. These
+are summaries of the initial logistic loss and slope, computed with `exp` and
+`log1p`. They are calculated after sample selection.
+
+For a cross-platform check, replace just the availability command above with
+`python3 -S -m provenance.reverse_selection_20261219.availability --portable`.
+This mode checks the archived file's SHA-256, preserves its bytes and prints
+each difference. It requires the same rows, ordering, identifiers and counts.
+Only finite loss and slope values at most one representable step apart pass.
+The selection, model output, scores and retention checks are unchanged.
 
 ## Reading the records
 
