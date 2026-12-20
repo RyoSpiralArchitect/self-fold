@@ -1,0 +1,21 @@
+# Does training on first-row exchanges help identify the last name in the role text?
+
+Prospective development comparison. The [previous experiment](../row_order_20261204/RESULTS.md) found strong reader sensitivity to which name appeared in the first table row. We reuse those outcomes to choose this question. The 16 physical tables and eight action menus are familiar to the frozen Gemma 2 9B IT endpoint. Only the held table is new to a fold's fitted readout. The independent qualification panel stays closed.
+
+## Controlled comparison
+
+Use the same 18,432 archived native states, old direct-default and last-clause-role margins, input boundaries and feature positions. The new readout predicts the last *role-text* name (one of two known menu items), irrespective of table order. Only this external linear map changes. A donor's default is the predicted name if the last clause states its default, the other name otherwise. No updated 9B answers or generated reports enter the comparison.
+
+Run 8 fixed acquisition draws and 16 complementary-table folds per draw, stage-specific at pre-edit, after no-op, and after a single addressed edit (one map pooled over four addresses). Each fold trains on the other table with the same menu. Pick two anchors in each fitting table, one per first-row action, each displaying unlike names first and second. The targeted partner exchanges only rows 1 and 2. The control uses the same anchors and two other uniformly drawn, nonrepeated partner orders. Retain incidental exact exchanges. In both arms all four orders are distinct. Repeat each order with two opposed donors, both clause orders, both source forms, and all stage-appropriate instructions. Pair members have identical role text, table contents, and supervision. This gives 32/32/128 labelled fitting states and 16/16/64 matched pairs per fold, respectively. [Fixed schedule](assignments.json)
+
+Use the previous feature blocks with training-only centering and block RMS normalization. Let X be the resulting design, K its Gram matrix, y the signed last-name labels, and D the differences between the two endpoint rows of X for each pair. Fit a linear readout with intercept and minimize mean squared label error plus γ times mean squared pair-margin difference plus (λ/n) times squared weight norm, λ = 0.1 trace(K)/n. Primary γ = 1. Repeat both arms with γ = 0 on the same labelled endpoints to distinguish exposure to the chosen orders from the explicit consistency penalty. The spent example/pair budgets match within each stage. The old one-display name map is a descriptive historical reference.
+
+## Prespecified decision
+
+Primary evaluation uses the held table after each of four addressed edits. Across all 24 row orders, use every undirected exchange of rows 1 and 2 whose action names differ. There are eight such edges per table. Per draw, the flip rate counts changed last-name predictions on 4,096 matched exchanges. Strict success counts the 1,024 table × input-form × edit × edge units in which the composed default is correct for both donors, both clause orders and both endpoints (eight decisions). Compare targeted and random at γ = 1 within each draw.
+
+1. Stability passes if the median paired reduction (random minus targeted flip rate) is at least 10 percentage points, with a positive reduction in at least six of eight draws.
+2. Correct reversal passes if the median paired increase (targeted minus random strict rate) is at least 5 points, with an increase in at least six draws.
+3. Across all 24 presentations, the eight-draw average of individual post-edit composed correctness for targeted must equal or exceed random.
+
+Require all three for the combined development criterion. Average the two middle differences for an even-sample median. Show raw counts for each draw and relevant stage, baseline, by-form summaries and strict success across all 24 orders. Descriptively restrict the primary comparison to edges whose two order IDs were absent from the union of targeted and random training displays on the complementary table in that draw. Both arms use exactly the same surviving edges. Draws and many cells reuse the same physical tables. These are descriptive acquisition contrasts on the development panel, without independent population claims, tuning, or an evaluation-driven refit.

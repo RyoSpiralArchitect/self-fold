@@ -29,3 +29,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 ## Can the same state be read across row orders?
 
 10. **[Was the last table row driving the name error?](../provenance/row_order_20261204/RESULTS.md)** Swapping the last row changed the probe’s answer on 173/6,144 exchanges that kept its action name and 2,820/12,288 that changed it. The largest differences involved the first position. All 16 tables contributed to both conditions.
+
+11. **[Did choosing the front swap beat four random displays?](../provenance/front_pair_20261204/RESULTS.md)** On 1,024 strict swap pairs the previous single-display probe passed 22. Four displays gave 1,008–1,021 with targeted swaps and 995–1,021 with random partners over eight draws. The targeted advantage missed both prespecified thresholds.
