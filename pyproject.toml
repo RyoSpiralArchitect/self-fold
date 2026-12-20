@@ -23,5 +23,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "scripts"]
 addopts = "-ra"
 markers = ["hf: optional random-weight Transformers architecture tests, no downloads"]
