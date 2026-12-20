@@ -45,3 +45,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 15. **[Did the last eight positions carry the edit to a new row?](../provenance/edit_tail_20261208/RESULTS.md)** Across 63 exchanges based on the 21 edit-following pairs, none moved the complete edit. The original edit survived 48 times. The other two rows stayed correct in all 63.
 
 16. **[Could the row address undo the old edit and install the new one?](../provenance/address_token_20261208/RESULTS.md)** On 16 directions whose endpoints both worked alone, the address tokens restored the original row on 13. Adding the last eight positions raised this to 14. Neither condition installed the new default in both answer orders on any direction.
+
+17. **[Did a neighboring word help install the new default?](../provenance/instruction_word_20261208/RESULTS.md)** Complete transfers rose from 0/16 with the address alone to 2/16 with `row` and 1/16 with `default`. Both successes with `row` ended at OFF/ON on the same ribbon table.
