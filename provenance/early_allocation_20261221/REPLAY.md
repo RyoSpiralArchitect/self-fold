@@ -35,6 +35,8 @@ do
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
 done
+python3 -S -m "$archive.signals"
+python3 -S "$study/feasibility.py"
 python3 -S "$study/seals.py"
 python3 -S -m unittest discover -s tests -p 'test_early_allocation*.py'
 ```
@@ -87,6 +89,19 @@ Matplotlib installed.
   `tie_late4` average uniformly over tied minima. A positive `losses` delta
   means more new failures. The figure reverses this sign to show losses
   avoided.
+* [Inspection audit](signals.py) strips gold values, magnitudes and copy
+  judgments and exchanges donor identities, then verifies exact agreement
+  with both recorded anonymous inputs and decisions. A further replay
+  exchanges A/B displays and reverses the two scores. This can move a tie
+  or an unstable choice within the array. Counts and decisions must still
+  be identical. Its [counts](signals.csv) distinguish
+  ties, order instability, stable agreement at the destination and stable
+  disagreement elsewhere. Causes may overlap within a direction. The
+  `only_` columns plus `multiple` give a partition. This supplementary check
+  was added after the initial update, before either selection. It has no
+  effect on the decisions.
+* [Assignment bounds](BOUNDS.md) use the candidate scores after the
+  primary comparisons. They never enter either choice.
 * [Independent audit](audit.py) parses the report text, recomputes
   eligibility from displayed actions, recovers the draws from the copy
   screen, checks teacher signs against the initial objectives, and
