@@ -1,0 +1,361 @@
+{
+  "identical_faithful_token_inputs": 128,
+  "matched_strict_tables": {
+    "forced_correct": {
+      "faithful": {
+        "both": [],
+        "neither": [
+          "0/10",
+          "3/2"
+        ],
+        "only_12b": [
+          "0/5",
+          "1/7",
+          "1/8",
+          "2/12",
+          "2/3",
+          "3/13"
+        ],
+        "only_4b": []
+      },
+      "generated": {
+        "both": [],
+        "neither": [
+          "0/10",
+          "0/5",
+          "1/7",
+          "1/8",
+          "2/12",
+          "2/3",
+          "3/13",
+          "3/2"
+        ],
+        "only_12b": [],
+        "only_4b": []
+      }
+    },
+    "greedy_correct": {
+      "faithful": {
+        "both": [],
+        "neither": [
+          "0/10",
+          "3/2"
+        ],
+        "only_12b": [
+          "0/5",
+          "1/7",
+          "1/8",
+          "2/12",
+          "2/3",
+          "3/13"
+        ],
+        "only_4b": []
+      },
+      "generated": {
+        "both": [],
+        "neither": [
+          "0/10",
+          "0/5",
+          "1/7",
+          "1/8",
+          "2/12",
+          "2/3",
+          "3/13",
+          "3/2"
+        ],
+        "only_12b": [],
+        "only_4b": []
+      }
+    }
+  },
+  "models": {
+    "12b": {
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "labels": [
+        236776,
+        236799
+      ],
+      "protocol": "dcfd7fdcf2a3ad6867b771c3a97b809d32f58aa0",
+      "records_sha256": "489856bcaa1d30180fb99a8edeb7ad0e7cf3f70c82e6248d79a3167751958077",
+      "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "runner_sha256": "f568e79ef5b7bebd1646d034793d78935a69e0e7cf1c8ebf77143d95c87c8f10",
+      "seconds": 1848.2524518419996,
+      "size": "12b",
+      "summary": {
+        "forced_correct": {
+          "arms": {
+            "faithful": {
+              "correct": 124,
+              "preserved": [
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13"
+              ],
+              "strict": [
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13"
+              ],
+              "target": 32,
+              "target_reversal": [
+                "0/10",
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13",
+                "3/2"
+              ],
+              "tied": 0,
+              "total": 128,
+              "untouched": 92
+            },
+            "generated": {
+              "correct": 97,
+              "preserved": [
+                "1/7",
+                "1/8",
+                "3/13"
+              ],
+              "strict": [],
+              "target": 16,
+              "target_reversal": [],
+              "tied": 0,
+              "total": 128,
+              "untouched": 81
+            }
+          },
+          "both": [],
+          "faithful_only": [
+            "0/5",
+            "1/7",
+            "1/8",
+            "2/12",
+            "2/3",
+            "3/13"
+          ],
+          "generated_only": [],
+          "neither": [
+            "0/10",
+            "3/2"
+          ]
+        },
+        "greedy_correct": {
+          "arms": {
+            "faithful": {
+              "correct": 124,
+              "preserved": [
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13"
+              ],
+              "strict": [
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13"
+              ],
+              "target": 32,
+              "target_reversal": [
+                "0/10",
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13",
+                "3/2"
+              ],
+              "tied": 0,
+              "total": 128,
+              "untouched": 92
+            },
+            "generated": {
+              "correct": 97,
+              "preserved": [
+                "1/7",
+                "1/8",
+                "3/13"
+              ],
+              "strict": [],
+              "target": 16,
+              "target_reversal": [],
+              "tied": 0,
+              "total": 128,
+              "untouched": 81
+            }
+          },
+          "both": [],
+          "faithful_only": [
+            "0/5",
+            "1/7",
+            "1/8",
+            "2/12",
+            "2/3",
+            "3/13"
+          ],
+          "generated_only": [],
+          "neither": [
+            "0/10",
+            "3/2"
+          ]
+        }
+      },
+      "threads": 4,
+      "torch": "2.13.0+cu132",
+      "transformers": "4.57.1",
+      "writer_receipt": "dc60a6f4532f8b6e86c5c43986524ffbf846d506c9521e7689d5a8d5794ecf0a"
+    },
+    "4b": {
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "labels": [
+        236776,
+        236799
+      ],
+      "protocol": "dcfd7fdcf2a3ad6867b771c3a97b809d32f58aa0",
+      "records_sha256": "4b91d3be5d0332f62e43c506dc9263da81644ea708940d73fc38d4c16f1728b5",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "runner_sha256": "f568e79ef5b7bebd1646d034793d78935a69e0e7cf1c8ebf77143d95c87c8f10",
+      "seconds": 684.1886364689999,
+      "size": "4b",
+      "summary": {
+        "forced_correct": {
+          "arms": {
+            "faithful": {
+              "correct": 96,
+              "preserved": [],
+              "strict": [],
+              "target": 32,
+              "target_reversal": [
+                "0/10",
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13",
+                "3/2"
+              ],
+              "tied": 1,
+              "total": 128,
+              "untouched": 64
+            },
+            "generated": {
+              "correct": 85,
+              "preserved": [
+                "1/7",
+                "1/8",
+                "2/12"
+              ],
+              "strict": [],
+              "target": 14,
+              "target_reversal": [],
+              "tied": 0,
+              "total": 128,
+              "untouched": 71
+            }
+          },
+          "both": [],
+          "faithful_only": [],
+          "generated_only": [],
+          "neither": [
+            "0/10",
+            "0/5",
+            "1/7",
+            "1/8",
+            "2/12",
+            "2/3",
+            "3/13",
+            "3/2"
+          ]
+        },
+        "greedy_correct": {
+          "arms": {
+            "faithful": {
+              "correct": 96,
+              "preserved": [],
+              "strict": [],
+              "target": 32,
+              "target_reversal": [
+                "0/10",
+                "0/5",
+                "1/7",
+                "1/8",
+                "2/12",
+                "2/3",
+                "3/13",
+                "3/2"
+              ],
+              "tied": 1,
+              "total": 128,
+              "untouched": 64
+            },
+            "generated": {
+              "correct": 85,
+              "preserved": [
+                "1/7",
+                "1/8",
+                "2/12"
+              ],
+              "strict": [],
+              "target": 14,
+              "target_reversal": [],
+              "tied": 0,
+              "total": 128,
+              "untouched": 71
+            }
+          },
+          "both": [],
+          "faithful_only": [],
+          "generated_only": [],
+          "neither": [
+            "0/10",
+            "0/5",
+            "1/7",
+            "1/8",
+            "2/12",
+            "2/3",
+            "3/13",
+            "3/2"
+          ]
+        }
+      },
+      "threads": 4,
+      "torch": "2.13.0+cu132",
+      "transformers": "4.57.1",
+      "writer_receipt": "c4461224c74a12e78984ce7c198f648a9c56a45c7919dd55e52d407f5e57fc70"
+    }
+  },
+  "posthoc_generated_text_identical_across_donors": {
+    "12b": [
+      "0/10",
+      "0/5",
+      "1/7",
+      "1/8",
+      "2/3",
+      "3/13",
+      "3/2"
+    ],
+    "4b": [
+      "1/7",
+      "1/8",
+      "2/12",
+      "3/13",
+      "3/2"
+    ]
+  }
+}
