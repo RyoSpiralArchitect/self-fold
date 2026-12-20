@@ -125,7 +125,7 @@ def aggregate(units):
                 layerwise_vs_shared=change(units, "shared_16", "layerwise_16"))
 
 
-def score_unit(name, u, cases, cells, raw):
+def score_unit(name, u, cases, cells, raw, checkpoints=CHECKPOINTS):
     ids, cue, i, j = unit_key(u)
     a, b = OPS.index(i), OPS.index(j)
     pair = [cases[rid, cue] for rid in ids]
@@ -134,11 +134,11 @@ def score_unit(name, u, cases, cells, raw):
     for case in pair:
         row = raw.pop((name, case["id"], cue, i, j))
         original = cells[(case["id"], cue), i]
-        require(row["text_sha256"] == case["text_sha256"] and set(row["cells"]) == set(CHECKPOINTS)
+        require(row["text_sha256"] == case["text_sha256"] and set(row["cells"]) == set(checkpoints)
                 and row["positions"] == [original["physical"] - 414 + p for p in POSITIONS],
                 "Report, patch or checkpoint changed")
         observed.append(row["cells"])
-    for label in CHECKPOINTS:
+    for label in checkpoints:
         votes = []
         for case, record in zip(pair, observed, strict=True):
             ref = cells[(case["id"], cue), i]

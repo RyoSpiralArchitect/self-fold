@@ -55,3 +55,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 ## How much should the model learn from a successful edit?
 
 20. **[Would learning the copy strength move the edit?](../provenance/edit_learning_20261212/RESULTS.md)** On 26 qualified directions across seven new tables, exact transfers rose from 7 with plain copying to 21 after 16 updates of 336 gains. The registered endpoint broke one original-row check. The intermediate four-update checkpoint reached 23/26 and kept all original and untouched rows.
+
+21. **[Did the saved four-update checkpoint replicate?](../provenance/active_edit_20261217/REPLICATION.md)** On 46 prespecified directions from 17 of 96 new tables, complete transfers rose from 13 to 41. All 13 prior successes survived and all 46 directions preserved the three other rows. This replication passed its registered criterion.
