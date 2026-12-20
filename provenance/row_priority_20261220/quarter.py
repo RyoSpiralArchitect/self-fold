@@ -1,11 +1,13 @@
 """Budgeted inspection from saved answers. See QUARTER_PLAN.md for timing and interpretation."""
 
+import argparse
 from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
 from math import isfinite
 from statistics import mean
 
+from experiments.relay_distillation.replay_csv import verify_derived_csv
 from provenance.active_edit_20261217.audit import WORLDS, check, read, records
 from provenance.donor_selection_20261217.audit import tag
 from provenance.donor_selection_20261217.summaries import export
@@ -162,10 +164,17 @@ def verdict(rows):
                for baseline in ("uniform_sample", "range_matched"))
 
 
-def main():
+WEIGHT_DIGEST = "ef9776966e8891a9304f8cbe8fc4cf604f1a3e63512d9f45a6ef24cb06cf6425"
+
+
+def main(portable=False):
     data, blocks = load_copies()
     weights, ledger = schedule(data, blocks)
-    export(HERE/"quarter_weights.csv", ledger)
+    path = HERE / "quarter_weights.csv"
+    if portable:
+        verify_derived_csv(path, WEIGHT_DIGEST, ledger, ("width",))
+    else:
+        export(path, ledger)
     scored, report = protection.panel()
     check(scored.keys() == data.keys(), "different panels")
     out = followup(scored, report, blocks, weights)
@@ -174,4 +183,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--portable", action="store_true", help=(
+        "Verify the original CSV hash and report one-step rounding differences in probability widths"
+    ))
+    main(portable=cli.parse_args().portable)

@@ -4,6 +4,8 @@ Two policies prescribe the same actions in four situations. They differ in which
 
 These development studies follow the [v1.2.1 paper](../paper/working.md). Each entry links to the original protocol or results, including the failed checks. A table can contribute multiple displays, edits, questions and answer orders. Counts on those views do not represent independent tables. Compare methods within the same panel and use each study’s stated denominator.
 
+**A place to start.** [The four-update replication](../provenance/active_edit_20261217/REPLICATION.md) tests whether learned edits transfer to new tables. [The later selection analysis](../provenance/row_priority_20261220/CHOICE.md) asks whether the model’s own answers can help choose among several trained candidates. Only the first comparison was fixed before those evaluation results were known.
+
 ## Which self-generated labels can a writer use?
 
 1. **[Do stable answers identify opposite policies?](../provenance/b_self_learning_20261203/native/RESULTS.md)** On 339 of 384 cached inputs the same name survived a change in candidate order. Whenever both donors were stable, they named the same action (159/159). None of the 96 table displays supplied a usable training pair.
@@ -30,7 +32,7 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 
 10. **[Was the last table row driving the name error?](../provenance/row_order_20261204/RESULTS.md)** Swapping the last row changed the probe’s answer on 173/6,144 exchanges that kept its action name and 2,820/12,288 that changed it. The largest differences involved the first position. All 16 tables contributed to both conditions.
 
-11. **[Did choosing the front swap beat four random displays?](../provenance/front_pair_20261204/RESULTS.md)** On 1,024 strict swap pairs the previous single-display probe passed 22. Four displays gave 1,008–1,021 with targeted swaps and 995–1,021 with random partners over eight draws. The targeted advantage missed both prespecified thresholds.
+11. **[Did targeting the front swap beat random partners?](../provenance/front_pair_20261204/RESULTS.md)** On 1,024 strict swap pairs the previous single-display probe passed 22. Four displays gave 1,008–1,021 with targeted swaps and 995–1,021 with random partners over eight draws. The targeted advantage missed both prespecified thresholds.
 
 ## When must the report remain available?
 
@@ -40,7 +42,9 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 
 ## Can an edit be moved to a different row?
 
-14. **[Whose default did the edited row follow?](../provenance/cross_donor_20261208/RESULTS.md)** Among 75 pairs that passed intact, swapping reports just before the question preserved the other three rows on all 75. The target followed the edit-time donor on 21, the question-time donor on two and its original action on 37. The remaining 15 included two opposite-to-original choices and 13 order-sensitive outcomes.
+For these exchanges we can compute two edits independently on the same table. We take part of one edit’s internal state and put it into the other just before asking about the rows. A *direction* specifies the original edit and the destination. A complete move requires restoring the old row, setting the new one to the donor’s default and preserving the other two. Checking four rows for two donors in both answer orders gives 16 judgments. Later studies restrict evaluation to cases where both edits first work on their own. That screening uses the answer key.
+
+14. **[Whose default did the edited row follow?](../provenance/cross_donor_20261208/RESULTS.md)** Among 75 pairs that passed intact, swapping reports just before the question preserved the other three rows on all 75. The target followed the edit-time donor on 21, the question-time donor on two and its original action on 37. In two more pairs both donors took the other action. In 13, the answer depended on option order.
 
 15. **[Did the last eight positions carry the edit to a new row?](../provenance/edit_tail_20261208/RESULTS.md)** Across 63 exchanges based on the 21 edit-following pairs, none moved the complete edit. The original edit survived 48 times. The other two rows stayed correct in all 63.
 
@@ -71,3 +75,16 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 26. **[Did a stable reverse move identify better examples?](../provenance/reverse_selection_20261219/RESULTS.md)** On 306 directions, reverse-stability priority averaged 248.42 complete transfers versus 247.25 with uniform sampling and 248.83 with the earlier rule. A separate retrospective comparison detected all 1,064 new preservation failures across five studies. They came from 44 distinct directions.
 
 27. **[Could the answers help choose which fit to keep?](../provenance/row_priority_20261220/RESULTS.md)** On 332 directions, uniform weighting averaged 268.17 complete transfers against 267.88 with each table’s own priorities and 267.79 with exchanged priorities. Only one of six registered contrasts passed. A later analysis used relationships among answers on one panel to choose a whole fit for another.
+
+## What can the model check for itself?
+
+Suppose the two donors give the same answer on the edited row. At least one must be wrong because their defaults are opposite. If they disagree on a protected row, at least one must again be wrong. The [four-row check](../provenance/row_priority_20261220/CHOICE.md) also flags ties and instability when A and B exchange places. Consistent answers can still be wrong. Across six archives, the check caught 27,903 of 27,948 failed transfers. The 45 misses were repeated observations of two directions where both donors made the same mistake on the row to restore.
+
+We then used these relations to select one **whole fitted candidate** on one set of tables and scored it on a second set. Both panels were already known to the analysts. Each candidate used four updates on six reciprocal training pairs. The selector saw only the pattern of answers, the pairing and which row should change. The comparison averages eight candidate triplets, with uniform choice among tied candidates.
+
+| Inspection → scoring | Scored directions | Uniform choice among three | Selected by answers | Difference in new retention failures |
+| --- | ---: | ---: | ---: | ---: |
+| Glen → Delta | 186 | 149.92 | 159.50 | 0 |
+| Delta → Glen | 146 | 118.25 | 123.00 | +0.042 |
+
+Both rows reuse the same fits. A control that matched how often each training pool was chosen reduced the gains to 4.94 and 2.44 complete directions. Selecting among three finished fits costs 12 updates plus inspection. The [next proposed comparison](../provenance/row_priority_20261220/NEXT.md) would spend one update on each of three candidates and a fourth on the selected one, with fresh tables reserved for scoring. That budget has yet to be tested.

@@ -1,8 +1,10 @@
 """Budget, blinding and tie tests for the supplemental saved-answer diagnostic."""
 
 from fractions import Fraction
+import math
 import unittest
 
+from experiments.relay_distillation.replay_csv import compare_rows
 from provenance.row_priority_20261220 import quarter
 
 
@@ -20,6 +22,14 @@ def copies(signed):
 
 
 class QuarterTests(unittest.TestCase):
+    def test_platform_rounding_cannot_change_selection_or_fill_missing_widths(self):
+        expected = [dict(width="0.25", weight="1/2"), dict(width="", weight="0")]
+        rows = [dict(width=math.nextafter(0.25, 0), weight=Fraction(1, 2)), dict(width="", weight=0)]
+        self.assertEqual(len(compare_rows(expected, rows, ("width",))), 1)
+        for changed in ([dict(rows[0], weight=1), rows[1]], [rows[0], dict(rows[1], width=0.0)]):
+            with self.assertRaises(ValueError):
+                compare_rows(expected, changed, ("width",))
+
     def test_features_use_only_copy_responses_and_ignore_target(self):
         cells = copies([1, 2, 1, 3])
         self.assertEqual(quarter.features(cells, 3), (quarter.spread([1, 2, 1, 3]), 1))

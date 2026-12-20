@@ -45,6 +45,16 @@ python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
 python3 -S "$study/seals.py"
 ```
 
+The strict comparison of [inspection weights](quarter_weights.csv) can fail
+across math libraries. In a Linux replay using Python 3.14.4, nine of 332
+rows differed from the archive by one adjacent floating-point step in
+`width` only. All inspection weights and [inspection outcomes](quarter.csv)
+were identical. For a cross-platform check, replace just the quarter command
+above with `python3 -S -m provenance.row_priority_20261220.quarter --portable`.
+This mode checks the archived SHA-256, prints each width difference and
+requires exact matches for all other columns, including the actual allocation.
+Missing widths must remain missing. The default comparison remains byte-exact.
+
 The optional tensor tests skip under `-S`. To include them, run
 `PYTHONPATH=src:scripts:. python -m pytest -q tests/test_row_priority*.py`
 with the project and Hugging Face test dependencies installed. These use
