@@ -171,12 +171,13 @@ def checkpoints(fit_dir, device):
 
 
 @torch.no_grad()
-def measure_banks(host, ids, out, gains, banks):
+def measure_banks(host, ids, out, gains, banks, *, journal=False):
     """Replay intact endpoints before each bank of frozen, paired transfer measurements."""
     results, replays = [], {}
     for name, (units, cases, ref) in banks:
         replays[name] = []
         for group, directions in grouped(units).items():
+            start = len(results)
             pair, states = replay_pair(host, ids, cases, ref, group, directions, replays[name])
             for i, j in directions:
                 for donor, case in enumerate(pair):
@@ -193,6 +194,10 @@ def measure_banks(host, ids, out, gains, banks):
                     results.append(dict(bank=name, id=case["id"], menu_order=case["menu_order"],
                                         text_sha256=case["text_sha256"], recipient_op=i, source_op=j,
                                         positions=positions, cells=cells))
+            if journal:
+                # A long multi-arm run can fail before the aggregate file is published.
+                # Preserve the measurements from each completed donor pair in scratch.
+                check_manifest(out / f"pair-{start:06d}.json", results[start:])
             print(name, pair[0]["table"], len(results), "donor records", flush=True)
     check_manifest(out / "replay.json", replays)
     data = gzip.compress(b"".join(encoded(r) for r in results), mtime=0)

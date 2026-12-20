@@ -1,0 +1,68 @@
+"""Check the staged Git ancestry and input hashes for all recorded native passes."""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+STUDY = HERE.relative_to(ROOT)
+NATIVE = Path("experiments/relay_distillation")
+INTAKE = tuple(f"{p}{i}" for p in ("ash", "elm", "oak") for i in range(1, 6))
+FRESH = tuple(f"{p}{i}" for p in ("east", "west") for i in range(1, 7))
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(f"Git provenance check failed at {label}")
+
+
+def verify():
+    passes = [("intake", [STUDY / b / "qualification" for b in INTAKE]),
+              ("screen", [STUDY / "screen"]), ("fit", [STUDY / "fit"]),
+              ("test intake", [STUDY / b / "qualification" for b in FRESH]),
+              ("evaluate", [STUDY / "evaluate"])]
+    result, previous, outputs = {}, None, []
+    # Validate that all prerequisite bytes were committed, and the next output was absent.
+    for phase, folders in passes:
+        logs = [json.loads((ROOT / path / "runtime.json").read_bytes()) for path in folders]
+        seals = {entry["seal"] for entry in logs}
+        require(len(seals) == 1, phase)
+        revision = seals.pop()
+        require(git("rev-parse", "--verify", revision + "^{commit}").decode().strip() == revision, phase)
+        if previous:
+            require(previous != revision, phase)
+            git("merge-base", "--is-ancestor", previous, revision)
+        for folder in folders:
+            require(not git("ls-tree", "-r", "--name-only", revision, "--", str(folder)), folder)
+        intake = phase in ("intake", "test intake")
+        check = [STUDY / "PROTOCOL.md", NATIVE / "donor_selection_panel.py", NATIVE / "word_transfer_native.py"]
+        if not intake:
+            check += [NATIVE / f"{stem}.py" for stem in
+                      ("donor_selection_score", "active_edit_native", "active_edit_score", "edit_learning_native")]
+        for entry, folder in zip(logs, folders, strict=True):
+            for input_name, digest in entry.get("input_sha256", {}).items():
+                require(sha256((ROOT / input_name).read_bytes()).hexdigest() == digest, input_name)
+                check.append(Path(input_name))
+            if intake:
+                check.append(folder.parent / "candidates.json")
+        for path in set(check + outputs):
+            require(git("show", f"{revision}:{path}") == (ROOT / path).read_bytes(), path)
+        outputs = [p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).iterdir()
+                   if p.name in ("runtime.json", "closed.json", "archive_control.json", "records.jsonl.gz",
+                                 "replay.json", "traces.json")]
+        result[phase] = dict(seal=revision, runs=len(logs), outputs=len(outputs))
+        previous = revision
+    git("merge-base", "--is-ancestor", previous, "HEAD")
+    for path in outputs:
+        require(git("show", f"HEAD:{path}") == (ROOT / path).read_bytes(), path)
+    return result
+
+
+if __name__ == "__main__":
+    print(json.dumps(verify(), indent=2))
