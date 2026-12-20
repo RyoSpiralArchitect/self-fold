@@ -49,3 +49,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 17. **[Did a neighboring word help install the new default?](../provenance/instruction_word_20261208/RESULTS.md)** Complete transfers rose from 0/16 with the address alone to 2/16 with `row` and 1/16 with `default`. Both successes with `row` ended at OFF/ON on the same ribbon table.
 
 18. **[Did the instruction-word result extend to new destinations?](../provenance/word_transfer_20261208/RESULTS.md)** Only eight directed moves on five tables had two working endpoints. Each restored the old row and preserved the two untouched rows. None installed the destination default across answer orders with any of the three exchanges.
+
+19. **[Did transfer depend on the direction?](../provenance/reverse_transfer_20261212/RESULTS.md)** Reversing the six qualified moves that originally started at OFF/ON gave 1/6 complete transfers with address tokens alone and 2/6 for each extra word. The additional successes came from different tables, flags for `row` and pens for `default`.
