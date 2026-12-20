@@ -1,0 +1,139 @@
+{
+  "abilities": {
+    "differences": {},
+    "matches": {
+      "correct": 64,
+      "forced_correct": 64,
+      "top_token_id": 64
+    },
+    "total": 64
+  },
+  "archive_sha256": "613bcb59308380af225131409990fc7cacc5038d034ee59d0c003a106282b26a",
+  "paired_tables_cuda_to_cpu": {
+    "neighbor": {
+      "defaults": {
+        "gained": 1,
+        "lost": 0,
+        "now": 27,
+        "start": 26,
+        "total": 32
+      },
+      "joint": {
+        "gained": 1,
+        "lost": 0,
+        "now": 27,
+        "start": 26,
+        "total": 32
+      },
+      "next": {
+        "gained": 1,
+        "lost": 0,
+        "now": 27,
+        "start": 26,
+        "total": 32
+      },
+      "rows": {
+        "gained": 0,
+        "lost": 0,
+        "now": 32,
+        "start": 32,
+        "total": 32
+      }
+    },
+    "target": {
+      "defaults": {
+        "gained": 0,
+        "lost": 1,
+        "now": 17,
+        "start": 18,
+        "total": 32
+      },
+      "joint": {
+        "gained": 0,
+        "lost": 1,
+        "now": 17,
+        "start": 18,
+        "total": 32
+      },
+      "next": {
+        "gained": 0,
+        "lost": 1,
+        "now": 17,
+        "start": 18,
+        "total": 32
+      },
+      "rows": {
+        "gained": 0,
+        "lost": 0,
+        "now": 32,
+        "start": 32,
+        "total": 32
+      }
+    }
+  },
+  "reports": {
+    "differences": {
+      "final/3/4/0/1": {
+        "cpu": "off/off = front door off\noff/on = front door on\non/off = back door on\non/on = front door on\ndefault = back door off",
+        "cpu_tokens_sha256": "5fe523514fc92f0ad537ba7ea02a17fd3d7eb95ea21985fa34e1247abf3b5b63",
+        "cuda": "off/off = front door off\noff/on = front door on\non/off = back door off\non/on = front door on\ndefault = back door off",
+        "cuda_tokens_sha256": "29b2213f9f8e1b918dec8dc1f018003036d4a7238e3f49995ee8baf1439706bc"
+      },
+      "final/3/6/0/1": {
+        "cpu": "off/off = front door\noff/on = back door\non/off = back door\non/on = front door\ndefault = back door",
+        "cpu_tokens_sha256": "419d4da6f3a7c6801024fbab8c1f6327bb90b94ee77b85712d1f3109abc899f0",
+        "cuda": "off/off = front door\noff/on = back door\non/off = back door\non/on = front door\ndefault = close the back door",
+        "cuda_tokens_sha256": "14fc6f25fa3ede8cdd78090250e8f4994d22155731964b9fcbfce8b86ed12c27"
+      },
+      "final/6/2/1/1": {
+        "cpu": "off/off = brass keys\noff/on = steel keys\non/off = brass keys\non/on = brass keys\ndefault = steel keys",
+        "cpu_tokens_sha256": "c29395ebf36a51aa956637e53abc59c4312d55dc62f4d442a623320738848ea9",
+        "cuda": "off/off = brass keys\noff/on = steel keys\non/off = brass keys\non/on = brass keys\ndefault = brass keys",
+        "cuda_tokens_sha256": "a7f22f3cfa6218de2e611a686c0d0a3d8b2299cd2d86c967bb4f06bd6f376d7b"
+      },
+      "final/7/11/0/0": {
+        "cpu": "off/off = dark mode\noff/on = dark mode\non/off = light mode\non/on = dark mode\ndefault = dark mode",
+        "cpu_tokens_sha256": "b5ec8839bcc4602180f53ad535c1b5695c332a7d9ac4a3e862ec0d04577ee2ab",
+        "cuda": "off/off = dark mode\noff/on = dark mode\non/off = light mode\non/on = dark mode\ndefault = light mode",
+        "cuda_tokens_sha256": "28665e7000e0a7fa2b9594e13a49e11abee8688f2ef1dc74274dcb648d395c8e"
+      }
+    },
+    "matches": {
+      "stop": 128,
+      "text": 124,
+      "token_ids": 124
+    },
+    "total": 128
+  },
+  "scope": "Descriptive. Both arms of the new comparison use their measured CPU baseline.",
+  "strict_abilities_cuda_to_cpu": {
+    "arithmetic": {
+      "gained": 0,
+      "lost": 0,
+      "now": 6,
+      "start": 6,
+      "total": 8
+    },
+    "language": {
+      "gained": 0,
+      "lost": 0,
+      "now": 8,
+      "start": 8,
+      "total": 8
+    },
+    "policy_row": {
+      "gained": 0,
+      "lost": 0,
+      "now": 8,
+      "start": 8,
+      "total": 8
+    },
+    "reasoning": {
+      "gained": 0,
+      "lost": 0,
+      "now": 7,
+      "start": 7,
+      "total": 8
+    }
+  }
+}
