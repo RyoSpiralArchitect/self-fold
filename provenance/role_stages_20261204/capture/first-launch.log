@@ -1,0 +1,20 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights: 100%|██████████| 464/464 [00:00<00:00, 17643.26it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ryospiralarchitect/scratch/self-fold-role-stages-20261204-code/experiments/relay_distillation/role_stage_capture.py", line 148, in <module>
+    extract(p.parse_args())
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-role-stages-20261204-code/experiments/relay_distillation/role_stage_capture.py", line 86, in extract
+    host, identity = expansion.open_cuda_host(args.checkpoint)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-role-stages-20261204-code/experiments/relay_distillation/expanded_inference.py", line 57, in open_cuda_host
+    host, identity = open_relay(checkpoint, THREADS)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-role-stages-20261204-code/experiments/relay_distillation/train.py", line 44, in open_relay
+    base, identity = open_host(checkpoint, "cpu", threads)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryospiralarchitect/scratch/self-fold-role-stages-20261204-code/experiments/b_self_learning/fit.py", line 55, in open_host
+    raise ValueError("Host checkpoint, backbone, native parity, or software identity changed")
+ValueError: Host checkpoint, backbone, native parity, or software identity changed

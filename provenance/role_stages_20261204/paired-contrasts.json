@@ -1,0 +1,333 @@
+{
+  "displays": {
+    "fitted": {
+      "stages": {
+        "noop": {
+          "absolute": 20,
+          "median_absolute_midpoint": 0.055215924088293344,
+          "median_halfgap": 0.14249924693445448,
+          "ordered": 25,
+          "ordered_only": 5,
+          "units": 32
+        },
+        "pre": {
+          "absolute": 23,
+          "median_absolute_midpoint": 0.05563334741859349,
+          "median_halfgap": 0.24659173197744078,
+          "ordered": 24,
+          "ordered_only": 1,
+          "units": 32
+        },
+        "set": {
+          "absolute": 77,
+          "median_absolute_midpoint": 0.13977861657455184,
+          "median_halfgap": 0.29807034381399755,
+          "ordered": 96,
+          "ordered_only": 19,
+          "units": 128
+        },
+        "set0": {
+          "absolute": 20,
+          "median_absolute_midpoint": 0.11032578355328587,
+          "median_halfgap": 0.2953696177715272,
+          "ordered": 24,
+          "ordered_only": 4,
+          "units": 32
+        },
+        "set1": {
+          "absolute": 20,
+          "median_absolute_midpoint": 0.12395395780951943,
+          "median_halfgap": 0.2947707692063858,
+          "ordered": 24,
+          "ordered_only": 4,
+          "units": 32
+        },
+        "set2": {
+          "absolute": 18,
+          "median_absolute_midpoint": 0.1612861251639775,
+          "median_halfgap": 0.3021179207461725,
+          "ordered": 24,
+          "ordered_only": 6,
+          "units": 32
+        },
+        "set3": {
+          "absolute": 19,
+          "median_absolute_midpoint": 0.14352175714646037,
+          "median_halfgap": 0.29488847431851206,
+          "ordered": 24,
+          "ordered_only": 5,
+          "units": 32
+        }
+      },
+      "transitions": {
+        "absolute": {
+          "noop_to_all4": {
+            "both": 18,
+            "gained": 0,
+            "lost": 2,
+            "neither": 12,
+            "total": 32
+          },
+          "pre_to_all4": {
+            "both": 18,
+            "gained": 0,
+            "lost": 5,
+            "neither": 9,
+            "total": 32
+          },
+          "pre_to_noop": {
+            "both": 20,
+            "gained": 0,
+            "lost": 3,
+            "neither": 9,
+            "total": 32
+          },
+          "pre_to_set0": {
+            "both": 20,
+            "gained": 0,
+            "lost": 3,
+            "neither": 9,
+            "total": 32
+          },
+          "pre_to_set1": {
+            "both": 20,
+            "gained": 0,
+            "lost": 3,
+            "neither": 9,
+            "total": 32
+          },
+          "pre_to_set2": {
+            "both": 18,
+            "gained": 0,
+            "lost": 5,
+            "neither": 9,
+            "total": 32
+          },
+          "pre_to_set3": {
+            "both": 19,
+            "gained": 0,
+            "lost": 4,
+            "neither": 9,
+            "total": 32
+          }
+        },
+        "ordered": {
+          "noop_to_all4": {
+            "both": 24,
+            "gained": 0,
+            "lost": 1,
+            "neither": 7,
+            "total": 32
+          },
+          "pre_to_all4": {
+            "both": 24,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "total": 32
+          },
+          "pre_to_noop": {
+            "both": 24,
+            "gained": 1,
+            "lost": 0,
+            "neither": 7,
+            "total": 32
+          },
+          "pre_to_set0": {
+            "both": 24,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "total": 32
+          },
+          "pre_to_set1": {
+            "both": 24,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "total": 32
+          },
+          "pre_to_set2": {
+            "both": 24,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "total": 32
+          },
+          "pre_to_set3": {
+            "both": 24,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "total": 32
+          }
+        }
+      }
+    },
+    "reversed": {
+      "stages": {
+        "noop": {
+          "absolute": 10,
+          "median_absolute_midpoint": 0.08404476790945026,
+          "median_halfgap": 0.05141004486706635,
+          "ordered": 13,
+          "ordered_only": 3,
+          "units": 32
+        },
+        "pre": {
+          "absolute": 12,
+          "median_absolute_midpoint": 0.11640069866369107,
+          "median_halfgap": 0.05387228765314922,
+          "ordered": 16,
+          "ordered_only": 4,
+          "units": 32
+        },
+        "set": {
+          "absolute": 45,
+          "median_absolute_midpoint": 0.1486539243348922,
+          "median_halfgap": 0.10314897449093882,
+          "ordered": 51,
+          "ordered_only": 6,
+          "units": 128
+        },
+        "set0": {
+          "absolute": 11,
+          "median_absolute_midpoint": 0.14842889194160938,
+          "median_halfgap": 0.10093826848453705,
+          "ordered": 13,
+          "ordered_only": 2,
+          "units": 32
+        },
+        "set1": {
+          "absolute": 12,
+          "median_absolute_midpoint": 0.15916333535379712,
+          "median_halfgap": 0.10314897449093882,
+          "ordered": 13,
+          "ordered_only": 1,
+          "units": 32
+        },
+        "set2": {
+          "absolute": 11,
+          "median_absolute_midpoint": 0.14373471866713833,
+          "median_halfgap": 0.11333796267073562,
+          "ordered": 13,
+          "ordered_only": 2,
+          "units": 32
+        },
+        "set3": {
+          "absolute": 11,
+          "median_absolute_midpoint": 0.15379956064396383,
+          "median_halfgap": 0.0971998960997594,
+          "ordered": 12,
+          "ordered_only": 1,
+          "units": 32
+        }
+      },
+      "transitions": {
+        "absolute": {
+          "noop_to_all4": {
+            "both": 10,
+            "gained": 1,
+            "lost": 0,
+            "neither": 21,
+            "total": 32
+          },
+          "pre_to_all4": {
+            "both": 11,
+            "gained": 0,
+            "lost": 1,
+            "neither": 20,
+            "total": 32
+          },
+          "pre_to_noop": {
+            "both": 10,
+            "gained": 0,
+            "lost": 2,
+            "neither": 20,
+            "total": 32
+          },
+          "pre_to_set0": {
+            "both": 11,
+            "gained": 0,
+            "lost": 1,
+            "neither": 20,
+            "total": 32
+          },
+          "pre_to_set1": {
+            "both": 12,
+            "gained": 0,
+            "lost": 0,
+            "neither": 20,
+            "total": 32
+          },
+          "pre_to_set2": {
+            "both": 11,
+            "gained": 0,
+            "lost": 1,
+            "neither": 20,
+            "total": 32
+          },
+          "pre_to_set3": {
+            "both": 11,
+            "gained": 0,
+            "lost": 1,
+            "neither": 20,
+            "total": 32
+          }
+        },
+        "ordered": {
+          "noop_to_all4": {
+            "both": 12,
+            "gained": 0,
+            "lost": 1,
+            "neither": 19,
+            "total": 32
+          },
+          "pre_to_all4": {
+            "both": 12,
+            "gained": 0,
+            "lost": 4,
+            "neither": 16,
+            "total": 32
+          },
+          "pre_to_noop": {
+            "both": 13,
+            "gained": 0,
+            "lost": 3,
+            "neither": 16,
+            "total": 32
+          },
+          "pre_to_set0": {
+            "both": 13,
+            "gained": 0,
+            "lost": 3,
+            "neither": 16,
+            "total": 32
+          },
+          "pre_to_set1": {
+            "both": 13,
+            "gained": 0,
+            "lost": 3,
+            "neither": 16,
+            "total": 32
+          },
+          "pre_to_set2": {
+            "both": 13,
+            "gained": 0,
+            "lost": 3,
+            "neither": 16,
+            "total": 32
+          },
+          "pre_to_set3": {
+            "both": 12,
+            "gained": 0,
+            "lost": 4,
+            "neither": 16,
+            "total": 32
+          }
+        }
+      }
+    }
+  },
+  "prediction_sha256": "87346295ae367f57726fe807b8b8500111da502a906e228f5ba2653fd91f36b3"
+}
