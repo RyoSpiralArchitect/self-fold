@@ -17,3 +17,5 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 ## What survives a compact state?
 
 5. **[Did matching teacher logits preserve the choice?](../provenance/relay_distillation_20261203/RESULTS.md)** Positive-margin answers fell from 747 to 500 of 1,536 on four fitting tables. Ties rose from 37 to 542. The trained relay’s divergence from the teacher fell, but equal probabilities scored slightly better still.
+
+6. **[Was the margin loss confined to the first four tables?](../provenance/relay_expansion_20261204/RESULTS.md)** On the other 12 fitting tables, correct choices fell from 2,251 to 1,410 of 4,608. Across all 16 tables the learned relay reversed 0/512 donor pairs in fitted order and 1/512 in reverse order. That one success disappeared when the answer labels swapped.
