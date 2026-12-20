@@ -7,7 +7,7 @@ import unittest
 
 from experiments.relay_distillation.pilot_panel import questions
 from experiments.relay_distillation.row_priority_panel import candidates
-from provenance.row_priority_20261220 import disjoint, effects, protection, summaries
+from provenance.row_priority_20261220 import disjoint, effects, protection, sensitivity, summaries
 
 
 def responses(actions):
@@ -26,6 +26,22 @@ def responses(actions):
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_sensitivity_drops_a_whole_menu_across_layouts_and_fits(self):
+        rows = {}
+        for table in ("word-transfer-figs-03", "word-transfer-figs-06", "word-transfer-nuts-12"):
+            for i, j in ((0, 3), (3, 0)):
+                kept = "nuts" in table
+                rows[table, 0, i, j] = dict(copy=(True, False), a=(kept, True), b=(not kept, True),
+                                             c=(True, True), d=(True, False))
+        result = sensitivity.summaries(rows, {"first": ("a", "b"), "second": ("c", "d")})
+        self.assertEqual(len(result), 5)
+        checks = {r["omitted"]: r for r in result}
+        self.assertEqual(checks["figs"]["tables"], 1)
+        self.assertEqual(checks["figs"]["table"], 1)
+        self.assertEqual(checks["nuts"]["table"], 0)
+        self.assertEqual(checks[""]["table"], Fraction(1, 3))
+        self.assertEqual(checks["second"]["table"], Fraction(-1, 3))
+
     def test_blind_inspection_keeps_all_ties(self):
         counts = {m: 4 for m in disjoint.METHODS}
         self.assertEqual(set(disjoint.choose(counts).values()), {Fraction(1, 3)})

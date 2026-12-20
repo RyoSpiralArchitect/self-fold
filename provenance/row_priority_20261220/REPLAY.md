@@ -32,6 +32,9 @@ python3 -S -m "$archive.protection"
 python3 -S -m "$archive.effects" fit
 python3 -S -m "$archive.effects" evaluate
 python3 -S -m "$archive.disjoint"
+python3 -S -m "$archive.support" screen
+python3 -S -m "$archive.support" evaluate
+python3 -S -m "$archive.sensitivity"
 python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
 python3 -S "$study/seals.py"
 ```
@@ -86,6 +89,13 @@ grouped example order, objective and copy parity checks.
   rows that never fail. A blank matched control denotes no eligible peer.
   [Events](events.csv) lists new damage, false alarms and shared errors.
   Files containing only exceptions are omitted if empty.
+- [Movement support](screen/matching_support.csv) describes which structural
+  matches could change weights. [Movement scores](movement_scores.csv)
+  split new test transfers by the two rows. A seen move occurred in at least
+  one of the 24 batches, possibly in only one pool. [Sensitivity](sensitivity.csv)
+  drops one draw or a whole action menu at a time, keeping that deletion
+  common to both methods. `joint` evaluates the four inequalities for the
+  indicated subset. Neither exploratory split enters the primary decision.
 - [Additional checks](DIAGNOSTICS.md) use the same responses.
   [Loss pressure](fit/pressure.csv) separates absolute margin derivatives
   from the observed gradient norm. [Gain distances](fit/distance.csv) are
