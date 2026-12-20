@@ -1,0 +1,44 @@
+{
+  "arms": {
+    "independent": {
+      "eligible_targets": 136,
+      "endpoint_file_sha256": "06e640c49d0678d0e3a2eb16760b8dfb0db7cf0046c3df105aae0f52c8e10f52",
+      "endpoint_tensor_sha256": "7383cfa166afd9f1ba271c3a0e13b35f296346c92ed8f632f646edb664bd6cae",
+      "final_offset_norm": 17.995100021362305,
+      "mean_loss_by_16_updates": [
+        1.5501586385071278,
+        1.4820075929164886,
+        2.276769705116749,
+        2.4117483720183372
+      ],
+      "peak_bytes": 23592812032,
+      "peak_preclip_gradient_norm": 1.7623064517974854,
+      "positive_weight_cells": 2080,
+      "scheduled_cells": 2560,
+      "target_empty_updates": 12,
+      "updates": 64
+    },
+    "paired": {
+      "eligible_targets": 136,
+      "endpoint_file_sha256": "cc89a2cf538c5dd07ea39fc6a7930f9122776d5ae4dc5e954300a5c29a7f7498",
+      "endpoint_tensor_sha256": "a3211c1c30cb352137516fd0d9302baf9e57224043ca3fceffbb3d756867d0b6",
+      "final_offset_norm": 17.969806671142578,
+      "mean_loss_by_16_updates": [
+        1.457883134484291,
+        1.4218994192779064,
+        2.217157382518053,
+        2.32028578966856
+      ],
+      "peak_bytes": 23592812032,
+      "peak_preclip_gradient_norm": 0.5405765175819397,
+      "positive_weight_cells": 2080,
+      "scheduled_cells": 2560,
+      "target_empty_updates": 12,
+      "updates": 64
+    }
+  },
+  "final_opened": false,
+  "parameter_count": 28672,
+  "starting_tensor_sha256": "63dba1e885cf81f3109509e16ede7261bfc6c7313727aa705fbca05224200947",
+  "training_seal": "c929927447708eb1b94c9e5aa962ca9e819a706c"
+}
