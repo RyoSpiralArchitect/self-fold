@@ -25,3 +25,7 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 8. **[When did display order start to matter?](../provenance/role_stages_20261204/RESULTS.md)** A separate probe for each stage recovered both defaults in both clause orders on 23/32 units immediately after compression and 12/32 with the display reversed. After targeted edits the counts were 77/128 and 45/128. None of the three stages met the registered criterion.
 
 9. **[Which part of the role did the probe miss?](../provenance/factor_default_20261204/RESULTS.md)** The final clause’s role was correct in 1,536/1,536 states. All 444 composition errors involved the final action name. After edits, factoring raised the strict score from 77 to 96 of 128 in the fitted display and changed 45 to 44 in reverse.
+
+## Can the same state be read across row orders?
+
+10. **[Was the last table row driving the name error?](../provenance/row_order_20261204/RESULTS.md)** Swapping the last row changed the probe’s answer on 173/6,144 exchanges that kept its action name and 2,820/12,288 that changed it. The largest differences involved the first position. All 16 tables contributed to both conditions.
