@@ -29,6 +29,7 @@ done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.protection"
+python3 -S -m "$archive.quarter"
 python3 -S -m "$archive.effects" fit
 python3 -S -m "$archive.effects" evaluate
 python3 -S -m "$archive.disjoint"
@@ -104,12 +105,28 @@ grouped example order, objective and copy parity checks.
   minimum-count choices before joining any [other-half scores](cross_scores.csv).
   Ties represent fractional expectations of selecting one fit.
   [Summary](cross_summary.csv) · [Inspection costs](inspection_budget.json)
+- [The quarter-budget supplement](QUARTER_PLAN.md) was fixed at
+  `1393f3e` during evaluation, before reading any held-out transfer
+  results. [Inclusion probabilities](quarter_weights.csv) use the
+  pre-update copy and panel membership. Matched controls additionally
+  use layout. [The inspection comparison](quarter.csv) counts expected
+  true and false alerts for one follow-up subset per panel shared by
+  all fits. A fractional value is an expectation over selection.
 - [The independent audit](audit.py) parses the literal reports and checks
   prompts, eligibility, physical action names, matched allocations, initial
   losses, paired scores and the decision. It does not rerun gradients.
   [Git checks](seals.py) compare the sealed inputs, staged order and native
   evidence bytes against the recorded revisions. [The budget](budget.json)
   separates qualification, repeated checks, training and transfer counts.
+
+## Optional figure
+
+[The figure](results.png) uses only the primary results and can be drawn
+from the repository root with Matplotlib. The output path must be unused.
+
+```bash
+python3 provenance/row_priority_20261220/plot.py /tmp/row-priority-comparison.png
+```
 
 ## Native sequence
 
