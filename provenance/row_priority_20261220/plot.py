@@ -89,7 +89,7 @@ def plot(report):
                        color=color, edgecolors="white", linewidths=.7, zorder=3)
             fig.text(x0+.16, v, display(delta), color=color, weight="bold", fontsize=9.6, va="center")
     fig.text(.028, .041, "Higher favors Own. The first column reverses the loss sign. "
-             "The other three metrics may tie. Each mean uses the same eight training draws.",
+             "Ties pass in the other columns. Eight paired draws per pool. All share the same test panel.",
              color=MUTED, fontsize=10.4)
     return fig
 
