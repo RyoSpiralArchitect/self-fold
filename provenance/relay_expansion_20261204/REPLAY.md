@@ -33,4 +33,15 @@ cmp "$stage/replayed.json" provenance/relay_expansion_20261204/result.json
 
 Replaying the extracted archive reproduced [the saved analysis](result.json) byte for byte (SHA-256 `63a9d0152b152b2d81012e5100c513c2de44da3bc158a7a0165d90e28ac46f9f`).
 
+### Cross-platform check
+
+The exact comparison above passed on macOS with Python 3.12.6. On Linux with Python 3.14.4, two runs produced SHA-256 `9d2b2c627547465414e9c1aa1cb44e8962c73ae22d1ee4b6596de776fd5ee480`. A recursive comparison found exactly two differences, both in `menu_pairs.fitted.4.equal_stage_kl`. Each is one step between adjacent floating-point values.
+
+| Route | Archived value | Linux replay |
+| --- | ---: | ---: |
+| Initial relay (`zero`) | 1.1448203553224372 | 1.144820355322437 |
+| Step-64 relay (`trained`) | 0.6650694684790139 | 0.6650694684790138 |
+
+The recorded counts, ties, paired outcomes and all other fields matched. The separate donor-contrast replay was byte-identical. If `cmp` reports a difference, inspect the complete diff with `diff -u provenance/relay_expansion_20261204/result.json "$stage/replayed.json"`. This observation only describes the two values shown here. It does not relax the comparison for other fields.
+
 The earlier [CPU comparison archive](../relay_distillation_20261203/fitting/fitting-receipts.tgz) supplies the matched observations on the first four fitted tables. The training archive pins the weights and the 64-update lineage. [Original training evidence](../relay_distillation_20261203/training/REPLAY.md)
