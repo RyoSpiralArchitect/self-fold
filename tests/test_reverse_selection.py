@@ -3,13 +3,17 @@
 from collections import Counter
 import csv
 import math
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from itertools import permutations, product
 import unittest
 
+from experiments.relay_distillation.replay_csv import compare_rows, verify_derived_csv
 from experiments.relay_distillation import reverse_selection_panel as panel
 from experiments.relay_distillation import reverse_selection_score as scores
 from provenance.reverse_selection_20261219 import (
-    acquisition, audit, availability, onset, precheck, priority_check, protection, relations, summaries,
+    acquisition, audit, onset, precheck, priority_check, protection, relations, summaries,
 )
 
 
@@ -17,7 +21,9 @@ class SubstitutionReplayTests(unittest.TestCase):
     def test_only_one_step_in_computed_values_is_portable(self):
         row = dict(uid="x", n=16, loss=0.25, slope=0.1)
         reference = [{k: str(v) for k, v in row.items()}]
-        verify = availability.compare_losses
+        def verify(expected, observed):
+            return compare_rows(expected, observed, ("loss", "slope"))
+
         self.assertEqual(verify(reference, [row]), [])
         loss = math.nextafter(row["loss"], 0.0)
         self.assertEqual(verify(reference, [dict(row, loss=loss)]), [(2, "loss", 0.25, loss)])
@@ -27,6 +33,15 @@ class SubstitutionReplayTests(unittest.TestCase):
                 verify(reference, [dict(row, **change)])
         with self.assertRaises(ValueError):
             verify(reference, [])
+
+    def test_digest_precedes_a_numerical_comparison(self):
+        raw = b"uid,loss\nx,0.25\n"
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.csv"
+            path.write_bytes(raw + b"\n")
+            with self.assertRaisesRegex(ValueError, "digest"):
+                verify_derived_csv(path, sha256(raw).hexdigest(), [dict(uid="x", loss=0.25)], ("loss",))
+            self.assertEqual(path.read_bytes(), raw + b"\n")
 
 
 def archived_inputs():
