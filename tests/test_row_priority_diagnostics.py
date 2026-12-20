@@ -7,7 +7,7 @@ import unittest
 
 from experiments.relay_distillation.pilot_panel import questions
 from experiments.relay_distillation.row_priority_panel import candidates
-from provenance.row_priority_20261220 import protection, summaries
+from provenance.row_priority_20261220 import disjoint, effects, protection, summaries
 
 
 def responses(actions):
@@ -26,6 +26,34 @@ def responses(actions):
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_blind_inspection_keeps_all_ties(self):
+        counts = {m: 4 for m in disjoint.METHODS}
+        self.assertEqual(set(disjoint.choose(counts).values()), {Fraction(1, 3)})
+        counts["own"] += 1
+        self.assertEqual(disjoint.choose(counts), dict(own=0, swap=Fraction(1, 2), uniform=Fraction(1, 2)))
+        picked = disjoint.select({"aspen_121711_"+m: n for m, n in counts.items()})
+        self.assertEqual(len(picked), 1)
+        totals = {"aspen_121711_"+m: {k: v for k in disjoint.FIELDS} for m, v in
+                  (("uniform", 3), ("own", 100), ("swap", 2))}
+        rows = disjoint.score_draw(picked[0], totals)
+        self.assertEqual([x["full"] for x in rows], [Fraction(5, 2), 35, 3])
+        self.assertEqual(picked[0]["own_prob"], 0)
+
+    def test_missing_inspection_counts_are_not_zeros(self):
+        with self.assertRaises(ValueError):
+            disjoint.select({"aspen_121711_own": 3})
+        self.assertFalse(disjoint.select({}))
+
+    def test_gain_distance_over_entire_tensor(self):
+        x = [[[0] * 4 for _ in range(2)] for _ in range(42)]
+        y = [[[1] * 4 for _ in range(2)] for _ in range(42)]
+        self.assertEqual(effects.distance(x, y), 1)
+        self.assertEqual(effects.distance(y, y), 0)
+        x[0][1][3] = 2
+        self.assertAlmostEqual(effects.distance(x, [[[0]*4]*2]*42), (4/336)**.5)
+        with self.assertRaises(ValueError):
+            effects.distance(x, x[:41])
+
     def test_both_checks_required_and_ties_fail(self):
         for choices in (((0, 0), (1, 1)), ((0, 1), (0, 1)), ((1, 1), (None, 1))):
             self.assertEqual(protection.inspect(responses(choices), "arm", 3), ({0}, {0}, True))

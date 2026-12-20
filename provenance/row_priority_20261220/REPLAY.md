@@ -29,6 +29,9 @@ done
 python3 -S -m "$archive.acquisition"
 python3 -S -m "$archive.summaries"
 python3 -S -m "$archive.protection"
+python3 -S -m "$archive.effects" fit
+python3 -S -m "$archive.effects" evaluate
+python3 -S -m "$archive.disjoint"
 python3 -S -m unittest discover -s tests -p 'test_row_priority*.py'
 python3 -S "$study/seals.py"
 ```
@@ -83,6 +86,14 @@ grouped example order, objective and copy parity checks.
   rows that never fail. A blank matched control denotes no eligible peer.
   [Events](events.csv) lists new damage, false alarms and shared errors.
   Files containing only exceptions are omitted if empty.
+- [Additional checks](DIAGNOSTICS.md) use the same responses.
+  [Loss pressure](fit/pressure.csv) separates absolute margin derivatives
+  from the observed gradient norm. [Gain distances](fit/distance.csv) are
+  root mean squares over the 336 gains. [Changed choices](choice_changes.csv)
+  include changes to or from a tie. [Inspection](inspection.csv) gives
+  minimum-count choices before joining any [other-half scores](cross_scores.csv).
+  Ties represent fractional expectations of selecting one fit.
+  [Summary](cross_summary.csv) · [Inspection costs](inspection_budget.json)
 - [The independent audit](audit.py) parses the literal reports and checks
   prompts, eligibility, physical action names, matched allocations, initial
   losses, paired scores and the decision. It does not rerun gradients.
