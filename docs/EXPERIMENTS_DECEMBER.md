@@ -37,3 +37,7 @@ These development studies follow the [v1.2.1 paper](../paper/working.md). Each e
 12. **[Could the 9B model write and then use the role?](../provenance/report_boundary_20261205/RESULTS.md)** The external probe read all 128 selected states, but the model emitted an action name in 0/256 reports. A supplied correct report supported 118/256 complete edits when retained in full and 0/256 when compressed to eight positions.
 
 13. **[When did the model need the report?](../provenance/cut_timing_20261205/RESULTS.md)** With the original embeddings, 94/128 pairs reversed correctly when the report remained visible at both stages. Of those, 92 failed under either single-stage exposure. Restoring the report just before the question preserved the other rows in 108/128 pairs but reversed only 2/128.
+
+## Can an edit be moved to a different row?
+
+14. **[Whose default did the edited row follow?](../provenance/cross_donor_20261208/RESULTS.md)** Among 75 pairs that passed intact, swapping reports just before the question preserved the other three rows on all 75. The target followed the edit-time donor on 21, the question-time donor on two and its original action on 37. The remaining 15 included two opposite-to-original choices and 13 order-sensitive outcomes.
