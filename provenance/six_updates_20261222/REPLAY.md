@@ -167,9 +167,12 @@ additional copy measurement at inspection is excluded from that number.
 
 The [uninterrupted optimizer check](optimizer-replay.json) verified 145,152
 FP32 entries on CUDA without calling the model. [The independent
-results](audit-results.json) cover each native stage. The full offline
-engineering suite passed at `7411b02` with 644 tests and 58 subtests. A
-static lint pass identifies `BUDGET` as an unused import in the sealed
+results](audit-results.json) cover each native stage. At `80d93e9` the
+offline commands above reproduced the saved measurements on macOS with
+Python 3.12.6 and Linux with Python 3.14.4. The standard-library test
+run skips three optional tensor checks. The full Linux suite with the
+project dependencies passed 647 tests and 58 subtests, with no skips.
+A static lint pass identifies `BUDGET` as an unused import in the sealed
 `six_panel.py`. It is re-exported to `six_evidence.py` and is used to
 enforce the 12-direction training budget.
 
