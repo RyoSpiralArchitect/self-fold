@@ -21,10 +21,10 @@ COLUMNS = [
     ("losses", -1, "Retention", "New losses avoided", False),
 ]
 ROWS = [
-    ("early2-blind2", "Random pick, step 2"),
-    ("early2-blind4", "One fit, step 4"),
-    ("late4-blind4", "One fit, step 4"),
-    ("late4-mix4", "Pool mix, step 4"),
+    ("early2-blind2", "Uniform pick, step 2"),
+    ("early2-blind4", "One fit, 4 updates"),
+    ("late4-blind4", "Uniform pick, step 4"),
+    ("late4-mix4", "Matched pool counts"),
 ]
 INK = "#143245"
 SUB = "#425f73"
@@ -56,7 +56,7 @@ def plot(result):
     rows = list(series(result))
     field = result["coverage"]["test"]
     fig = plt.figure(figsize=(14, 6), facecolor="white")
-    fig.text(.028, .925, "Can the model use its answers to choose a training batch?", fontsize=18,
+    fig.text(.028, .925, "Can the model’s answers guide the next training update?", fontsize=18,
              fontweight="bold", color=INK)
     fig.text(.028, .870, f"Paired differences on {field['directions']} moves across "
              f"{field['eligible_tables']} eligible tables. All eight draws share this scoring panel.",

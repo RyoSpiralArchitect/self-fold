@@ -37,6 +37,7 @@ do
 done
 python3 -S -m "$archive.signals"
 python3 -S "$study/feasibility.py"
+python3 -S "$study/tie_sensitivity.py"
 python3 -S "$study/seals.py"
 python3 -S -m unittest discover -s tests -p 'test_early_allocation*.py'
 ```
@@ -54,6 +55,12 @@ comparison does not relax its tolerances. The archived [CUDA check](optimizer-re
 matched every entry in all 96 steps. The optional figure can be
 rebuilt using `python "$study/plot.py" --out /path/to/figure.png` with
 Matplotlib installed.
+
+The [execution record](stages.csv) lists the start and end times in UTC,
+the duration in seconds and the input revision for each stage. The
+sum of 5,398 seconds includes process startup and repeated model loading.
+It excludes offline checks and gaps between stages. The procedure above
+replays the data on disk. It cannot reconstruct wall times.
 
 ## What to inspect
 
@@ -105,14 +112,38 @@ Matplotlib installed.
   flag. Its counts can include errors already present in the copy baseline.
 * [Assignment bounds](BOUNDS.md) use the candidate scores after the
   primary comparisons. They never enter either choice.
+* The [tie analysis](tie_sensitivity.json) was added after scoring. It
+  enumerates all orders for draws with ties, holding the order within each
+  draw fixed across both decisions. The [layout and destination breakdown](subgroups.csv)
+  was also added after scoring. It applies the original choices to each
+  subset without fitting or selecting again. Layout numbers identify the
+  four-bit masks in the supplied tables.
 * [Independent audit](audit.py) parses the report text, recomputes
   eligibility from displayed actions, recovers the draws from the copy
   screen, checks teacher signs against the initial objectives, and
   recalculates both choices, the paired outcomes and sensitivity to
   individual seeds without importing the new trial code.
+  See [all ten checks](audit-results.json). The tiny initial-objective
+  reconstruction error may vary across math libraries. The audit enforces
+  the stated numerical tolerance in code.
   [Revision checks](seals.py) compare the actual sealed files and verify
   the ordered introduction of evidence. This verifies the Git record.
   It is not an external timestamping service.
+
+## Matching the compute ledger
+
+The [result](result.json) splits the costs. Qualification used 82,944
+judgments, transfer measurement 362,496, repeated intact endpoints 21,600,
+native copy parity 4,608 and calibration 272. Fitting used 18,432
+judgments in 96 full-batch updates. Counts include repeated questions.
+The operational policies select from the same 24 trajectories and have
+different costs. In particular, inspection for one draw uses 9,024
+judgments. The extra copy measurement at each inspection is excluded
+from that operational figure.
+
+The registered scorer is preserved byte for byte. A local Ruff check
+reports one unused import (`read` in `allocation_score.py`). Changing
+that file would invalidate the source identity check for this run.
 
 ## Collecting new native evidence
 

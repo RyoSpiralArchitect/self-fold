@@ -168,6 +168,29 @@ def sensitivity(units, result, plans):
             yield dict(unit="noun", omitted=noun, contrast=key, **v, **compared["primary"])
 
 
+def subgroups(units, result, plans):
+    """Describe support after scoring. Never reselect on a subgroup."""
+    cuts = {"destination": lambda u: u["source_op"],
+            "layout": lambda u: str(int(u["table"].rsplit("-", 1)[1]))}
+    for cut, category in cuts.items():
+        groups = defaultdict(list)
+        for u in units:
+            groups[category(u)].append(u)
+        require({k: len(v) for k, v in groups.items()} == result["coverage"]["test"][cut],
+                "Scoring breakdown changed")
+        sums = Counter()
+        for group, part in sorted(groups.items()):
+            scores = {fit: metric(part, fit) for fit in result["candidates"]}
+            means = compare(scores, *plans)["means"]
+            for name in ("copy", "blind2", "early2", "blind4", "late4", "mix4", "early4"):
+                values = metric(part, "copy") if name == "copy" else means[name]
+                sums[name] += values["full"]
+                yield dict(cut=cut, group=group, directions=len(part), rule=name, **values)
+        for rule, total in sums.items():
+            ref = result["copy"] if rule == "copy" else result["means"][rule]
+            require(total == Q(ref["full"]), f"Nonadditive complete counts for {rule}")
+
+
 def final_tables():
     result = read(HERE / "result.json")
     require(result["primary"] is not None, "No scoring support")
@@ -178,6 +201,7 @@ def final_tables():
     export("changes", changes(units, plans))
     export("directions", transfer_detail(units, labels))
     export("sensitivity", sensitivity(units, result, plans))
+    export("subgroups", subgroups(units, result, plans))
     return dict(eligible=len(units), decisions=result["primary"])
 
 

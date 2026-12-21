@@ -4,7 +4,7 @@ Two policies prescribe the same actions in four situations. They differ in which
 
 These development studies follow the [v1.2.1 paper](../paper/working.md). Each entry links to the original protocol or results, including the failed checks. A table can contribute multiple displays, edits, questions and answer orders. Counts on those views do not represent independent tables. Compare methods within the same panel and use each study’s stated denominator.
 
-**A place to start.** [The four-update replication](../provenance/active_edit_20261217/REPLICATION.md) tests whether learned edits transfer to new tables. [The later selection analysis](../provenance/row_priority_20261220/CHOICE.md) asks whether the model’s own answers can help choose among several trained candidates. Only the first comparison was fixed before those evaluation results were known.
+**A place to start.** [The four-update replication](../provenance/active_edit_20261217/REPLICATION.md) tests whether learned edits transfer to new tables. [The later selection analysis](../provenance/row_priority_20261220/CHOICE.md) asks whether the model’s own answers can help choose among several trained candidates. The first comparison was specified in advance. The second used existing results. A [prospective follow-up](../provenance/early_allocation_20261221/RESULTS.md) reserved a separate set of tables for scoring and tested whether to spend the next update on the candidate with the most consistent answers.
 
 ## Which self-generated labels can a writer use?
 
@@ -87,4 +87,12 @@ We then used these relations to select one **whole fitted candidate** on one set
 | Glen → Delta | 186 | 149.92 | 159.50 | 0 |
 | Delta → Glen | 146 | 118.25 | 123.00 | +0.042 |
 
-Both rows reuse the same fits. A control that matched how often each training pool was chosen reduced the gains to 4.94 and 2.44 complete directions. Selecting among three finished fits costs 12 updates plus inspection. The [next proposed comparison](../provenance/row_priority_20261220/NEXT.md) would spend one update on each of three candidates and a fourth on the selected one, with fresh tables reserved for scoring. That budget has yet to be tested.
+Both rows reuse the same fits. A control that matched how often each training pool was chosen reduced the gains to 4.94 and 2.44 complete directions. Selecting among three finished fits costs 12 updates plus inspection. This led to a [proposal](../provenance/row_priority_20261220/NEXT.md) to choose earlier and train only the selected candidate further.
+
+## Can the first update tell us where to spend the fourth?
+
+28. **[Can early inspection guide training?](../provenance/early_allocation_20261221/RESULTS.md)** We fixed both sets of choices on 188 inspection directions before opening the scoring panel. On 260 directions across 53 eligible scoring tables, early selection improved on uniform choice after the same exploration (145.375 versus 141.333 complete transfers). Spending all four updates on one candidate reached 191.125. Even choosing the best two-step candidate after seeing the scoring answers could reach only 146.125.
+
+With twelve updates, selecting after all three candidates trained for four steps met both prespecified comparisons. The selected candidate averaged 196.500 complete transfers against 191.125 for uniform choice and 191.625 after matching how often each pool was chosen. The contrast was sensitive to a few preservation errors. All eligible scoring directions came from reports that stated the default last.
+
+Choosing at step one and continuing the winner to step four used six updates and reached 198.875 complete transfers. The [six-update diagnostic](../provenance/early_allocation_20261221/CONTINUATION.md) was sensitive to how ties were resolved. The study did not test six updates on a single candidate. Each selection also cost 9,024 inspection judgments per draw. Only the selector operated without answer keys. Eligibility was checked against the keys.
