@@ -200,3 +200,21 @@ compressed records or optimizer traces, and the archive control or replay
 manifest. Gain stages also require the `unit_copy.json` source manifest.
 Recompute the corresponding offline step and verify its raw hashes before
 committing the next inputs.
+
+## Verification record
+
+At `dca1c0f6d3d7e57c5a4414e59abb729d09d54c32` the commands in the first
+block ran on macOS with Python 3.12.6 and on Linux with Python 3.14.4.
+Both runs reproduced the saved choices, [decision](result.json), raw
+logit audit, costs and supplementary counts. Each standard-library run
+completed 19 tests and skipped the two optional tensor tests. The full
+Linux checkout with the project dependencies and CUDA hidden from pytest
+passed 668 tests and 58 subtests with no skips. This checks software and
+reconstruction. We collected all live answers on a single RTX 5090. The independent [optimizer check](optimizer-replay.json)
+replayed the stored gradients using CUDA at `db39c45`. No additional
+training examples were processed.
+
+The [stage ledger](costs.csv) has 33 native invocations across nine stages.
+Its 481,864 judgments comprise 420,672 measurements, 36,864 training
+judgments, 19,456 endpoint replays, 4,608 copy checks and 264 calibration
+judgments. The nine measured intervals sum to 5,696 seconds.
