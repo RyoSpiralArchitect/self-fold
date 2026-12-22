@@ -4,7 +4,7 @@ from copy import deepcopy
 from fractions import Fraction as Q
 import unittest
 
-from provenance.inspection_timing_20261222 import bounds, detection, forecast
+from provenance.inspection_timing_20261222 import agreement, bounds, detection, forecast
 from experiments.relay_distillation.timing_score import compare, serialize
 from experiments.relay_distillation.timing_choice import choose, checkpoint
 
@@ -14,6 +14,14 @@ def votes():
 
 
 class TimingDiagnostics(unittest.TestCase):
+    def test_pair_direction_for_each_type_of_outcome(self):
+        for x, y in (((0, 3), (2, 1)), ((3, 0), (1, 2))):
+            self.assertEqual(agreement.compare(x, y, False), "agrees")
+            self.assertEqual(agreement.compare(x, y, True), "disagrees")
+            self.assertEqual(agreement.compare(x, (0, 0), True), "outcome_tie")
+            self.assertEqual(agreement.compare((1, 1), y, True), "signal_tie")
+            self.assertEqual(agreement.compare((1, 1), (0, 0), False), "signal_tie")
+
     def test_silent_joint_shift_and_tie(self):
         base, shifted = votes(), votes()
         for donor in shifted:

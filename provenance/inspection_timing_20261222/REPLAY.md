@@ -35,7 +35,7 @@ do
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
 done
-for analysis in coverage detection forecast bounds ledger
+for analysis in coverage detection forecast agreement bounds ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -84,6 +84,12 @@ device and software stack. This command uses no Gemma weights.
   split that growth by the pair's common starting outcomes. In
   `prediction.csv`, an inspection tie has no unique pick. An outcome tie
   means the inspection favored a candidate but the two performed equally.
+- `agreement.csv` relates Brook flag differences to later Field differences.
+  The extra signals are a secondary description added during the first
+  inspection, before reading any flag counts. `split` counts protected-row
+  disagreement or ties. `onset` requires previous copy unanimity as well.
+  `drift` also detects a shared switch away from that unanimous copy.
+  Each row partitions the twelve draws. These checks do not select a fit.
 - `stages.csv` records start and stop times and input commits.
   `costs.csv` reports judgments separately from optimizer updates.
   `audit-results.json` records the independent replay by stage.
