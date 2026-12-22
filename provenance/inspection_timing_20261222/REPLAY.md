@@ -39,7 +39,7 @@ for stage in look1 look2
 do
     python3 -S -m "$archive.flag_sources" "$stage"
 done
-for analysis in inspection_contrasts coverage detection forecast agreement bounds ledger
+for analysis in inspection_contrasts coverage row_exposure detection forecast agreement bounds ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -96,6 +96,10 @@ device and software stack. This command uses no Gemma weights.
   `inspection_contrasts.csv` breaks down signed violation gaps after
   seeing the second choices, before opening Field. These breakdowns
   do not change either choice.
+  `training_row_pairs.csv` counts reciprocal pairs per draw and pool.
+  `pool_differences_by_move.csv` reports Cedar minus Birch performance
+  at each step by origin and destination. The exposure comparison was
+  added after qualification and before reading learned Field outcomes.
 - `agreement.csv` relates Brook flag differences to later Field differences.
   The extra signals are a secondary description added during the first
   inspection, before reading any flag counts. `split` counts protected-row
