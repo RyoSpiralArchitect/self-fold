@@ -39,7 +39,7 @@ for stage in look1 look2
 do
     python3 -S -m "$archive.flag_sources" "$stage"
 done
-for analysis in inspection_contrasts coverage row_exposure detection forecast agreement bounds ledger
+for analysis in inspection_contrasts coverage row_exposure detection forecast agreement bounds examples feasibility ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -106,6 +106,10 @@ device and software stack. This command uses no Gemma weights.
   disagreement or ties. `onset` requires previous copy unanimity as well.
   `drift` also detects a shared switch away from that unanimous copy.
   Each row partitions the twelve draws. These checks do not select a fit.
+- `switches.csv` lists the two leads and their difference in every draw.
+  `pool_means.csv` and `silent_case.csv` are retrospective breakdowns.
+  `feasibility.json` counts possible training layouts using the acquisition
+  screen only. It adds no fitted candidates or scoring outcomes.
 - `stages.csv` records start and stop times and input commits.
   `costs.csv` reports judgments separately from optimizer updates.
   `audit-results.json` records the independent replay by stage.
@@ -149,3 +153,28 @@ compressed records or optimizer traces, and the archive control or replay
 manifest. Gain stages also require the `unit_copy.json` source manifest.
 Recompute the corresponding offline step and verify its raw hashes before
 committing the next inputs.
+
+
+## Verification record
+
+Native acquisition began at `875e39c`. Both decisions and the byte-identical
+inspection baseline are committed at `b583062`. All 24 trajectories were
+complete at `aa596b0`. The [CUDA replay](optimizer-replay.json) reproduced
+193,536 FP32 entries across gains and both moments before Field qualification.
+The 274 eligible scoring moves were committed at `45462df`. Mac connectivity
+was interrupted during the second inspection. It finished on the same host
+and was collected from its closed archive. No inspection or update was
+repeated. The idle interval is outside the stage durations.
+
+The [cost ledger](costs.csv) has 44 invocations in 11 stages and 9,823 seconds
+of native stage time. It covers 917,824 judgments, comprising 845,536
+measurements, 36,864 training judgments, 30,464 intact endpoint replays,
+4,608 copy checks and 352 calibration judgments. The 12,160 inspection
+judgments per draw are additional to the 1,536 training judgments in the
+eight-update budget.
+
+At `231606f` the archived answers reproduced the scores and decision on
+macOS and Linux. The full Linux suite passed 684 tests plus 58 subtests
+with CUDA hidden. The standard-library test command runs 15 tests and
+skips one optional tensor test. All live model measurements use one
+RTX 5090.

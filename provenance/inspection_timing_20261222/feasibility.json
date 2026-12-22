@@ -1,0 +1,86 @@
+{
+  "existing": {
+    "birch": {
+      "combinations": 66,
+      "disjoint_and_matched": 0,
+      "matched": 11
+    },
+    "cedar": {
+      "combinations": 66,
+      "disjoint_and_matched": 0,
+      "matched": 2
+    }
+  },
+  "repacking": {
+    "birch": {
+      "distinct_quartets": {
+        "layout03/1/set1/set3": 126,
+        "layout12/1/set1/set3": 500
+      },
+      "feasible_stratum_multisets": [
+        [
+          "layout03/1/set1/set3",
+          "layout03/1/set1/set3",
+          "layout12/1/set1/set3"
+        ],
+        [
+          "layout03/1/set1/set3",
+          "layout12/1/set1/set3",
+          "layout12/1/set1/set3"
+        ],
+        [
+          "layout12/1/set1/set3",
+          "layout12/1/set1/set3",
+          "layout12/1/set1/set3"
+        ]
+      ],
+      "pairs": {
+        "layout03/1/set1/set3": 28,
+        "layout06/1/set1/set2": 7,
+        "layout12/1/set1/set3": 53,
+        "layout12/1/set2/set3": 12
+      }
+    },
+    "cedar": {
+      "distinct_quartets": {
+        "layout03/1/set1/set3": 210,
+        "layout12/1/set1/set3": 186,
+        "layout12/1/set2/set3": 28
+      },
+      "feasible_stratum_multisets": [
+        [
+          "layout03/1/set1/set3",
+          "layout03/1/set1/set3",
+          "layout12/1/set1/set3"
+        ],
+        [
+          "layout03/1/set1/set3",
+          "layout03/1/set1/set3",
+          "layout12/1/set2/set3"
+        ],
+        [
+          "layout03/1/set1/set3",
+          "layout12/1/set1/set3",
+          "layout12/1/set1/set3"
+        ],
+        [
+          "layout03/1/set1/set3",
+          "layout12/1/set1/set3",
+          "layout12/1/set2/set3"
+        ],
+        [
+          "layout12/1/set1/set3",
+          "layout12/1/set1/set3",
+          "layout12/1/set2/set3"
+        ]
+      ],
+      "pairs": {
+        "layout03/1/set1/set3": 35,
+        "layout03/1/set2/set3": 10,
+        "layout12/1/set1/set2": 11,
+        "layout12/1/set1/set3": 34,
+        "layout12/1/set2/set3": 17
+      }
+    }
+  }
+}
