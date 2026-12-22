@@ -1,6 +1,7 @@
 """Descriptive coverage for the same table and edit under both role-clause orders."""
 
 from collections import Counter, defaultdict
+import csv
 
 from experiments.relay_distillation.eight_panel import HERE, PANELS, read, require
 from .tables import export
@@ -30,8 +31,44 @@ def coverage(stage):
                    usable=len(count)-hist[0]-hist[1], directions=units)
 
 
+def noun_coverage():
+    """Report the extent of modifier reuse, without reading any Field outcomes."""
+    names, opportunities = {}, {}
+    previous = set()
+    for stage, blocks in PANELS.items():
+        labels = {}
+        usable = Counter()
+        for block in blocks:
+            bank = read(HERE / block / "candidates.json")["cases"]
+            by_table = {}
+            for c in bank:
+                noun = c["menu"]
+                adj = tuple(a.rsplit(" ", 1)[0] for a in c["options"])
+                require(all(a.endswith(" " + noun) for a in c["options"]), noun)
+                require(labels.setdefault(noun, adj) == adj, noun)
+                require(by_table.setdefault(c["table"], noun) == noun, c["table"])
+            for u in read(HERE / block / "qualified.json")["units"]:
+                usable[by_table[u["table"]]] += 1
+        require(not previous.intersection(labels), "Noun reused across panels")
+        previous.update(labels)
+        names[stage], opportunities[stage] = labels, usable
+
+    with (HERE / "exposure.csv").open(newline="") as stream:
+        training = Counter(names["intake"][r["noun"]] for r in csv.DictReader(stream))
+    pool = Counter(names["intake"].values())
+    inspected = Counter(names["inspect"].values())
+    active = Counter()
+    for noun, n in opportunities["inspect"].items():
+        active[names["inspect"][noun]] += n
+    for noun, pair in sorted(names["test"].items()):
+        yield dict(noun=noun, first=pair[0], second=pair[1], training_pool_nouns=pool[pair],
+                   training_slots=training[pair], inspection_pool_nouns=inspected[pair],
+                   inspection_moves=active[pair], scoring_moves=opportunities["test"][noun])
+
+
 if __name__ == "__main__":
     data = [r for stage in PANELS for r in coverage(stage)]
     export("clause_coverage", data)
+    export("noun_coverage", noun_coverage())
     for row in data:
         print(row)
