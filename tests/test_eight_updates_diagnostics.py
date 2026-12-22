@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments.relay_distillation import allocation_choice as selector, eight_score
-from provenance.eight_updates_20261222 import bounds, depth, forecast
+from provenance.eight_updates_20261222 import bounds, depth, forecast, realizations
 
 
 class Diagnostics(unittest.TestCase):
@@ -27,6 +27,15 @@ class Diagnostics(unittest.TestCase):
         self.assertEqual(r["separate_ceilings"]["target"]["average"], 6)
         self.assertEqual(r["unrestricted"]["joint"], 0)  # pool frequencies explain all wins
         self.assertEqual(data["primary"]["against_focus"], "tie")
+
+    def test_single_draw_outcomes_count_ties_and_tradeoffs_separately(self):
+        a = (5, Q(5, 6), 5, 1)
+        b = (4, Q(4, 6), 4, 0)
+        c = (3, Q(3, 6), 3, 1)
+        r = realizations.summarize([a, b], [a, b, c])
+        self.assertEqual(r["possibilities"], 6)
+        self.assertEqual(r["complete"], dict(selection=3, tie=2, concentration=1))
+        self.assertEqual(r["four_conditions"], dict(selection=2, tie=2, tradeoff=2))
 
     def test_pairing_switches_and_simultaneous_success(self):
         def row(a, b):
