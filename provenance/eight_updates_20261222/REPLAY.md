@@ -33,7 +33,7 @@ do
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
 done
-for analysis in coverage signals inspection separation exposure_split depth address_exposure bounds forecast realizations ledger
+for analysis in coverage signals inspection separation exposure_split depth address_exposure bounds forecast realizations noun_rates ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -67,7 +67,12 @@ python "$study/plot_depth.py" --out /path/to/directions.png
   and operation. A single physical table can contribute to both orders.
   `noun_coverage.csv` tracks modifier pairs shared with each Field noun
   in the original pools, sampled training slots and eligible inspection
-  moves. These are counts of support before scoring.
+  moves. These are ordered modifier pairs counted before scoring.
+  [Field coverage](FIELD.md) explains why we also calculate the complete
+  fraction per noun. In `noun_rates.csv`, `trained` and `inspected` mark
+  whether either ordering of that modifier pair occurred in a training
+  slot or eligible inspection move. `noun_means.csv` compares the weights
+  given to individual directions, tables and nouns. No rule is reselected.
 - `selection.json` binds the training batches to the raw screen.
   `exposure.csv` and `overlap.csv` identify shared examples across draws.
   `first`, `spend` and `finish` store consecutive segments. Each segment

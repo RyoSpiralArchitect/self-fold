@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments.relay_distillation import allocation_choice as selector, eight_score
-from provenance.eight_updates_20261222 import bounds, depth, forecast, realizations
+from provenance.eight_updates_20261222 import bounds, depth, forecast, noun_rates, realizations
 
 
 class Diagnostics(unittest.TestCase):
@@ -36,6 +36,27 @@ class Diagnostics(unittest.TestCase):
         self.assertEqual(r["possibilities"], 6)
         self.assertEqual(r["complete"], dict(selection=3, tie=2, concentration=1))
         self.assertEqual(r["four_conditions"], dict(selection=2, tie=2, tradeoff=2))
+
+    def test_noun_average_ignores_multiplicity_and_finds_reversed_modifier_pair(self):
+        def unit(noun, a, b, trained, moves):
+            return dict(noun=noun, first=a, second=b, training_slots=trained, inspection_moves=0, scoring_moves=moves)
+
+        support = noun_rates.support([unit("A", "red", "blue", 1, 0), unit("B", "blue", "red", 0, 6),
+                                      unit("C", "big", "small", 0, 2)])
+        self.assertEqual((support["B"]["trained"], support["C"]["trained"]), (1, 0))
+        choices = selector.choose({f: 0 for f in depth.FITS}, 1)
+        scores = {f"{fit}_s{k}": dict(full=6, table=Q(1, 2), target=8, losses=0)
+                  for fit in depth.FITS for k in (4, 6, 8)}
+        result = dict(candidates=scores, copy=next(iter(scores.values())), coverage={"test": {"directions": 8}},
+                      **eight_score.compare(scores, choices))
+        rows = [dict(table=f"word-transfer-{noun}-03", direction=i, fit=f, full=int(noun=="B"),
+                     target=1, new_loss=0) for noun, v in support.items()
+                for i in range(v["directions"]) for f in ("copy", *scores)]
+        _, rates = noun_rates.by_noun(rows, support, choices, result)
+        for rate in rates:
+            self.assertEqual((rate["per_direction"], rate["per_noun"]), (Q(3, 4), Q(1, 2)))
+        with self.assertRaises(ValueError):
+            noun_rates.by_noun(rows[:-1], support, choices, result)
 
     def test_pairing_switches_and_simultaneous_success(self):
         def row(a, b):
