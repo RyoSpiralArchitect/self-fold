@@ -35,6 +35,10 @@ do
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
 done
+for stage in look1 look2
+do
+    python3 -S -m "$archive.flag_sources" "$stage"
+done
 for analysis in coverage detection forecast agreement bounds ledger
 do
     python3 -S -m "$archive.$analysis"
@@ -84,6 +88,11 @@ device and software stack. This command uses no Gemma weights.
   split that growth by the pair's common starting outcomes. In
   `prediction.csv`, an inspection tie has no unique pick. An outcome tie
   means the inspection favored a candidate but the two performed equally.
+- `look1_flag_counts.csv` and `look2_flag_counts.csv` partition violations
+  into the target row only, protected rows only or both. Paired differences
+  are Cedar minus Birch. The optional drift event files list changes from
+  a unanimous copy. This descriptive breakdown was added after inspecting
+  the first counts. A consistent choice may still be wrong.
 - `agreement.csv` relates Brook flag differences to later Field differences.
   The extra signals are a secondary description added during the first
   inspection, before reading any flag counts. `split` counts protected-row
