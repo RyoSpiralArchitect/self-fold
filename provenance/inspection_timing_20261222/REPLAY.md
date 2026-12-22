@@ -39,7 +39,7 @@ for stage in look1 look2
 do
     python3 -S -m "$archive.flag_sources" "$stage"
 done
-for analysis in coverage detection forecast agreement bounds ledger
+for analysis in inspection_contrasts coverage detection forecast agreement bounds ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -93,6 +93,9 @@ device and software stack. This command uses no Gemma weights.
   are Cedar minus Birch. The optional drift event files list changes from
   a unanimous copy. This descriptive breakdown was added after inspecting
   the first counts. A consistent choice may still be wrong.
+  `inspection_contrasts.csv` breaks down signed violation gaps after
+  seeing the second choices, before opening Field. These breakdowns
+  do not change either choice.
 - `agreement.csv` relates Brook flag differences to later Field differences.
   The extra signals are a secondary description added during the first
   inspection, before reading any flag counts. `split` counts protected-row
