@@ -3,12 +3,13 @@
 from fractions import Fraction as Q
 import importlib.util
 import json
+from itertools import product
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from experiments.relay_distillation import allocation_choice as selector, eight_score
-from provenance.eight_updates_20261222 import bounds, depth, forecast, noun_rates, realizations
+from provenance.eight_updates_20261222 import bounds, choice_distance, copy_drift, depth, forecast, noun_rates, realizations
 
 
 class Diagnostics(unittest.TestCase):
@@ -57,6 +58,39 @@ class Diagnostics(unittest.TestCase):
             self.assertEqual((rate["per_direction"], rate["per_noun"]), (Q(3, 4), Q(1, 2)))
         with self.assertRaises(ValueError):
             noun_rates.by_noun(rows[:-1], support, choices, result)
+
+    def test_hindsight_distance_uses_set_membership_including_ties(self):
+        decisions = {s: {"tied": ["birch", "pine"]} for s in bounds.SEEDS}
+        picks = ("birch", "pine")*4
+        self.assertEqual(choice_distance.distance(picks, decisions), 0)
+        self.assertEqual(choice_distance.distance(("cedar",)*2+picks[2:], decisions), 2)
+        with self.assertRaises(ValueError):
+            choice_distance.distance(picks[1:], decisions)
+
+    def test_drift_flags_shared_changes_including_corrections_of_silent_errors(self):
+        one, other = ("x",)*4, ("y",)*4
+        clean = (one, other, one)
+        shared = (one, one, one)
+        self.assertEqual(copy_drift.alerts(clean, clean), (False, False))
+        self.assertEqual(copy_drift.alerts(clean, shared), (False, True))
+        self.assertEqual(copy_drift.alerts(shared, clean), (False, True))
+        for value in (None, "x"):
+            mixed = (one, (value, "y", "y", "y"), one)
+            self.assertEqual(copy_drift.alerts(clean, mixed), (True, True))
+            self.assertEqual(copy_drift.alerts(mixed, clean), (False, False))
+        with self.assertRaises(ValueError):
+            copy_drift.alerts(clean, shared[:2])
+
+    def test_all_binary_patterns_from_a_correct_unanimous_copy(self):
+        base = (("a",)*4, ("b",)*4, ("a",)*4)
+        counts = [0, 0]
+        for values in product(("a", "b"), repeat=12):
+            other = tuple(values[i:i+4] for i in range(0, 12, 4))
+            split, change = copy_drift.alerts(base, other)
+            self.assertEqual(change, other != base)
+            counts[0] += split
+            counts[1] += change
+        self.assertEqual(counts, [2**12-2**3, 2**12-1])
 
     def test_pairing_switches_and_simultaneous_success(self):
         def row(a, b):

@@ -33,7 +33,7 @@ do
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
 done
-for analysis in coverage signals inspection separation exposure_split depth address_exposure bounds forecast realizations noun_rates ledger
+for analysis in coverage signals inspection separation exposure_split depth address_exposure bounds forecast realizations noun_rates ledger choice_distance copy_drift
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -121,6 +121,22 @@ python "$study/plot_depth.py" --out /path/to/directions.png
   of `stages.csv` record elapsed wall time and the revision at each
   native stage. `costs.csv` joins those times with the separate
   judgment counts. These are local records without external timestamping.
+
+## Supplementary checks after scoring
+
+The last two analyses in the loop reproduce [the retrospective checks](POSTHOC.md).
+`choice_distance.py` groups the same 6,561 assignments by the number
+of draws in which they depart from every minimum. The frequency control
+is recomputed for each one. The closest case is a diagnostic selected
+using the answers. Its score is ineligible for the primary comparison.
+
+`copy_drift.py` reads the original evaluation records from the six
+[earlier panels](../row_priority_20261220/CHOICE.md) and the three
+allocation studies. It uses the original exclusions for known examples
+and fixed comparison weights. It checks every loss identifier against
+the corresponding archived result. The last row of `copy_drift.csv`
+applies only to Brook step one in the current study. Do not include
+that row in totals over the nine scoring panels.
 
 ## Reading the optimizer records
 
