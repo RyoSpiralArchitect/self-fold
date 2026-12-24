@@ -81,3 +81,19 @@ class MatchedDiagnostics(unittest.TestCase):
         self.assertEqual(summarize(kept["a", "both_failed"])["first_at_six"], 0)
         self.assertEqual(summarize(kept["a", "separate"])["all_four"], 1)
         self.assertEqual(summarize(kept["a", "both_passed"])["observed"], 0)
+
+    def test_return_requires_the_same_start_and_both_orientations(self):
+        from provenance.within_pool_20261224.roundtrips import classify, error_kind
+
+        for a, b in (((1, 0), (0, 1)), ((0, 1), (1, 0))):
+            self.assertIsNone(classify((a, b), a))
+            self.assertEqual(classify((a, a), b), "reverse_only")
+            self.assertEqual(classify((a, a), a), "same_only")
+            self.assertEqual(classify((a, a), (1, 1)), "both")
+            self.assertEqual(classify((a, a), (0, 0)), "neither")
+        for a in ((0, 0), (1, 1)):
+            self.assertIsNone(classify((a, a), a))
+        initial = ("x", "x", "y", "y")
+        self.assertEqual(error_kind(initial, "x", 1, 1), "already_default")
+        self.assertEqual(error_kind(initial, "y", 1, 1), "needs_change")
+        self.assertEqual(error_kind(initial, "y", 1, 0), "other_row")

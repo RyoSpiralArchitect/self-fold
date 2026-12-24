@@ -61,7 +61,7 @@ do
     esac
 done
 python3 -S -m "$archive.training_geometry" --through 8
-for analysis in inspection_contrasts coverage detection units forecast agreement histories ledger
+for analysis in inspection_contrasts coverage detection units forecast agreement histories roundtrips ledger
 do
     python3 -S -m "$archive.$analysis"
 done
@@ -76,6 +76,18 @@ parentage, reconstructs the choices and checks per-candidate results,
 shared-start transitions and decision thresholds. The [cost ledger](ledger.py)
 reconciles durations, counts and independent grades. The [assignment
 analysis](forecast.py) is descriptive and never affects a choice.
+[Histories](histories.py) encode observed correctness at copy, then steps
+one, two and six. A leading zero is a measured failure. Missing steps
+cannot be filled in from these four observations.
+
+The post-result [round-trip analysis](roundtrips.py) regrades every row
+in this trial and the preceding timing study from physical answer names.
+It keeps pairs on which both fits at step two passed the same single
+direction. In the exported files `1-3` means OFF/ON and ON/ON, regardless
+of direction. The choice columns are whole-fit weights. In
+`roundtrip_errors.csv` count a lost direction once per
+`(fit, passed_at_two)`. Multiple missed judgments on that direction are
+separate rows. The comparison with earlier trials is descriptive.
 
 ## Native execution
 
