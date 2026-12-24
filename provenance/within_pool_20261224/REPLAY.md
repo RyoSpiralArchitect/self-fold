@@ -1,0 +1,119 @@
+# Reproducing the within-pool comparison
+
+The [design](PROTOCOL.md), selection, both fresh banks, tests and runners
+are fixed at `36e874ddfe7de7e1ac7efda2aac8810de3cf6a97`.
+The parent is `3887caee13d13962769be19d7771e48444981599`.
+All times and native commit IDs can be checked against the Git ancestry
+and the stage receipts. A revision ID alone does not authenticate a clock.
+
+## Check the input and the historical comparison
+
+From the repository root with Python 3.11 or later, the following commands
+require neither GPU access nor model weights. Inputs are regenerated
+byte for byte. Existing files are checked and never silently replaced.
+
+```bash
+set -euo pipefail
+export PYTHONPATH=src:scripts:. PYTHONDONTWRITEBYTECODE=1
+pkg=experiments.relay_distillation
+study=provenance/within_pool_20261224
+archive=provenance.within_pool_20261224
+python3 -S -m "$pkg.within_panel" prepare
+python3 -S -m "$archive.audit" screen
+python3 -S -m "$archive.tables" screen
+python3 -S -m "$archive.historical"
+python3 -S -m "$archive.verify_historical"
+python3 -S -m "$archive.units" --historical
+python3 -S -m unittest discover -s tests -p 'test_within_pool*.py'
+```
+
+[Audit](audit.py) reconstructs all 24 batches from the original reports
+and A/B answers, including the priorities, the first disjoint packing
+and the randomized sides. The older data are [documented separately](HISTORICAL.md).
+The standard-library tests skip the optional tensor check. With project
+dependencies installed use `python -m pytest -q tests/test_within_pool*.py`.
+
+## Check a completed native stage
+
+Collect only closed receipts and preserve the original bytes. For a partial
+archive stop the loop at the last completed stage. None of these commands
+starts inference or training.
+
+```bash
+for stage in first inspect look1 second look2 spend finish test evaluate
+do
+    case "$stage" in
+        inspect|test) python3 -S -m "$pkg.within_panel" "$stage" ;;
+        evaluate) python3 -S -m "$pkg.within_score" ;;
+        *) python3 -S -m "$pkg.within_evidence" "$stage" ;;
+    esac
+    python3 -S -m "$archive.audit" "$stage"
+    case "$stage" in
+        first|second|spend|finish) ;;
+        *) python3 -S -m "$archive.tables" "$stage" ;;
+    esac
+    case "$stage" in
+        look1|look2) python3 -S -m "$archive.flag_sources" "$stage" ;;
+    esac
+done
+for analysis in coverage detection units forecast ledger
+do
+    python3 -S -m "$archive.$analysis"
+done
+python3 -S "$study/seals.py"
+```
+
+The [chronology check](seals.py) needs the original Git commits and
+supports `--through STAGE`. The [second scorer](audit.py) imports no trial
+modules. It reads the task from the English report, decodes A/B choices
+to physical action names, verifies first-step losses and optimizer
+parentage, reconstructs the choices and checks per-candidate results,
+shared-start transitions and decision thresholds. The [cost ledger](ledger.py)
+reconciles durations, counts and independent grades. The [assignment
+analysis](forecast.py) is descriptive and never affects a choice.
+
+## Native execution
+
+Use the original CUDA stack, local 9B checkpoint, frozen paired training
+and evaluation packages specified by the [parent study](../inspection_timing_20261222/REPLAY.md).
+Use the same unit-gain splice, preserving signed zeros. Each stage requires
+a clean input revision and a separate unused destination outside the
+checkout. Check available GPU memory before launching. Follow the
+[chronology](PROTOCOL.md) strictly. A replay on these nouns cannot
+establish independent replication on unknown inputs.
+
+Set `checkpoint`, `training`, `evaluation` and `output` to the four local
+paths. Keep the offline settings below throughout.
+
+```bash
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+seal=$(git rev-parse HEAD)
+common=(--checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation" --seal "$seal")
+```
+
+For each of the gain stages first, look1, second, look2, spend, finish and
+evaluate, use the following command at that stage's input commit.
+
+```bash
+python -u -m "$pkg.within_native" "$stage" "${common[@]}" --out "$output/$stage"
+```
+
+Between first and look1, qualify glen1 through glen12. After finish and
+before test, run `python "$study/optimizer_replay.py" --device cuda` using
+the saved gradients. Require exact agreement with a single uninterrupted
+Adam per candidate. This replay does not load Gemma. After sealing its
+result, qualify vale1 through vale12 before evaluate. Use a fresh process
+for each qualification block.
+
+```bash
+python -u -m "$pkg.word_transfer_native" qualify "${common[@]}" \
+  --candidates "$study/$block/candidates.json" --protocol "$study/PROTOCOL.md" \
+  --out "$output/$block/qualification"
+```
+
+Archive the run log, runtime and closed receipts, reports or updates,
+replay and unit-gain manifests as applicable. Run the corresponding
+offline checks before each new input commit. Keep peripheral host details
+and unneeded checkpoints private. A missing stage or failed check must
+remain visible.
