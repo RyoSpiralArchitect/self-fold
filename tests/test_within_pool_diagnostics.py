@@ -63,3 +63,21 @@ class MatchedDiagnostics(unittest.TestCase):
                       for mask, clause, pair in [(3, 1, (1, 3)), (3, 0, (1, 3)), (12, 1, (1, 3)),
                                                   (3, 1, (1, 2)), (3, 1, (0, 3))]]
             self.assertEqual(values, [NAMES[i] for i in (0, 1, 1, 2, 3)])
+
+    def test_histories_distinguish_recovery_from_first_observed_success(self):
+        from provenance.within_pool_20261224.histories import paths, summarize
+        from itertools import product
+
+        states = list(product((0, 1), repeat=4))
+        data = {"copy": {k: (16*b, b, b) for k, (b, *_) in enumerate(states)}}
+        for i, t in enumerate((1, 2, 6), 1):
+            data[f"a_s{t}"] = {k: (16*w[i], w[i], w[i]) for k, w in enumerate(states)}
+            data[f"b_s{t}"] = {k: (0, 0, 0) for k in range(16)}
+        full = paths(data, ["a", "b"], 1)
+        failed = summarize(full["a", "both_failed"])
+        self.assertEqual([failed[k] for k in ("observed", "repaired", "first_at_six", "regained")], [8, 4, 1, 3])
+        self.assertEqual(summarize(full["a", "separate"])["spoiled"], 4)
+        kept = paths(data, ["a", "b"], 2)
+        self.assertEqual(summarize(kept["a", "both_failed"])["first_at_six"], 0)
+        self.assertEqual(summarize(kept["a", "separate"])["all_four"], 1)
+        self.assertEqual(summarize(kept["a", "both_passed"])["observed"], 0)

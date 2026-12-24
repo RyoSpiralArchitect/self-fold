@@ -24,6 +24,7 @@ python3 -S -m "$archive.tables" screen
 python3 -S -m "$archive.historical"
 python3 -S -m "$archive.verify_historical"
 python3 -S -m "$archive.units" --historical
+python3 -S -m "$archive.histories" --previous
 python3 -S -m unittest discover -s tests -p 'test_within_pool*.py'
 ```
 
@@ -60,7 +61,7 @@ do
     esac
 done
 python3 -S -m "$archive.training_geometry" --through 8
-for analysis in inspection_contrasts coverage detection units forecast agreement ledger
+for analysis in inspection_contrasts coverage detection units forecast agreement histories ledger
 do
     python3 -S -m "$archive.$analysis"
 done
