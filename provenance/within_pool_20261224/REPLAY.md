@@ -56,7 +56,8 @@ do
         look1|look2) python3 -S -m "$archive.flag_sources" "$stage" ;;
     esac
 done
-for analysis in coverage detection units forecast ledger
+python3 -S -m "$archive.training_geometry" --through 8
+for analysis in inspection_contrasts coverage detection units forecast agreement ledger
 do
     python3 -S -m "$archive.$analysis"
 done
