@@ -134,3 +134,26 @@ replay and unit-gain manifests as applicable. Run the corresponding
 offline checks before each new input commit. Keep peripheral host details
 and unneeded checkpoints private. A missing stage or failed check must
 remain visible.
+
+## Verification of the archived run
+
+The two offline blocks above passed on macOS and Linux, including the
+prior and current raw answer checks, 22 unit tests (one optional tensor
+test skipped without dependencies), all nine stage seals and the cost
+ledger. With project dependencies the full suite passed on both hosts
+with 706 tests and 58 subtests. The macOS run reported ten warnings from
+the dependency stack and earlier numerical tests.
+
+An initial Linux full-suite run could not clone an older revision inside
+one unrelated test. This checkout had inherited a chain of shared Git
+object stores that was too deep for a further clone. Copying all reachable
+objects into the test checkout and checking Git connectivity resolved it.
+No input, training stage, measured answer or selection was rerun for that fix.
+Use an independent clone with the seal commits for these checks.
+
+The [stage times](stages.csv) total 9,682 seconds across 31 native
+processes. They omit the gaps for verification and transfer. The
+[ledger](costs.csv) includes 36,864 training, 879,168 measured,
+27,600 replay, 248 calibration and 4,608 copy-parity judgments.
+The [independent summary](audit-results.json) and [optimizer replay](optimizer-replay.json)
+use saved records. No extra model forward passes were needed for either.
