@@ -53,3 +53,13 @@ class MatchedDiagnostics(unittest.TestCase):
             self.assertFalse(forecast.matched(dict(win, **{key: value}), blind))
         self.assertIsNone(forecast.matched(dict(win, risk=0), dict(blind, risk=0)))
         self.assertEqual([len(x) for x in forecast.SUBSETS.values()], [12, 6, 6, 6, 4, 2])
+
+    def test_move_support_keeps_cell_pair_and_endpoint_distinct(self):
+        from provenance.within_pool_20261224.exposure_groups import category, NAMES
+        cells = {(3, 1, i, j) for i in [1, 2] for j in [3]}
+        cells |= {(3, 1, j, i) for _, _, i, j in cells}
+        for direction in (1, -1):
+            values = [category(cells, mask, clause, *pair[::direction])
+                      for mask, clause, pair in [(3, 1, (1, 3)), (3, 0, (1, 3)), (12, 1, (1, 3)),
+                                                  (3, 1, (1, 2)), (3, 1, (0, 3))]]
+            self.assertEqual(values, [NAMES[i] for i in (0, 1, 1, 2, 3)])

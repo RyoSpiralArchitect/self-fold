@@ -49,6 +49,9 @@ do
     esac
     python3 -S -m "$archive.audit" "$stage"
     case "$stage" in
+        inspect|look1|look2|test|evaluate) python3 -S -m "$archive.exposure_groups" "$stage" ;;
+    esac
+    case "$stage" in
         first|second|spend|finish) ;;
         *) python3 -S -m "$archive.tables" "$stage" ;;
     esac
