@@ -86,6 +86,10 @@ def verify(through="legacy"):
         git("merge-base", "--is-ancestor", prior, seal)
         prior = seal
         tree = inventory(seal)
+        if stage == "legacy":
+            must_exist.extend([STUDY / "historical.py", STUDY / "FIRST_ATTEMPT.md"])
+            require(git("rev-parse", seal+"^") == "e7c3634607fe02cd4b4e37254f1d2500bee7fd58",
+                    "closed fresh comparison before historical preflight repair")
         if initial_code is None:
             require(seal == frozen, "initial protocol seal")
             initial_code = code(tree)
