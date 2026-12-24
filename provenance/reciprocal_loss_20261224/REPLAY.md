@@ -6,8 +6,8 @@ historical subset, loss, primary scores and tests are fixed at
 `67ce4e1cd9243e59329b875596c237040c54ee92`. The parent is
 `db25a90bf0bad6852a8802b2b4a9ff35e603febd`. All native stages use
 separate output directories. Use a checkout containing the original
-commits for the optional Git check. The stage seals identify inputs and
-order. The UTC process logs are elapsed-time records from one machine.
+commits for the optional Git check. The stage seals identify the inputs
+and the order of execution. The UTC process logs are elapsed-time records from one machine.
 
 ## Offline path
 
@@ -165,8 +165,8 @@ python3 -S -m "$archive.historical" verify
 python -u -m "$archive.historical" native "${common[@]}" --out "$output/legacy"
 ```
 
-For each step preserve native
-receipts, raw files, logs and the external closure time. In a reproduction
+For each step preserve native receipts, raw files, logs and the external
+closure time. In a reproduction
 using new commits, keep the new lineage separate from the archived seals.
 A replay of the same tables checks reproducibility only.
 
@@ -179,6 +179,14 @@ records 336 actual gain updates, 64,512 training choices, 73,728 intact
 qualification choices, 1,405,536 fresh measurements, 61,952 historical
 measurements, 17,088 replay checks, 232 calibration checks and 4,608
 copy checks. The sum is 1,627,656 forced A/B judgments. Repeated states
-and checks are part of this cost, not additional independent observations.
+and checks contribute to this cost without adding independent observations.
 The historical score uses only the 107 locked observations. The other
 historical measurements allow the shared records to be verified.
+
+### Reproduction checks
+
+The offline sequence, including the independent answer audit, reproduced
+the saved outputs on both macOS and Linux. The full suite passed on both
+hosts with 721 tests and 58 subtests. macOS reported ten warnings in
+the existing dependency and numerical tests. The model run and optimizer
+replay used the Linux CUDA host. The macOS checks used no model weights.
