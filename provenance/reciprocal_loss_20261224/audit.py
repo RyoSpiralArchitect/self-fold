@@ -129,10 +129,10 @@ def rollup(pairs, stage):
                 one={k: one[k] for k in ("both", "neither", "original_only", "reverse_only")})
 
 
-def verdict(arms):
+def verdict(arms, step="8"):
     results = {}
     for arm, other in (("paired", "uniform"), ("uniform", "paired")):
-        x, y = arms[arm+"8"], arms[other+"8"]
+        x, y = arms[arm+step], arms[other+step]
         learn = safety = None
         if x["start_one"]:
             # The number of reversals also equals repairs minus retained repairs.
