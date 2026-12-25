@@ -73,7 +73,37 @@ def audit(study):
     return dict(judgments=n * 16, different_labels=changes, direction_fit_pairs=n)
 
 
+def audit_reciprocal(study):
+    """Check the two fresh panels only. Each raw copy cell occurs in 24 exported fits."""
+    fits = read(study / "selection.json")["fits"]
+    check(len(fits) == 24, "fit count")
+    judgments = changed = 0
+    for panel in ("cove", "reef"):
+        totals, changes = reconstruct(study / panel, study)
+        changed += changes
+        judgments += 16 * len(totals)
+        expected = {(uid, fit) for uid, label in totals if label == "copy" for fit in fits}
+        check(expected, panel)
+        with (study / f"{panel}_moves.csv").open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                uid, fit = row["uid"], row["fit"]
+                check(row["panel"] == panel and (uid, fit) in expected, (panel, uid, fit))
+                expected.remove((uid, fit))
+                for column in ("copy", "start", "uniform6", "paired6", "uniform8", "paired8"):
+                    if column == "copy":
+                        hits = totals[uid, "copy"]
+                    else:
+                        prefix = fit.removesuffix("_uniform")
+                        name = fit + "_s2" if column == "start" else f"{prefix}_{column[:-1]}_s{column[-1]}"
+                        hits = totals.pop((uid, name))
+                    check(row[column] == "".join(map(str, hits)), (panel, uid, fit, column))
+        check(not expected and all(label == "copy" for _, label in totals), panel)
+    return dict(judgments=judgments, different_labels=changed, direction_fit_pairs=judgments // 16)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", type=Path)
-    print(audit(parser.parse_args().study))
+    parser.add_argument("--reciprocal", action="store_true", help="check Cove and Reef exports")
+    args = parser.parse_args()
+    print(audit_reciprocal(args.study) if args.reciprocal else audit(args.study))

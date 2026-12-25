@@ -59,6 +59,23 @@ original CUDA stack this check needs PyTorch and the saved gradients only.
 python -m "$archive.optimizer_replay" --device cuda
 ```
 
+## Reading the two edit targets
+
+The raw transfer field `gold` grades the recipient edit at *i*.
+For the moved edit, restore *i* from the donor's original table and
+set *j* (`source_op`) to that donor's default. Reverse the display
+mapping when the answer order changes. See the [worked example](../early_allocation_20261221/REPLAY.md#which-answer-is-correct-after-moving-an-edit).
+On the two fresh panels 351,384 of 1,405,536 labels differ, counting copy and all fitted checkpoints.
+To check the stored labels and every row of `cove_moves.csv` and `reef_moves.csv` from the A/B scores, run
+
+```bash
+PYTHONPATH=src:scripts:. python3 -S scripts/audit_transfer_labels.py --reciprocal provenance/reciprocal_loss_20261224
+```
+
+After review, `PYTHONPATH=src:scripts:. python3 -S -m provenance.reciprocal_loss_20261224.matched_controls`
+checks whether the same training reports support all three proposed row pairs.
+This supplementary check uses training eligibility only. It does not alter any choice or grade.
+
 ## Reading the outputs
 
 - [Support](coverage.csv) counts intact edits before transfer. An endpoint
@@ -132,11 +149,17 @@ when copying the four positions. Set `checkpoint`, `training`, `evaluation`
 and an unused external `output` path on the host. Keep the offline
 settings and launch a new process at each stage's clean input revision.
 
+Use a fresh directory for each stage. The frozen runner can repeat
+completed updates if you restart a partial training stage. Preserve any
+interrupted run and reconcile its saved work before recovery. The directory
+creation below stops a repeated invocation.
+
 ```bash
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 seal=$(git rev-parse HEAD)
 common=(--checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation" --seal "$seal")
+mkdir -p "${output:?}" && mkdir "$output/${stage:?}" || exit 1
 python -u -m "$pkg.reciprocal_loss_native" "$stage" "${common[@]}" --out "$output/$stage"
 ```
 
