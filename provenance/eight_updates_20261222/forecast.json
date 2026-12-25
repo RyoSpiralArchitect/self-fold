@@ -1,0 +1,126 @@
+{
+  "concurrent": {
+    "distinct": 19,
+    "steps": {
+      "4": {
+        "distinct": 6,
+        "failed": 1026,
+        "flagged": 1026,
+        "new_detected": 47,
+        "new_false": 0,
+        "new_loss": 47,
+        "new_missed": 0,
+        "observations": 5136,
+        "old_wrong": 18,
+        "silent": 0,
+        "target_right": 24
+      },
+      "6": {
+        "distinct": 12,
+        "failed": 928,
+        "flagged": 928,
+        "new_detected": 110,
+        "new_false": 0,
+        "new_loss": 110,
+        "new_missed": 0,
+        "observations": 5136,
+        "old_wrong": 49,
+        "silent": 0,
+        "target_right": 101
+      },
+      "8": {
+        "distinct": 19,
+        "failed": 932,
+        "flagged": 932,
+        "new_detected": 170,
+        "new_false": 0,
+        "new_loss": 171,
+        "new_missed": 1,
+        "observations": 5136,
+        "old_wrong": 75,
+        "silent": 0,
+        "target_right": 161
+      }
+    }
+  },
+  "rank": {
+    "4": {
+      "onset_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "protected_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "total_to_incomplete": {
+        "concordant": 10,
+        "discordant": 8,
+        "tied_early": 3,
+        "tied_later": 3
+      },
+      "total_to_loss": {
+        "concordant": 5,
+        "discordant": 9,
+        "tied_early": 3,
+        "tied_later": 7
+      }
+    },
+    "6": {
+      "onset_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "protected_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "total_to_incomplete": {
+        "concordant": 11,
+        "discordant": 9,
+        "tied_early": 3,
+        "tied_later": 1
+      },
+      "total_to_loss": {
+        "concordant": 9,
+        "discordant": 9,
+        "tied_early": 3,
+        "tied_later": 3
+      }
+    },
+    "8": {
+      "onset_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "protected_to_loss": {
+        "concordant": 0,
+        "discordant": 0,
+        "tied_early": 24,
+        "tied_later": 0
+      },
+      "total_to_incomplete": {
+        "concordant": 11,
+        "discordant": 10,
+        "tied_early": 3,
+        "tied_later": 0
+      },
+      "total_to_loss": {
+        "concordant": 8,
+        "discordant": 13,
+        "tied_early": 3,
+        "tied_later": 0
+      }
+    }
+  }
+}

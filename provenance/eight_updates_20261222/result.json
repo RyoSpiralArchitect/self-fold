@@ -1,0 +1,4689 @@
+{
+  "audit": {
+    "counts": {
+      "detected": 2886,
+      "failed": 2886,
+      "false_alarm": 0,
+      "missed": 0,
+      "new_detected": 327,
+      "new_false": 0,
+      "new_loss": 328,
+      "new_missed": 1,
+      "observations": 15408
+    },
+    "directions_with_new_loss": 19,
+    "misses": []
+  },
+  "budget": {
+    "calibration": 264,
+    "copy_parity": 4608,
+    "frozen_parameter_updates": 0,
+    "generations": 0,
+    "inspection_per_seed": 9600,
+    "qualification": {
+      "inspect": 18432,
+      "intake": 46080,
+      "test": 18432
+    },
+    "replays": {
+      "evaluate": 2000,
+      "finish": 4608,
+      "first": 4608,
+      "look1": 1920,
+      "screen": 4784,
+      "spend": 1536
+    },
+    "training_choices": 36864,
+    "training_per_draw": 1536,
+    "training_updates": 192,
+    "transfers": {
+      "evaluate": 249952,
+      "look1": 80000,
+      "screen": 7776
+    },
+    "updates_per_draw": 8
+  },
+  "candidates": {
+    "birch_121711_uniform_s4": {
+      "full": 173,
+      "losses": 4,
+      "table": "151/196",
+      "target": 179
+    },
+    "birch_121711_uniform_s6": {
+      "full": 175,
+      "losses": 10,
+      "table": "463/588",
+      "target": 187
+    },
+    "birch_121711_uniform_s8": {
+      "full": 175,
+      "losses": 10,
+      "table": "461/588",
+      "target": 187
+    },
+    "birch_121712_uniform_s4": {
+      "full": 166,
+      "losses": 1,
+      "table": "110/147",
+      "target": 169
+    },
+    "birch_121712_uniform_s6": {
+      "full": 168,
+      "losses": 2,
+      "table": "31/42",
+      "target": 172
+    },
+    "birch_121712_uniform_s8": {
+      "full": 162,
+      "losses": 6,
+      "table": "5/7",
+      "target": 170
+    },
+    "birch_121713_uniform_s4": {
+      "full": 159,
+      "losses": 3,
+      "table": "135/196",
+      "target": 164
+    },
+    "birch_121713_uniform_s6": {
+      "full": 162,
+      "losses": 3,
+      "table": "69/98",
+      "target": 167
+    },
+    "birch_121713_uniform_s8": {
+      "full": 163,
+      "losses": 5,
+      "table": "107/147",
+      "target": 171
+    },
+    "birch_121714_uniform_s4": {
+      "full": 163,
+      "losses": 2,
+      "table": "36/49",
+      "target": 167
+    },
+    "birch_121714_uniform_s6": {
+      "full": 168,
+      "losses": 2,
+      "table": "16/21",
+      "target": 172
+    },
+    "birch_121714_uniform_s8": {
+      "full": 165,
+      "losses": 8,
+      "table": "443/588",
+      "target": 176
+    },
+    "birch_121715_uniform_s4": {
+      "full": 175,
+      "losses": 1,
+      "table": "461/588",
+      "target": 178
+    },
+    "birch_121715_uniform_s6": {
+      "full": 187,
+      "losses": 1,
+      "table": "125/147",
+      "target": 190
+    },
+    "birch_121715_uniform_s8": {
+      "full": 187,
+      "losses": 5,
+      "table": "503/588",
+      "target": 194
+    },
+    "birch_121716_uniform_s4": {
+      "full": 167,
+      "losses": 2,
+      "table": "437/588",
+      "target": 171
+    },
+    "birch_121716_uniform_s6": {
+      "full": 172,
+      "losses": 3,
+      "table": "113/147",
+      "target": 177
+    },
+    "birch_121716_uniform_s8": {
+      "full": 173,
+      "losses": 8,
+      "table": "75/98",
+      "target": 184
+    },
+    "birch_121717_uniform_s4": {
+      "full": 180,
+      "losses": 1,
+      "table": "79/98",
+      "target": 183
+    },
+    "birch_121717_uniform_s6": {
+      "full": 184,
+      "losses": 5,
+      "table": "41/49",
+      "target": 192
+    },
+    "birch_121717_uniform_s8": {
+      "full": 190,
+      "losses": 6,
+      "table": "505/588",
+      "target": 199
+    },
+    "birch_121718_uniform_s4": {
+      "full": 174,
+      "losses": 2,
+      "table": "65/84",
+      "target": 178
+    },
+    "birch_121718_uniform_s6": {
+      "full": 181,
+      "losses": 5,
+      "table": "157/196",
+      "target": 189
+    },
+    "birch_121718_uniform_s8": {
+      "full": 179,
+      "losses": 11,
+      "table": "473/588",
+      "target": 191
+    },
+    "cedar_121711_uniform_s4": {
+      "full": 173,
+      "losses": 2,
+      "table": "113/147",
+      "target": 177
+    },
+    "cedar_121711_uniform_s6": {
+      "full": 182,
+      "losses": 3,
+      "table": "481/588",
+      "target": 188
+    },
+    "cedar_121711_uniform_s8": {
+      "full": 183,
+      "losses": 5,
+      "table": "475/588",
+      "target": 191
+    },
+    "cedar_121712_uniform_s4": {
+      "full": 174,
+      "losses": 2,
+      "table": "229/294",
+      "target": 178
+    },
+    "cedar_121712_uniform_s6": {
+      "full": 170,
+      "losses": 8,
+      "table": "443/588",
+      "target": 181
+    },
+    "cedar_121712_uniform_s8": {
+      "full": 166,
+      "losses": 10,
+      "table": "449/588",
+      "target": 179
+    },
+    "cedar_121713_uniform_s4": {
+      "full": 174,
+      "losses": 3,
+      "table": "451/588",
+      "target": 179
+    },
+    "cedar_121713_uniform_s6": {
+      "full": 177,
+      "losses": 6,
+      "table": "116/147",
+      "target": 186
+    },
+    "cedar_121713_uniform_s8": {
+      "full": 178,
+      "losses": 9,
+      "table": "467/588",
+      "target": 190
+    },
+    "cedar_121714_uniform_s4": {
+      "full": 164,
+      "losses": 3,
+      "table": "141/196",
+      "target": 169
+    },
+    "cedar_121714_uniform_s6": {
+      "full": 166,
+      "losses": 5,
+      "table": "61/84",
+      "target": 174
+    },
+    "cedar_121714_uniform_s8": {
+      "full": 169,
+      "losses": 5,
+      "table": "109/147",
+      "target": 177
+    },
+    "cedar_121715_uniform_s4": {
+      "full": 172,
+      "losses": 6,
+      "table": "443/588",
+      "target": 180
+    },
+    "cedar_121715_uniform_s6": {
+      "full": 177,
+      "losses": 10,
+      "table": "38/49",
+      "target": 190
+    },
+    "cedar_121715_uniform_s8": {
+      "full": 180,
+      "losses": 10,
+      "table": "39/49",
+      "target": 193
+    },
+    "cedar_121716_uniform_s4": {
+      "full": 166,
+      "losses": 1,
+      "table": "439/588",
+      "target": 169
+    },
+    "cedar_121716_uniform_s6": {
+      "full": 168,
+      "losses": 4,
+      "table": "439/588",
+      "target": 174
+    },
+    "cedar_121716_uniform_s8": {
+      "full": 167,
+      "losses": 4,
+      "table": "143/196",
+      "target": 172
+    },
+    "cedar_121717_uniform_s4": {
+      "full": 165,
+      "losses": 1,
+      "table": "433/588",
+      "target": 168
+    },
+    "cedar_121717_uniform_s6": {
+      "full": 168,
+      "losses": 2,
+      "table": "221/294",
+      "target": 173
+    },
+    "cedar_121717_uniform_s8": {
+      "full": 167,
+      "losses": 4,
+      "table": "3/4",
+      "target": 174
+    },
+    "cedar_121718_uniform_s4": {
+      "full": 169,
+      "losses": 2,
+      "table": "11/14",
+      "target": 173
+    },
+    "cedar_121718_uniform_s6": {
+      "full": 171,
+      "losses": 6,
+      "table": "115/147",
+      "target": 179
+    },
+    "cedar_121718_uniform_s8": {
+      "full": 172,
+      "losses": 8,
+      "table": "11/14",
+      "target": 181
+    },
+    "pine_121711_uniform_s4": {
+      "full": 173,
+      "losses": 2,
+      "table": "223/294",
+      "target": 177
+    },
+    "pine_121711_uniform_s6": {
+      "full": 178,
+      "losses": 3,
+      "table": "153/196",
+      "target": 183
+    },
+    "pine_121711_uniform_s8": {
+      "full": 179,
+      "losses": 9,
+      "table": "461/588",
+      "target": 190
+    },
+    "pine_121712_uniform_s4": {
+      "full": 167,
+      "losses": 1,
+      "table": "431/588",
+      "target": 171
+    },
+    "pine_121712_uniform_s6": {
+      "full": 176,
+      "losses": 3,
+      "table": "115/147",
+      "target": 181
+    },
+    "pine_121712_uniform_s8": {
+      "full": 167,
+      "losses": 5,
+      "table": "431/588",
+      "target": 174
+    },
+    "pine_121713_uniform_s4": {
+      "full": 170,
+      "losses": 1,
+      "table": "437/588",
+      "target": 173
+    },
+    "pine_121713_uniform_s6": {
+      "full": 181,
+      "losses": 2,
+      "table": "79/98",
+      "target": 185
+    },
+    "pine_121713_uniform_s8": {
+      "full": 174,
+      "losses": 4,
+      "table": "151/196",
+      "target": 180
+    },
+    "pine_121714_uniform_s4": {
+      "full": 178,
+      "losses": 1,
+      "table": "235/294",
+      "target": 181
+    },
+    "pine_121714_uniform_s6": {
+      "full": 179,
+      "losses": 5,
+      "table": "118/147",
+      "target": 186
+    },
+    "pine_121714_uniform_s8": {
+      "full": 179,
+      "losses": 9,
+      "table": "481/588",
+      "target": 189
+    },
+    "pine_121715_uniform_s4": {
+      "full": 171,
+      "losses": 2,
+      "table": "443/588",
+      "target": 175
+    },
+    "pine_121715_uniform_s6": {
+      "full": 170,
+      "losses": 6,
+      "table": "431/588",
+      "target": 179
+    },
+    "pine_121715_uniform_s8": {
+      "full": 173,
+      "losses": 7,
+      "table": "37/49",
+      "target": 182
+    },
+    "pine_121716_uniform_s4": {
+      "full": 179,
+      "losses": 2,
+      "table": "39/49",
+      "target": 183
+    },
+    "pine_121716_uniform_s6": {
+      "full": 179,
+      "losses": 8,
+      "table": "159/196",
+      "target": 190
+    },
+    "pine_121716_uniform_s8": {
+      "full": 181,
+      "losses": 9,
+      "table": "239/294",
+      "target": 192
+    },
+    "pine_121717_uniform_s4": {
+      "full": 179,
+      "losses": 1,
+      "table": "17/21",
+      "target": 182
+    },
+    "pine_121717_uniform_s6": {
+      "full": 184,
+      "losses": 3,
+      "table": "247/294",
+      "target": 190
+    },
+    "pine_121717_uniform_s8": {
+      "full": 186,
+      "losses": 8,
+      "table": "6/7",
+      "target": 195
+    },
+    "pine_121718_uniform_s4": {
+      "full": 179,
+      "losses": 1,
+      "table": "118/147",
+      "target": 182
+    },
+    "pine_121718_uniform_s6": {
+      "full": 185,
+      "losses": 5,
+      "table": "41/49",
+      "target": 193
+    },
+    "pine_121718_uniform_s8": {
+      "full": 189,
+      "losses": 6,
+      "table": "125/147",
+      "target": 197
+    }
+  },
+  "contrasts": {
+    "blind6-blind4": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "16/3",
+          "losses": "8/3",
+          "table": "13/441",
+          "target": "25/3"
+        },
+        "121712": {
+          "full": "7/3",
+          "losses": "3",
+          "table": "2/441",
+          "target": "16/3"
+        },
+        "121713": {
+          "full": "17/3",
+          "losses": "4/3",
+          "table": "59/1764",
+          "target": "22/3"
+        },
+        "121714": {
+          "full": "8/3",
+          "losses": "2",
+          "table": "11/882",
+          "target": "5"
+        },
+        "121715": {
+          "full": "16/3",
+          "losses": "8/3",
+          "table": "10/441",
+          "target": "26/3"
+        },
+        "121716": {
+          "full": "7/3",
+          "losses": "10/3",
+          "table": "2/147",
+          "target": "6"
+        },
+        "121717": {
+          "full": "4",
+          "losses": "7/3",
+          "table": "5/196",
+          "target": "22/3"
+        },
+        "121718": {
+          "full": "5",
+          "losses": "11/3",
+          "table": "17/882",
+          "target": "28/3"
+        }
+      },
+      "losses": 0,
+      "mean": {
+        "full": "49/12",
+        "losses": "21/8",
+        "table": "71/3528",
+        "target": "43/6"
+      },
+      "ties": 0,
+      "wins": 8
+    },
+    "blind8-blind6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "2/3",
+          "losses": "8/3",
+          "table": "-1/294",
+          "target": "10/3"
+        },
+        "121712": {
+          "full": "-19/3",
+          "losses": "8/3",
+          "table": "-37/1764",
+          "target": "-11/3"
+        },
+        "121713": {
+          "full": "-5/3",
+          "losses": "7/3",
+          "table": "-1/441",
+          "target": "1"
+        },
+        "121714": {
+          "full": "0",
+          "losses": "10/3",
+          "table": "13/1764",
+          "target": "10/3"
+        },
+        "121715": {
+          "full": "2",
+          "losses": "5/3",
+          "table": "1/63",
+          "target": "10/3"
+        },
+        "121716": {
+          "full": "2/3",
+          "losses": "2",
+          "table": "-11/1764",
+          "target": "7/3"
+        },
+        "121717": {
+          "full": "7/3",
+          "losses": "8/3",
+          "table": "11/882",
+          "target": "13/3"
+        },
+        "121718": {
+          "full": "1",
+          "losses": "3",
+          "table": "1/147",
+          "target": "8/3"
+        }
+      },
+      "losses": 2,
+      "mean": {
+        "full": "-1/6",
+        "losses": "61/24",
+        "table": "17/14112",
+        "target": "25/12"
+      },
+      "ties": 1,
+      "wins": 5
+    },
+    "selected6-blind6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-1/3",
+          "losses": "-7/3",
+          "table": "-13/882",
+          "target": "-3"
+        },
+        "121712": {
+          "full": "-4/3",
+          "losses": "11/3",
+          "table": "-2/441",
+          "target": "3"
+        },
+        "121713": {
+          "full": "11/3",
+          "losses": "7/3",
+          "table": "10/441",
+          "target": "20/3"
+        },
+        "121714": {
+          "full": "-3",
+          "losses": "-2",
+          "table": "-1/588",
+          "target": "-16/3"
+        },
+        "121715": {
+          "full": "9",
+          "losses": "-14/3",
+          "table": "113/1764",
+          "target": "11/3"
+        },
+        "121716": {
+          "full": "-1",
+          "losses": "-2",
+          "table": "-1/147",
+          "target": "-10/3"
+        },
+        "121717": {
+          "full": "-32/3",
+          "losses": "-4/3",
+          "table": "-17/294",
+          "target": "-12"
+        },
+        "121718": {
+          "full": "-8",
+          "losses": "2/3",
+          "table": "-43/1764",
+          "target": "-8"
+        }
+      },
+      "losses": 6,
+      "mean": {
+        "full": "-35/24",
+        "losses": "-17/24",
+        "table": "-41/14112",
+        "target": "-55/24"
+      },
+      "ties": 0,
+      "wins": 2
+    },
+    "selected6-blind8": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-1",
+          "losses": "-5",
+          "table": "-5/441",
+          "target": "-19/3"
+        },
+        "121712": {
+          "full": "5",
+          "losses": "1",
+          "table": "29/1764",
+          "target": "20/3"
+        },
+        "121713": {
+          "full": "16/3",
+          "losses": "0",
+          "table": "11/441",
+          "target": "17/3"
+        },
+        "121714": {
+          "full": "-3",
+          "losses": "-16/3",
+          "table": "-4/441",
+          "target": "-26/3"
+        },
+        "121715": {
+          "full": "7",
+          "losses": "-19/3",
+          "table": "85/1764",
+          "target": "1/3"
+        },
+        "121716": {
+          "full": "-5/3",
+          "losses": "-4",
+          "table": "-1/1764",
+          "target": "-17/3"
+        },
+        "121717": {
+          "full": "-13",
+          "losses": "-4",
+          "table": "-31/441",
+          "target": "-49/3"
+        },
+        "121718": {
+          "full": "-9",
+          "losses": "-7/3",
+          "table": "-55/1764",
+          "target": "-32/3"
+        }
+      },
+      "losses": 5,
+      "mean": {
+        "full": "-31/24",
+        "losses": "-13/4",
+        "table": "-29/7056",
+        "target": "-35/8"
+      },
+      "ties": 0,
+      "wins": 3
+    },
+    "selected6-mix6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-7/8",
+          "losses": "-21/8",
+          "table": "-25/1176",
+          "target": "-4"
+        },
+        "121712": {
+          "full": "0",
+          "losses": "23/8",
+          "table": "5/2352",
+          "target": "27/8"
+        },
+        "121713": {
+          "full": "41/8",
+          "losses": "13/8",
+          "table": "5/168",
+          "target": "29/4"
+        },
+        "121714": {
+          "full": "-3/8",
+          "losses": "-15/8",
+          "table": "5/392",
+          "target": "-11/4"
+        },
+        "121715": {
+          "full": "57/8",
+          "losses": "-41/8",
+          "table": "5/96",
+          "target": "11/8"
+        },
+        "121716": {
+          "full": "9/8",
+          "losses": "-9/8",
+          "table": "9/1568",
+          "target": "-1/8"
+        },
+        "121717": {
+          "full": "-8",
+          "losses": "-5/4",
+          "table": "-101/2352",
+          "target": "-37/4"
+        },
+        "121718": {
+          "full": "-11/2",
+          "losses": "1/2",
+          "table": "-65/4704",
+          "target": "-11/2"
+        }
+      },
+      "losses": 4,
+      "mean": {
+        "full": "-11/64",
+        "losses": "-7/8",
+        "table": "115/37632",
+        "target": "-77/64"
+      },
+      "ties": 1,
+      "wins": 3
+    },
+    "selected6-tie6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        },
+        "121712": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        },
+        "121713": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        },
+        "121714": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        },
+        "121715": {
+          "full": "5",
+          "losses": "-9/2",
+          "table": "11/294",
+          "target": "0"
+        },
+        "121716": {
+          "full": "-7/2",
+          "losses": "-5/2",
+          "table": "-25/1176",
+          "target": "-13/2"
+        },
+        "121717": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        },
+        "121718": {
+          "full": "0",
+          "losses": "0",
+          "table": "0",
+          "target": "0"
+        }
+      },
+      "losses": 1,
+      "mean": {
+        "full": "3/16",
+        "losses": "-7/8",
+        "table": "19/9408",
+        "target": "-13/16"
+      },
+      "ties": 6,
+      "wins": 1
+    },
+    "tie4-blind4": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "0",
+          "losses": "-2/3",
+          "table": "-13/1764",
+          "target": "-2/3"
+        },
+        "121712": {
+          "full": "5",
+          "losses": "2/3",
+          "table": "5/196",
+          "target": "16/3"
+        },
+        "121713": {
+          "full": "19/3",
+          "losses": "2/3",
+          "table": "5/147",
+          "target": "7"
+        },
+        "121714": {
+          "full": "-16/3",
+          "losses": "0",
+          "table": "-29/1764",
+          "target": "-16/3"
+        },
+        "121715": {
+          "full": "5/6",
+          "losses": "1/2",
+          "table": "1/196",
+          "target": "4/3"
+        },
+        "121716": {
+          "full": "7/3",
+          "losses": "1/3",
+          "table": "3/392",
+          "target": "8/3"
+        },
+        "121717": {
+          "full": "-29/3",
+          "losses": "0",
+          "table": "-1/21",
+          "target": "-29/3"
+        },
+        "121718": {
+          "full": "-5",
+          "losses": "1/3",
+          "table": "-1/588",
+          "target": "-14/3"
+        }
+      },
+      "losses": 3,
+      "mean": {
+        "full": "-11/16",
+        "losses": "11/48",
+        "table": "-1/9408",
+        "target": "-1/2"
+      },
+      "ties": 1,
+      "wins": 4
+    },
+    "tie4-blind6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-16/3",
+          "losses": "-10/3",
+          "table": "-65/1764",
+          "target": "-9"
+        },
+        "121712": {
+          "full": "8/3",
+          "losses": "-7/3",
+          "table": "37/1764",
+          "target": "0"
+        },
+        "121713": {
+          "full": "2/3",
+          "losses": "-2/3",
+          "table": "1/1764",
+          "target": "-1/3"
+        },
+        "121714": {
+          "full": "-8",
+          "losses": "-2",
+          "table": "-17/588",
+          "target": "-31/3"
+        },
+        "121715": {
+          "full": "-9/2",
+          "losses": "-13/6",
+          "table": "-31/1764",
+          "target": "-22/3"
+        },
+        "121716": {
+          "full": "0",
+          "losses": "-3",
+          "table": "-1/168",
+          "target": "-10/3"
+        },
+        "121717": {
+          "full": "-41/3",
+          "losses": "-7/3",
+          "table": "-43/588",
+          "target": "-17"
+        },
+        "121718": {
+          "full": "-10",
+          "losses": "-10/3",
+          "table": "-37/1764",
+          "target": "-14"
+        }
+      },
+      "losses": 5,
+      "mean": {
+        "full": "-229/48",
+        "losses": "-115/48",
+        "table": "-571/28224",
+        "target": "-23/3"
+      },
+      "ties": 1,
+      "wins": 2
+    },
+    "tie6-blind6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-1/3",
+          "losses": "-7/3",
+          "table": "-13/882",
+          "target": "-3"
+        },
+        "121712": {
+          "full": "-4/3",
+          "losses": "11/3",
+          "table": "-2/441",
+          "target": "3"
+        },
+        "121713": {
+          "full": "11/3",
+          "losses": "7/3",
+          "table": "10/441",
+          "target": "20/3"
+        },
+        "121714": {
+          "full": "-3",
+          "losses": "-2",
+          "table": "-1/588",
+          "target": "-16/3"
+        },
+        "121715": {
+          "full": "4",
+          "losses": "-1/6",
+          "table": "47/1764",
+          "target": "11/3"
+        },
+        "121716": {
+          "full": "5/2",
+          "losses": "1/2",
+          "table": "17/1176",
+          "target": "19/6"
+        },
+        "121717": {
+          "full": "-32/3",
+          "losses": "-4/3",
+          "table": "-17/294",
+          "target": "-12"
+        },
+        "121718": {
+          "full": "-8",
+          "losses": "2/3",
+          "table": "-43/1764",
+          "target": "-8"
+        }
+      },
+      "losses": 5,
+      "mean": {
+        "full": "-79/48",
+        "losses": "1/6",
+        "table": "-139/28224",
+        "target": "-71/48"
+      },
+      "ties": 0,
+      "wins": 3
+    },
+    "tie6-blind8": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-1",
+          "losses": "-5",
+          "table": "-5/441",
+          "target": "-19/3"
+        },
+        "121712": {
+          "full": "5",
+          "losses": "1",
+          "table": "29/1764",
+          "target": "20/3"
+        },
+        "121713": {
+          "full": "16/3",
+          "losses": "0",
+          "table": "11/441",
+          "target": "17/3"
+        },
+        "121714": {
+          "full": "-3",
+          "losses": "-16/3",
+          "table": "-4/441",
+          "target": "-26/3"
+        },
+        "121715": {
+          "full": "2",
+          "losses": "-11/6",
+          "table": "19/1764",
+          "target": "1/3"
+        },
+        "121716": {
+          "full": "11/6",
+          "losses": "-3/2",
+          "table": "73/3528",
+          "target": "5/6"
+        },
+        "121717": {
+          "full": "-13",
+          "losses": "-4",
+          "table": "-31/441",
+          "target": "-49/3"
+        },
+        "121718": {
+          "full": "-9",
+          "losses": "-7/3",
+          "table": "-55/1764",
+          "target": "-32/3"
+        }
+      },
+      "losses": 4,
+      "mean": {
+        "full": "-71/48",
+        "losses": "-19/8",
+        "table": "-173/28224",
+        "target": "-57/16"
+      },
+      "ties": 0,
+      "wins": 4
+    },
+    "tie6-tie4": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "5",
+          "losses": "1",
+          "table": "13/588",
+          "target": "6"
+        },
+        "121712": {
+          "full": "-4",
+          "losses": "6",
+          "table": "-5/196",
+          "target": "3"
+        },
+        "121713": {
+          "full": "3",
+          "losses": "3",
+          "table": "13/588",
+          "target": "7"
+        },
+        "121714": {
+          "full": "5",
+          "losses": "0",
+          "table": "4/147",
+          "target": "5"
+        },
+        "121715": {
+          "full": "17/2",
+          "losses": "2",
+          "table": "13/294",
+          "target": "11"
+        },
+        "121716": {
+          "full": "5/2",
+          "losses": "7/2",
+          "table": "1/49",
+          "target": "13/2"
+        },
+        "121717": {
+          "full": "3",
+          "losses": "1",
+          "table": "3/196",
+          "target": "5"
+        },
+        "121718": {
+          "full": "2",
+          "losses": "4",
+          "table": "-1/294",
+          "target": "6"
+        }
+      },
+      "losses": 1,
+      "mean": {
+        "full": "25/8",
+        "losses": "41/16",
+        "table": "3/196",
+        "target": "99/16"
+      },
+      "ties": 0,
+      "wins": 7
+    },
+    "tie6-tie_mix6": {
+      "criterion": false,
+      "differences": {
+        "121711": {
+          "full": "-3/2",
+          "losses": "-7/4",
+          "table": "-107/4704",
+          "target": "-61/16"
+        },
+        "121712": {
+          "full": "-5/8",
+          "losses": "39/16",
+          "table": "-5/3136",
+          "target": "9/4"
+        },
+        "121713": {
+          "full": "3",
+          "losses": "3/2",
+          "table": "85/4704",
+          "target": "79/16"
+        },
+        "121714": {
+          "full": "-15/16",
+          "losses": "-9/4",
+          "table": "39/3136",
+          "target": "-15/4"
+        },
+        "121715": {
+          "full": "61/16",
+          "losses": "-3/2",
+          "table": "251/9408",
+          "target": "33/16"
+        },
+        "121716": {
+          "full": "71/16",
+          "losses": "1",
+          "table": "121/4704",
+          "target": "23/4"
+        },
+        "121717": {
+          "full": "-7",
+          "losses": "-15/16",
+          "table": "-89/2352",
+          "target": "-127/16"
+        },
+        "121718": {
+          "full": "-41/8",
+          "losses": "7/16",
+          "table": "-5/336",
+          "target": "-41/8"
+        }
+      },
+      "losses": 5,
+      "mean": {
+        "full": "-63/128",
+        "losses": "-17/128",
+        "table": "55/75264",
+        "target": "-45/64"
+      },
+      "ties": 0,
+      "wins": 3
+    }
+  },
+  "copy": {
+    "full": 68,
+    "losses": 0,
+    "table": "52/147",
+    "target": 70
+  },
+  "coverage": {
+    "inspect": {
+      "by_clause": [
+        11,
+        156
+      ],
+      "by_op": {
+        "set0": 9,
+        "set1": 75,
+        "set2": 45,
+        "set3": 38
+      },
+      "candidate_directions": 3456,
+      "clause": {
+        "1": 200
+      },
+      "destination": {
+        "set0": 12,
+        "set1": 70,
+        "set2": 66,
+        "set3": 52
+      },
+      "directions": 200,
+      "eligible_tables": 47,
+      "endpoints": 1152,
+      "intact_choices": 18432,
+      "layout": {
+        "12": 72,
+        "3": 78,
+        "5": 8,
+        "6": 24,
+        "9": 18
+      },
+      "qualified": 167,
+      "tables": 144
+    },
+    "intake": {
+      "by_clause": [
+        20,
+        373
+      ],
+      "by_op": {
+        "set0": 14,
+        "set1": 169,
+        "set2": 114,
+        "set3": 96
+      },
+      "candidate_directions": 8640,
+      "clause": {
+        "1": 486
+      },
+      "destination": {
+        "set0": 27,
+        "set1": 173,
+        "set2": 154,
+        "set3": 132
+      },
+      "directions": 486,
+      "eligible_tables": 120,
+      "endpoints": 2880,
+      "intact_choices": 46080,
+      "layout": {
+        "10": 6,
+        "12": 214,
+        "3": 200,
+        "5": 2,
+        "6": 34,
+        "9": 30
+      },
+      "qualified": 393,
+      "tables": 360
+    },
+    "test": {
+      "by_clause": [
+        9,
+        159
+      ],
+      "by_op": {
+        "set0": 13,
+        "set1": 67,
+        "set2": 49,
+        "set3": 39
+      },
+      "candidate_directions": 3456,
+      "clause": {
+        "1": 214
+      },
+      "destination": {
+        "set0": 17,
+        "set1": 72,
+        "set2": 68,
+        "set3": 57
+      },
+      "directions": 214,
+      "eligible_tables": 49,
+      "endpoints": 1152,
+      "intact_choices": 18432,
+      "layout": {
+        "10": 12,
+        "12": 74,
+        "3": 74,
+        "5": 14,
+        "6": 20,
+        "9": 20
+      },
+      "qualified": 168,
+      "tables": 144
+    }
+  },
+  "evaluation_sha256": "1554b56b27bf275c8e6dff5f07360f9f17f9fb5ff5e497cabce0a9bd94464043",
+  "events": [
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-hawks-09-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-zucchinis-12-c1-d0:0:set1:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-zucchinis-12-c1-d0:0:set1:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-armatures-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-bulls-06-c1-d0:0:set2:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-headscarves-03-c1-d0:0:set3:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-03-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set0:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-05-c1-d0:0:set2:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set1:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set2:set3",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-06-c1-d0:0:set3:set1",
+      "failed": [
+        2
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set0:set3",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121716_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set0:set3",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set1:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121714_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121714_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121717_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121718_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-09-c1-d0:0:set2:set0",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set1",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set1",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121713_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set0:set2",
+      "failed": [
+        1
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121711_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121712_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121712_uniform_s6"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121712_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121713_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121713_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121714_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121714_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121715_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121716_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121716_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121717_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121718_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "birch_121718_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121711_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121711_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121712_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121712_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121713_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121714_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121714_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121715_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121716_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121716_uniform_s6"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121716_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121717_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121717_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121718_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121711_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121711_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121711_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121712_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121713_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121713_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121713_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s4"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121714_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121715_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121716_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121717_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121717_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121717_uniform_s8"
+    },
+    {
+      "destination": false,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s4"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set1:set3",
+      "failed": [
+        0
+      ],
+      "fit": "pine_121718_uniform_s8"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set2:set1",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121718_uniform_s6"
+    },
+    {
+      "destination": true,
+      "direction": "word-transfer-screwdrivers-10-c1-d0:0:set2:set1",
+      "failed": [
+        0
+      ],
+      "fit": "cedar_121718_uniform_s8"
+    }
+  ],
+  "fixed_choice": {
+    "against_focus": "tradeoff",
+    "controls": {
+      "blind6": false,
+      "blind8": false,
+      "mix6": false
+    },
+    "joint": false
+  },
+  "initially_protected": 210,
+  "means": {
+    "blind4": {
+      "full": "685/4",
+      "losses": "47/24",
+      "table": "3587/4704",
+      "target": "701/4"
+    },
+    "blind6": {
+      "full": "526/3",
+      "losses": "55/12",
+      "table": "11045/14112",
+      "target": "2189/12"
+    },
+    "blind8": {
+      "full": "1051/6",
+      "losses": "57/8",
+      "table": "5531/7056",
+      "target": "369/2"
+    },
+    "mix6": {
+      "full": "11139/64",
+      "losses": "19/4",
+      "table": "9743/12544",
+      "target": "11605/64"
+    },
+    "selected6": {
+      "full": "1391/8",
+      "losses": "31/8",
+      "table": "131/168",
+      "target": "1441/8"
+    },
+    "tie4": {
+      "full": "2729/16",
+      "losses": "35/16",
+      "table": "2391/3136",
+      "target": "699/4"
+    },
+    "tie6": {
+      "full": "2779/16",
+      "losses": "19/4",
+      "table": "2439/3136",
+      "target": "2895/16"
+    },
+    "tie_mix6": {
+      "full": "22295/128",
+      "losses": "625/128",
+      "table": "58481/75264",
+      "target": "11625/64"
+    }
+  },
+  "omissions": {
+    "121711": {
+      "deltas": {
+        "blind6": {
+          "full": "-11/6",
+          "losses": "11/21",
+          "table": "-29/8232",
+          "target": "-53/42"
+        },
+        "blind8": {
+          "full": "-65/42",
+          "losses": "-2",
+          "table": "-19/3528",
+          "target": "-19/6"
+        },
+        "tie_mix6": {
+          "full": "23/49",
+          "losses": "5/98",
+          "table": "235/28812",
+          "target": "25/49"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121712": {
+      "deltas": {
+        "blind6": {
+          "full": "-71/42",
+          "losses": "-1/3",
+          "table": "-41/8232",
+          "target": "-89/42"
+        },
+        "blind8": {
+          "full": "-101/42",
+          "losses": "-20/7",
+          "table": "-11/1176",
+          "target": "-211/42"
+        },
+        "tie_mix6": {
+          "full": "-37/49",
+          "losses": "-22/49",
+          "table": "-23/57624",
+          "target": "-131/98"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121713": {
+      "deltas": {
+        "blind6": {
+          "full": "-101/42",
+          "losses": "-1/7",
+          "table": "-73/8232",
+          "target": "-37/14"
+        },
+        "blind8": {
+          "full": "-103/42",
+          "losses": "-19/7",
+          "table": "-29/2744",
+          "target": "-205/42"
+        },
+        "tie_mix6": {
+          "full": "-66/49",
+          "losses": "-29/98",
+          "table": "-26/7203",
+          "target": "-87/49"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121714": {
+      "deltas": {
+        "blind6": {
+          "full": "-61/42",
+          "losses": "10/21",
+          "table": "-19/3528",
+          "target": "-13/14"
+        },
+        "blind8": {
+          "full": "-53/42",
+          "losses": "-41/21",
+          "table": "-47/8232",
+          "target": "-17/6"
+        },
+        "tie_mix6": {
+          "full": "-33/98",
+          "losses": "5/98",
+          "table": "-31/57624",
+          "target": "-33/98"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121715": {
+      "deltas": {
+        "blind6": {
+          "full": "-103/42",
+          "losses": "3/14",
+          "table": "-233/24696",
+          "target": "-31/14"
+        },
+        "blind8": {
+          "full": "-83/42",
+          "losses": "-103/42",
+          "table": "-211/24696",
+          "target": "-173/42"
+        },
+        "tie_mix6": {
+          "full": "-127/98",
+          "losses": "3/49",
+          "table": "-227/57624",
+          "target": "-127/98"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121716": {
+      "deltas": {
+        "blind6": {
+          "full": "-47/21",
+          "losses": "5/42",
+          "table": "-95/12348",
+          "target": "-15/7"
+        },
+        "blind8": {
+          "full": "-41/21",
+          "losses": "-5/2",
+          "table": "-41/4116",
+          "target": "-88/21"
+        },
+        "tie_mix6": {
+          "full": "-6/7",
+          "losses": "-43/98",
+          "table": "-71/57624",
+          "target": "-72/49"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121717": {
+      "deltas": {
+        "blind6": {
+          "full": "-5/14",
+          "losses": "8/21",
+          "table": "65/24696",
+          "target": "1/42"
+        },
+        "blind8": {
+          "full": "1/6",
+          "losses": "-15/7",
+          "table": "25/8232",
+          "target": "-73/42"
+        },
+        "tie_mix6": {
+          "full": "2/7",
+          "losses": "5/49",
+          "table": "53/9604",
+          "target": "16/49"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    },
+    "121718": {
+      "deltas": {
+        "blind6": {
+          "full": "-31/42",
+          "losses": "2/21",
+          "table": "-53/24696",
+          "target": "-23/42"
+        },
+        "blind8": {
+          "full": "-17/42",
+          "losses": "-50/21",
+          "table": "-1/392",
+          "target": "-107/42"
+        },
+        "tie_mix6": {
+          "full": "-1/49",
+          "losses": "-6/49",
+          "table": "17/9604",
+          "target": "-13/98"
+        }
+      },
+      "primary": {
+        "against_focus": "tradeoff",
+        "controls": {
+          "blind6": false,
+          "blind8": false,
+          "tie_mix6": false
+        },
+        "joint": false
+      }
+    }
+  },
+  "paired": {
+    "121711": {
+      "blind4": {
+        "full": "173",
+        "losses": "8/3",
+        "table": "193/252",
+        "target": "533/3"
+      },
+      "blind6": {
+        "full": "535/3",
+        "losses": "16/3",
+        "table": "1403/1764",
+        "target": "186"
+      },
+      "blind8": {
+        "full": "179",
+        "losses": "8",
+        "table": "1397/1764",
+        "target": "568/3"
+      },
+      "mix6": {
+        "full": "1431/8",
+        "losses": "45/8",
+        "table": "943/1176",
+        "target": "187"
+      },
+      "selected6": {
+        "full": "178",
+        "losses": "3",
+        "table": "153/196",
+        "target": "183"
+      },
+      "tie4": {
+        "full": "173",
+        "losses": "2",
+        "table": "223/294",
+        "target": "177"
+      },
+      "tie6": {
+        "full": "178",
+        "losses": "3",
+        "table": "153/196",
+        "target": "183"
+      },
+      "tie_mix6": {
+        "full": "359/2",
+        "losses": "19/4",
+        "table": "3779/4704",
+        "target": "2989/16"
+      }
+    },
+    "121712": {
+      "blind4": {
+        "full": "169",
+        "losses": "4/3",
+        "table": "443/588",
+        "target": "518/3"
+      },
+      "blind6": {
+        "full": "514/3",
+        "losses": "13/3",
+        "table": "191/252",
+        "target": "178"
+      },
+      "blind8": {
+        "full": "165",
+        "losses": "7",
+        "table": "325/441",
+        "target": "523/3"
+      },
+      "mix6": {
+        "full": "170",
+        "losses": "41/8",
+        "table": "589/784",
+        "target": "1421/8"
+      },
+      "selected6": {
+        "full": "170",
+        "losses": "8",
+        "table": "443/588",
+        "target": "181"
+      },
+      "tie4": {
+        "full": "174",
+        "losses": "2",
+        "table": "229/294",
+        "target": "178"
+      },
+      "tie6": {
+        "full": "170",
+        "losses": "8",
+        "table": "443/588",
+        "target": "181"
+      },
+      "tie_mix6": {
+        "full": "1365/8",
+        "losses": "89/16",
+        "table": "7103/9408",
+        "target": "715/4"
+      }
+    },
+    "121713": {
+      "blind4": {
+        "full": "503/3",
+        "losses": "7/3",
+        "table": "431/588",
+        "target": "172"
+      },
+      "blind6": {
+        "full": "520/3",
+        "losses": "11/3",
+        "table": "338/441",
+        "target": "538/3"
+      },
+      "blind8": {
+        "full": "515/3",
+        "losses": "6",
+        "table": "337/441",
+        "target": "541/3"
+      },
+      "mix6": {
+        "full": "1375/8",
+        "losses": "35/8",
+        "table": "893/1176",
+        "target": "715/4"
+      },
+      "selected6": {
+        "full": "177",
+        "losses": "6",
+        "table": "116/147",
+        "target": "186"
+      },
+      "tie4": {
+        "full": "174",
+        "losses": "3",
+        "table": "451/588",
+        "target": "179"
+      },
+      "tie6": {
+        "full": "177",
+        "losses": "6",
+        "table": "116/147",
+        "target": "186"
+      },
+      "tie_mix6": {
+        "full": "174",
+        "losses": "9/2",
+        "table": "1209/1568",
+        "target": "2897/16"
+      }
+    },
+    "121714": {
+      "blind4": {
+        "full": "505/3",
+        "losses": "2",
+        "table": "1325/1764",
+        "target": "517/3"
+      },
+      "blind6": {
+        "full": "171",
+        "losses": "4",
+        "table": "449/588",
+        "target": "532/3"
+      },
+      "blind8": {
+        "full": "171",
+        "losses": "22/3",
+        "table": "340/441",
+        "target": "542/3"
+      },
+      "mix6": {
+        "full": "1347/8",
+        "losses": "31/8",
+        "table": "881/1176",
+        "target": "699/4"
+      },
+      "selected6": {
+        "full": "168",
+        "losses": "2",
+        "table": "16/21",
+        "target": "172"
+      },
+      "tie4": {
+        "full": "163",
+        "losses": "2",
+        "table": "36/49",
+        "target": "167"
+      },
+      "tie6": {
+        "full": "168",
+        "losses": "2",
+        "table": "16/21",
+        "target": "172"
+      },
+      "tie_mix6": {
+        "full": "2703/16",
+        "losses": "17/4",
+        "table": "7051/9408",
+        "target": "703/4"
+      }
+    },
+    "121715": {
+      "blind4": {
+        "full": "518/3",
+        "losses": "3",
+        "table": "449/588",
+        "target": "533/3"
+      },
+      "blind6": {
+        "full": "178",
+        "losses": "17/3",
+        "table": "1387/1764",
+        "target": "559/3"
+      },
+      "blind8": {
+        "full": "180",
+        "losses": "22/3",
+        "table": "1415/1764",
+        "target": "569/3"
+      },
+      "mix6": {
+        "full": "1439/8",
+        "losses": "49/8",
+        "table": "3755/4704",
+        "target": "1509/8"
+      },
+      "selected6": {
+        "full": "187",
+        "losses": "1",
+        "table": "125/147",
+        "target": "190"
+      },
+      "tie4": {
+        "full": "347/2",
+        "losses": "7/2",
+        "table": "113/147",
+        "target": "179"
+      },
+      "tie6": {
+        "full": "182",
+        "losses": "11/2",
+        "table": "239/294",
+        "target": "190"
+      },
+      "tie_mix6": {
+        "full": "2851/16",
+        "losses": "7",
+        "table": "7397/9408",
+        "target": "3007/16"
+      }
+    },
+    "121716": {
+      "blind4": {
+        "full": "512/3",
+        "losses": "5/3",
+        "table": "16/21",
+        "target": "523/3"
+      },
+      "blind6": {
+        "full": "173",
+        "losses": "5",
+        "table": "38/49",
+        "target": "541/3"
+      },
+      "blind8": {
+        "full": "521/3",
+        "losses": "7",
+        "table": "1357/1764",
+        "target": "548/3"
+      },
+      "mix6": {
+        "full": "1367/8",
+        "losses": "33/8",
+        "table": "3589/4704",
+        "target": "1417/8"
+      },
+      "selected6": {
+        "full": "172",
+        "losses": "3",
+        "table": "113/147",
+        "target": "177"
+      },
+      "tie4": {
+        "full": "173",
+        "losses": "2",
+        "table": "905/1176",
+        "target": "177"
+      },
+      "tie6": {
+        "full": "351/2",
+        "losses": "11/2",
+        "table": "929/1176",
+        "target": "367/2"
+      },
+      "tie_mix6": {
+        "full": "2737/16",
+        "losses": "9/2",
+        "table": "3595/4704",
+        "target": "711/4"
+      }
+    },
+    "121717": {
+      "blind4": {
+        "full": "524/3",
+        "losses": "1",
+        "table": "461/588",
+        "target": "533/3"
+      },
+      "blind6": {
+        "full": "536/3",
+        "losses": "10/3",
+        "table": "17/21",
+        "target": "185"
+      },
+      "blind8": {
+        "full": "181",
+        "losses": "6",
+        "table": "725/882",
+        "target": "568/3"
+      },
+      "mix6": {
+        "full": "176",
+        "losses": "13/4",
+        "table": "89/112",
+        "target": "729/4"
+      },
+      "selected6": {
+        "full": "168",
+        "losses": "2",
+        "table": "221/294",
+        "target": "173"
+      },
+      "tie4": {
+        "full": "165",
+        "losses": "1",
+        "table": "433/588",
+        "target": "168"
+      },
+      "tie6": {
+        "full": "168",
+        "losses": "2",
+        "table": "221/294",
+        "target": "173"
+      },
+      "tie_mix6": {
+        "full": "175",
+        "losses": "47/16",
+        "table": "619/784",
+        "target": "2895/16"
+      }
+    },
+    "121718": {
+      "blind4": {
+        "full": "174",
+        "losses": "5/3",
+        "table": "463/588",
+        "target": "533/3"
+      },
+      "blind6": {
+        "full": "179",
+        "losses": "16/3",
+        "table": "1423/1764",
+        "target": "187"
+      },
+      "blind8": {
+        "full": "180",
+        "losses": "25/3",
+        "table": "205/252",
+        "target": "569/3"
+      },
+      "mix6": {
+        "full": "353/2",
+        "losses": "11/2",
+        "table": "535/672",
+        "target": "369/2"
+      },
+      "selected6": {
+        "full": "171",
+        "losses": "6",
+        "table": "115/147",
+        "target": "179"
+      },
+      "tie4": {
+        "full": "169",
+        "losses": "2",
+        "table": "11/14",
+        "target": "173"
+      },
+      "tie6": {
+        "full": "171",
+        "losses": "6",
+        "table": "115/147",
+        "target": "179"
+      },
+      "tie_mix6": {
+        "full": "1409/8",
+        "losses": "89/16",
+        "table": "625/784",
+        "target": "1473/8"
+      }
+    }
+  },
+  "primary": {
+    "against_focus": "tradeoff",
+    "controls": {
+      "blind6": false,
+      "blind8": false,
+      "tie_mix6": false
+    },
+    "joint": false
+  }
+}
