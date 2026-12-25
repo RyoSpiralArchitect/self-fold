@@ -1,0 +1,68 @@
+# Which default survives an edit?
+
+[日本語](EDIT_EVIDENCE.ja.md) · [Study index](EXPERIMENTS_DECEMBER.md) · [Preprint v1.2.1](../paper/working.md)
+
+*Development note after study 33. The last section proposes an experiment. No new model runs enter this note.*
+
+Two walkers take the same route in each of four situations. For one, the river is the default. For the other, it is the alternative. Ask both to use their default in a particular situation and their answers must diverge there. What must pass from one computation to the next for both to answer correctly?
+
+**A learned intervention moved the edit to new rows on held-out tables. The current test leaves two sources of the right action available.** This matters for the [original question](PROTOCOL.md). We want to know what a state carries into its next update and what changes if we put that state into words.
+
+## From a role bit to an edit that moves
+
+In [section 3](../paper/working.md#3-learning-the-missing-role-from-the-next-choice) a controller could pass one bit alongside four action rows. Erasing it made the two walkers indistinguishable to the next editor. Correct final choices could still conceal mistakes. The control finished correctly on 36 of 36 sequences and was right throughout on only nine.
+
+The [native 9B comparison](../paper/working.md#51-can-the-model-use-the-state-itself) began both routes at the same eight cache positions. Neither direct use nor writing and re-encoding a report reversed both donors' choices correctly on any of 16 tables. That result leaves the cost of verbalization unknown. [Fitting the eight positions](../provenance/relay_distillation_20261203/RESULTS.md) reduced divergence from the teacher while losing correct choices. In a [separate test](../provenance/report_boundary_20261205/RESULTS.md), keeping a supplied faithful report available yielded 118 complete edits out of 256. Compressing it to eight positions yielded zero.
+
+The later experiments keep a report available. They compute two edits separately for the same walker, one at row *i* and one at row *j*. They transfer four positions from the second edit into the first, then ask about every row. The old row must return to its original action. Row *j* must now give the walker's default. The remaining rows must stay intact. A move passes only with 16 correct answers across two walkers, four rows and both A/B orders.
+
+In the [four-update replication](../provenance/active_edit_20261217/REPLICATION.md), 17 of 96 tables supplied two independently successful edits. On their 46 eligible directions, copying the four positions passed 13. The saved 336 gains passed 41 and retained all 13 previous successes. The gains scale differences in keys and values at four positions across 42 layers. Gemma 2 9B stayed frozen. All eligible reports stated the default last.
+
+## What can the answers tell us about training?
+
+The selector checks whether both walkers give stable answers across display orders, avoid ties and disagree only at the destination. Eligibility uses answer keys. The selector sees anonymous answers and the destination. The fitted gains learn from the answers of successful intact edits.
+
+| Study | What the comparison resolved |
+| --- | --- |
+| [28 · Trial updates](../provenance/early_allocation_20261221/RESULTS.md) | Trying three candidates and spending the fourth update on one lost to concentration. Choosing after four updates on each candidate passed both planned comparisons at a cost of twelve updates plus inspection. |
+| [29 · Six updates](../provenance/six_updates_20261222/RESULTS.md) | Concentration completed more moves. Selection caused fewer new errors on the other three rows. Neither won jointly. |
+| [30 · Eight updates](../provenance/eight_updates_20261222/RESULTS.md) | Across the same 24 fits, two more updates completed 50 more destinations but four fewer whole moves. |
+| [31 · Inspection timing](../provenance/inspection_timing_20261222/RESULTS.md) | A later inspection improved the mean over an earlier one but chose the same training pool in all twelve draws. Matching the pool frequency tied it. |
+| [32 · Matched batches](../provenance/within_pool_20261224/RESULTS.md) | On the scoring panel the relation check detected all 10,207 observed failures. The choice made at step two on separate inspection tables gained more on the scoring panel in five draws, tied once and gained less in six. |
+
+Each study used its own eligible tables. Counts within a study reuse tables and fits. Inspection adds inference work even at the same update budget. A narrower test asks whether the walkers newly disagree on a protected row. In [study 30](../provenance/eight_updates_20261222/POSTHOC.md), this test missed one new retention failure because both walkers switched to the same wrong action. The full four-row check still flagged the move.
+
+## Learning the missing direction and keeping the original
+
+[Study 33](../provenance/reciprocal_loss_20261224/RESULTS.md) paired each move with a separate trial in the reverse direction. The two arms share two updates. At each subsequent update one arm gives three quarters of the pair's weight to the direction with higher training loss. The other splits it equally. On 186 of 576 tables, 363 reciprocal pairs qualified. Evaluating each for 24 fits gave 8,712 observations. At step two, 4,503 passed in just one direction.
+
+| Equal weighting → 3 to 1 | Step six, descriptive | Step eight, primary |
+| --- | ---: | ---: |
+| Learned the missing direction / 4,503 | 2,878 → 2,904 | 3,044 → 3,030 |
+| Both directions now pass / 4,503 | 2,516 → 2,551 | 2,713 → 2,723 |
+| Newly failed on other rows / 17,232 initially protected directions | 59 → 58 | 80 → 81 |
+
+The [joint criteria](../provenance/reciprocal_loss_20261224/PROTOCOL.md#registered-comparison) held at step six only after pooling the two panels. Neither panel passed alone. At step eight the primary comparison failed. The counts give no validated rule for stopping at six.
+
+The ten extra complete pairs at step eight split into **one fewer** where the original direction also passed at step six and **eleven more** where it failed there and recovered. On the prespecified OFF/ON and ON/ON subset, both arms learned the very same 1,154 missing directions. Both directions passed in 945 versus 966 of 1,157 one-way starts. The net 21 split into seven and fourteen on the same measures. [Observed paths](../provenance/reciprocal_loss_20261224/last_two_updates.csv) leave the intervening updates unobserved. Here the time axis is optimizer steps. Each reciprocal pair uses two separate edits, unlike the successive policy updates in the bit experiment.
+
+## Where could the default come from?
+
+Just before the questions, the [runner](../experiments/relay_distillation/word_transfer_native.py) replaces the report prefix with the other walker's. If my default is river, the other walker's report calls river the **alternative**. Given the destination, a system can reproduce my entire target table by copying the visible four rows and putting the visible alternative there. The original edit can also retain role information, as can the [transplanted state](../experiments/relay_distillation/edit_learning_native.py), computed from my separate edit at that destination.
+
+A [post-review audit](../scripts/audit_role_cues.py) compared these target tables using the reports and the recorded destination. It covered the four-update replication and studies 28–33, excluding historical replays. The visible alternative and the editor's default gave identical targets for **4,056 of 4,056 donor inputs**, two per eligible direction, before counting checkpoints or orders. This equality follows from the task construction. It says nothing about how Gemma located the destination or which cue it used. Run `PYTHONPATH=src:scripts:. python3 -S scripts/audit_role_cues.py` to check the support.
+
+## Next test · Change the source of the role
+
+Freeze the saved four-update gains and the unit-copy control. On new tables, hold the original edit at *i* fixed and independently vary who supplies the four positions from *j* and whose report is available at question time. Change only the prefix and the designated positions. Verify that lengths, question positions and all untouched cache entries match. Suppose the original walker's default is **river** and the other walker's is **ridge**.
+
+| Possible source of the choice at *j* | Own positions, own report | Own positions, other report | Other positions, own report | Other positions, other report |
+| --- | --- | --- | --- | --- |
+| Original editor's default | River | River | River | River |
+| Default of the walker supplying the positions | River | River | Ridge | Ridge |
+| Visible default | River | Ridge | River | Ridge |
+| Visible alternative | Ridge | River | Ridge | River |
+
+The transfers above use only the own-positions, other-report condition. Three accounts predict river there. Score both walkers in both answer orders across all four conditions. Keep ties, mixed patterns and damage to any other row visible. Report all offered moves first, then the original eligibility subset fixed before inspecting the interventions. Report intact edits separately. A pattern can rule out a simple account. Several computations can produce the same pattern.
+
+The [training controls](../provenance/reciprocal_loss_20261224/ORIGINS.md) address a different question about which moves to train together. To return to the original language comparison, an editor still has to handle several new instructions from one pre-instruction state without a separately completed destination edit. Establish direct editing and editing from a faithful report on the same tables first. Then compare direct use with generating and re-encoding a report from that very state.
