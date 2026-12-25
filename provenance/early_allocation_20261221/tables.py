@@ -1,0 +1,219 @@
+"""Readable, exact-value tables for exposure, transfer and selection diagnostics."""
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+from fractions import Fraction as Q
+from io import StringIO
+from itertools import combinations
+
+from experiments.relay_distillation import allocation_evidence as evidence
+from experiments.relay_distillation.active_edit_panel import identify, read, require
+from experiments.relay_distillation.active_edit_score import passes
+from experiments.relay_distillation.allocation_choice import checkpoint
+from experiments.relay_distillation.allocation_panel import HERE, MEASURE, PANELS, POOLS, SEEDS, collect, fit_id
+from experiments.relay_distillation.allocation_score import PRIMARY, compare, metric, protected
+
+
+def export(name, data):
+    data = list(data)
+    require(data, f"No records for {name}")
+    stream = StringIO()
+    writer = csv.DictWriter(stream, fieldnames=list(data[0]), lineterminator="\n")
+    writer.writeheader()
+    for row in data:
+        require(row.keys() == data[0].keys(), f"Incomplete row for {name}")
+        writer.writerow(row)
+    path = HERE / (name + ".csv")
+    raw = stream.getvalue().encode()
+    if path.exists():
+        require(path.read_bytes() == raw, f"Changed export {name}")
+    else:
+        path.write_bytes(raw)
+
+
+def support(stage):
+    counts = []
+    for group in (POOLS if stage == "intake" else ("brook" if stage == "inspect" else "field",)):
+        blocks = [b for b in PANELS[stage] if b.startswith(group)]
+        endpoints = [u for b in blocks for u in read(HERE / b / "qualified.json")["endpoints"]]
+        for c in ("all", 0, 1):
+            selected = [u for u in endpoints if c == "all" or u["clause"] == c]
+            valid = [u for u in selected if u["eligible"]]
+            sizes = Counter((u["table"], u["clause"]) for u in valid)
+            directions = sum(k*(k-1) for k in sizes.values())
+            by_target = Counter(u["op"] for u in valid for _ in range(sizes[u["table"], u["clause"]]-1))
+            require(sum(by_target.values()) == directions, "Endpoint inventory")
+            hits = sum(sum(u["donor_hits"]) for u in selected)
+            counts.append(dict(bank=group, clause=c, tables=len({u["table"] for u in selected}),
+                               choices=16*len(selected), correct=hits, endpoints=len(selected),
+                               qualified=len(valid), usable_tables=len({t for (t, _), v in sizes.items() if v > 1}),
+                               usable_menus=len({t.rsplit("-", 1)[0] for (t, _), v in sizes.items() if v > 1}),
+                               directions=directions, **{f"to_{r}": by_target[f"set{r}"] for r in range(4)}))
+    require(sum(c["directions"] for c in counts if c["clause"] == "all") == len(collect(PANELS[stage])[0]),
+            "Direction inventory")
+    export(stage + "_coverage", counts)
+    return [c for c in counts if c["clause"] == "all"]
+
+
+def sampling():
+    selections = evidence.selection()
+    units, cases, _ = collect(PANELS["intake"])
+    by_id = {identify(u): u for u in units}
+    samples = []
+    summary = []
+    for pool in POOLS:
+        pair_sets, noun_sets = [], []
+        for seed in SEEDS:
+            keys = selections[fit_id(pool, seed)]
+            chosen = [by_id[k] for k in keys]
+            names = {cases[u["donor_ids"][0], 0]["menu"] for u in chosen}
+            pairs = {k for k in keys if by_id[k]["recipient_op"] < by_id[k]["source_op"]}
+            require(len(pairs) == len(names) == 6 and len(chosen) == 12, "Invalid sampling unit")
+            pair_sets.append(pairs)
+            noun_sets.append(names)
+            for k, u in zip(keys, chosen, strict=True):
+                c = cases[u["donor_ids"][0], 0]
+                samples.append(dict(pool=pool, seed=seed, direction=k, noun=c["menu"], mask=c["mask"],
+                                    clause=c["clause"], origin=u["recipient_op"], destination=u["source_op"]))
+        overlaps = [len(a & b) for a, b in combinations(pair_sets, 2)]
+        summary.append(dict(pool=pool, pairs=48, distinct_pairs=len(set.union(*pair_sets)),
+                            distinct_nouns=len(set.union(*noun_sets)), distinct_batches=len({tuple(sorted(x))
+                            for x in pair_sets}), mean_overlap=Q(sum(overlaps), len(overlaps)),
+                            max_overlap=max(overlaps), distinct_tables=len(
+                                {by_id[k]["table"] for k in set.union(*pair_sets)})))
+    export("exposure", samples)
+    export("overlap", summary)
+    return summary
+
+
+def ranking(stage):
+    choices = evidence.decision(stage)["choices"]
+    rows = []
+    for seed, record in choices.items():
+        rows.append(dict(seed=seed, **record["alerts"], order="|".join(record["ranking"]),
+                         tied="|".join(record["tied"]), selected=record["winner"]))
+    export(stage + "_choices", rows)
+    return rows
+
+
+def detail(result, plans):
+    rows = []
+    for seed in SEEDS:
+        a, b = [v[str(seed)] for v in plans]
+        candidates = result["candidates"]
+        for step in (2, 4):
+            scores = {p: candidates[checkpoint(fit_id(p, seed), step)] for p in POOLS}
+            greatest = max(x["full"] for x in scores.values())
+            for p in POOLS:
+                rows.append(dict(seed=seed, pool=p, step=step, flags1=a["alerts"][p], flags4=b["alerts"][p],
+                                 chose1=int(a["winner"] == p), chose4=int(b["winner"] == p),
+                                 **scores[p], shortfall=greatest-scores[p]["full"]))
+    export("candidate_outcomes", rows)
+    export("paired_scores", (dict(seed=seed, rule=k, **values)
+                              for seed, outcomes in result["paired"].items() for k, values in outcomes.items()))
+    export("contrasts", (dict(contrast=k, **values["mean"], wins=values["wins"], ties=values["ties"],
+                            defeats=values["losses"], meets=int(values["criterion"]),
+                            primary=int(k in {a+"-"+b for a, b in PRIMARY}))
+                         for k, values in result["contrasts"].items()))
+
+
+def transfer_detail(units, labels):
+    for u in units:
+        j = int(u["source_op"][-1])
+        for label in labels:
+            row_hits = u["row_hits"][label]
+            yield dict(direction=u["id"], table=u["table"], clause=u["clause"], origin=u["recipient_op"],
+                       destination=u["source_op"], fit=label, full=int(passes(u, label)),
+                       target=int(row_hits[j] == 4), kept=int(protected(u, label)),
+                       new_loss=int(protected(u, "copy") and not protected(u, label)),
+                       **{f"row{r}": x for r, x in enumerate(row_hits)})
+
+
+def changes(units, plans):
+    for seed in SEEDS:
+        for label, choice, step in (("early2", 0, 2), ("early4", 0, 4), ("late4", 1, 4)):
+            key = checkpoint(plans[choice][str(seed)]["fit"], step)
+            gains = sum(passes(u, key) and not passes(u, "copy") for u in units)
+            drops = sum(passes(u, "copy") and not passes(u, key) for u in units)
+            row_failures = Counter()
+            affected = 0
+            for u in units:
+                if protected(u, "copy") and not protected(u, key):
+                    affected += 1
+                    row_failures.update(r for r in range(4)
+                                        if r != int(u["source_op"][-1]) and u["row_hits"][key][r] < 4)
+            yield dict(seed=seed, rule=label, checkpoint=key, fixes=gains, regressions=drops,
+                       complete=sum(passes(u, key) for u in units), new_loss=affected,
+                       **{f"lost_row{r}": row_failures[r] for r in range(4)})
+
+
+def sensitivity(units, result, plans):
+    """Reuse the prespecified choices. Every remaining eligible table retains one vote."""
+    tables = defaultdict(list)
+    for u in units:
+        tables[u["table"].rsplit("-", 1)[0]].append(u)
+    for seed, row in result["omissions"].items():
+        for key, values in row["deltas"].items():
+            yield dict(unit="seed", omitted=seed, contrast=key, **values, **row["primary"])
+    for noun in sorted(tables):
+        other = [u for k, rows in tables.items() if k != noun for u in rows]
+        if not other or not any(protected(u, "copy") for u in other):
+            continue
+        scores = {m: metric(other, m) for m in result["candidates"]}
+        compared = compare(scores, *plans)
+        for a, b in PRIMARY:
+            key = a+"-"+b
+            v = compared["contrasts"][key]["mean"]
+            yield dict(unit="noun", omitted=noun, contrast=key, **v, **compared["primary"])
+
+
+def subgroups(units, result, plans):
+    """Describe support after scoring. Never reselect on a subgroup."""
+    cuts = {"destination": lambda u: u["source_op"],
+            "layout": lambda u: str(int(u["table"].rsplit("-", 1)[1]))}
+    for cut, category in cuts.items():
+        groups = defaultdict(list)
+        for u in units:
+            groups[category(u)].append(u)
+        require({k: len(v) for k, v in groups.items()} == result["coverage"]["test"][cut],
+                "Scoring breakdown changed")
+        sums = Counter()
+        for group, part in sorted(groups.items()):
+            scores = {fit: metric(part, fit) for fit in result["candidates"]}
+            means = compare(scores, *plans)["means"]
+            for name in ("copy", "blind2", "early2", "blind4", "late4", "mix4", "early4"):
+                values = metric(part, "copy") if name == "copy" else means[name]
+                sums[name] += values["full"]
+                yield dict(cut=cut, group=group, directions=len(part), rule=name, **values)
+        for rule, total in sums.items():
+            ref = result["copy"] if rule == "copy" else result["means"][rule]
+            require(total == Q(ref["full"]), f"Nonadditive complete counts for {rule}")
+
+
+def final_tables():
+    result = read(HERE / "result.json")
+    require(result["primary"] is not None, "No scoring support")
+    plans = [evidence.decision(k)["choices"] for k in ("look1", "look4")]
+    units = evidence.measurements("evaluate")
+    labels = ["copy", *result["candidates"]]
+    detail(result, plans)
+    export("changes", changes(units, plans))
+    export("directions", transfer_detail(units, labels))
+    export("sensitivity", sensitivity(units, result, plans))
+    export("subgroups", subgroups(units, result, plans))
+    return dict(eligible=len(units), decisions=result["primary"])
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("stage", choices=(*PANELS, *MEASURE))
+    stage = cli.parse_args().stage
+    if stage in PANELS:
+        print(support(stage))
+    elif stage == "screen":
+        print(sampling())
+    elif stage in ("look1", "look4"):
+        print(ranking(stage))
+    else:
+        print(final_tables())
