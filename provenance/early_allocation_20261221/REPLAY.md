@@ -62,6 +62,33 @@ sum of 5,398 seconds includes process startup and repeated model loading.
 It excludes offline checks and gaps between stages. The procedure above
 replays the data on disk. It cannot reconstruct wall times.
 
+## Which answer is correct after moving an edit?
+
+The raw `gold` and `op` fields in a transfer record describe the recipient
+before the move. They grade the intact edit at row *i* (`recipient_op`).
+To grade the transfer, start with that donor's original table and put the
+donor's default at *j* (`source_op`). This restores *i* and keeps the other
+two rows intact. Compare physical action names after undoing the A/B display
+order. A tie fails. Both donors must pass both orders on all four rows.
+
+For example, in the first Field record, donor 0 of
+`word-transfer-accordions-03-c1` has original action indices
+`[1, 1, 0, 0]` and default 0. The recipient edit at row 1 has
+`[1, 0, 0, 0]`. Moving it to row 2 requires `[1, 1, 0, 0]` since row 2
+already holds 0. Both answer orders on row 1 change their correct letter.
+
+Across the evaluation including copy, 50,960 of 203,840 labels change.
+This follows from the design. At *i*, exactly one of the two donors needs a
+different action to restore the row. At *j*, exactly one needs a different
+action to set the default. With two answer orders that gives four changes
+per 16 judgments. They can concern the same donor. The [label audit](../../scripts/audit_transfer_labels.py)
+checks each stored label against *i* and recomputes every row in
+`directions.csv` using *j*. Run it after the exports with
+
+```bash
+PYTHONPATH=src:scripts:. python3 -S scripts/audit_transfer_labels.py provenance/early_allocation_20261221
+```
+
 ## What to inspect
 
 * The three coverage tables split offered and eligible endpoints by
@@ -165,9 +192,15 @@ python -m experiments.relay_distillation.word_transfer_native qualify \
 
 The acquisition blocks are `cedar1`–`cedar5`, `birch1`–`birch5` and
 `pine1`–`pine5`. The two later panels use `brook1`–`brook6` and
-`field1`–`field6` respectively. For each of the other stages use
+`field1`–`field6` respectively.
+
+Use a fresh directory for each stage. The frozen runner can repeat
+completed updates if you restart a partial training stage. Preserve any
+interrupted run and reconcile its saved work before recovery. The directory
+creation below stops a repeated invocation.
 
 ```bash
+mkdir -p "${output:?}" && mkdir "$output/${stage:?}" || exit 1
 python -m experiments.relay_distillation.allocation_native "$stage" \
   --checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation" \
   --seal "$(git rev-parse HEAD)" --out "$output/$stage"
