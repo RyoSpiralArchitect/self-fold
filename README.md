@@ -16,7 +16,7 @@ With the table visible, one update on selected examples improved the 9B writer f
 
 ## Experiments
 
-**[Which default survives an edit?](docs/EDIT_EVIDENCE.md)** A saved four-update intervention moved edits correctly in 41 of 46 eligible directions, up from 13 with direct copying. The other walker’s report still reveals the required action if the destination is known. The note traces the evidence and proposes a test to separate the cues.
+**[Which default survives an edit?](docs/EDIT_EVIDENCE.md)** A saved four-update intervention moved edits correctly in 41 of 46 eligible directions, up from 13 with direct copying. When the destination is known, even a rule that simply takes the first name in the other walker’s two role sentences fits nearly all eligible targets. The note traces the evidence and proposes a test to separate the cues.
 
 [Follow the December studies](docs/EXPERIMENTS_DECEMBER.md) on how to test the model’s own answers before learning from them.
 
