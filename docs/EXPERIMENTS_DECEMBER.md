@@ -4,6 +4,8 @@ Two policies prescribe the same actions in four situations. They differ in which
 
 These development studies follow the [v1.2.1 paper](../paper/working.md). Each entry links to the original protocol or results, including the failed checks. A table can contribute multiple displays, edits, questions and answer orders. Counts on those views do not represent independent tables. Compare methods within the same panel and use each study’s stated denominator.
 
+[Which default survives an edit?](EDIT_EVIDENCE.md) · [日本語](EDIT_EVIDENCE.ja.md) — A reading of the results through study 33, a check of which answers the report makes available and a proposed control.
+
 **A place to start.** [The four-update replication](../provenance/active_edit_20261217/REPLICATION.md) tests whether learned edits transfer to new tables. [The later selection analysis](../provenance/row_priority_20261220/CHOICE.md) asks whether the model’s own answers can help choose among several trained candidates. The first comparison was specified in advance. The second used existing results. A [prospective follow-up](../provenance/early_allocation_20261221/RESULTS.md) reserved a separate set of tables for scoring and tested whether to spend the next update on the candidate with the most consistent answers.
 
 ## Which self-generated labels can a writer use?
