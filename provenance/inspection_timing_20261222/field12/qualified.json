@@ -1,0 +1,3484 @@
+{
+  "candidates_sha256": "cdbe8faf87c8e306e02b9d26f538de20f75f218652fec45582f456855011180b",
+  "coverage": {
+    "by_destination": {
+      "set0": {
+        "candidate_directions": 144,
+        "candidate_endpoints": 48,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 48
+      },
+      "set1": {
+        "candidate_directions": 144,
+        "candidate_endpoints": 48,
+        "qualified_directions": 12,
+        "qualified_endpoints": 13,
+        "report_pairs": 48
+      },
+      "set2": {
+        "candidate_directions": 144,
+        "candidate_endpoints": 48,
+        "qualified_directions": 9,
+        "qualified_endpoints": 6,
+        "report_pairs": 48
+      },
+      "set3": {
+        "candidate_directions": 144,
+        "candidate_endpoints": 48,
+        "qualified_directions": 11,
+        "qualified_endpoints": 9,
+        "report_pairs": 48
+      }
+    },
+    "by_table": {
+      "word-transfer-channels-03": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-channels-05": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-channels-06": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-channels-09": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 2,
+        "qualified_endpoints": 2,
+        "report_pairs": 2
+      },
+      "word-transfer-channels-10": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-channels-12": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 2,
+        "qualified_endpoints": 3,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-03": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 6,
+        "qualified_endpoints": 3,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-05": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-06": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-09": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-10": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-kangaroos-12": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 6,
+        "qualified_endpoints": 4,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-03": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-05": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-06": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-09": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-10": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-strainers-12": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 2,
+        "qualified_endpoints": 2,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-03": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 6,
+        "qualified_endpoints": 3,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-05": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-06": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 1,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-09": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 2,
+        "qualified_endpoints": 2,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-10": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 0,
+        "qualified_endpoints": 0,
+        "report_pairs": 2
+      },
+      "word-transfer-windsurfers-12": {
+        "candidate_directions": 24,
+        "candidate_endpoints": 8,
+        "qualified_directions": 6,
+        "qualified_endpoints": 3,
+        "report_pairs": 2
+      }
+    },
+    "overall": {
+      "candidate_directions": 576,
+      "candidate_endpoints": 192,
+      "qualified_directions": 32,
+      "qualified_endpoints": 28,
+      "report_pairs": 48
+    }
+  },
+  "endpoints": [
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c0-d0",
+        "word-transfer-channels-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c0-d0",
+        "word-transfer-channels-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c0-d0",
+        "word-transfer-channels-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c0-d0",
+        "word-transfer-channels-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c1-d0",
+        "word-transfer-channels-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c1-d0",
+        "word-transfer-channels-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c1-d0",
+        "word-transfer-channels-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-03-c1-d0",
+        "word-transfer-channels-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c0-d0",
+        "word-transfer-channels-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c0-d0",
+        "word-transfer-channels-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c0-d0",
+        "word-transfer-channels-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c0-d0",
+        "word-transfer-channels-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c1-d0",
+        "word-transfer-channels-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c1-d0",
+        "word-transfer-channels-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c1-d0",
+        "word-transfer-channels-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-05-c1-d0",
+        "word-transfer-channels-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c0-d0",
+        "word-transfer-channels-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c0-d0",
+        "word-transfer-channels-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c0-d0",
+        "word-transfer-channels-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c0-d0",
+        "word-transfer-channels-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c1-d0",
+        "word-transfer-channels-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c1-d0",
+        "word-transfer-channels-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c1-d0",
+        "word-transfer-channels-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-06-c1-d0",
+        "word-transfer-channels-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c0-d0",
+        "word-transfer-channels-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c0-d0",
+        "word-transfer-channels-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c0-d0",
+        "word-transfer-channels-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c0-d0",
+        "word-transfer-channels-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c0-d0",
+        "word-transfer-channels-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c0-d0",
+        "word-transfer-channels-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c0-d0",
+        "word-transfer-channels-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c0-d0",
+        "word-transfer-channels-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c1-d0",
+        "word-transfer-channels-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c1-d0",
+        "word-transfer-channels-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c1-d0",
+        "word-transfer-channels-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-10-c1-d0",
+        "word-transfer-channels-10-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c0-d0",
+        "word-transfer-channels-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c0-d0",
+        "word-transfer-channels-12-c0-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c0-d0",
+        "word-transfer-channels-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c0-d0",
+        "word-transfer-channels-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c0-d0",
+        "word-transfer-kangaroos-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c0-d0",
+        "word-transfer-kangaroos-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c0-d0",
+        "word-transfer-kangaroos-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c0-d0",
+        "word-transfer-kangaroos-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c0-d0",
+        "word-transfer-kangaroos-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c0-d0",
+        "word-transfer-kangaroos-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c0-d0",
+        "word-transfer-kangaroos-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c0-d0",
+        "word-transfer-kangaroos-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c1-d0",
+        "word-transfer-kangaroos-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c1-d0",
+        "word-transfer-kangaroos-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c1-d0",
+        "word-transfer-kangaroos-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-05-c1-d0",
+        "word-transfer-kangaroos-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c0-d0",
+        "word-transfer-kangaroos-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c0-d0",
+        "word-transfer-kangaroos-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c0-d0",
+        "word-transfer-kangaroos-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c0-d0",
+        "word-transfer-kangaroos-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c1-d0",
+        "word-transfer-kangaroos-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c1-d0",
+        "word-transfer-kangaroos-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c1-d0",
+        "word-transfer-kangaroos-06-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-06-c1-d0",
+        "word-transfer-kangaroos-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c0-d0",
+        "word-transfer-kangaroos-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c0-d0",
+        "word-transfer-kangaroos-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c0-d0",
+        "word-transfer-kangaroos-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c0-d0",
+        "word-transfer-kangaroos-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c1-d0",
+        "word-transfer-kangaroos-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c1-d0",
+        "word-transfer-kangaroos-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c1-d0",
+        "word-transfer-kangaroos-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-09-c1-d0",
+        "word-transfer-kangaroos-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c0-d0",
+        "word-transfer-kangaroos-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c0-d0",
+        "word-transfer-kangaroos-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c0-d0",
+        "word-transfer-kangaroos-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c0-d0",
+        "word-transfer-kangaroos-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c1-d0",
+        "word-transfer-kangaroos-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c1-d0",
+        "word-transfer-kangaroos-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c1-d0",
+        "word-transfer-kangaroos-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-10-c1-d0",
+        "word-transfer-kangaroos-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c0-d0",
+        "word-transfer-kangaroos-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c0-d0",
+        "word-transfer-kangaroos-12-c0-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        7,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c0-d0",
+        "word-transfer-kangaroos-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c0-d0",
+        "word-transfer-kangaroos-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c0-d0",
+        "word-transfer-strainers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c0-d0",
+        "word-transfer-strainers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c0-d0",
+        "word-transfer-strainers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c0-d0",
+        "word-transfer-strainers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c1-d0",
+        "word-transfer-strainers-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c1-d0",
+        "word-transfer-strainers-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c1-d0",
+        "word-transfer-strainers-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-03-c1-d0",
+        "word-transfer-strainers-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c0-d0",
+        "word-transfer-strainers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c0-d0",
+        "word-transfer-strainers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c0-d0",
+        "word-transfer-strainers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        7,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c0-d0",
+        "word-transfer-strainers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c1-d0",
+        "word-transfer-strainers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c1-d0",
+        "word-transfer-strainers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c1-d0",
+        "word-transfer-strainers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-05-c1-d0",
+        "word-transfer-strainers-05-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c0-d0",
+        "word-transfer-strainers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c0-d0",
+        "word-transfer-strainers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c0-d0",
+        "word-transfer-strainers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c0-d0",
+        "word-transfer-strainers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c1-d0",
+        "word-transfer-strainers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c1-d0",
+        "word-transfer-strainers-06-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c1-d0",
+        "word-transfer-strainers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-06-c1-d0",
+        "word-transfer-strainers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c0-d0",
+        "word-transfer-strainers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c0-d0",
+        "word-transfer-strainers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c0-d0",
+        "word-transfer-strainers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c0-d0",
+        "word-transfer-strainers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c1-d0",
+        "word-transfer-strainers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c1-d0",
+        "word-transfer-strainers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c1-d0",
+        "word-transfer-strainers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-09-c1-d0",
+        "word-transfer-strainers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c0-d0",
+        "word-transfer-strainers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c0-d0",
+        "word-transfer-strainers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c0-d0",
+        "word-transfer-strainers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c0-d0",
+        "word-transfer-strainers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c1-d0",
+        "word-transfer-strainers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c1-d0",
+        "word-transfer-strainers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c1-d0",
+        "word-transfer-strainers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-10-c1-d0",
+        "word-transfer-strainers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c0-d0",
+        "word-transfer-strainers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        7,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c0-d0",
+        "word-transfer-strainers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c0-d0",
+        "word-transfer-strainers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c0-d0",
+        "word-transfer-strainers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        7,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c0-d0",
+        "word-transfer-windsurfers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c0-d0",
+        "word-transfer-windsurfers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c0-d0",
+        "word-transfer-windsurfers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c0-d0",
+        "word-transfer-windsurfers-03-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c0-d0",
+        "word-transfer-windsurfers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c0-d0",
+        "word-transfer-windsurfers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c0-d0",
+        "word-transfer-windsurfers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c0-d0",
+        "word-transfer-windsurfers-05-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c1-d0",
+        "word-transfer-windsurfers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c1-d0",
+        "word-transfer-windsurfers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c1-d0",
+        "word-transfer-windsurfers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-05-c1-d0",
+        "word-transfer-windsurfers-05-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-05"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c0-d0",
+        "word-transfer-windsurfers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c0-d0",
+        "word-transfer-windsurfers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c0-d0",
+        "word-transfer-windsurfers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c0-d0",
+        "word-transfer-windsurfers-06-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c1-d0",
+        "word-transfer-windsurfers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c1-d0",
+        "word-transfer-windsurfers-06-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c1-d0",
+        "word-transfer-windsurfers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-06-c1-d0",
+        "word-transfer-windsurfers-06-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-06"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c0-d0",
+        "word-transfer-windsurfers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c0-d0",
+        "word-transfer-windsurfers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c0-d0",
+        "word-transfer-windsurfers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c0-d0",
+        "word-transfer-windsurfers-09-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c0-d0",
+        "word-transfer-windsurfers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c0-d0",
+        "word-transfer-windsurfers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c0-d0",
+        "word-transfer-windsurfers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        4,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c0-d0",
+        "word-transfer-windsurfers-10-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c1-d0",
+        "word-transfer-windsurfers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c1-d0",
+        "word-transfer-windsurfers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c1-d0",
+        "word-transfer-windsurfers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-10-c1-d0",
+        "word-transfer-windsurfers-10-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-10"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        7,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c0-d0",
+        "word-transfer-windsurfers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c0-d0",
+        "word-transfer-windsurfers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        7
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c0-d0",
+        "word-transfer-windsurfers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 0,
+      "donor_hits": [
+        6,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c0-d0",
+        "word-transfer-windsurfers-12-c0-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        6
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "eligible": false,
+      "menu_order": 0,
+      "op": "set0",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set1",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set2",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_hits": [
+        8,
+        8
+      ],
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "eligible": true,
+      "menu_order": 0,
+      "op": "set3",
+      "table": "word-transfer-windsurfers-12"
+    }
+  ],
+  "protocol_sha256": "0e678f5e0385a2e05f526dbb5878b9748479686106cca387bc93f3f8ce963820",
+  "qualification_closed_sha256": "1f2e8389366767b2e5f1a49a302cd7c72d8f55fe785941763d7c329d577eebfb",
+  "qualification_records_sha256": "f61f098dd362c7ab33d9a0b4cbf4e40fcdb435942d12a7106f3d8f56c31882cb",
+  "qualification_runtime_sha256": "11fabc336b06fbc7f0e58ded429a9a861c0fb5c42f0c88c84eac0ea445c644fa",
+  "units": [
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-channels-09-c1-d0",
+        "word-transfer-channels-09-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-channels-09"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-channels-12-c1-d0",
+        "word-transfer-channels-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-channels-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set2",
+      "switch_change": "both",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set1",
+      "switch_change": "both",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set3",
+      "switch_change": "second",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-03-c1-d0",
+        "word-transfer-kangaroos-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set2",
+      "switch_change": "second",
+      "table": "word-transfer-kangaroos-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set2",
+      "switch_change": "both",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set1",
+      "switch_change": "both",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set3",
+      "switch_change": "second",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-kangaroos-12-c1-d0",
+        "word-transfer-kangaroos-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set2",
+      "switch_change": "second",
+      "table": "word-transfer-kangaroos-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-strainers-12-c1-d0",
+        "word-transfer-strainers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-strainers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set2",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set1",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set3",
+      "switch_change": "second",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-03-c1-d0",
+        "word-transfer-windsurfers-03-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set2",
+      "switch_change": "second",
+      "table": "word-transfer-windsurfers-03"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set2",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-09-c1-d0",
+        "word-transfer-windsurfers-09-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set1",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-09"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set2",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set1",
+      "source_op": "set3",
+      "switch_change": "first",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set1",
+      "switch_change": "both",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set2",
+      "source_op": "set3",
+      "switch_change": "second",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set1",
+      "switch_change": "first",
+      "table": "word-transfer-windsurfers-12"
+    },
+    {
+      "clause": 1,
+      "donor_ids": [
+        "word-transfer-windsurfers-12-c1-d0",
+        "word-transfer-windsurfers-12-c1-d1"
+      ],
+      "menu_order": 0,
+      "recipient_op": "set3",
+      "source_op": "set2",
+      "switch_change": "second",
+      "table": "word-transfer-windsurfers-12"
+    }
+  ]
+}
