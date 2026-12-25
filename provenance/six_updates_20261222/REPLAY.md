@@ -70,6 +70,19 @@ To reproduce the static figure with Matplotlib installed, run
 `python "$study/plot.py" --out /path/to/figure.png`. The figure code checks
 the paired values against the decision before drawing.
 
+## Reading the two edit targets
+
+The raw transfer field `gold` grades the recipient edit at *i*.
+For the moved edit, restore *i* from the donor's original table and
+set *j* (`source_op`) to that donor's default. Reverse the display
+mapping when the answer order changes. See the [worked example](../early_allocation_20261221/REPLAY.md#which-answer-is-correct-after-moving-an-edit).
+In this evaluation 36,848 of 147,392 labels differ, counting copy and all fitted checkpoints.
+To check the stored labels and every row of `directions.csv` from the A/B scores, run
+
+```bash
+PYTHONPATH=src:scripts:. python3 -S scripts/audit_transfer_labels.py provenance/six_updates_20261222
+```
+
 ## What the records mean
 
 * The three coverage tables report the number of eligible endpoints and
@@ -196,9 +209,16 @@ python -m experiments.relay_distillation.word_transfer_native qualify \
 
 The acquisition blocks are `cedar1`–`cedar5`, `birch1`–`birch5` and
 `pine1`–`pine5`. The two later panels use `brook1`–`brook6` and
-`field1`–`field6` respectively. For each of the other stages use
+`field1`–`field6` respectively.
+
+Use a fresh directory for each stage. The frozen runner can repeat
+completed updates if you restart a partial training stage. Preserve any
+interrupted run and reconcile its saved work before recovery. The directory
+creation below stops a repeated invocation. The signed-zero wrapper also needs
+this directory before it can write its first manifest.
 
 ```bash
+mkdir -p "${output:?}" && mkdir "$output/${stage:?}" || exit 1
 python -m provenance.six_updates_20261222.unit_copy "$stage" \
   --checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation" \
   --seal "$(git rev-parse HEAD)" --out "$output/$stage"
