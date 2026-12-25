@@ -60,6 +60,19 @@ python "$study/plot.py" --out /path/to/summary.png
 python "$study/plot_depth.py" --out /path/to/directions.png
 ```
 
+## Reading the two edit targets
+
+The raw transfer field `gold` grades the recipient edit at *i*.
+For the moved edit, restore *i* from the donor's original table and
+set *j* (`source_op`) to that donor's default. Reverse the display
+mapping when the answer order changes. See the [worked example](../early_allocation_20261221/REPLAY.md#which-answer-is-correct-after-moving-an-edit).
+In this evaluation 62,488 of 249,952 labels differ, counting copy and all fitted checkpoints.
+To check the stored labels and every row of `directions.csv` from the A/B scores, run
+
+```bash
+PYTHONPATH=src:scripts:. python3 -S scripts/audit_transfer_labels.py provenance/eight_updates_20261222
+```
+
 ## Evidence map
 
 - The three split coverage tables retain failed endpoints and directions
@@ -189,7 +202,13 @@ python -m experiments.relay_distillation.word_transfer_native qualify \
 The gain stages are `screen`, `first`, `look1`, `spend`, `finish` and
 `evaluate`. Interleave them with qualification in the order shown above.
 
+Use a fresh directory for each stage. The frozen runner can repeat
+completed updates if you restart a partial training stage. Preserve any
+interrupted run and reconcile its saved work before recovery. The directory
+creation below stops a repeated invocation.
+
 ```bash
+mkdir -p "${output:?}" && mkdir "$output/${stage:?}" || exit 1
 python -m experiments.relay_distillation.eight_native "$stage" \
   --checkpoint "$checkpoint" --training "$training" --evaluation "$evaluation" \
   --seal "$(git rev-parse HEAD)" --out "$output/$stage"
