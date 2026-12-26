@@ -5,7 +5,7 @@ import unittest
 from experiments.relay_distillation import row_order_panel as q, row_order_fresh as f
 from experiments.relay_distillation import role_sources_panel as p, role_sources_units as u
 from experiments.relay_distillation.role_sources_routes import complementary
-from provenance.row_order_20261226 import cross_order, decompose, selection_scores, serial
+from provenance.row_order_20261226 import cross_order, decompose, first_name, selection_scores, serial
 
 
 class RelationTests(unittest.TestCase):
@@ -22,6 +22,21 @@ class RelationTests(unittest.TestCase):
             self.assertEqual([a >> h & 1 for h in q.DISPLAY], [b >> h & 1 for h in q.rotation(k)])
             if k == 1:
                 self.assertEqual((b ^ a).bit_count(), 4 if a in (6, 9) else 2)
+
+    def test_two_agreements_pair_complements_for_every_order(self):
+        for a, k in product(q.MASKS, q.SHIFTS):
+            b = serial.move_names(a, k)
+            self.assertEqual(first_name.agreements(a, b, k), [True] * 4)
+            self.assertEqual(first_name.agreements(a, 15-b, k), [False] * 4)
+            pairs = [m for m in (3, 5, 6) if m not in (b, 15-b)]
+            self.assertEqual(len(pairs), 2)
+            for m in pairs:
+                agree = first_name.agreements(a, m, k)
+                self.assertEqual(sum(agree), 2)
+                self.assertEqual(first_name.agreements(a, 15-m, k), [not flag for flag in agree])
+        for a in (3, 5, 10, 12):
+            b = a if a in (5, 10) else 15-a
+            self.assertEqual(first_name.agreements(a, b, 1), [True, False, True, False])
 
     def test_decompose_no_double_count(self):
         rows = [dict(Q0=a, Q1=b, S0=c, S1=d) for a, b, c, d in product((False, True), repeat=4)]

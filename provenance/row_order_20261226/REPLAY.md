@@ -29,6 +29,7 @@ python3 -S -m "$pkg.row_order_reader_scores"
 python3 -S -m "$study.robustness"
 python3 -S -m "$study.decompose" read
 python3 -S -m "$study.serial" read
+python3 -S -m "$study.first_name" read
 python3 -S -m "$study.cross_order" read
 python3 -S -m "$pkg.row_order_fresh"
 python3 -S -m "$study.selection" fresh
@@ -37,6 +38,7 @@ python3 -S -m "$study.selection_scores" fresh --reading
 python3 -S -m "$study.cue_transfer"
 python3 -S -m "$study.decompose" evaluate
 python3 -S -m "$study.serial" evaluate
+python3 -S -m "$study.first_name" evaluate
 python3 -S -m "$study.cross_order" evaluate
 python3 -S -m "$study.audit"
 python3 -S -m "$study.choice_audit"
