@@ -237,6 +237,19 @@ function observeLetters(){
   });
 }
 
+function tradeSection(){
+  const X=D.fresh.trade,Y=X.outcomes,R=X.repaired,V=Y.cross;
+  const rows=[["target","指定行"],["kept","他の3行"],["joint","両方"]].map(([key,title])=>
+    [title,V[key+"_before"],V[key+"_after"],V[key+"_gain"],V[key+"_loss"]]);
+  const leak=Y["text.row.default"];
+  return article("増えたのは、どちらの正解か",
+    "<p>同じ1,152対の全64問を、指定行の16問と他の3行の48問に分けて再集計した。誤記がある場合も、本来見せるはずの表に照らした。</p>"+
+    table(["対ごとに求める正答","元のまま","順を戻す","回復","損失"],rows)+
+    "<blockquote>新たに通った "+V.joint_gain+" 対のうち "+R.kept_only+" 対では、元から指定行は全問正答。残り "+R.both+" 対では両方が回復した。</blockquote>"+
+    "<p>別の組では、元の報告に二人それぞれの既定が書き込まれていた。この "+leak.n+" 組は、報告だけを編集しても "+leak.target_before+" 組で指定行が通った。全行が通ったのは "+leak.joint_before+" 組だった。</p>"+
+    note("ここは事後の切り分け。報告だけの検査は片側の表と一つの指示で1組。上の回復した対では、どちらの表でも元の報告だけで指定行が通ったケースはなかった。"));
+}
+
 function showFresh(){
   const X=D.fresh,R=X.result,W=X.writer,F=R.pairs,A=F.all,B=F.both_clauses,T=W.quartets.groups.all,aux=W.secondary.groups;
   const labels=Object.keys(namesOfMode);
@@ -258,16 +271,16 @@ function showFresh(){
   const rank = v=>v.n?[v.higher+" / "+v.tied+" / "+v.lower,pct(v.higher+.5*v.tied,v.n)]:["—","—"];
   const moves=W.quartets.paired;
   const outcome=(condition,base)=>condition>base?"good":condition<base?"warn":"";
-  $("transfer").innerHTML=article("同じ名詞で、書く順と読む順を分けた",
-    "<p>以前使った名詞を外し、新しい8名詞それぞれに6種類の行動名を組み合わせた。元の入力もモデルの重みも固定したまま、書き始めだけを ON/OFF から OFF/OFF に替えた。</p>"+
+  $("transfer").innerHTML=article("書くときは一行先から、読むときは元の順に",
+    "<p>以前使った名詞を外し、新しい8名詞それぞれに6種類の行動名を組み合わせた。入力もモデルの重みも固定したまま、書き始めだけを ON/OFF から OFF/OFF に替えた。順を戻す条件では、生成した最後の行を先頭に移すだけで、言葉は一つも直さない。</p>"+
     wrap([["4通すべて正確 /288組",T.original+" → "+T.next,outcome(T.next,T.original)],
           ["交換まで通過 /1,152対",A.original+" → "+A.next,outcome(A.next,A.original)],
           ["行順を戻した場合 /1,152対",A.reset+" 対",outcome(A.reset,A.original)]])+
     "<p>1組は二人×二つの表で書く4通。同じ4通で4種類の編集先を試すので、それぞれ4対になる。全体で <b>288組 × 4行 ＝ 1,152対</b>。各対では、二人とも指定行で自分の既定を選び、残り3行を見えている表どおりに答えることを求めた。</p>"+
     table(["使った報告","4通正確 /288","交換前 /1,152","交換まで /1,152","最上位¹ /1,152","両節順 /576"],byMode)+
     note("交換前は両方の出発点で正答した数。交換までは反対の表との組み合わせも含む64問に加え、報告の正確さと、文章のみ・内部のみでは通らないことも求めた。¹ 全語彙の最上位で別採点。")+
-    "<blockquote>一行ずらして正確に書けるようになったのは "+moves.gain+" 組、逆に失ったのは "+moves.loss+" 組。書き手の事前条件は "+yes(W.primary.passed)+"。</blockquote>")+
-    article("元の条件から、どのくらい増え、何を失ったか",
+    "<blockquote>一行ずらして4通すべて正確になったのは "+moves.gain+" 組、逆に失ったのは "+moves.loss+" 組。書き手の事前条件は "+yes(W.primary.passed)+"。</blockquote>")+
+    tradeSection()+article("元の条件から、どのくらい増え、何を失ったか",
     table(["自己生成","交換まで回復","新規失敗","他3行・元の表","他3行・反対の表","全条件"],flow)+
     note("回復・新規失敗は各1,152対で比較。他3行の欄は2,304回の編集での回復数 / 損失数。両節順・各名詞を一つずつ除外した場合にも正味の増加があり、他3行を守れた数がどちらの表でも減らないことを求めた。")+
     "<h3>入力を OFF/ON から始めた補助試験</h3>"+

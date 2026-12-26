@@ -121,3 +121,69 @@ class ArchivedOrders(unittest.TestCase):
         stops = summary("fresh_writer")["stops"].values()
         self.assertEqual(sum(x["eos"] for x in stops), 3456)
         self.assertFalse(any(x["length"] for x in stops))
+
+    def test_repair_uses_the_same_people_commands_and_presentations(self):
+        # Reconstruct the signed A/B answers directly from the archived triples.
+        # Neither the writer's exactness check nor the normal scoring modules enter.
+        import gzip
+
+        def load_stage(stage, bank):
+            with gzip.open(HERE/stage/(bank+".jsonl.gz")) as stream:
+                return {x["id"]: x for x in map(json.loads, stream)}
+
+        def score(ids, route, visible, j):
+            hit = [True]*4
+            for person, rid in enumerate(ids):
+                trial = answers[rid]
+                cell = trial["edits"]["set"+str(j)]["cells"][trial["aliases"][route]]
+                for pos, (a, b, _) in enumerate(cell["votes"]):
+                    row, order = divmod(pos, 2)
+                    goal = person if row == j else (visible >> row) & 1
+                    hit[row] &= (a > b if order == goal else b > a)
+            return hit[j], all(hit[:j]+hit[j+1:])
+
+        chosen = {(x["table"], int(x["clause"]), int(x["j"])): x for x in rows("tradeoff")}
+        audit = Counter()
+        addresses = ("OFF/OFF", "OFF/ON", "ON/OFF", "ON/ON")
+        for bank in ("reed", "fern", "moss", "pine"):
+            answers = load_stage("evaluate", bank)
+            text = load_stage("transfer", bank)
+            cases = summary(f"fresh/{bank}")["cases"]
+            for case in cases:
+                m = case["mask"]
+                if m >= 8 or case["donor"]:
+                    continue
+                table, clause = case["table"], case["clause"]
+                prefix = table.rsplit("-", 1)[0]
+                ids = {x: [f"{prefix}-{x:02}-c{clause}-d{p}" for p in (0, 1)] for x in (m, 15-m)}
+                for j in range(4):
+                    saved = chosen.pop((table, clause, j))
+                    reports_work = False
+                    for x, rr in ids.items():
+                        before = score(rr, "original.text", x, j)
+                        reports_work |= before[0]
+                        showed = [f"{case['options'][p]} applies at {addresses[j]}."
+                                  in text[rid]["reports"]["original"]["text"].splitlines()
+                                  for p, rid in enumerate(rr)]
+                        if all(showed):
+                            audit["writes_defaults"] += 1
+                            audit["report_reverses"] += before[0]
+                            audit["report_complete"] += all(before)
+                            audit["after_reverses"] += score(rr, "reset.text", x, j)[0]
+                    steps = []
+                    for label, route in (("old", "original"), ("new", "reset")):
+                        checks = [score(ids[a], route+(".own" if a == b else ".opposite"), b, j)
+                                  for a, b in product(ids, repeat=2)]
+                        result = tuple(all(items) for items in zip(*checks, strict=True))
+                        self.assertEqual(result, tuple(saved[label+"_"+k] == "True" for k in ("target", "kept")))
+                        self.assertEqual(all(result), saved[label+"_joint"] == "True")
+                        steps.append(result)
+                    before, after = steps
+                    if not all(before) and all(after):
+                        audit["repairs"] += 1
+                        audit["target_already_correct"] += before[0]
+                        audit["one_or_more_text_targets"] += reports_work
+        self.assertFalse(chosen)
+        self.assertEqual(dict(audit), dict(writes_defaults=207, report_reverses=207, report_complete=31,
+                                          after_reverses=1, repairs=87, target_already_correct=77,
+                                          one_or_more_text_targets=0))

@@ -67,7 +67,7 @@ def fresh():
     return dict(nouns=[w for block in f.NOUNS.values() for w in block], adjectives=f.PAIR_NAMES,
                 writer=read(q.HERE/"fresh_writer.json"), result=read(q.HERE/"fresh_reader.json"),
                 selected=read(q.HERE/"selected_reading.json"), choices=read(q.HERE/"fresh_selected_writing.json"),
-                disagreement=read(q.HERE/"disagreement.json"),
+                disagreement=read(q.HERE/"disagreement.json"), trade=read(q.HERE/"tradeoff.json"),
                 cost=read(q.HERE/"fresh_request_cost.json"), ceilings=read(q.HERE/"evaluate_compatibility.json"),
                 grid=grid, cases=detail)
 

@@ -45,6 +45,7 @@ python3 -S -m "$study.serial" evaluate
 python3 -S -m "$study.first_name" evaluate
 python3 -S -m "$study.cross_order" evaluate
 python3 -S -m "$study.witness" evaluate
+python3 -S -m "$study.tradeoff"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.choice_audit"
 # Optional, with the original Git commits present
@@ -106,6 +107,12 @@ later panels. Generated HTML is outside the measurement archive.
   both prefixes and both answer orders. The columns ending in `_top`
   repeat the test with full-vocabulary greedy decisions and their own
   controls. The signed A/B criterion always treats a tie as a miss.
+- [The paired tradeoff](tradeoff.csv) separates all 16 destination
+  answers from the other 48 answers in each 64-choice crossing. In
+  [the counts](tradeoff.json), `kept_only` means that only protection
+  needed repair. The `text.row.default` subset uses the two emitted
+  names at the actual command address before editing. A [separate check](../../tests/test_row_order_archive.py)
+  recounts these from the native triples and reports.
 - [fresh_decisions.csv](fresh_decisions.csv) scores every read against
   the intended visible table, even when generation failed. Each edit
   supplies 16 scheduled routes and one more scoring of the same
