@@ -11,7 +11,7 @@ Git history nor a model.
 ## Recount the saved choices
 
 From the repository root with Python 3.11 or newer, run the following
-commands. The first seven Python commands reconstruct or check derived
+commands. The first eight Python commands reconstruct or check derived
 files without replacing different results. The separate audit evaluates
 the expected label margins directly, including both menu orders for both
 donors. It does not import the collection or scoring modules.
@@ -26,6 +26,7 @@ python3 -S -m "$pkg.role_sources_panel" qualify
 python3 -S -m "$pkg.role_sources_receipts"
 python3 -S -m "$pkg.role_sources_reports"
 python3 -S -m "$pkg.role_sources_score_b"
+python3 -S -m "$study.boundaries"
 python3 -S -m "$pkg.role_sources_cross"
 python3 -S -m "$pkg.role_sources_score_a"
 python3 -S -m "$study.audit"
