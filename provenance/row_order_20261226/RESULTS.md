@@ -205,6 +205,26 @@ destination results misleading. In the 87 repaired pairs, neither
 original table's text alone had passed the destination for both
 owners. [Breakdown](tradeoff.json) · [Independent check on raw records](../../tests/test_row_order_archive.py)
 
+### Can we spot the failure from the answers?
+
+Of the 966 Reset pairs with all other rows right, 252 edited ON/OFF.
+With the original report, 42 of these got all destination choices
+right. With the complementary report, none did. In all 252 pairs,
+at least once the destination moved with the visible action. It did
+so on all eight comparisons in 14 pairs.
+
+We then [checked the answers retrospectively](STABILITY_RESULTS.md)
+on the entire panel. Require each person to choose one name across
+both displays, both origins and both option orders, and the two
+people to disagree. The check used no correct name. The 114 pairs
+that met it were exactly those with all sixteen destination answers
+correct. Sixteen still missed another row. The same coincidence at
+the destination held separately on all nine archived conditions,
+which reuse many answers. Restricting the check to one option order
+missed errors. Inverting every choice would also preserve these
+relations. A separate check on the direction of the reversal is
+essential before using this signal for learning.
+
 ## What this identifies
 
 - **Words and addresses.** With correct supplied rows in original

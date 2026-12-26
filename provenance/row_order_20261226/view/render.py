@@ -64,7 +64,21 @@ def fresh():
             key = ".".join(line[k] for k in ("noun", "adjectives", "mask", "clause", "j"))
             grid[key]["cue"] = line["cue"] == "True"
     require(len(grid) == 1152 and all("cue" in row for row in grid.values()), "Incomplete panel")
+    with (q.HERE/"stability_units.csv").open(newline="") as stream:
+        units = {s["unit"]: s for s in csv.DictReader(stream) if s["route"] == "reset"}
+    with (q.HERE/"stability_screens.csv").open(newline="") as stream:
+        screens = {s["subset"]: s for s in csv.DictReader(stream)
+                   if s["route"] == "reset" and s["check"] == "consistent"}
+    with (q.HERE/"stability.csv").open(newline="") as stream:
+        example = next(s for s in csv.DictReader(stream)
+                       if s["route"] == "reset" and s["j"] == "2" and s["exact"] == "1"
+                       and s["kept"] == "48" and s["choices"][::2] == "00110011" and s["target"] == "0")
+    label = example["table"]+"-c"+example["clause"]+"-d0"
+    key = next(s for panel in banks.values() for s in panel["cases"] if s["id"] == label)
+    switched = ".".join([key["menu"], key["pair"], example["mask"], example["clause"], example["j"]])
+    require(switched in grid and len(units) == 4 and len(screens) == 7, "Missing comparison")
     return dict(nouns=[w for block in f.NOUNS.values() for w in block], adjectives=f.PAIR_NAMES,
+                motion=read(q.HERE/"stability_motion.json"), units=units, screens=screens, switched=switched,
                 writer=read(q.HERE/"fresh_writer.json"), result=read(q.HERE/"fresh_reader.json"),
                 selected=read(q.HERE/"selected_reading.json"), choices=read(q.HERE/"fresh_selected_writing.json"),
                 disagreement=read(q.HERE/"disagreement.json"), trade=read(q.HERE/"tradeoff.json"),

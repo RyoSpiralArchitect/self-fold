@@ -46,6 +46,7 @@ python3 -S -m "$study.first_name" evaluate
 python3 -S -m "$study.cross_order" evaluate
 python3 -S -m "$study.witness" evaluate
 python3 -S -m "$study.tradeoff"
+python3 -S -m "$study.stability"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.choice_audit"
 # Optional, with the original Git commits present
@@ -113,6 +114,18 @@ later panels. Generated HTML is outside the measurement archive.
   needed repair. The `text.row.default` subset uses the two emitted
   names at the actual command address before editing. A [separate check](../../tests/test_row_order_archive.py)
   recounts these from the native triples and reports.
+- [Destination stability](STABILITY_RESULTS.md) is retrospective.
+  Each [choice string](stability.csv) contains sixteen characters.
+  From slowest to fastest, vary internal origin (smaller numeric mask
+  first), person, A/B order, then display (own followed by complement).
+  The digits 0 and 1 are action indices, x is a tie. The kept field
+  counts the other 48 answers. Exact is required for self-written
+  reports and set to one for independently supplied surfaces.
+  [Unit counts](stability_units.csv) judge each check on the indicated
+  subset. [Partial checks](stability_screens.csv) instead test survivors
+  against all sixteen destination answers and forty-eight other answers.
+  [Motion](stability_motion.json) restricts to Reset, four faithful
+  reports and full protection, with all eight answer pairs retained.
 - [fresh_decisions.csv](fresh_decisions.csv) scores every read against
   the intended visible table, even when generation failed. Each edit
   supplies 16 scheduled routes and one more scoring of the same

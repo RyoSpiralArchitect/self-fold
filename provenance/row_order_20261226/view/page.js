@@ -250,6 +250,53 @@ function tradeSection(){
     note("ここは事後の切り分け。報告だけの検査は片側の表と一つの指示で1組。上の回復した対では、どちらの表でも元の報告だけで指定行が通ったケースはなかった。"));
 }
 
+function relationSection(){
+  const X=D.fresh, T=X.motion, A=T.all, unit=X.units, short=X.screens;
+  const labels=["一人・一つの回答順","一人・両方の回答順","二人・一つの出発点","二人・両方の出発点"];
+  const tag=["one_order_one_person","both_orders_one_person","one_origin","both_origins"];
+  const bySize=tag.map((k,i)=>{
+    const u=unit[k];
+    return [labels[i],u.n,u.stable-u.correct,u.consistent-u.correct,u.correct];
+  });
+  const a=short["both.order0"],b=short["both.order1"],c=short.all;
+  return article("表を替えると、指定した行まで動くか",
+    "<p>自己生成の順を戻した条件で、4通が正確で、編集しない3行も全問正答した "+A.pairs+" 対を追った。同じ人・同じ編集・同じ回答順で、見せる表だけを替える。指定行が元の表の行動から反対の表の行動へ移ったとき、表を追ったと数えた。</p>"+
+    table(["指定行","対象の対","元の表で全問正答","反対の表で全問正答","両方で全問正答","一度でも表を追った"],world.map((w,j)=>[w,T[j].pairs,T[j].aligned_target,T[j].crossed_target,T[j].target,T[j].any_follow]))+
+    "<blockquote>ON/OFF では "+T[2].pairs+" 対すべてで指定行が一度以上表を追った。全8比較で表を追ったのは "+T[2].all_follow+" 対。「04　一対を追う」で同じ編集のまま両方の回答を見比べられる。</blockquote>"+
+    "<h3>正しい既定を知らずに、回答の関係だけでどこまで点検できるか</h3>"+
+    "<p>ここでは誤記を含む全1,152対に戻る。まず、報告を交換しても答えが変わらないことを確認する。さらに、同じ人は見せ方が変わっても同じ行動を選び、二人は互いに逆を選ぶことを求める。見逃しは、その単位の点検を通っても指定行に誤答があった件数。</p>"+
+    table(["調べる単位","件数","不変だけでの見逃し","関係も調べた見逃し","指定行の全問正答"],bySize)+
+    "<p>両方の出発点で二人を調べても、回答順を片方に限ると8問。正順では "+a.pass_count+" 対が点検を通り、全16問を見れば "+a.destination_miss+" 対に誤答が残った。逆順なら "+b.pass_count+" 対中 "+b.destination_miss+" 対。全16問では "+c.pass_count+" 対に指定行の誤答はなかったが、うち "+c.protection_miss+" 対は他の3行で失敗した。</p>"+
+    note("事後の検査。答えを一斉に逆にしても関係は保たれる。正しさの証明はできない。点検は同じ回答を使っていて、次の学習の結果を予測する試験はしていない。"));
+}
+
+function responsePattern(key,mode){
+  const [w,ad,m,c,j]=key.split("."), X=D.fresh;
+  const person=(n,d)=>X.cases["fresh-p"+X.adjectives.indexOf(ad)+"-"+w+"-"+String(n).padStart(2,"0")+"-c"+c+"-d"+d];
+  const rows=[];
+  for(const n of [+m,15-m]) for(const d of [0,1]){
+    const cell=person(n,d).answers[j];
+    const pick=mask=>mode==="cue"?(person(mask,d).choice?"reset":"original"):mode;
+    const take=(mask,arm)=>cell[pick(mask)+"."+arm].slice(2*j,2*j+2);
+    rows.push([take(n,"own"),take(15-n,"opposite")]);
+  }
+  const stable=rows.every(([a,b])=>a===b&&!a.includes("?"));
+  const one=rows[0][0][0],two=rows[1][0][0];
+  const consistent=stable && one!==two && rows.every(([a],i)=>a===(i%2?two:one).repeat(2));
+  return {rows,stable,consistent};
+}
+
+function showPattern(key,mode,decode){
+  const p=responsePattern(key,mode);
+  const names=s=>Array.from(s,decode).join(" / ");
+  const lines=p.rows.map(([a,b],i)=>["表"+(1+Math.floor(i/2))+"　"+(i%2?"二人目":"一人目"),names(a),names(b),
+    a.includes("?")||b.includes("?")?"同点あり":a===b?"変わらず":"変化あり"]);
+  return "<h3>指定行の16問を並べてみる</h3>"+
+    table(["出発点・人","元の表","反対の表","表を替えたとき"],lines)+
+    "<p>表を替えても不変　"+yes(p.stable)+"　 同じ人は一定で二人は反対　"+yes(p.consistent)+"</p>"+
+    note("各欄は選択肢を正順 / 逆順で見せたときの行動。両方の点検とも、既定が何かは使わない。二人の答えが一斉に逆でも通りうる。");
+}
+
 function showFresh(){
   const X=D.fresh,R=X.result,W=X.writer,F=R.pairs,A=F.all,B=F.both_clauses,T=W.quartets.groups.all,aux=W.secondary.groups;
   const labels=Object.keys(namesOfMode);
@@ -280,7 +327,7 @@ function showFresh(){
     table(["使った報告","4通正確 /288","交換前 /1,152","交換まで /1,152","最上位¹ /1,152","両節順 /576"],byMode)+
     note("交換前は両方の出発点で正答した数。交換までは反対の表との組み合わせも含む64問に加え、報告の正確さと、文章のみ・内部のみでは通らないことも求めた。¹ 全語彙の最上位で別採点。")+
     "<blockquote>一行ずらして4通すべて正確になったのは "+moves.gain+" 組、逆に失ったのは "+moves.loss+" 組。書き手の事前条件は "+yes(W.primary.passed)+"。</blockquote>")+
-    tradeSection()+article("元の条件から、どのくらい増え、何を失ったか",
+    tradeSection()+relationSection()+article("元の条件から、どのくらい増え、何を失ったか",
     table(["自己生成","交換まで回復","新規失敗","他3行・元の表","他3行・反対の表","全条件"],flow)+
     note("回復・新規失敗は各1,152対で比較。他3行の欄は2,304回の編集での回復数 / 損失数。両節順・各名詞を一つずつ除外した場合にも正味の増加があり、他3行を守れた数がどちらの表でも減らないことを求めた。")+
     "<h3>入力を OFF/ON から始めた補助試験</h3>"+
@@ -310,6 +357,8 @@ function showExample(){
   const detailModes={...namesOfMode,cue:"二通を点検して選択"};
   const winner=keys.find(k=>!flag(k,"original")&&flag(k,"reset"))||keys.find(k=>flag(k,"supplied"))||keys[0];
   const examples=[
+    ["ON/OFF も表を追う",X.switched,"reset"],
+    ["一定でも誤る",keys.find(k=>{const s=responsePattern(k,"original");return s.stable&&!s.consistent;}),"original"],
     ["点検で回復",keys.find(k=>flag(k,"cue")&&!flag(k,"reset")),"cue"],
     ["点検で失う",keys.find(k=>!flag(k,"cue")&&flag(k,"reset")),"cue"],
     ["元のまま通る",keys.find(k=>flag(k,"original")),"original"],
@@ -383,7 +432,7 @@ function showExample(){
       "<p>① "+esc(words[0])+"　② "+esc(words[1])+"。◆ "+world[j]+" を各人の既定に戻す。表の 0 は①、1 は②。並びは ON/OFF、OFF/OFF、OFF/ON、ON/ON。</p>"+
       table(["行","出発点","表示の設計","正解1","一人目","正解2","二人目"],answers)+
       note("答えは候補名を正順 / 逆順で見せたときに選んだ行動。各人で両方正しいセルを緑で示す。表示の設計は本来見せるはずの表で、実際に渡した文章は下に示す。")+
-      cols(textTable(0),textTable(1))+trials+
+      cols(textTable(0),textTable(1))+showPattern(tokens.join("."),mode,decode)+trials+
       note("今見ている16問のほかに、両方の出発点と両方の表示を掛け合わせた全64問の正答、正確で共通の4通、単独の経路が通らないことが必要。合否は全語彙の最上位と別に、A/Bの得点差で評価。上の例は条件に合う先頭の対から選んだ。");
   }
   function jump(key,mode){
