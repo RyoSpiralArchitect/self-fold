@@ -33,7 +33,8 @@ def writer():
 
 def reader():
     return dict(scores=read(q.HERE/"reader.json"), intersection=read(q.HERE/"intersection.json"),
-                position=read(q.HERE/"read_first_name.json"), ceilings=read(q.HERE/"read_compatibility.json"))
+                position=read(q.HERE/"read_first_name.json"), witness=read(q.HERE/"read_witness.json"),
+                ceilings=read(q.HERE/"read_compatibility.json"))
 
 
 def fresh():

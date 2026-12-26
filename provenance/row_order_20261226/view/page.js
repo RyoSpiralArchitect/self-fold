@@ -100,6 +100,49 @@ function requests(){
     note("節約できる通数は、両方とも生成済みの記録で同じ選択になることを確認した試算。実測の短縮時間は含まない。補助試験の生成は別に数えている。"));
 }
 
+function oneCase(){
+  const data=D.reader.witness, chosen=data.passing[0];
+  const labels=values=>values.map(m=>[m,assignments(m)]);
+  const counts=chosen.by_order.map((b,k)=>[world[seq(k)[0]],b.target,b.protected,b.complete,b.greedy]);
+  return article("一例を追う　六つの表で既定を使い分ける",
+    "<p>同じ二人に OFF/ON で各自の既定を使うよう伝えた。内部の出発点は二つ。質問の直前に見せる4行を入れ替え、指定行だけが本人に、残りが新しい表に従うかを見た。</p>"+
+    wrap([["六つの表と両節順をすべて通過",data.counts.supplied+" / "+data.counts.n],
+      ["元の順で書いた正確な報告",chosen.writes.original+" / 24"],
+      ["ずらして書いた正確な報告",chosen.writes.reset+" / 24"]])+
+    "<p>結果を見て選んだ唯一の例。出発点2通り × 表6通り × 節順2通りの24組、それぞれ16問。行動の 0 は large tablets、1 は small tablets。下の4桁は ON/OFF、OFF/OFF、OFF/ON、ON/ON の順。</p>"+
+    controls(options("w-orig","内部の出発点",labels([3,12]),3)+options("w-see","見せる表",labels(masks),12)+
+      options("w-st","既定を述べる順",clauseOpts,0)+options("w-roll","読むときの先頭",steps.map(k=>[k,world[seq(k)[0]]]),0))+
+    '<div id="w-proof"></div>'+
+    table(["先頭の行","指定行 /96","他3行 /288","全問正答 /24組","全語彙で正答 /384"],counts)+
+    note("自己生成した24通は並べ直すと手渡しの正しい表と一字ずつ一致した。ここでは手渡しの表を読んだ記録に照合した。並べ替えで語は書き直していない。1例の中の384問は独立の例ではない。"));
+}
+function watchCase(){
+  const s=D.reader.witness.passing[0];
+  const keys=["w-orig","w-see","w-st","w-roll"];
+  bind(keys,()=>{
+    const [a,b,c,k]=keys.map(id=>+$(id).value);
+    const word=n=>["large","small"][n]||"同点";
+    let hits=0;
+    const rows=seq(k).map(j=>{
+      const row=[(j===s.command?"◆ ":"")+world[j],word((a>>j)&1),word((b>>j)&1)];
+      for(const d of [0,1]){
+        const codes=s.answers[[a,c,b,k,d].join(".")].slice(2*j,2*j+2).split("");
+        const right=j===s.command?d:(b>>j)&1;
+        const n=codes.filter(x=>x===String(right)).length;
+        hits+=n;
+        row.push(word(right),'<td class="'+(n===2?"hit":"error")+'">'+codes.map(word).join(" / ")+'</td>');
+      }
+      return row;
+    });
+    const text=D.writer.cases[[s.noun,b,c].join(".")][0].output1;
+    const visible=seq(k).map(j=>text.split("\n").find(t=>t.endsWith(world[j]+"."))).join("\n");
+    $("w-proof").innerHTML=cols("<h3>二人が書いた同じ報告</h3><pre>"+esc(text)+"</pre>",
+      "<h3>この順で読む</h3><pre>"+esc(visible)+"</pre>")+
+      table(["行","出発点","表示","正解1","一人目","正解2","二人目"],rows)+
+      note("正答 "+hits+" / 16問。◆ の行だけを更新。一人目の既定は large、二人目は small。二つの答えは選択肢が正順 / 逆順のときの行動。");
+  });
+}
+
 function showReads(){
   const stats=D.reader.scores, parts=D.reader.intersection;
   const labels={same:"元のまま",avoid:"他の2行を変更",touch:"指定行ともう1行を変更",complement:"全4行を変更"};
@@ -114,7 +157,7 @@ function showReads(){
     return [k?"＋"+k:"元の順",world[seq(k)[0]],a.exact.complete,s.complete,a.display[k].complete,
       a.display[0].complete,a.display[k].both_clauses];
   });
-  $("read").innerHTML=article("見える表と、内部の編集が食い違ったら",
+  $("read").innerHTML=oneCase()+article("見える表と、内部の編集が食い違ったら",
     "<p>同じ編集の末尾30位置を固定し、質問する直前に見せる正しい4行を入れ替えた。指定行で二人の答えが分かれ、他の3行は新しい表に従えば成功。候補の両順で16問すべての一致を求めた。</p>"+
     table(["見せる表","組数","指定行","他3行","両方","両方の率","最上位も正解¹"],counts)+
     note("¹ 全語彙で正しい記号が全16問で最上位。A/Bの得点差による合否とは独立に数える。同じ編集を4通りの表示順で繰り返し、各表示順を1組と数えた。")+
@@ -123,9 +166,10 @@ function showReads(){
     controls(options("r-type","見える表",Object.entries(labels),"touch")+options("r-metric","両人・両方の回答順でそろえるもの",entries,"target"))+
     '<div id="reader-map"></div>')+
     firstMatch()+limitSection(D.reader.ceilings)+article("自分で書いた行を、そのまま使えるか",
-    "<p>両方の割り当てをそれぞれ出発点にし、元の表と全反転した表のどちらでも正答するかを、同じ384対で調べた。自己生成の合格には4通の報告がすべて正確であることも求めた。</p>"+
+    "<p>両方の割り当てをそれぞれ出発点にし、元の表と全反転した表のどちらでも正答するかを、同じ384対で調べた。自己生成の合格には4通の報告がすべて正確であることも求めた。同じ4通で4種類の指定行を試すため、4通正確の欄も4回ずつ数えた。</p>"+
     table(["出力指定","先頭の行","4通正確","正しい表を供給","自己生成のまま","行順を戻す","そのまま両節順 /192"],shifted)+
     note("指定した行順に正確に書けた文字列と、独立に評価した同一の文字列を照合。行順を戻す列では正確な語だけを元の表示順で読む。文字やアクションの修正はしない。誤記は全件失敗に含めた。"));
+  watchCase();
   bind(["r-type","r-metric"],()=>{
     const kind=$("r-type").value,metric=$("r-metric").value,group=stats.by_type[kind];
     const n=group["address_slot.0.0"].n;
