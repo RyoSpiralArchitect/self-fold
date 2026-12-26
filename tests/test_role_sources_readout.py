@@ -5,7 +5,7 @@ import unittest
 from experiments.relay_distillation import role_sources_panel as p, role_sources_receipts as r
 from experiments.relay_distillation import role_sources_reports as reports, role_sources_routes as routes
 from experiments.relay_distillation import role_sources_score_b as scoring
-from provenance.role_sources_20261226 import audit, boundaries, crossed_reports, writing
+from provenance.role_sources_20261226 import audit, boundaries, crossed_reports, writer_errors, writing
 
 
 class ClosedReads(unittest.TestCase):
@@ -47,6 +47,15 @@ class ClosedReads(unittest.TestCase):
         self.assertEqual(sum(len(x["other"]) for x in cases), 1)
         self.assertEqual(saved["P4"]["top_crossed"], 1)
         self.assertEqual(saved["P4"]["scored_against_visible"]["protected_hits"], 1103)
+
+    def test_exploratory_visible_changes(self):
+        analysis = writer_errors.summarize(self.panels, self.written, self.raw)
+        self.assertEqual(analysis, p.read(p.HERE / "writer_errors.json"))
+        group = analysis["changed_row_count"]["2"]
+        self.assertEqual(group["row2"]["changed"]["read"]["emitted"]["target"], 0)
+        self.assertEqual(group["row2"]["changed"]["read"]["correct"]["target"], 30)
+        self.assertEqual(group["all"]["changed"]["read"]["emitted"]["protected"], 86)
+        self.assertEqual(group["all"]["unchanged"]["read"]["emitted"]["protected"], 86)
 
     def test_independent_margin_recount(self):
         _, intact = audit.check_screen()
