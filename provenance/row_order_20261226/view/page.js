@@ -194,6 +194,49 @@ function decisionSection(){
     "<blockquote>事前条件　書き取り "+yes(S.passed)+"　交換と他3行の保持 "+yes(Q.passed)+"。選択は保存した出力上で再現した。モデルは訓練していない。</blockquote>");
 }
 
+function locations(){
+  const data=D.fresh.disagreement.primary, patterns=data.disagreement;
+  const rows=[["10","元の先頭 ON/OFF だけ"],["01","次の先頭 OFF/OFF だけ"],["11","両方"],["00","どちらも一致"]].map(([key,title])=>{
+    const v=patterns[key];
+    return [title,v.both||0,v.only_original||0,v.only_shifted||0,v.neither||0];
+  });
+  return article("事後分析　どちらの先頭行で食い違ったか",
+    "<p>誤りを見た後で、候補の名前を問わずに二通を比較した。二つの書き出し行のうち、OFF/OFF だけで食い違うときに元の報告を採り、ほかは一行ずらした報告を採るとどうなるか。</p>"+
+    table(["先頭2行の食い違い","両方正しい","元だけ正しい","ずらした方だけ正しい","両方誤り"],rows)+
+    note("先頭2行以外での食い違いもありうる。片方だけ正しい213件では正しい側をすべて選べるが、二通とも誤った5件は救えない。開発用で二行ずらすと、選べたはずの正解を60通逃した。事前の採用規則や読出しには使っていない。")+
+    controls(options("compare-letters","保存した事例を並べてみる",[
+      ["only_original","元だけ正しい"],["only_shifted","一行ずらした方だけ正しい"],
+      ["both_wrong","両方が誤り"],["blind","先頭2行が一致しても両方が誤り"]],"only_original"))+
+    '<div id="letter-cases"></div>');
+}
+function observeLetters(){
+  const X=D.fresh, cases={};
+  for(const [id,value] of Object.entries(X.cases)){
+    const [,idx,noun,mask,c,d]=id.match(/^fresh-p(\d+)-([a-z]+)-(\d+)-c([01])-d([01])$/);
+    const words=X.adjectives[+idx].split(" ").map(w=>w+" "+noun);
+    const gold=j=>words[+mask>>j&1]+" applies at "+world[j]+".";
+    const strings=[value.texts.original,value.texts.next];
+    const valid=strings.map((s,k)=>s===seq(k).map(gold).join("\n"));
+    if(valid[0]&&valid[1]) continue;
+    const annotated=strings.map((s,k)=>{
+      const lines=s.split("\n");
+      return '<pre>'+lines.map((x,r)=>x===gold(seq(k)[r])?esc(x):'<span class="bad">'+esc(x)+'</span>').join("\n")+'</pre>';
+    });
+    const first=strings[0].split("\n"), later=strings[1].split("\n");
+    const flag=valid[0]?"only_original":valid[1]?"only_shifted":
+      first[0]===later[3] && first[1]===later[0]?"blind":"both_wrong";
+    if(!cases[flag])cases[flag]={annotated,choice:value.choice,words,mask,c,d};
+  }
+  bind(["compare-letters"],()=>{
+    const sample=cases[$("compare-letters").value];
+    if(!sample){$("letter-cases").textContent="該当する事例はありません。";return;}
+    const {annotated,choice,words,mask,c,d}=sample;
+    $("letter-cases").innerHTML=cols("<h3>元の依頼</h3>"+annotated[0],"<h3>一行ずらした依頼</h3>"+annotated[1])+
+       note("正解と異なる行を着色。"+esc(words[d])+" が既定で "+(+c?"後":"先")+"に登場。事前の規則が選んだのは"+(choice?"一行ずらした報告。":"元の報告。")+
+       "正しい行動の順は "+seq(0).map(j=>esc(words[+mask>>j&1])).join(" → ")+"（元の順）。");
+  });
+}
+
 function showFresh(){
   const X=D.fresh,R=X.result,W=X.writer,F=R.pairs,A=F.all,B=F.both_clauses,T=W.quartets.groups.all,aux=W.secondary.groups;
   const labels=Object.keys(namesOfMode);
@@ -230,7 +273,7 @@ function showFresh(){
     "<h3>入力を OFF/ON から始めた補助試験</h3>"+
     table(["形容詞","入力と同じ順","一行進める","OFF/OFFを先頭に固定","組数"],[...Object.entries(aux.adjectives),["全体",aux.all]].map(([k,x])=>[k,x.matched,x.advance,x.fixed,x.n]))+
     note("二人の報告がそろった数。ここで生成した報告は判断の試験には使っていない。"))+
-    decisionSection()+requests()+limitSection(D.fresh.ceilings)+article("どの名前で、両方向に通ったか",
+    decisionSection()+requests()+locations()+limitSection(D.fresh.ceilings)+article("どの名前で、両方向に通ったか",
     table(["行動名の対","供給・元の順","供給・ずらす","自分で生成","自分でずらす","順を戻す","色3組平均超¹"],words)+
     note("各行192対。¹ 正しい表を元の順で渡したとき、色3組の平均を上回った名詞数。")+
     controls(options("f-what","下の表に表示する条件",labels.map(k=>[k,namesOfMode[k]]),"reset"))+
@@ -240,6 +283,7 @@ function showFresh(){
     table(["比較範囲","表あり　勝 / 分 / 敗","一致率","内部のみ　勝 / 分 / 敗","一致率"],sign.map(([tag,test])=>[tag,...rank(test.visible),...rank(test.hidden)]))+
     note("交換の成功例の方が失敗例より差が大きければ勝ち。同点を半分と数える。比較には重複があり、独立な試行ではない。どちらの人がどの既定かを知った上での診断。")+
     "<blockquote>同条件内で比較できた名詞は "+pred.informative_nouns+" / 8。事前に決めた予測の条件は "+yes(pred.passed)+"。</blockquote>");
+  observeLetters();
   bind(["f-what"],()=>{
     const mode=$("f-what").value;
     $("noun-map").innerHTML=table(["名詞",...X.adjectives.map(x=>x.replace(" "," / "))],
