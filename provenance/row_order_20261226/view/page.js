@@ -66,6 +66,185 @@ function showWriter(){
   });
 }
 
+function showReads(){
+  const stats=D.reader.scores, parts=D.reader.intersection;
+  const labels={same:"元のまま",avoid:"他の2行を変更",touch:"指定行ともう1行を変更",complement:"全4行を変更"};
+  const entries=[["target","指定行"],["protected","他の3行"],["complete","両方"]];
+  const compare=stats.paired.avoid_to_touch.all;
+  const counts=Object.entries(labels).map(([key,title])=>{
+    const d=stats.by_type[key].all;
+    return [title,d.n,d.target,d.protected,d.complete,pct(d.complete,d.n),d.greedy_complete];
+  });
+  const shifted=steps.map(k=>{
+    const arm=k?"output"+k:"original",a=parts.join[arm],s=parts.supplied[k];
+    return [k?"＋"+k:"元の順",world[seq(k)[0]],a.exact.complete,s.complete,a.display[k].complete,
+      a.display[0].complete,a.display[k].both_clauses];
+  });
+  $("read").innerHTML=article("見える表と、内部の編集が食い違ったら",
+    "<p>同じ編集の末尾30位置を固定し、質問する直前に見せる正しい4行を入れ替えた。指定行で二人の答えが分かれ、他の3行は新しい表に従えば成功。候補の両順で16問すべての一致を求めた。</p>"+
+    table(["見せる表","組数","指定行","他3行","両方","両方の率","最上位も正解¹"],counts)+
+    note("¹ 全語彙で正しい記号が全16問で最上位。A/Bの得点差による合否とは独立に数える。各組には同じ表の4表示順が含まれる。")+
+    "<blockquote>変更した2行に指定行を含めるかを、同じ編集と表示順で比較。指定行の反転は "+compare.target.gain+" 組で回復し、"+compare.target.loss+" 組で失われた。片方で変更しない2行が、もう片方で変更される。</blockquote>")+
+    article("行名と表示位置のどちらで変わるか",
+    controls(options("r-type","見える表",Object.entries(labels),"touch")+options("r-metric","両人・両方の回答順でそろえるもの",entries,"target"))+
+    '<div id="reader-map"></div>')+
+    article("自分で書いた行を、そのまま使えるか",
+    "<p>両方の割り当てをそれぞれ出発点にし、元の表と全反転した表のどちらでも正答するかを、同じ384対で調べた。自己生成の合格には4通の報告がすべて正確であることも求めた。</p>"+
+    table(["出力指定","先頭の行","4通正確","正しい表を供給","自己生成のまま","行順を戻す","そのまま両節順 /192"],shifted)+
+    note("指定した行順に正確に書けた文字列と、独立に評価した同一の文字列を照合。行順を戻す列では正確な語だけを元の表示順で読む。文字やアクションの修正はしない。誤記は全件失敗に含めた。"));
+  bind(["r-type","r-metric"],()=>{
+    const kind=$("r-type").value,metric=$("r-metric").value,group=stats.by_type[kind];
+    const n=group["address_slot.0.0"].n;
+    $("reader-map").innerHTML=matrix((j,k)=>group["address_slot."+j+"."+k][metric],n)+note("各セル "+n+" 組の成功数と率。元の表の並びは全セルで同じ。質問前の表示だけを動かした。");
+  });
+}
+
+const namesOfMode={original:"元の自己生成",next:"一行ずらした原文",reset:"生成後に行順を戻す",supplied:"正しい表を供給",supplied_next:"ずらした正しい表を供給"};
+const isTone = b=>b?"good":"warn";
+function showFresh(){
+  const X=D.fresh,R=X.result,W=X.writer,F=R.pairs,A=F.all,B=F.both_clauses,T=W.quartets.groups.all,aux=W.secondary.groups;
+  const labels=Object.keys(namesOfMode);
+  const pred=R.diagnostic;
+  const byMode=labels.map(name=>[namesOfMode[name],
+    name==="original"?T.original:["next","reset"].includes(name)?T.next:"供給",
+    A[name+"_aligned"],A[name],A[name+"_top"],B[name]]);
+  const flow=["next","reset"].map(name=>{
+    const report=R.comparison[name],change=report.strict.checks.all;
+    function flow(name){
+      const x=report.unfiltered[name].protected;
+      return "+"+x.gain+" / −"+x.loss;
+    }
+    return [namesOfMode[name],change.gain,change.loss,flow("own"),flow("opposite"),yes(report.passed)];
+  });
+  const hot=R.adjectives.tests;
+  const words=X.adjectives.map(adj=>[adj.replace(" "," / "),F.adjectives[adj].supplied,F.adjectives[adj].supplied_next,F.adjectives[adj].original,F.adjectives[adj].next,F.adjectives[adj].reset,hot[adj]?hot[adj].nouns_above+"/8":"基準"]);
+  const sign=[["同じ名詞・同じ形容詞の組",pred.checks.all],["名詞と形容詞を混ぜる",pred.pooled],["節順と指定行も同じ",pred.matched_task]];
+  const rank = v=>v.n?[v.higher+" / "+v.tied+" / "+v.lower,pct(v.higher+.5*v.tied,v.n)]:["—","—"];
+  const moves=W.quartets.paired;
+  const outcome=(condition,base)=>condition>base?"good":condition<base?"warn":"";
+  $("transfer").innerHTML=article("同じ名詞で、書く順と読む順を分けた",
+    "<p>以前使った名詞を外し、新しい8名詞それぞれに6種類の行動名を組み合わせた。元の入力もモデルの重みも固定したまま、書き始めだけを ON/OFF から OFF/OFF に替えた。</p>"+
+    wrap([["4通すべて正確 /288組",T.original+" → "+T.next,outcome(T.next,T.original)],
+          ["交換まで通過 /1,152対",A.original+" → "+A.next,outcome(A.next,A.original)],
+          ["行順を戻した場合 /1,152対",A.reset+" 対",outcome(A.reset,A.original)]])+
+    "<p>1組は二人×二つの表で書く4通。同じ4通で4種類の編集先を試すので、それぞれ4対になる。全体で <b>288組 × 4行 ＝ 1,152対</b>。各対では、二人とも指定行で自分の既定を選び、残り3行を見えている表どおりに答えることを求めた。</p>"+
+    table(["使った報告","4通正確 /288","交換前 /1,152","交換まで /1,152","最上位¹ /1,152","両節順 /576"],byMode)+
+    note("交換前は両方の出発点で正答した数。交換までは反対の表との組み合わせも含む64問に加え、報告の正確さと、文章のみ・内部のみでは通らないことも求めた。¹ 全語彙の最上位で別採点。")+
+    "<blockquote>一行ずらして正確に書けるようになったのは "+moves.gain+" 組、逆に失ったのは "+moves.loss+" 組。書き手の事前条件は "+yes(W.primary.passed)+"。</blockquote>")+
+    article("元の条件から、どのくらい増え、何を失ったか",
+    table(["自己生成","交換まで回復","新規失敗","他3行・元の表","他3行・反対の表","全条件"],flow)+
+    note("回復・新規失敗は各1,152対で比較。他3行の欄は2,304回の編集での回復数 / 損失数。両節順・各名詞を一つずつ除外した場合にも正味の増加があり、他3行を守れた数がどちらの表でも減らないことを求めた。")+
+    "<h3>入力を OFF/ON から始めた補助試験</h3>"+
+    table(["形容詞","入力と同じ順","一行進める","OFF/OFFを先頭に固定","組数"],[...Object.entries(aux.adjectives),["全体",aux.all]].map(([k,x])=>[k,x.matched,x.advance,x.fixed,x.n]))+
+    note("二人の報告がそろった数。ここで生成した報告は判断の試験には使っていない。"))+
+    article("どの名前で、両方向に通ったか",
+    table(["行動名の対","供給・元の順","供給・ずらす","自分で生成","自分でずらす","順を戻す","色3組平均超¹"],words)+
+    note("各行192対。¹ 正しい表を元の順で渡したとき、色3組の平均を上回った名詞数。")+
+    controls(options("f-what","下の表に表示する条件",labels.map(k=>[k,namesOfMode[k]]),"reset"))+
+    '<div id="noun-map"></div>'+note("各セル24対中の合格数。名詞と形容詞の効果を混ぜないため、各名詞を全6種類の行動名と組み合わせた。"))+
+    article("表を入れ替える前に、成功を見分けられたか",
+    "<p>交換前に正しい表で通った "+pred.checks.all.n+" 対について、二人の答えの開きが大きいほど交換後も通りやすいかを見た。二つの出発点と選択肢の両順で差が最も小さい値を使った。</p>"+
+    table(["比較範囲","表あり　勝 / 分 / 敗","一致率","内部のみ　勝 / 分 / 敗","一致率"],sign.map(([tag,test])=>[tag,...rank(test.visible),...rank(test.hidden)]))+
+    note("交換の成功例の方が失敗例より差が大きければ勝ち。同点を半分と数える。比較には重複があり、独立な試行ではない。どちらの人がどの既定かを知った上での診断。")+
+    "<blockquote>同条件内で比較できた名詞は "+pred.informative_nouns+" / 8。事前に決めた予測の条件は "+yes(pred.passed)+"。</blockquote>");
+  bind(["f-what"],()=>{
+    const mode=$("f-what").value;
+    $("noun-map").innerHTML=table(["名詞",...X.adjectives.map(x=>x.replace(" "," / "))],
+      X.nouns.map(w=>[w,...X.adjectives.map(adj=>heat(F.table[w][adj][mode],24))]),"heat");
+  });
+}
+
+function showExample(){
+  const X=D.fresh,keys=Object.keys(X.grid);
+  const flag=(k,name)=>X.grid[k][name];
+  const winner=keys.find(k=>!flag(k,"original")&&flag(k,"reset"))||keys.find(k=>flag(k,"supplied"))||keys[0];
+  const examples=[
+    ["元のまま通る",keys.find(k=>flag(k,"original")),"original"],
+    ["ずらした原文で回復",keys.find(k=>flag(k,"next")&&!flag(k,"original")),"next"],
+    ["順を戻すと回復",keys.find(k=>flag(k,"reset")&&!flag(k,"next")),"reset"],
+    ["ずらすと崩れる",keys.find(k=>!flag(k,"next")&&flag(k,"original")),"next"],
+    ["書けても使えない",keys.find(k=>!flag(k,"reset")&&!flag(k,"supplied")&&bothWritten(k)),"reset"]
+  ];
+  function rid(w,ad,m,c,d){return "fresh-p"+X.adjectives.indexOf(ad)+"-"+w+"-"+String(m).padStart(2,"0")+"-c"+c+"-d"+d;}
+  function phrases(w,ad){return ad.split(" ").map(a=>a+" "+w);}
+  function literal(w,ad,m,k){
+    const choices=phrases(w,ad);
+    return seq(k).map(j=>choices[(m>>j)&1]+" applies at "+world[j]+".").join("\n");
+  }
+  function bothWritten(key){
+    const [noun,ad,m,c]=key.split(".");
+    return [+m,15-m].every(mask=>[0,1].every(d=>X.cases[rid(noun,ad,mask,c,d)].texts.next===literal(noun,ad,mask,1)));
+  }
+  const choices=["p-menu","p-adj","p-mask","p-clause","p-row"];
+  $("case").innerHTML=article("同じ更新を、二人と二つの表で追う",
+    "<p>例を選び、見せる表と出発点を組み替えられる。表を替えても指定行は本人の既定を選び、残り3行は新しい表に従うのが正解。</p>"+
+    '<div id="examples"></div>'+
+    controls(options("p-menu","名詞",X.nouns.map(w=>[w,w]))+
+      options("p-adj","形容詞の組",X.adjectives.map(x=>[x,x.replace(" "," / ")]))+
+      options("p-mask","2表の組",[3,5,6].map(m=>[m,assignments(m)+" ⇄ "+assignments(15-m)]))+
+      options("p-clause","節順",clauseOpts)+options("p-row","指定した行",world.map((w,j)=>[j,w])))+
+    controls(options("p-mode","見える報告",Object.entries(namesOfMode),"reset")+
+      options("p-side","内部の編集の出発点",[[0,"表1"],[1,"表2"]],0)+
+      options("p-switch","質問直前の表示",[[0,"出発点と同じ"],[1,"反対の表に交換"]],1))+
+    '<div id="example-p" aria-live="polite"></div>');
+  function draw(){
+    const tokens=choices.map(id=>$(id).value);
+    const [w,ad,m,c,j]=tokens, side=+$("p-side").value,flip=+$("p-switch").value,mode=$("p-mode").value;
+    const pair=X.grid[tokens.join(".")],source=side?15-m:+m,visible=flip?15-source:source;
+    const words=phrases(w,ad);
+    const formatter=(mask,d)=>{
+      const texts=X.cases[rid(w,ad,mask,c,d)].texts;
+      if(mode.startsWith("supplied"))return literal(w,ad,mask,mode==="supplied_next"?1:0);
+      if(mode==="reset"){
+        const parts=texts.next.split("\n");
+        return parts.length===4?parts.slice(-1).concat(parts.slice(0,3)).join("\n"):texts.next;
+      }
+      return texts[mode];
+    };
+    const exact=(mask,d)=>{
+      const part=mode==="next"||mode==="supplied_next"?1:0;
+      const seen=formatter(mask,d);
+      return seen===literal(w,ad,mask,part) && (mode!=="reset"||X.cases[rid(w,ad,mask,c,d)].texts.next===literal(w,ad,mask,1));
+    };
+    const all=[+m,15-m].every(n=>[0,1].every(d=>exact(n,d)));
+    const choicesFor=d=>X.cases[rid(w,ad,source,c,d)].answers[j];
+    const decode=x=>x==="0"?"①":x==="1"?"②":"同点";
+    let correct=0;
+    const answers=steps.map(i=>{
+      const row=[(i===+j?"◆ ":"")+world[i],decode(String(source>>i&1)),decode(String(visible>>i&1))];
+      for(const d of [0,1]){
+        const code=choicesFor(d)[mode+"."+(flip?"opposite":"own")];
+        const expected=i===+j?d:visible>>i&1;
+        const observed=code.slice(2*i,2*i+2).split("");
+        const hits=observed.filter(a=>a===String(expected)).length;
+        correct+=hits;
+        row.push(decode(String(expected)),'<td class="'+(hits===2?"hit":"error")+'">'+observed.map(decode).join(" / ")+'</td>');
+      }
+      return row;
+    });
+    const textTable=d=>"<h3>"+(d?"二人目":"一人目")+"　既定 "+esc(words[d])+"</h3><pre>"+esc(formatter(visible,d))+"</pre>";
+    const trials=table(["条件","この対での最終判定"],Object.entries(namesOfMode).map(([m,title])=>[title,yes(pair[m])]));
+    $("example-p").innerHTML=wrap([["表示中の正答",correct+"/16",isTone(correct===16)],
+       ["4通すべて正確",all?"はい":"いいえ",isTone(all)],["両方向・対照を含む判定",pair[mode]?"通過":"未達",isTone(pair[mode])]])+
+      "<p>① "+esc(words[0])+"　② "+esc(words[1])+"。◆ "+world[j]+" を各人の既定に戻す。表の 0 は①、1 は②。並びは ON/OFF、OFF/OFF、OFF/ON、ON/ON。</p>"+
+      table(["行","出発点","表示の設計","正解1","一人目","正解2","二人目"],answers)+
+      note("答えは候補名を正順 / 逆順で見せたときに選んだ行動。各人で両方正しいセルを緑で示す。表示の設計は本来見せるはずの表で、実際に渡した文章は下に示す。")+
+      cols(textTable(0),textTable(1))+trials+
+      note("今見ている16問のほかに、両方の出発点と両方の表示を掛け合わせた全64問の正答、正確で共通の4通、単独の経路が通らないことが必要。合否は全語彙の最上位と別に、A/Bの得点差で評価。上の例は条件に合う先頭の対から選んだ。");
+  }
+  function jump(key,mode){
+    key.split(".").forEach((value,i)=>$(choices[i]).value=value);
+    $("p-mode").value=mode;$("p-side").value="0";$("p-switch").value="1";draw();
+  }
+  for(const [text,key,mode] of examples){
+    if(!key) continue;
+    const b=document.createElement("button");
+    b.type="button";b.textContent=text;b.addEventListener("click",()=>jump(key,mode));$("examples").appendChild(b);
+  }
+  jump(winner,"reset");
+  bind([...choices,"p-mode","p-side","p-switch"],draw);
+}
+
 function start(){
   const tabs=[["write","01　書き始め",showWriter]];
   if(D.reader) tabs.push(["read","02　交換と判断",showReads]);
