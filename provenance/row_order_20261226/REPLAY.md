@@ -36,6 +36,7 @@ python3 -S -m "$study.witness" read
 python3 -S -m "$pkg.row_order_fresh"
 python3 -S -m "$study.selection" fresh
 python3 -S -m "$study.request_cost" fresh
+python3 -S -m "$study.disagreement"
 python3 -S -m "$pkg.row_order_test_scores"
 python3 -S -m "$study.selection_scores" fresh --reading
 python3 -S -m "$study.cue_transfer"
@@ -122,6 +123,13 @@ later panels. Generated HTML is outside the measurement archive.
   `aliases` in the fresh read records before accessing a cell. It reuses
   identical bytes within a command, keeping text-only updates separate
   from post-edit joins. See [actual costs](fresh_writer.json).
+
+[Address disagreement](DISAGREEMENT.md) was explored after seeing the
+new writers. The counts in [disagreement.json](disagreement.json) use
+two digits. A one denotes a disagreement between the reports at the
+first address of the original request (first digit) or the first
+address of the shifted request (second digit). This analysis has no
+path into the reader or prospective selection results.
 
 The [offline selection check](SELECTION.md) saves its fresh decisions
 in [fresh_choices.json](fresh_choices.json) after the writing stage.
