@@ -1,0 +1,87 @@
+"""Build a single offline Japanese inspection tool from verified local study records."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+from experiments.relay_distillation import role_sources_panel as p, role_sources_receipts as r
+from experiments.relay_distillation import role_sources_views as v, row_order_panel as q
+from experiments.relay_distillation import row_order_crossing as x, row_order_fresh as f
+from experiments.relay_distillation.active_edit_panel import read, require
+
+HERE = Path(__file__).resolve().parent
+
+
+def compact(obj):
+    return json.dumps(obj, separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+
+
+def writer():
+    banks = r.banks()
+    reports = q.writers(banks, r.written(banks))
+    panel, options = {}, {}
+    for bank in banks.values():
+        for case in bank["cases"]:
+            options[case["menu"]] = case["options"]
+            identity = ".".join(str(case[k]) for k in ("menu", "mask", "clause"))
+            owner = panel.setdefault(identity, {})
+            owner[case["donor"]] = {a: record["text"] for a, record in reports[case["id"]].items()}
+    require(len(panel) == 192 and all(len(entry) == 2 for entry in panel.values()), "Missing writer examples")
+    return dict(cases=panel, options=options, arms=q.ARMS, scores=read(q.HERE/"writer.json"),
+                lines=read(q.HERE/"first_line.json"), history=read(q.HERE/"history.json")["groups"])
+
+
+def reader():
+    return dict(scores=read(q.HERE/"reader.json"), intersection=read(q.HERE/"intersection.json"))
+
+
+def fresh():
+    banks = f.panels()
+    written = f.written(banks)
+    reads = x.verified(banks, written)
+    detail = {}
+    for bank in banks.values():
+        for case in bank["cases"]:
+            record = written[case["id"]]["reports"]
+            answers = []
+            for op in p.OPS:
+                items = reads[case["id"]][op]
+                answers.append({name: "".join("?" if a is None else str(a)
+                                              for a in v.answers(cell["votes"]))
+                                for name, cell in items.items()})
+            detail[case["id"]] = dict(texts={a: record[a]["text"] for a in f.PRIMARY}, answers=answers)
+    with (q.HERE/"fresh_pairs.csv").open(newline="") as stream:
+        flags = list(csv.DictReader(stream))
+    keys = [(s["noun"], s["adjectives"], int(s["mask"]), int(s["clause"]), int(s["j"])) for s in flags]
+    grid = {".".join(map(str, key)): {name: s[name] == "True" for name in x.FORMATS}
+            for key, s in zip(keys, flags, strict=True)}
+    require(len(grid) == 1152, "Incomplete panel")
+    return dict(nouns=[w for block in f.NOUNS.values() for w in block], adjectives=f.PAIR_NAMES,
+                writer=read(q.HERE/"fresh_writer.json"), result=read(q.HERE/"fresh_reader.json"),
+                grid=grid, cases=detail)
+
+
+def render(stage, out):
+    payload = dict(writer=writer())
+    if stage != "write":
+        payload["reader"] = reader()
+    if stage == "all":
+        payload["fresh"] = fresh()
+    page = (HERE/"page.html").read_text()
+    script = (HERE/"page.js").read_text()
+    require("</script" not in script and page.count("/*SOURCE*/") == page.count("/*PAYLOAD*/") == 1,
+            "Unexpected script marker")
+    final = page.replace("/*SOURCE*/", script).replace("/*PAYLOAD*/", compact(payload))
+    if out.exists():
+        require(out.read_text() == final, "Choose a new export path")
+    else:
+        out.write_text(final)
+    print(out.name, r.sha(final.encode()), len(final.encode()))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("stage", choices=("write", "read", "all"))
+    cli.add_argument("out", type=Path)
+    args = cli.parse_args()
+    render(args.stage, args.out)
