@@ -5,6 +5,7 @@ import unittest
 
 from experiments.relay_distillation import role_sources_factors as f
 from experiments.relay_distillation import role_sources_panel as p, role_sources_units as u
+from provenance.role_sources_20261226 import attribution
 
 KEYS = {("word-transfer-hammers-03", c, 0, 1) for c in p.ORDERS}
 
@@ -78,6 +79,31 @@ class RoleCrossing(unittest.TestCase):
             self.assertTrue(all(data["0010"][k].complete for k in KEYS))
         always = fake(lambda *args: 0)
         self.assertEqual(f.patterns(always, KEYS)["all_orders"]["patterns"], {"unchanged": 1})
+
+    def test_change_one_input_from_the_previously_ambiguous_route(self):
+        for name, (route, change_c, change_d) in attribution.PERTURB.items():
+            if name == "remove_visible_roles":
+                self.assertEqual((route, change_c, change_d), ("rows/0", False, False))
+                continue
+            for key, d in product(KEYS, p.ORDERS):
+                t, c, i, j = key
+                x = assignments("0010", key, d)
+                y = assignments(route, (t, c ^ change_c, i, j), d ^ change_d)
+                self.assertEqual([a ^ b for a, b in zip(x, y, strict=True)],
+                                 [int(k == name) for k in f.AXES])
+
+        for n, source in enumerate(f.AXES[:3]):
+            # Only default-last begins with an exact response for this name-position rule.
+            def first_or_last(*inputs):
+                return inputs[n] ^ inputs[n+3] ^ int(n != 2)
+            result = fake(first_or_last)
+            for label in ("rows/0", "rows/1"):
+                result[label] = result["0010"]
+            selected = attribution.on_previous_success(result, {k for k in KEYS if k[1] == 1})
+            self.assertEqual(selected["n"], 1)
+            for name in f.AXES:
+                label = "both_reversed" if name in (source, source+"_order") else "same"
+                self.assertEqual(selected["perturbations"][name]["protected"], {label: 1})
 
     def test_raw_label_lookup(self):
         sample = {"moves": {}}

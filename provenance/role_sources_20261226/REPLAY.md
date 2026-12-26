@@ -97,6 +97,13 @@ an order intervention. `inverse` moves the opposite way. Both require
 a clean switch by both owners under both answer orders. The protected
 counter checks every other row on both sides of that same intervention.
 
+In `attribution.json`, `on_success` holds the directions passing the old
+`0010` condition fixed. Each change starts there. A reversal requires
+both owners to switch actions in both menu orders. For the editor-order
+change we consult the other order even if it did not itself qualify.
+The gained and lost subsets use the arm that passed. These comparisons
+condition on the outcome. The full panel remains the reference.
+
 The [supplier switch](REVERSAL.md) scores the destination by the donor of
 the four positions. Its 32 judgments include both suppliers for each
 original editor. The [starting-row comparison](START_ROWS.md) counts how
