@@ -37,7 +37,15 @@ def sources(banks, reports):
 
 def pack():
     banks = plan.panels()
-    return dict(cases=sources(banks, plan.written(banks)), writer=read(DATA/"writing.json"))
+    cases = sources(banks, plan.written(banks))
+    indices = {k: [None]*4 for k in cases}
+    for x in csv_rows("copy_reports.csv"):
+        key, s = x["key"], int(x["s"])
+        require(indices[key][s] is None, "Duplicate quartet")
+        indices[key][s] = int(x["outlier"])
+    require(all(i in range(-1, 4) for values in indices.values() for i in values), "Incorrect outlier")
+    return dict(cases=cases, writer=read(DATA/"writing.json"), replacements=indices,
+                copy=read(DATA/"copy_reports.json"))
 
 
 def readings(data):
@@ -54,7 +62,9 @@ def readings(data):
                 for x in csv_rows("cells.csv") if x["group"] == "all"}
     require(len(expected) == 32, "Missing aggregate")
     data.update(grid=groups, expected=expected, prior=plan.cohorts(), effects=read(DATA/"effects.json"),
-                decisions=read(DATA/"decisions.json"), reuse=read(DATA/"reuse.json"))
+                decisions=read(DATA/"decisions.json"), reuse=read(DATA/"reuse.json"),
+                reach=read(DATA/"reach.json"), consistency=csv_rows("consistency.csv"),
+                copyRead=csv_rows("copy_replay.csv"))
 
 
 def render(mode, out):

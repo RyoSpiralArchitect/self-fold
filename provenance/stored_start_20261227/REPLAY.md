@@ -24,6 +24,7 @@ python3 -S -m "$experiment.stored_start_summary"
 python3 -S -m "$experiment.stored_start_effects"
 python3 -S -m "$study.reuse"
 python3 -S -m "$study.reach"
+python3 -S -m "$study.copy_reports"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 python3 -S -m "$study.view.render" all /tmp/self-fold-36.html
@@ -115,6 +116,12 @@ closure binding the hashes.
   [Consistency](consistency.csv) checks destination and protected
   relations separately. The reasons for failing after a joint check
   can overlap. A correctly inverted pattern can hide an error.
+- [Exploratory report check](COPY.md) compares four existing reports.
+  [The decisions](copy_reports.csv) index outliers from 0 to 3 in
+  assignment then person order, with -1 for no copy. The [totals](copy_reports.json)
+  count pairs within the same assignment, pairs across assignments
+  with a fixed person, and quartets. The separate [replay](copy_replay.csv)
+  uses previously measured supplied outcomes only for identical input text.
 
 ## Collect with the pinned endpoint
 

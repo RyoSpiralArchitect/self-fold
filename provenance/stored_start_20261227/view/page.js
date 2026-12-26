@@ -23,7 +23,7 @@ const start=k=>addr[cycle[k]];
 const displays=R.map(k=>[k,start(k)]);
 const flow=k=>'<div class="flow">'+seq(k).map(j=>"<span>"+addr[j]+"</span>").join("")+"</div>";
 const clause=c=>c?"既定が後":"既定が先";
-const titleOf=v=>v.names.join(" / ")+" · "+seq(0).map(j=>v.mask>>j&1).join("")+" · "+clause(v.clause);
+const titleOf=v=>v.names.join(" / ")+" · 元の順 "+seq(0).map(j=>v.mask>>j&1).join("")+" · "+clause(v.clause);
 const surface=(v,origin,r)=>seq(r).map(j=>v.names[(v.mask>>j&1)^origin]+" applies at "+addr[j]+".").join("\n");
 function shown(v,s,r,origin,d,given){
   if(given)return surface(v,origin,r);
@@ -40,7 +40,7 @@ function writing(){
     table(["保存の先頭","依頼の先頭","正確な報告 /1,152","正確な4通 /288","依頼の先頭を誤記","うち既定に誤記"],
       R.map(s=>[start(s),start((s+1)%4),n(stats[s].all.exact),stats[s].quartets.exact,stats[s].all.requested_error,stats[s].all.requested_default]))+
     "<aside>どの保存順でも4通が正確だったのは288組中 "+D.writer.all_starts_exact+" 組。1組は同じ二人が元の表と反対の表について書いた計4通。誤記のほか、書式だけの違いも失敗に含めた。</aside>"+
-    note("先頭2行の行動が同じかどうかは、記憶した表の並びで調べる。8名詞とそれぞれ6種類の行動名を使用。4,608通のうち1,536通は前回の記録を再利用した。"))+
+    note("先頭2行の行動が同じかどうかは、記憶した表の並びで調べる。8名詞とそれぞれ6組の行動名を使用。4,608通のうち1,536通は前回の記録を再利用した。"))+
     art("どの書き出しで変わったか",
       fields(menu("write-s","保存の先頭",displays,0)+menu("write-filter","例を絞る",[["miss","4通に誤記あり"],["gain","元の失敗から回復"],["loss","新たに失敗"],["all","すべて"]],"miss"))+
       '<div id="write-count"></div><label>二人の表と節順<select id="write-record"></select></label>'+
@@ -74,6 +74,62 @@ function writing(){
   on(["write-s","write-filter"],subset);
   on(["write-record","write-origin"],draw);
   subset();
+}
+
+function appendWriter(){
+  const z=D.copy.all;
+  const lines=R.map(s=>{
+    const a=D.copy[s];
+    return [start(s),a.n-a.before,a.flagged,a.copied,a.fixed,a.before,a.after];
+  });
+  const displaysOf=[[0,"表1・一人目"],[1,"表1・二人目"],[2,"表2・一人目"],[3,"表2・二人目"]];
+  const record=([key,s])=>[key+"|"+s,titleOf(D.cases[key])+" · 保存先頭 "+start(s)];
+  const picker=[["fixed","3通に合わせて回復"],["miss","3通に合わせても失敗"],["split","一致が足りず保留"],["clean","初めから正確"]];
+  $("writing").insertAdjacentHTML("beforeend",art("書き取り後の探索　4通で誤記を点検できるか",
+    "<p>どの誤記も2行の行動名が入れ替わり、各名前は2回ずつ残った。そこで表2の名前を逆にして表1と照合した。4通で行ごとの名前がそろわなければ検知し、3対1で割れた場合だけ、少数側の全文を同じ表の相手から借りる。</p>"+
+    cards([["不正確な組を検知",z.flagged+" / "+(z.n-z.before)],["正確な組の誤検知",z.false_flags+" / "+z.before],["借りて回復",z.fixed+" / "+z.copied],["4通とも正確",z.before+" → "+n(z.after)]])+
+    table(["保存の先頭","誤記あり","検知","借用","回復","元の完全一致","借用後 /288"],lines)+
+    note("二人が元の表と全行を逆にした表について書いた計4通が要る。この方法は書き取り結果を見た後で考えた。本試験は借用前の報告を採点している。")+
+    hr+"<h3>一致しても間違う例を調べる</h3>"+
+    fields(menu("copy-filter","照合の結果",picker,"miss")+'<label>組と保存順<select id="copy-key"></select></label>')+
+    '<div id="copy-example" aria-live="polite"></div>'+
+    (D.grid?hr+"<h3>借用後に完全通過できる対の数</h3>"+
+      fields(menu("copy-s","保存の先頭",displays,3))+'<div id="copy-final"></div>'+
+      note("各行1,152対。正確になった4通が手渡し条件の文字列と一致した場合に限り、同じ編集で測定済みの判断を参照する。誤記の残る組はこの時点で未達。"):"")));
+  function draw(){
+    const [key,stored]=$("copy-key").value.split("|"),s=+stored,v=D.cases[key],w=(s+1)%4;
+    const out=D.replacements[key][s];
+    const label=a=>a.map(x=>v.names.indexOf(x.split(" applies at ")[0]));
+    const actions=v.text[s].map(t=>label(t.split("\n")));
+    const rows=displaysOf.map(([i,name])=>{
+      const after=i===out?i^1:i;
+      return [name,...actions[i].map(a=>esc(v.names[a])),actions[i].map(a=>a^(i>>1)).join(""),
+        out===i?displaysOf[after][1]+"から借用":"そのまま",result(v.text[s][after]===surface(v,i>>1,w))];
+    });
+    const correct=label(surface(v,0,w).split("\n")).join("");
+    $("copy-example").innerHTML=table(["書き手",...seq(w).map(j=>addr[j]),"表1へ換算","操作","操作後"],rows,out)+
+      note("4桁は表1に換算したときの各行の名前。0 が "+esc(v.names[0])+"、1 が "+esc(v.names[1])+"。採点用の表1は "+correct+"。借用の判断では正解を使わない。");
+  }
+  function select(){
+    const filter=$("copy-filter").value;
+    const choices=[];
+    for(const [key,v] of Object.entries(D.cases))for(const s of R){
+      const i=D.replacements[key][s],changed=i>=0;
+      const clean=exact(v,s),proper=v.text[s].every((t,h)=>v.text[s][i===h?h^1:h]===surface(v,h>>1,(s+1)%4));
+      const group=clean?"clean":!changed?"split":proper?"fixed":"miss";
+      if(group===filter)choices.push(record([key,s]));
+    }
+    $("copy-key").innerHTML=opts(choices);
+    if(choices.length)draw();else $("copy-example").innerHTML=note("該当する組はありません。");
+  }
+  on(["copy-key"],draw);on(["copy-filter"],select);select();
+  if(D.grid){
+    const showReplay=()=>{
+      const rows=D.copyRead.filter(t=>t.s===$("copy-s").value);
+      $("copy-final").innerHTML=table(["表示の先頭","元の通過","借用後の通過","回復","損失","正しい表を供給"],rows.map(t=>[start(+t.r),t.before,t.after,t.gain,t.loss,t.supplied]));
+    };
+    on(["copy-s"],showReplay);showReplay();
+  }
 }
 
 const tableOf=key=>D.cases[key.slice(0,-3)];
@@ -306,7 +362,7 @@ function boot(){
     const b=document.createElement("button");b.type="button";b.dataset.view=key;b.textContent=text;
     b.addEventListener("click",()=>openTab(key));$("tabs").appendChild(b);
   }
-  writing();
+  writing();appendWriter();
   if(D.grid){showMatrix();effects();example();}
   openTab(tabs[0][0]);
 }
