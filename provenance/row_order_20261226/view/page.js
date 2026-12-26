@@ -66,6 +66,40 @@ function showWriter(){
   });
 }
 
+function firstMatch(){
+  const shown=D.reader.position;
+  const stats=["first8","last8"].flatMap((key,i)=>{
+    const groups=shown[key].position.contrasts;
+    return [["all","全順"],["matched","行名でも2一致"],["rotated_matched","同左・先頭は別の行"]].map(([group,label])=>{
+      const m=groups[group].by_slot[0], a=m.target;
+      return [(i?"後半":"前半")+"・"+label,a.n,a.old+" → "+a.new, m.protected.old+" → "+m.protected.new,
+        m.complete.old+" → "+m.complete.new];
+    });
+  });
+  return article("同じ位置に残る名前が二つなら、どの二つが効くか",
+    "<p>同じ編集と表示順に対し、表示位置で比べて四つのうち二つだけが元の行動名と一致する表を作る。比較相手は全行の行動を反転した表で、残る二つだけが一致する。どちらも名前の登場回数は同じ。</p>"+
+    table(["比較群","比較数","指定行","他3行","両方"],stats)+
+    note("矢印は先頭の名前が元と異なる側 → 同じ側。『行名でも2一致』では、元と同じ行動を割り当てた行名の数も両者で2にそろえた。前半8名詞の観察から予想を立て、後半8名詞で同じ比較をした。一つの編集を何度も使う。"));
+}
+function limitSection(input){
+  const upper=Object.entries(input).map(([k,r])=>{
+    const v=r.pairs;
+    return [k,v.n,v.individually||0,v.identical||0,r.with_one_rendering_per_table,v.original||0];
+  });
+  return article("両方に使える行順は存在するか",
+    "<p>正しい4行を使い、すべての答えを見た後で、仮に最も都合のよい表示順を選べたら何対が通るかを数えた。実際にモデルが選べた数とは区別する。</p>"+
+    table(["試した順の数","全対","組合せごとに選ぶ","裏の状態に共通","命令と節順にも共通","常に元の順"],upper)+
+    note("『組合せごと』では、同じ表でも裏の状態を見て表示順を選べる。『裏の状態に共通』では同じ表は必ず同じ並び。『命令と節順にも共通』では、さらに四つの指定行と二つの節順を通じて表ごとに一つの並びで通る最大数。"));
+}
+function requests(){
+  const C=D.fresh.cost, A=C.groups.all;
+  return article("もう一通を省ける条件",
+    "<p>先に一行ずらして書かせる。その書式が正しく、1行目が候補の2番目の名前なら、もう一通を見ても採用結果は変わらない。それ以外は二通を比較する。</p>"+
+    wrap([["実際の主試験の生成数",A.both_calls+" 通"],["同じ選択に必要な生成数",A.staged_calls+" 通"],["省ける候補",A.skipped+" 通"]])+
+    "<p>一通で決められる "+A.by_calls[1].n+" 件で誤ったのは "+A.by_calls[1].misses+" 件、二通を比べる "+A.by_calls[2].n+" 件では "+A.by_calls[2].misses+" 件。正解を見て二通から選んだ場合の上限は "+C.oracle_quartets+" / "+C.quartets+" 組だった。</p>"+
+    note("節約できる通数は、両方とも生成済みの記録で同じ選択になることを確認した試算。実測の短縮時間は含まない。補助試験の生成は別に数えている。"));
+}
+
 function showReads(){
   const stats=D.reader.scores, parts=D.reader.intersection;
   const labels={same:"元のまま",avoid:"他の2行を変更",touch:"指定行ともう1行を変更",complement:"全4行を変更"};
@@ -83,12 +117,12 @@ function showReads(){
   $("read").innerHTML=article("見える表と、内部の編集が食い違ったら",
     "<p>同じ編集の末尾30位置を固定し、質問する直前に見せる正しい4行を入れ替えた。指定行で二人の答えが分かれ、他の3行は新しい表に従えば成功。候補の両順で16問すべての一致を求めた。</p>"+
     table(["見せる表","組数","指定行","他3行","両方","両方の率","最上位も正解¹"],counts)+
-    note("¹ 全語彙で正しい記号が全16問で最上位。A/Bの得点差による合否とは独立に数える。各組には同じ表の4表示順が含まれる。")+
+    note("¹ 全語彙で正しい記号が全16問で最上位。A/Bの得点差による合否とは独立に数える。同じ編集を4通りの表示順で繰り返し、各表示順を1組と数えた。")+
     "<blockquote>変更した2行に指定行を含めるかを、同じ編集と表示順で比較。指定行の反転は "+compare.target.gain+" 組で回復し、"+compare.target.loss+" 組で失われた。片方で変更しない2行が、もう片方で変更される。</blockquote>")+
     article("行名と表示位置のどちらで変わるか",
     controls(options("r-type","見える表",Object.entries(labels),"touch")+options("r-metric","両人・両方の回答順でそろえるもの",entries,"target"))+
     '<div id="reader-map"></div>')+
-    article("自分で書いた行を、そのまま使えるか",
+    firstMatch()+limitSection(D.reader.ceilings)+article("自分で書いた行を、そのまま使えるか",
     "<p>両方の割り当てをそれぞれ出発点にし、元の表と全反転した表のどちらでも正答するかを、同じ384対で調べた。自己生成の合格には4通の報告がすべて正確であることも求めた。</p>"+
     table(["出力指定","先頭の行","4通正確","正しい表を供給","自己生成のまま","行順を戻す","そのまま両節順 /192"],shifted)+
     note("指定した行順に正確に書けた文字列と、独立に評価した同一の文字列を照合。行順を戻す列では正確な語だけを元の表示順で読む。文字やアクションの修正はしない。誤記は全件失敗に含めた。"));
@@ -109,7 +143,7 @@ function decisionSection(){
   rows.push(["二通から無作為¹","—",(S.expected_numerator/16).toFixed(2),(Q.expected_numerator/16).toFixed(2),"—","—","—"]);
   return article("二つの報告を使って、誤りを見つける",
     "<p>同じ人が書いた二通を、行名をそろえて比べる。書式が正しい方が一つならそれを使う。両方正しい書式なら、自分の先頭行で相手と食い違い、候補の先頭名を選んでいる報告を疑う。片方だけが疑わしければもう一方を選び、同点なら一行ずらした方を使う。行動名は書き直さない。</p>"+
-    "<p>選択に使うのは公表した名前のリストと本人の二通だけ。二人の答え、正解表、既定、後の質問は使わない。2回分の生成が必要。元の入力384件を見て規則を決め、新しい8名詞の出力前に固定した。</p>"+
+    "<p>選択に使うのは公表した名前のリストと本人の二通だけ。二人の答え、正解表、既定、後の質問は使わない。主試験では全件で2回生成した。元の入力384件を見て規則を決め、新しい8名詞の出力前に固定した。</p>"+
     table(["選び方","報告 /1,152","4通 /288","交換 /1,152","両節順 /576","他3行・元 /2,304","他3行・反対 /2,304"],rows)+
     note("¹ 各人・各表で独立に二通のどちらかを選ぶ16通りの平均。報告と交換は同じ分母でも、1件の単位が異なる。全方式で同じ二通を利用できる。選ばずに固定順だけ使うなら生成は1回で済む。")+
     wrap([["書式点検からの報告回復と損失","+"+m.gain+" / −"+m.loss],["4通単位の回復と損失","+"+n.gain+" / −"+n.loss],["交換までの回復と損失","+"+r.gain+" / −"+r.loss]])+
@@ -152,7 +186,7 @@ function showFresh(){
     "<h3>入力を OFF/ON から始めた補助試験</h3>"+
     table(["形容詞","入力と同じ順","一行進める","OFF/OFFを先頭に固定","組数"],[...Object.entries(aux.adjectives),["全体",aux.all]].map(([k,x])=>[k,x.matched,x.advance,x.fixed,x.n]))+
     note("二人の報告がそろった数。ここで生成した報告は判断の試験には使っていない。"))+
-    decisionSection()+article("どの名前で、両方向に通ったか",
+    decisionSection()+requests()+limitSection(D.fresh.ceilings)+article("どの名前で、両方向に通ったか",
     table(["行動名の対","供給・元の順","供給・ずらす","自分で生成","自分でずらす","順を戻す","色3組平均超¹"],words)+
     note("各行192対。¹ 正しい表を元の順で渡したとき、色3組の平均を上回った名詞数。")+
     controls(options("f-what","下の表に表示する条件",labels.map(k=>[k,namesOfMode[k]]),"reset"))+
