@@ -2,7 +2,7 @@
 
 [日本語](EDIT_EVIDENCE.ja.md) · [Study index](EXPERIMENTS_DECEMBER.md) · [Preprint v1.2.1](../paper/working.md)
 
-*Development note after study 33. The last section proposes an experiment. No new model runs enter this note.*
+*Development note after study 33. The last section preserves the original proposal. [Study 34](../provenance/role_sources_20261226/RESULTS.md) now reports the three-source intervention and a separate test without a transplant.*
 
 Two walkers take the same route in each of four situations. For one, the river is the default. For the other, it is the alternative. Ask both to use their default in a particular situation and their answers must diverge there. What must pass from one computation to the next for both to answer correctly?
 
