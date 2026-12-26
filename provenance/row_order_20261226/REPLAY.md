@@ -39,6 +39,7 @@ python3 -S -m "$study.decompose" evaluate
 python3 -S -m "$study.serial" evaluate
 python3 -S -m "$study.cross_order" evaluate
 python3 -S -m "$study.audit"
+python3 -S -m "$study.choice_audit"
 # Optional, with the original Git commits present
 python3 -S -m "$study.seals"
 # Optional standalone inspection tool in Japanese
