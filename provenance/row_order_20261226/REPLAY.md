@@ -32,6 +32,7 @@ python3 -S -m "$study.decompose" read
 python3 -S -m "$study.serial" read
 python3 -S -m "$study.first_name" read
 python3 -S -m "$study.cross_order" read
+python3 -S -m "$study.witness" read
 python3 -S -m "$pkg.row_order_fresh"
 python3 -S -m "$study.selection" fresh
 python3 -S -m "$study.request_cost" fresh
@@ -42,6 +43,7 @@ python3 -S -m "$study.decompose" evaluate
 python3 -S -m "$study.serial" evaluate
 python3 -S -m "$study.first_name" evaluate
 python3 -S -m "$study.cross_order" evaluate
+python3 -S -m "$study.witness" evaluate
 python3 -S -m "$study.audit"
 python3 -S -m "$study.choice_audit"
 # Optional, with the original Git commits present
@@ -90,6 +92,12 @@ later panels. Generated HTML is outside the measurement archive.
   from the correct displays. Read [development](read_compatibility.json)
   and [fresh](evaluate_compatibility.json) separately. A common order
   across two hidden origins must preserve both sets of answers.
+- [The six-display example](WITNESS.md) uses exact strings on the
+  development panel. Its [answer archive](read_witness.json) indexes
+  the chosen condition by original mask, clause, visible mask, display
+  shift and owner. Each value has eight answers in physical action
+  units, two orders for each address. The [smaller check](evaluate_witness.json)
+  on new nouns covers only the two complementary displays.
 - [fresh_quartets.csv](fresh_quartets.csv) has 288 report quartets.
   [fresh_aux.csv](fresh_aux.csv) covers the secondary starting order.
   [fresh_pairs.csv](fresh_pairs.csv) uses each quartet for four different

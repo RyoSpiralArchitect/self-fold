@@ -47,7 +47,7 @@ def check(last):
             git("merge-base", "--is-ancestor", FRESH_LOCK, prior)
             pinned(FRESH_LOCK, [D/"TRANSFER.md", D/"fresh", X/"row_order_fresh.py"])
         if stage == "evaluate":
-            files.extend([X/"row_order_test_scores.py", D/"fresh_choices.json"])
+            files.extend([X/"row_order_test_scores.py", D/"fresh_choices.json", D/"WITNESS.md", D/"witness.py"])
         meta = read(q.HERE/stage/"runtime.json")
         rev = meta["seal"]
         if stage == "transfer":
