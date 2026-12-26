@@ -119,6 +119,84 @@ def check_exchanges(eligible, intact):
     return len(counts)
 
 
+def switch_flags(raw, c, gain, mask, j, prefix):
+    """Use absolute actor IDs throughout. The supplier, not the editor, sets j."""
+    target = held = top = True
+    ids = (235280, 235305)
+    for editor, supplier in product((0, 1), repeat=2):
+        visible = dict(own_report=f"c{c}d{editor}", opposed_report=f"c{c}d{1-editor}",
+                       rows="rows", complement="opposite_rows")[prefix]
+        patch = raw[f"c{c}d{editor}-c{c}d{supplier}"]["arms"][gain]
+        votes = patch["answers"][visible]
+        check(len(votes) == 8, "Short switch record")
+        for q, (a, b, token) in enumerate(votes):
+            row, order = divmod(q, 2)
+            action = supplier if row == j else ((mask >> row) & 1) ^ (prefix == "complement")
+            expected = (action + order) % 2
+            correct = a > b if expected == 0 else b > a
+            if row == j:
+                target &= correct
+            else:
+                held &= correct
+            top &= token == ids[expected]
+    return target, held, top
+
+
+def check_switches(eligible):
+    """Recount joint supplier changes from native triples with no route codes."""
+    reference, starts = load("reversal.json"), load("start_rows.json")
+    groups = {name: set() for name in ("all", "half1", "half2", "clause0", "clause1", "qualified")}
+    observed = {}
+    prefixes = ("rows", "complement", "own_report", "opposed_report")
+    for block in BANKS:
+        for record in rows(f"move/{block}.jsonl.gz"):
+            table, i, j = (record[k] for k in ("table", "i", "j"))
+            for c in (0, 1):
+                key = (table, c, i, j)
+                check(key not in groups["all"], "Duplicate direction in switch audit")
+                groups["all"].add(key)
+                groups["half1" if block in BANKS[:2] else "half2"].add(key)
+                groups[f"clause{c}"].add(key)
+                if key in eligible:
+                    groups["qualified"].add(key)
+                for gain in ("copy", "four"):
+                    flags = {name: switch_flags(record["moves"], c, gain, int(table[-2:]), j, name)
+                             for name in prefixes}
+                    for both, (a, b) in (("both_tables", prefixes[:2]), ("both_reports", prefixes[2:])):
+                        flags[both] = tuple(x and y for x, y in zip(flags[a], flags[b], strict=True))
+                    for name, (target, held, top) in flags.items():
+                        observed.setdefault((name, gain), {})[key] = dict(
+                            target=target, protected=held, complete=target and held, top=top,
+                            also_top=top and target and held)
+    check(groups["qualified"] == eligible and len(groups["all"]) == 2304, "Switch support differs")
+    checked = 0
+    for (name, gain), scores in observed.items():
+        for group, keys in groups.items():
+            summary = Counter()
+            for k in keys:
+                summary.update(scores[k])
+            summary["n"] = len(keys)
+            for x, label in (("complete", "matched_orders"), ("top", "top_matched_orders")):
+                summary[label] = sum(c == 0 and (t, 1, i, j) in keys and scores[t, c, i, j][x]
+                                     and scores[t, 1, i, j][x] for t, c, i, j in keys)
+            verify_count(summary, reference[name][group][gain], name + gain + group)
+            checked += 1
+        if name in starts:
+            for metric, breakdown in starts[name][gain].items():
+                for order, expected in breakdown.items():
+                    hist = Counter()
+                    for t, c, i, j in groups["all"]:
+                        if order == "both_orders" and c == 1:
+                            continue
+                        k = (t, c, j)
+                        hist[k] += scores[t, c, i, j][metric] and (
+                            order != "both_orders" or scores[t, 1, i, j][metric])
+                    check([sum(n == i for n in hist.values()) for i in range(4)] == expected["by_starts"],
+                          "Starting-row distribution differs")
+                    checked += 1
+    return checked
+
+
 def check_readout(intact):
     result = load("readout.json")
     verify_count(intact, result["routes"]["opposed"]["all"], "opposed intact")
@@ -168,3 +246,4 @@ if __name__ == "__main__":
     selected, endpoints = check_screen()
     print("B route and subgroup checks", check_readout(endpoints))
     print("A route and subgroup checks", check_exchanges(selected, endpoints))
+    print("Paired switches and starting-row distributions", check_switches(selected))

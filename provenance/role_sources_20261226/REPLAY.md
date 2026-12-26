@@ -11,8 +11,8 @@ Git history nor a model.
 ## Recount the saved choices
 
 From the repository root with Python 3.11 or newer, run the following
-commands. The commands through the joint switch check reconstruct or check derived
-files without replacing different results. The separate audit evaluates
+commands. The steps through the starting-row comparison reconstruct or
+check derived files without replacing different results. The separate audit evaluates
 the expected label margins directly, including both menu orders for both
 donors. It does not import the collection or scoring modules.
 
@@ -35,6 +35,7 @@ python3 -S -m "$pkg.role_sources_cross"
 python3 -S -m "$pkg.role_sources_score_a"
 python3 -S -m "$study.attribution"
 python3 -S -m "$study.reversal"
+python3 -S -m "$study.start_rows"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 ```
@@ -95,6 +96,13 @@ marked `follows` moves with the named donor, or with the first name for
 an order intervention. `inverse` moves the opposite way. Both require
 a clean switch by both owners under both answer orders. The protected
 counter checks every other row on both sides of that same intervention.
+
+The [supplier switch](REVERSAL.md) scores the destination by the donor of
+the four positions. Its 32 judgments include both suppliers for each
+original editor. The [starting-row comparison](START_ROWS.md) counts how
+many of three possible starting rows permit a switch for a fixed destination.
+Its arrays have four bins from zero to three, including zero successes.
+The independent audit reconstructs these from the absolute actor IDs.
 
 ## Native collection
 
