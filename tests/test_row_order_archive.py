@@ -78,3 +78,46 @@ class ArchivedOrders(unittest.TestCase):
             for name in ("target", "protected"):
                 self.assertEqual(observed[name], example["by_order"][k][name])
             self.assertEqual(sum(observed.values()), (384, 380, 373, 338)[k])
+
+    def test_preserve_the_failed_choice_and_the_retrospective_ceiling(self):
+        outcome = summary("fresh_selected_writing")
+        self.assertFalse(outcome["passed"])
+        self.assertEqual(outcome["quartet"]["all"],
+                         dict(n=288, original=90, reset=275, syntax=275, mirror=281, cue=277))
+        later = summary("disagreement")
+        main = later["primary"]
+        counts = Counter()
+        for cell, group in main["disagreement"].items():
+            counts.update(group)
+            if cell == "01":
+                self.assertEqual(group, {"only_original": 9})
+            else:
+                self.assertNotIn("only_original", group)
+        self.assertEqual(counts, {"both": 934, "only_shifted": 204, "only_original": 9, "neither": 5})
+        self.assertEqual(main["cases"]["picked"], 1152-counts["neither"])
+        self.assertEqual(later["development_2"]["cases"]["lost_available"], 60)
+        # A later analysis must not change any original decision.
+        frozen = summary("fresh_choices")["predictions"]
+        self.assertEqual(len(frozen), 1152)
+        self.assertEqual(sum(p["cue"] == 0 for p in frozen.values()), 2)
+        self.assertEqual(sum(p["mirror"] == 0 for p in frozen.values()), 7)
+
+    def test_new_words_and_secondary_source_start(self):
+        quartets = rows("fresh_quartets")
+        cells = Counter((s["noun"], s["adjectives"]) for s in quartets)
+        self.assertEqual(len(cells), 8*6)
+        self.assertEqual(set(cells.values()), {6})
+        self.assertEqual(Counter((s["original"], s["next"]) for s in quartets),
+                         {("True", "True"): 88, ("True", "False"): 2, ("False", "True"): 187,
+                          ("False", "False"): 11})
+        auxiliary = rows("fresh_aux")
+        self.assertEqual(len(auxiliary), 192)
+        for word in ("large small", "green yellow"):
+            pair = [s for s in auxiliary if s["adjectives"] == word]
+            self.assertEqual(len(pair), 96)
+            for control in ("matched", "fixed"):
+                self.assertGreater(sum(x["advance"] == "True" for x in pair),
+                                   sum(x[control] == "True" for x in pair))
+        stops = summary("fresh_writer")["stops"].values()
+        self.assertEqual(sum(x["eos"] for x in stops), 3456)
+        self.assertFalse(any(x["length"] for x in stops))
