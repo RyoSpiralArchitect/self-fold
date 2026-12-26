@@ -5,10 +5,38 @@ import unittest
 from experiments.relay_distillation import row_order_panel as q, row_order_fresh as f
 from experiments.relay_distillation import role_sources_panel as p, role_sources_units as u
 from experiments.relay_distillation.role_sources_routes import complementary
-from provenance.row_order_20261226 import cross_order, decompose, first_name, selection_scores, serial
+from provenance.row_order_20261226 import compatibility, cross_order, decompose, first_name, selection_scores, serial
 
 
 class RelationTests(unittest.TestCase):
+    def test_separate_order_ceilings(self):
+        def task(columns):
+            return dict.fromkeys(compatibility.FIELDS, columns)
+
+        for cols in product(({0}, {1}, {0, 1}, set()), repeat=4):
+            grid = task([cols[:2], cols[2:]])
+            counts = compatibility.classify(grid)
+            possibilities = [p for p in product((0, 1), repeat=4)
+                             if all(k in cell for k, cell in zip(p, cols, strict=True))]
+            self.assertEqual(counts["individually"], bool(possibilities))
+            self.assertEqual(counts["identical"], any(a == b and x == y for a, b, x, y in possibilities))
+            self.assertEqual(counts["uniform"], any(len(set(p)) == 1 for p in possibilities))
+            self.assertEqual(counts["original"], (0, 0, 0, 0) in possibilities)
+            self.assertEqual(compatibility.best([grid], range(2)), counts["identical"])
+
+        a = task([[{0}, {0}], [{1}, {1}]])
+        b = task([[{1}, {1}], [{0}, {0}]])
+        self.assertEqual(compatibility.best([a, b, a], range(2)), 2)
+        self.assertEqual(compatibility.classify(compatibility.combine([a, b]))["individually"], 0)
+
+    def test_order_can_protect_each_outcome_separately_and_fail_together(self):
+        grid = {"complete": [[{0}, {1}], [{0}, {0}]],
+                "protected": [[{0}, {0, 1}], [{0}, {0}]],
+                "target": [[{0, 1}, {1}], [{0}, {0}]]}
+        self.assertEqual(compatibility.classify(grid)["blocked_joint"], 1)
+        grid["target"] = grid["complete"]
+        self.assertEqual(compatibility.classify(grid)["blocked_target"], 1)
+
     def test_orders_can_follow_visible_words_without_the_original(self):
         for a in q.MASKS:
             for mode in ("fixed0", "fixed1", "visible", "reverse_visible"):

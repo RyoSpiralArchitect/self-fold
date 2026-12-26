@@ -10,6 +10,8 @@ from experiments.relay_distillation.active_edit_panel import require, save_once
 from experiments.relay_distillation.role_sources_routes import complementary
 from experiments.relay_distillation.row_order_writer_scores import write_csv
 
+from provenance.row_order_20261226 import compatibility
+
 PREFIXES = ("fixed0", "fixed1", "rotate_exchange", "rotate_own", "visible", "reverse_visible")
 
 
@@ -71,6 +73,10 @@ def preexisting():
     complete = plan.verified(banks, raw)
     cases, values = reader.visible_grid(banks, complete)
     controls = {k: reader.aligned_control(raw, k, (s["mask"], 15-s["mask"])) for k, s in cases.items()}
+    ceilings = {str(n): compatibility.summary(cases, values, controls, range(n)) for n in (2, 4)}
+    require(ceilings["2"]["pairs"]["original"] == ceilings["4"]["pairs"]["original"] == 27,
+            "Original paired support changed")
+    save_once(q.HERE/"read_compatibility.json", ceilings)
     inspected = set(p.NOUNS["reed"].split())
     reports = {}
     records = []
@@ -96,6 +102,10 @@ def prospective():
                        for b, pos in ((a, "own"), (15-a, "opposite"))}
         hidden[key] = not scores["hidden"][key].complete and not scores["hidden.opposite"][key].complete
     report, records = analyze(cases, values, hidden, quartets)
+    ceilings = compatibility.summary(cases, values, hidden, range(2))
+    require(ceilings["pairs"]["original"] == sum(row["fixed0"] for row in records),
+            "Original paired support changed")
+    save_once(q.HERE/"evaluate_compatibility.json", {"2": ceilings})
     require(len(records) == 1152, "Incomplete fresh evaluation")
     return {"fresh": report}, records
 

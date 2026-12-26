@@ -41,7 +41,7 @@ def check(last):
             decisions = [D/"SELECTION.md", D/"selection.py", X/"row_order_selector.py",
                          D/"development_choices.json"]
             files.extend(decisions + [D/"selection_scores.py", D/"CROSS_ORDER.md", D/"SERIAL.md",
-                                      D/"DECOMPOSITION.md", D/"FIRST_NAME.md", D/"FOLLOWUP.md",
+                                      D/"DECOMPOSITION.md", D/"FIRST_NAME.md", D/"COMPATIBILITY.md", D/"FOLLOWUP.md",
                                       D/"request_cost.py", X/"row_order_staged.py"])
             pinned(CHOICE_LOCK, decisions)
             git("merge-base", "--is-ancestor", FRESH_LOCK, prior)

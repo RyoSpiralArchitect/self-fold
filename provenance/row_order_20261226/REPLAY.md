@@ -86,6 +86,10 @@ later panels. Generated HTML is outside the measurement archive.
   It reproduces every decision. The request counts and output tokens
   with EOS are potential costs under independent generation. Both
   reports were actually collected.
+- [Order compatibility](COMPATIBILITY.md) gives answer-aware ceilings
+  from the correct displays. Read [development](read_compatibility.json)
+  and [fresh](evaluate_compatibility.json) separately. A common order
+  across two hidden origins must preserve both sets of answers.
 - [fresh_quartets.csv](fresh_quartets.csv) has 288 report quartets.
   [fresh_aux.csv](fresh_aux.csv) covers the secondary starting order.
   [fresh_pairs.csv](fresh_pairs.csv) uses each quartet for four different
