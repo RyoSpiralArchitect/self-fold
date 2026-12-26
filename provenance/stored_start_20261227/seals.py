@@ -55,7 +55,7 @@ def check(stop):
                       X/"stored_start_score.py", X/"stored_start_writing.py", X/"stored_start_summary.py",
                       X/"stored_start_effects.py"]
             same(ANALYSES, locked)
-            source.extend(locked)
+            source.extend([*locked, D/"REACH.md", D/"reach.py"])
         same(seal, source)
         require(not git("ls-tree", seal, "--", D/stage), "Results present before inference")
         require(meta["base"] == BASE and meta["stage"] == stage

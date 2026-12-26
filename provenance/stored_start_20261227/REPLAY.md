@@ -23,6 +23,7 @@ python3 -S -m "$experiment.stored_start_score"
 python3 -S -m "$experiment.stored_start_summary"
 python3 -S -m "$experiment.stored_start_effects"
 python3 -S -m "$study.reuse"
+python3 -S -m "$study.reach"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 python3 -S -m "$study.view.render" all /tmp/self-fold-36.html
@@ -104,6 +105,16 @@ closure binding the hashes.
   use stored start and evaluated clause as keys. The uniform baseline
   is the expectation over four choices. This replay never updates
   weights or affects the primary score.
+
+- [Limits of changing order](REACH.md) classifies each pair in
+  [reach.csv](reach.csv). Read the 16 digits in order of s, then r.
+  They range from 0 (no correct supplied destination) to 4 (full
+  written success), in the order of the five outcomes in the note.
+  [Counts](reach.json) also require a common cell across both clauses
+  and show the looser limit if they can use different cells.
+  [Consistency](consistency.csv) checks destination and protected
+  relations separately. The reasons for failing after a joint check
+  can overlap. A correctly inverted pattern can hide an error.
 
 ## Collect with the pinned endpoint
 
