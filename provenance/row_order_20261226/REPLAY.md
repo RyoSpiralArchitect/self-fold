@@ -25,9 +25,11 @@ python3 -S -m "$pkg.row_order_writer_scores"
 python3 -S -m "$study.first_line"
 python3 -S -m "$pkg.row_order_reader_scores"
 python3 -S -m "$study.robustness"
+python3 -S -m "$study.decompose" read
 python3 -S -m "$pkg.row_order_fresh"
 python3 -S -m "$pkg.row_order_test_scores"
 python3 -S -m "$study.cue_transfer"
+python3 -S -m "$study.decompose" evaluate
 python3 -S -m "$study.audit"
 # Optional, with the original Git commits present
 python3 -S -m "$study.seals"
