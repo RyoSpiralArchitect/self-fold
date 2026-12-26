@@ -36,6 +36,7 @@ python3 -S -m "$pkg.role_sources_score_a"
 python3 -S -m "$study.attribution"
 python3 -S -m "$study.reversal"
 python3 -S -m "$study.start_rows"
+python3 -S -m "$study.overlap"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 ```
@@ -110,6 +111,10 @@ original editor. The [starting-row comparison](START_ROWS.md) counts how
 many of three possible starting rows permit a switch for a fixed destination.
 Its arrays have four bins from zero to three, including zero successes.
 The independent audit reconstructs these from the absolute actor IDs.
+The post-hoc overlap check compares both initial assignments and all
+three possible starts with the report results on the same pair. It also
+checks all three clause orders independently on full prefixes. See the
+[worked examples](EXAMPLES.md).
 
 ## Native collection
 
