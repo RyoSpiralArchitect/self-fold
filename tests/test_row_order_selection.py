@@ -3,8 +3,10 @@ from collections import Counter
 import inspect
 from itertools import product
 import unittest
+from unittest.mock import Mock
 
 from experiments.relay_distillation import row_order_panel as q, row_order_selector as rule
+from experiments.relay_distillation.row_order_staged import choose
 from experiments.relay_distillation.active_edit_panel import read
 
 
@@ -26,6 +28,23 @@ class Selection(unittest.TestCase):
             first_suspect = a % 2 == 0 and b % 2 == 1
             second_suspect = b & 2 == 0 and a & 2 != 0
             self.assertEqual(result.cue, 0 if second_suspect and not first_suspect else 1)
+
+    def test_fetch_only_when_the_missing_report_can_change_the_index(self):
+        names = ("left path", "right path")
+        def candidates(shift):
+            return [sentence(names, mask, shift) for mask in range(16)] + ["malformed"]
+
+        n, savings = 0, 0
+        for shifted in candidates(1):
+            possible = {rule.decide(names, a, shifted).cue for a in candidates(0)}
+            for original in candidates(0):
+                fetch = Mock(return_value=original)
+                expected = rule.decide(names, original, shifted).cue
+                self.assertEqual(choose(names, shifted, fetch), (expected, (original, shifted)[expected]))
+                self.assertEqual(fetch.call_count, int(possible != {1}))
+                n += 1
+                savings += not fetch.called
+        self.assertEqual((n, savings), (289, 8*17))
 
     def test_invalid_is_never_repaired(self):
         names = ("left", "right")
