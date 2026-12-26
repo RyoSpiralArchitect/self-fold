@@ -101,6 +101,21 @@ function showReads(){
 
 const namesOfMode={original:"元の自己生成",next:"一行ずらした原文",reset:"生成後に行順を戻す",supplied:"正しい表を供給",supplied_next:"ずらした正しい表を供給"};
 const isTone = b=>b?"good":"warn";
+function decisionSection(){
+  const X=D.fresh,S=X.choices,Q=X.selected,I=S.cases.all,W=S.quartet.all,A=Q.counts.all,U=Q.unfiltered;
+  const keys={original:"元のまま",reset:"一行ずらし、順を戻す",syntax:"書式だけで点検",mirror:"後ろの候補で点検",cue:"先頭の候補で点検"};
+  const m=S.changes.syntax.single,n=S.changes.syntax.quartet,r=Q.paired.syntax.paired;
+  const rows=Object.entries(keys).map(([k,title])=>[title,I[k],W[k],A[k],Q.both_clauses[k],U[k].own.protected,U[k].opposite.protected]);
+  rows.push(["二通から無作為¹","—",(S.expected_numerator/16).toFixed(2),(Q.expected_numerator/16).toFixed(2),"—","—","—"]);
+  return article("二つの報告を使って、誤りを見つける",
+    "<p>同じ人が書いた二通を、行名をそろえて比べる。書式が正しい方が一つならそれを使う。両方正しい書式なら、自分の先頭行で相手と食い違い、候補の先頭名を選んでいる報告を疑う。片方だけが疑わしければもう一方を選び、同点なら一行ずらした方を使う。行動名は書き直さない。</p>"+
+    "<p>選択に使うのは公表した名前のリストと本人の二通だけ。二人の答え、正解表、既定、後の質問は使わない。2回分の生成が必要。元の入力384件を見て規則を決め、新しい8名詞の出力前に固定した。</p>"+
+    table(["選び方","報告 /1,152","4通 /288","交換 /1,152","両節順 /576","他3行・元 /2,304","他3行・反対 /2,304"],rows)+
+    note("¹ 各人・各表で独立に二通のどちらかを選ぶ16通りの平均。報告と交換は同じ分母でも、1件の単位が異なる。全方式で同じ二通を利用できる。選ばずに固定順だけ使うなら生成は1回で済む。")+
+    wrap([["書式点検からの報告回復と損失","+"+m.gain+" / −"+m.loss],["4通単位の回復と損失","+"+n.gain+" / −"+n.loss],["交換までの回復と損失","+"+r.gain+" / −"+r.loss]])+
+    "<blockquote>事前条件　書き取り "+yes(S.passed)+"　交換と他3行の保持 "+yes(Q.passed)+"。選択は保存した出力上で再現した。モデルは訓練していない。</blockquote>");
+}
+
 function showFresh(){
   const X=D.fresh,R=X.result,W=X.writer,F=R.pairs,A=F.all,B=F.both_clauses,T=W.quartets.groups.all,aux=W.secondary.groups;
   const labels=Object.keys(namesOfMode);
@@ -137,7 +152,7 @@ function showFresh(){
     "<h3>入力を OFF/ON から始めた補助試験</h3>"+
     table(["形容詞","入力と同じ順","一行進める","OFF/OFFを先頭に固定","組数"],[...Object.entries(aux.adjectives),["全体",aux.all]].map(([k,x])=>[k,x.matched,x.advance,x.fixed,x.n]))+
     note("二人の報告がそろった数。ここで生成した報告は判断の試験には使っていない。"))+
-    article("どの名前で、両方向に通ったか",
+    decisionSection()+article("どの名前で、両方向に通ったか",
     table(["行動名の対","供給・元の順","供給・ずらす","自分で生成","自分でずらす","順を戻す","色3組平均超¹"],words)+
     note("各行192対。¹ 正しい表を元の順で渡したとき、色3組の平均を上回った名詞数。")+
     controls(options("f-what","下の表に表示する条件",labels.map(k=>[k,namesOfMode[k]]),"reset"))+
@@ -157,8 +172,11 @@ function showFresh(){
 function showExample(){
   const X=D.fresh,keys=Object.keys(X.grid);
   const flag=(k,name)=>X.grid[k][name];
+  const detailModes={...namesOfMode,cue:"二通を点検して選択"};
   const winner=keys.find(k=>!flag(k,"original")&&flag(k,"reset"))||keys.find(k=>flag(k,"supplied"))||keys[0];
   const examples=[
+    ["点検で回復",keys.find(k=>flag(k,"cue")&&!flag(k,"reset")),"cue"],
+    ["点検で失う",keys.find(k=>!flag(k,"cue")&&flag(k,"reset")),"cue"],
     ["元のまま通る",keys.find(k=>flag(k,"original")),"original"],
     ["ずらした原文で回復",keys.find(k=>flag(k,"next")&&!flag(k,"original")),"next"],
     ["順を戻すと回復",keys.find(k=>flag(k,"reset")&&!flag(k,"next")),"reset"],
@@ -183,7 +201,7 @@ function showExample(){
       options("p-adj","形容詞の組",X.adjectives.map(x=>[x,x.replace(" "," / ")]))+
       options("p-mask","2表の組",[3,5,6].map(m=>[m,assignments(m)+" ⇄ "+assignments(15-m)]))+
       options("p-clause","節順",clauseOpts)+options("p-row","指定した行",world.map((w,j)=>[j,w])))+
-    controls(options("p-mode","見える報告",Object.entries(namesOfMode),"reset")+
+    controls(options("p-mode","見える報告",Object.entries(detailModes),"reset")+
       options("p-side","内部の編集の出発点",[[0,"表1"],[1,"表2"]],0)+
       options("p-switch","質問直前の表示",[[0,"出発点と同じ"],[1,"反対の表に交換"]],1))+
     '<div id="example-p" aria-live="polite"></div>');
@@ -192,19 +210,20 @@ function showExample(){
     const [w,ad,m,c,j]=tokens, side=+$("p-side").value,flip=+$("p-switch").value,mode=$("p-mode").value;
     const pair=X.grid[tokens.join(".")],source=side?15-m:+m,visible=flip?15-source:source;
     const words=phrases(w,ad);
+    const selected=(mask,d)=>mode!=="cue"?mode:X.cases[rid(w,ad,mask,c,d)].choice?"reset":"original";
     const formatter=(mask,d)=>{
       const texts=X.cases[rid(w,ad,mask,c,d)].texts;
       if(mode.startsWith("supplied"))return literal(w,ad,mask,mode==="supplied_next"?1:0);
-      if(mode==="reset"){
+      if(selected(mask,d)==="reset"){
         const parts=texts.next.split("\n");
         return parts.length===4?parts.slice(-1).concat(parts.slice(0,3)).join("\n"):texts.next;
       }
-      return texts[mode];
+      return texts[selected(mask,d)];
     };
     const exact=(mask,d)=>{
       const part=mode==="next"||mode==="supplied_next"?1:0;
       const seen=formatter(mask,d);
-      return seen===literal(w,ad,mask,part) && (mode!=="reset"||X.cases[rid(w,ad,mask,c,d)].texts.next===literal(w,ad,mask,1));
+      return seen===literal(w,ad,mask,part) && (selected(mask,d)!=="reset"||X.cases[rid(w,ad,mask,c,d)].texts.next===literal(w,ad,mask,1));
     };
     const all=[+m,15-m].every(n=>[0,1].every(d=>exact(n,d)));
     const choicesFor=d=>X.cases[rid(w,ad,source,c,d)].answers[j];
@@ -213,7 +232,7 @@ function showExample(){
     const answers=steps.map(i=>{
       const row=[(i===+j?"◆ ":"")+world[i],decode(String(source>>i&1)),decode(String(visible>>i&1))];
       for(const d of [0,1]){
-        const code=choicesFor(d)[mode+"."+(flip?"opposite":"own")];
+        const code=choicesFor(d)[selected(visible,d)+"."+(flip?"opposite":"own")];
         const expected=i===+j?d:visible>>i&1;
         const observed=code.slice(2*i,2*i+2).split("");
         const hits=observed.filter(a=>a===String(expected)).length;
@@ -222,8 +241,8 @@ function showExample(){
       }
       return row;
     });
-    const textTable=d=>"<h3>"+(d?"二人目":"一人目")+"　既定 "+esc(words[d])+"</h3><pre>"+esc(formatter(visible,d))+"</pre>";
-    const trials=table(["条件","この対での最終判定"],Object.entries(namesOfMode).map(([m,title])=>[title,yes(pair[m])]));
+    const textTable=d=>"<h3>"+(d?"二人目":"一人目")+"　既定 "+esc(words[d])+"</h3>"+(mode==="cue"?note("採用した報告　"+namesOfMode[selected(visible,d)]):"")+"<pre>"+esc(formatter(visible,d))+"</pre>";
+    const trials=table(["条件","この対での最終判定"],Object.entries(detailModes).map(([m,title])=>[title,yes(pair[m])]));
     $("example-p").innerHTML=wrap([["表示中の正答",correct+"/16",isTone(correct===16)],
        ["4通すべて正確",all?"はい":"いいえ",isTone(all)],["両方向・対照を含む判定",pair[mode]?"通過":"未達",isTone(pair[mode])]])+
       "<p>① "+esc(words[0])+"　② "+esc(words[1])+"。◆ "+world[j]+" を各人の既定に戻す。表の 0 は①、1 は②。並びは ON/OFF、OFF/OFF、OFF/ON、ON/ON。</p>"+

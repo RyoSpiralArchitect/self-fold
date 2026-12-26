@@ -39,6 +39,7 @@ def fresh():
     banks = f.panels()
     written = f.written(banks)
     reads = x.verified(banks, written)
+    picks = read(q.HERE/"fresh_choices.json")["predictions"]
     detail = {}
     for bank in banks.values():
         for case in bank["cases"]:
@@ -49,15 +50,21 @@ def fresh():
                 answers.append({name: "".join("?" if a is None else str(a)
                                               for a in v.answers(cell["votes"]))
                                 for name, cell in items.items()})
-            detail[case["id"]] = dict(texts={a: record[a]["text"] for a in f.PRIMARY}, answers=answers)
+            detail[case["id"]] = dict(choice=picks[case["id"]]["cue"], reasons=picks[case["id"]]["reasons"],
+                                      texts={a: record[a]["text"] for a in f.PRIMARY}, answers=answers)
     with (q.HERE/"fresh_pairs.csv").open(newline="") as stream:
         flags = list(csv.DictReader(stream))
     keys = [(s["noun"], s["adjectives"], int(s["mask"]), int(s["clause"]), int(s["j"])) for s in flags]
     grid = {".".join(map(str, key)): {name: s[name] == "True" for name in x.FORMATS}
             for key, s in zip(keys, flags, strict=True)}
-    require(len(grid) == 1152, "Incomplete panel")
+    with (q.HERE/"selected_pairs.csv").open(newline="") as stream:
+        for line in csv.DictReader(stream):
+            key = ".".join(line[k] for k in ("noun", "adjectives", "mask", "clause", "j"))
+            grid[key]["cue"] = line["cue"] == "True"
+    require(len(grid) == 1152 and all("cue" in row for row in grid.values()), "Incomplete panel")
     return dict(nouns=[w for block in f.NOUNS.values() for w in block], adjectives=f.PAIR_NAMES,
                 writer=read(q.HERE/"fresh_writer.json"), result=read(q.HERE/"fresh_reader.json"),
+                selected=read(q.HERE/"selected_reading.json"), choices=read(q.HERE/"fresh_selected_writing.json"),
                 grid=grid, cases=detail)
 
 
