@@ -58,3 +58,19 @@ class ArchivedWriting(unittest.TestCase):
         patterns = Counter("".join(item[str(k)] for k in FOUR) for item in quartets)
         self.assertEqual(patterns, load("writing")["exact_patterns"])
         self.assertEqual(patterns["1111"], load("writing")["all_starts_exact"])
+
+    def test_first_requested_action_and_donor(self):
+        counts, misses = Counter(), Counter()
+        for row in table("writing"):
+            j = int(row["requested_first"])
+            truth = row["target"][j]
+            key = int(row["s"]), (truth != row["donor"], truth != "0")
+            counts[key] += 1
+            misses[key] += row["emitted"][j] != truth
+            self.assertEqual(row["target"].count("1"), row["emitted"].count("1"))
+            self.assertEqual(int(row["wrong"]), 2*(1-int(row["exact"])))
+        self.assertEqual(len(counts), 16)
+        self.assertEqual(set(counts.values()), {288})
+        labels = [(True, True), (True, False), (False, True), (False, False)]
+        self.assertEqual([[misses[i, mode] for mode in labels] for i in FOUR],
+                         [[6, 8, 0, 0], [39, 0, 1, 0], [25, 0, 4, 0], [190, 6, 9, 0]])
