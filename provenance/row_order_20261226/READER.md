@@ -12,8 +12,8 @@ owners had the same initial actions and opposite defaults.
 ## Use the same 384 tests throughout
 
 Start with two complementary assignments, A and B. For each, the
-two owners separately receive the same edit, for example "use your
-default at OFF/ON". Cross both edited assignments with both visible
+two owners separately receive the same edit, for example to use their
+default at OFF/ON. Cross both edited assignments with both visible
 reports. At the edited address, the answer must be the current owner's
 default. At the other three, it must be the name in the visible report.
 On each crossing the two owners, four addresses and two orders of the
