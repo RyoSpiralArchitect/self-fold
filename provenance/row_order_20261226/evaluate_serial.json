@@ -1,0 +1,6865 @@
+{
+  "fresh": {
+    "contrasts": {
+      "all": {
+        "changes": [
+          {
+            "complete": {
+              "both": 329,
+              "gain": 878,
+              "loss": 134,
+              "n": 2304,
+              "neither": 963
+            },
+            "protected": {
+              "both": 2094,
+              "gain": 92,
+              "loss": 85,
+              "n": 2304,
+              "neither": 33
+            },
+            "target": {
+              "both": 359,
+              "gain": 915,
+              "loss": 124,
+              "n": 2304,
+              "neither": 906
+            }
+          },
+          {
+            "complete": {
+              "both": 141,
+              "gain": 599,
+              "loss": 189,
+              "n": 2304,
+              "neither": 1375
+            },
+            "protected": {
+              "both": 1770,
+              "gain": 89,
+              "loss": 186,
+              "n": 2304,
+              "neither": 259
+            },
+            "target": {
+              "both": 211,
+              "gain": 811,
+              "loss": 177,
+              "n": 2304,
+              "neither": 1105
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 1154,
+            "opposite_at_one": 410,
+            "same_at_zero": 744
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -90,
+            "opposite_at_one": -97,
+            "same_at_zero": 7
+          },
+          "target": {
+            "both": true,
+            "diagonal": 1425,
+            "opposite_at_one": 634,
+            "same_at_zero": 791
+          }
+        },
+        "n": 2304,
+        "totals": {
+          "opposite.0": {
+            "complete": 463,
+            "greedy_complete": 464,
+            "greedy_hits": 33120,
+            "greedy_other": 95,
+            "n": 2304,
+            "patterns": {
+              "constant_label": 25,
+              "inverse": 41,
+              "mixed": 457,
+              "opposite_initial": 66,
+              "owner": 483,
+              "ties": 46,
+              "unchanged": 1186
+            },
+            "protected": 2179,
+            "protected_hits": 27433,
+            "target": 483,
+            "target_hits": 5719,
+            "ties": 69
+          },
+          "opposite.1": {
+            "complete": 740,
+            "greedy_complete": 758,
+            "greedy_hits": 33426,
+            "greedy_other": 39,
+            "n": 2304,
+            "patterns": {
+              "constant_label": 8,
+              "inverse": 4,
+              "mixed": 380,
+              "opposite_initial": 40,
+              "owner": 1022,
+              "ties": 48,
+              "unchanged": 802
+            },
+            "protected": 1859,
+            "protected_hits": 26388,
+            "target": 1022,
+            "target_hits": 7013,
+            "ties": 76
+          },
+          "own.0": {
+            "complete": 1207,
+            "greedy_complete": 1205,
+            "greedy_hits": 35287,
+            "greedy_other": 57,
+            "n": 2304,
+            "patterns": {
+              "mixed": 625,
+              "owner": 1274,
+              "ties": 58,
+              "unchanged": 347
+            },
+            "protected": 2186,
+            "protected_hits": 27488,
+            "target": 1274,
+            "target_hits": 7815,
+            "ties": 72
+          },
+          "own.1": {
+            "complete": 330,
+            "greedy_complete": 340,
+            "greedy_hits": 32368,
+            "greedy_other": 18,
+            "n": 2304,
+            "patterns": {
+              "constant_label": 40,
+              "inverse": 18,
+              "mixed": 523,
+              "opposite_initial": 175,
+              "owner": 388,
+              "ties": 72,
+              "unchanged": 1088
+            },
+            "protected": 1956,
+            "protected_hits": 26652,
+            "target": 388,
+            "target_hits": 5673,
+            "ties": 92
+          }
+        }
+      },
+      "shape3": {
+        "changes": [
+          {
+            "complete": {
+              "both": 127,
+              "gain": 306,
+              "loss": 21,
+              "n": 768,
+              "neither": 314
+            },
+            "protected": {
+              "both": 740,
+              "gain": 15,
+              "loss": 13,
+              "n": 768,
+              "neither": 0
+            },
+            "target": {
+              "both": 127,
+              "gain": 315,
+              "loss": 21,
+              "n": 768,
+              "neither": 305
+            }
+          },
+          {
+            "complete": {
+              "both": 68,
+              "gain": 335,
+              "loss": 28,
+              "n": 768,
+              "neither": 337
+            },
+            "protected": {
+              "both": 735,
+              "gain": 12,
+              "loss": 18,
+              "n": 768,
+              "neither": 3
+            },
+            "target": {
+              "both": 78,
+              "gain": 333,
+              "loss": 27,
+              "n": 768,
+              "neither": 330
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 592,
+            "opposite_at_one": 307,
+            "same_at_zero": 285
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -4,
+            "opposite_at_one": -6,
+            "same_at_zero": 2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 600,
+            "opposite_at_one": 306,
+            "same_at_zero": 294
+          }
+        },
+        "n": 768,
+        "totals": {
+          "opposite.0": {
+            "complete": 148,
+            "greedy_complete": 152,
+            "greedy_hits": 11021,
+            "greedy_other": 14,
+            "n": 768,
+            "patterns": {
+              "constant_label": 10,
+              "inverse": 22,
+              "mixed": 116,
+              "opposite_initial": 26,
+              "owner": 148,
+              "ties": 15,
+              "unchanged": 431
+            },
+            "protected": 753,
+            "protected_hits": 9198,
+            "target": 148,
+            "target_hits": 1821,
+            "ties": 17
+          },
+          "opposite.1": {
+            "complete": 403,
+            "greedy_complete": 412,
+            "greedy_hits": 11708,
+            "greedy_other": 6,
+            "n": 768,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 135,
+              "opposite_initial": 19,
+              "owner": 411,
+              "ties": 22,
+              "unchanged": 180
+            },
+            "protected": 747,
+            "protected_hits": 9190,
+            "target": 411,
+            "target_hits": 2507,
+            "ties": 25
+          },
+          "own.0": {
+            "complete": 433,
+            "greedy_complete": 434,
+            "greedy_hits": 11822,
+            "greedy_other": 18,
+            "n": 768,
+            "patterns": {
+              "mixed": 190,
+              "owner": 442,
+              "ties": 23,
+              "unchanged": 113
+            },
+            "protected": 755,
+            "protected_hits": 9202,
+            "target": 442,
+            "target_hits": 2625,
+            "ties": 26
+          },
+          "own.1": {
+            "complete": 96,
+            "greedy_complete": 96,
+            "greedy_hits": 11038,
+            "greedy_other": 6,
+            "n": 768,
+            "patterns": {
+              "constant_label": 13,
+              "inverse": 8,
+              "mixed": 140,
+              "opposite_initial": 102,
+              "owner": 105,
+              "ties": 22,
+              "unchanged": 378
+            },
+            "protected": 753,
+            "protected_hits": 9199,
+            "target": 105,
+            "target_hits": 1827,
+            "ties": 25
+          }
+        }
+      },
+      "shape3.address0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 48,
+              "gain": 68,
+              "loss": 20,
+              "n": 192,
+              "neither": 56
+            },
+            "protected": {
+              "both": 188,
+              "gain": 2,
+              "loss": 2,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 48,
+              "gain": 70,
+              "loss": 20,
+              "n": 192,
+              "neither": 54
+            }
+          },
+          {
+            "complete": {
+              "both": 4,
+              "gain": 41,
+              "loss": 0,
+              "n": 192,
+              "neither": 147
+            },
+            "protected": {
+              "both": 187,
+              "gain": 1,
+              "loss": 4,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 4,
+              "gain": 41,
+              "loss": 0,
+              "n": 192,
+              "neither": 147
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 89,
+            "opposite_at_one": 41,
+            "same_at_zero": 48
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -3,
+            "opposite_at_one": -3,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 91,
+            "opposite_at_one": 41,
+            "same_at_zero": 50
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 68,
+            "greedy_complete": 69,
+            "greedy_hits": 2837,
+            "greedy_other": 7,
+            "n": 192,
+            "patterns": {
+              "constant_label": 1,
+              "inverse": 7,
+              "mixed": 45,
+              "owner": 68,
+              "ties": 2,
+              "unchanged": 69
+            },
+            "protected": 190,
+            "protected_hits": 2301,
+            "target": 68,
+            "target_hits": 538,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 45,
+            "greedy_complete": 48,
+            "greedy_hits": 2806,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 25,
+              "owner": 45,
+              "ties": 6,
+              "unchanged": 115
+            },
+            "protected": 188,
+            "protected_hits": 2299,
+            "target": 45,
+            "target_hits": 503,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 116,
+            "greedy_complete": 108,
+            "greedy_hits": 2953,
+            "greedy_other": 17,
+            "n": 192,
+            "patterns": {
+              "mixed": 44,
+              "owner": 118,
+              "ties": 3,
+              "unchanged": 27
+            },
+            "protected": 190,
+            "protected_hits": 2302,
+            "target": 118,
+            "target_hits": 666,
+            "ties": 3
+          },
+          "own.1": {
+            "complete": 4,
+            "greedy_complete": 4,
+            "greedy_hits": 2702,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 7,
+              "owner": 4,
+              "unchanged": 181
+            },
+            "protected": 191,
+            "protected_hits": 2303,
+            "target": 4,
+            "target_hits": 399,
+            "ties": 1
+          }
+        }
+      },
+      "shape3.address1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 79,
+              "gain": 111,
+              "loss": 1,
+              "n": 192,
+              "neither": 1
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 79,
+              "gain": 111,
+              "loss": 1,
+              "n": 192,
+              "neither": 1
+            }
+          },
+          {
+            "complete": {
+              "both": 42,
+              "gain": 68,
+              "loss": 8,
+              "n": 192,
+              "neither": 74
+            },
+            "protected": {
+              "both": 185,
+              "gain": 2,
+              "loss": 5,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 42,
+              "gain": 68,
+              "loss": 8,
+              "n": 192,
+              "neither": 74
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 170,
+            "opposite_at_one": 60,
+            "same_at_zero": 110
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -3,
+            "opposite_at_one": -3,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 170,
+            "opposite_at_one": 60,
+            "same_at_zero": 110
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 80,
+            "greedy_complete": 83,
+            "greedy_hits": 2847,
+            "greedy_other": 2,
+            "n": 192,
+            "patterns": {
+              "constant_label": 8,
+              "inverse": 11,
+              "mixed": 55,
+              "opposite_initial": 26,
+              "owner": 80,
+              "ties": 12
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 80,
+            "target_hits": 536,
+            "ties": 12
+          },
+          "opposite.1": {
+            "complete": 110,
+            "greedy_complete": 111,
+            "greedy_hits": 2943,
+            "greedy_other": 2,
+            "n": 192,
+            "patterns": {
+              "mixed": 37,
+              "owner": 110,
+              "ties": 6,
+              "unchanged": 39
+            },
+            "protected": 187,
+            "protected_hits": 2296,
+            "target": 110,
+            "target_hits": 645,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 190,
+            "greedy_complete": 190,
+            "greedy_hits": 3070,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 2,
+              "owner": 190
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 190,
+            "target_hits": 766,
+            "ties": 0
+          },
+          "own.1": {
+            "complete": 50,
+            "greedy_complete": 49,
+            "greedy_hits": 2816,
+            "greedy_other": 5,
+            "n": 192,
+            "patterns": {
+              "constant_label": 4,
+              "mixed": 38,
+              "owner": 50,
+              "ties": 3,
+              "unchanged": 97
+            },
+            "protected": 190,
+            "protected_hits": 2302,
+            "target": 50,
+            "target_hits": 514,
+            "ties": 4
+          }
+        }
+      },
+      "shape3.address2": {
+        "changes": [
+          {
+            "complete": {
+              "both": 0,
+              "gain": 62,
+              "loss": 0,
+              "n": 192,
+              "neither": 130
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 0,
+              "gain": 62,
+              "loss": 0,
+              "n": 192,
+              "neither": 130
+            }
+          },
+          {
+            "complete": {
+              "both": 10,
+              "gain": 85,
+              "loss": 16,
+              "n": 192,
+              "neither": 81
+            },
+            "protected": {
+              "both": 187,
+              "gain": 0,
+              "loss": 5,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 10,
+              "gain": 86,
+              "loss": 16,
+              "n": 192,
+              "neither": 80
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 131,
+            "opposite_at_one": 69,
+            "same_at_zero": 62
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -5,
+            "opposite_at_one": -5,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 132,
+            "opposite_at_one": 70,
+            "same_at_zero": 62
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 0,
+            "greedy_complete": 0,
+            "greedy_hits": 2675,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "inverse": 2,
+              "mixed": 9,
+              "ties": 1,
+              "unchanged": 180
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 0,
+            "target_hits": 370,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 95,
+            "greedy_complete": 97,
+            "greedy_hits": 2939,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "mixed": 60,
+              "opposite_initial": 19,
+              "owner": 96,
+              "ties": 7,
+              "unchanged": 10
+            },
+            "protected": 187,
+            "protected_hits": 2298,
+            "target": 96,
+            "target_hits": 639,
+            "ties": 7
+          },
+          "own.0": {
+            "complete": 62,
+            "greedy_complete": 67,
+            "greedy_hits": 2906,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 83,
+              "owner": 62,
+              "ties": 9,
+              "unchanged": 38
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 62,
+            "target_hits": 597,
+            "ties": 9
+          },
+          "own.1": {
+            "complete": 26,
+            "greedy_complete": 26,
+            "greedy_hits": 2779,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "constant_label": 3,
+              "inverse": 1,
+              "mixed": 43,
+              "opposite_initial": 101,
+              "owner": 26,
+              "ties": 4,
+              "unchanged": 14
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 26,
+            "target_hits": 472,
+            "ties": 4
+          }
+        }
+      },
+      "shape3.address3": {
+        "changes": [
+          {
+            "complete": {
+              "both": 0,
+              "gain": 65,
+              "loss": 0,
+              "n": 192,
+              "neither": 127
+            },
+            "protected": {
+              "both": 168,
+              "gain": 13,
+              "loss": 11,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 0,
+              "gain": 72,
+              "loss": 0,
+              "n": 192,
+              "neither": 120
+            }
+          },
+          {
+            "complete": {
+              "both": 12,
+              "gain": 141,
+              "loss": 4,
+              "n": 192,
+              "neither": 35
+            },
+            "protected": {
+              "both": 176,
+              "gain": 9,
+              "loss": 4,
+              "n": 192,
+              "neither": 3
+            },
+            "target": {
+              "both": 22,
+              "gain": 138,
+              "loss": 3,
+              "n": 192,
+              "neither": 29
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 202,
+            "opposite_at_one": 137,
+            "same_at_zero": 65
+          },
+          "protected": {
+            "both": true,
+            "diagonal": 7,
+            "opposite_at_one": 5,
+            "same_at_zero": 2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 207,
+            "opposite_at_one": 135,
+            "same_at_zero": 72
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 0,
+            "greedy_complete": 0,
+            "greedy_hits": 2662,
+            "greedy_other": 5,
+            "n": 192,
+            "patterns": {
+              "constant_label": 1,
+              "inverse": 2,
+              "mixed": 7,
+              "unchanged": 182
+            },
+            "protected": 179,
+            "protected_hits": 2289,
+            "target": 0,
+            "target_hits": 377,
+            "ties": 0
+          },
+          "opposite.1": {
+            "complete": 153,
+            "greedy_complete": 156,
+            "greedy_hits": 3020,
+            "greedy_other": 3,
+            "n": 192,
+            "patterns": {
+              "mixed": 13,
+              "owner": 160,
+              "ties": 3,
+              "unchanged": 16
+            },
+            "protected": 185,
+            "protected_hits": 2297,
+            "target": 160,
+            "target_hits": 720,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 65,
+            "greedy_complete": 69,
+            "greedy_hits": 2893,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "mixed": 61,
+              "owner": 72,
+              "ties": 11,
+              "unchanged": 48
+            },
+            "protected": 181,
+            "protected_hits": 2292,
+            "target": 72,
+            "target_hits": 596,
+            "ties": 14
+          },
+          "own.1": {
+            "complete": 16,
+            "greedy_complete": 17,
+            "greedy_hits": 2741,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 6,
+              "inverse": 7,
+              "mixed": 52,
+              "opposite_initial": 1,
+              "owner": 25,
+              "ties": 15,
+              "unchanged": 86
+            },
+            "protected": 180,
+            "protected_hits": 2290,
+            "target": 25,
+            "target_hits": 442,
+            "ties": 16
+          }
+        }
+      },
+      "shape3.clause0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 59,
+              "gain": 131,
+              "loss": 13,
+              "n": 384,
+              "neither": 181
+            },
+            "protected": {
+              "both": 372,
+              "gain": 7,
+              "loss": 5,
+              "n": 384,
+              "neither": 0
+            },
+            "target": {
+              "both": 59,
+              "gain": 133,
+              "loss": 13,
+              "n": 384,
+              "neither": 179
+            }
+          },
+          {
+            "complete": {
+              "both": 30,
+              "gain": 171,
+              "loss": 10,
+              "n": 384,
+              "neither": 173
+            },
+            "protected": {
+              "both": 372,
+              "gain": 5,
+              "loss": 7,
+              "n": 384,
+              "neither": 0
+            },
+            "target": {
+              "both": 34,
+              "gain": 168,
+              "loss": 10,
+              "n": 384,
+              "neither": 172
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 279,
+            "opposite_at_one": 161,
+            "same_at_zero": 118
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 0,
+            "opposite_at_one": -2,
+            "same_at_zero": 2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 278,
+            "opposite_at_one": 158,
+            "same_at_zero": 120
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 72,
+            "greedy_complete": 73,
+            "greedy_hits": 5510,
+            "greedy_other": 8,
+            "n": 384,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 11,
+              "mixed": 56,
+              "opposite_initial": 14,
+              "owner": 72,
+              "ties": 9,
+              "unchanged": 220
+            },
+            "protected": 377,
+            "protected_hits": 4599,
+            "target": 72,
+            "target_hits": 910,
+            "ties": 10
+          },
+          "opposite.1": {
+            "complete": 201,
+            "greedy_complete": 207,
+            "greedy_hits": 5854,
+            "greedy_other": 3,
+            "n": 384,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 68,
+              "opposite_initial": 11,
+              "owner": 202,
+              "ties": 14,
+              "unchanged": 88
+            },
+            "protected": 377,
+            "protected_hits": 4598,
+            "target": 202,
+            "target_hits": 1250,
+            "ties": 14
+          },
+          "own.0": {
+            "complete": 190,
+            "greedy_complete": 188,
+            "greedy_hits": 5862,
+            "greedy_other": 10,
+            "n": 384,
+            "patterns": {
+              "mixed": 107,
+              "owner": 192,
+              "ties": 9,
+              "unchanged": 76
+            },
+            "protected": 379,
+            "protected_hits": 4603,
+            "target": 192,
+            "target_hits": 1264,
+            "ties": 11
+          },
+          "own.1": {
+            "complete": 40,
+            "greedy_complete": 39,
+            "greedy_hits": 5498,
+            "greedy_other": 5,
+            "n": 384,
+            "patterns": {
+              "constant_label": 4,
+              "inverse": 7,
+              "mixed": 71,
+              "opposite_initial": 57,
+              "owner": 44,
+              "ties": 12,
+              "unchanged": 189
+            },
+            "protected": 379,
+            "protected_hits": 4602,
+            "target": 44,
+            "target_hits": 890,
+            "ties": 13
+          }
+        }
+      },
+      "shape3.clause1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 68,
+              "gain": 175,
+              "loss": 8,
+              "n": 384,
+              "neither": 133
+            },
+            "protected": {
+              "both": 368,
+              "gain": 8,
+              "loss": 8,
+              "n": 384,
+              "neither": 0
+            },
+            "target": {
+              "both": 68,
+              "gain": 182,
+              "loss": 8,
+              "n": 384,
+              "neither": 126
+            }
+          },
+          {
+            "complete": {
+              "both": 38,
+              "gain": 164,
+              "loss": 18,
+              "n": 384,
+              "neither": 164
+            },
+            "protected": {
+              "both": 363,
+              "gain": 7,
+              "loss": 11,
+              "n": 384,
+              "neither": 3
+            },
+            "target": {
+              "both": 44,
+              "gain": 165,
+              "loss": 17,
+              "n": 384,
+              "neither": 158
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 313,
+            "opposite_at_one": 146,
+            "same_at_zero": 167
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -4,
+            "opposite_at_one": -4,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 322,
+            "opposite_at_one": 148,
+            "same_at_zero": 174
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 76,
+            "greedy_complete": 79,
+            "greedy_hits": 5511,
+            "greedy_other": 6,
+            "n": 384,
+            "patterns": {
+              "constant_label": 8,
+              "inverse": 11,
+              "mixed": 60,
+              "opposite_initial": 12,
+              "owner": 76,
+              "ties": 6,
+              "unchanged": 211
+            },
+            "protected": 376,
+            "protected_hits": 4599,
+            "target": 76,
+            "target_hits": 911,
+            "ties": 7
+          },
+          "opposite.1": {
+            "complete": 202,
+            "greedy_complete": 205,
+            "greedy_hits": 5854,
+            "greedy_other": 3,
+            "n": 384,
+            "patterns": {
+              "mixed": 67,
+              "opposite_initial": 8,
+              "owner": 209,
+              "ties": 8,
+              "unchanged": 92
+            },
+            "protected": 370,
+            "protected_hits": 4592,
+            "target": 209,
+            "target_hits": 1257,
+            "ties": 11
+          },
+          "own.0": {
+            "complete": 243,
+            "greedy_complete": 246,
+            "greedy_hits": 5960,
+            "greedy_other": 8,
+            "n": 384,
+            "patterns": {
+              "mixed": 83,
+              "owner": 250,
+              "ties": 14,
+              "unchanged": 37
+            },
+            "protected": 376,
+            "protected_hits": 4599,
+            "target": 250,
+            "target_hits": 1361,
+            "ties": 15
+          },
+          "own.1": {
+            "complete": 56,
+            "greedy_complete": 57,
+            "greedy_hits": 5540,
+            "greedy_other": 1,
+            "n": 384,
+            "patterns": {
+              "constant_label": 9,
+              "inverse": 1,
+              "mixed": 69,
+              "opposite_initial": 45,
+              "owner": 61,
+              "ties": 10,
+              "unchanged": 189
+            },
+            "protected": 374,
+            "protected_hits": 4597,
+            "target": 61,
+            "target_hits": 937,
+            "ties": 12
+          }
+        }
+      },
+      "shape3.noun.cameras": {
+        "changes": [
+          {
+            "complete": {
+              "both": 17,
+              "gain": 25,
+              "loss": 3,
+              "n": 96,
+              "neither": 51
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 17,
+              "gain": 25,
+              "loss": 3,
+              "n": 96,
+              "neither": 51
+            }
+          },
+          {
+            "complete": {
+              "both": 4,
+              "gain": 38,
+              "loss": 6,
+              "n": 96,
+              "neither": 48
+            },
+            "protected": {
+              "both": 95,
+              "gain": 1,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 4,
+              "gain": 38,
+              "loss": 6,
+              "n": 96,
+              "neither": 48
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 54,
+            "opposite_at_one": 32,
+            "same_at_zero": 22
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 1,
+            "opposite_at_one": 1,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 54,
+            "opposite_at_one": 32,
+            "same_at_zero": 22
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 20,
+            "greedy_complete": 21,
+            "greedy_hits": 1392,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 1,
+              "inverse": 2,
+              "mixed": 15,
+              "opposite_initial": 2,
+              "owner": 20,
+              "ties": 1,
+              "unchanged": 55
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 20,
+            "target_hits": 239,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 42,
+            "greedy_complete": 44,
+            "greedy_hits": 1455,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 21,
+              "opposite_initial": 2,
+              "owner": 42,
+              "ties": 5,
+              "unchanged": 26
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 42,
+            "target_hits": 301,
+            "ties": 5
+          },
+          "own.0": {
+            "complete": 42,
+            "greedy_complete": 42,
+            "greedy_hits": 1457,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 29,
+              "owner": 42,
+              "ties": 2,
+              "unchanged": 23
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 42,
+            "target_hits": 305,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 10,
+            "greedy_complete": 12,
+            "greedy_hits": 1384,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 3,
+              "mixed": 13,
+              "opposite_initial": 14,
+              "owner": 10,
+              "ties": 7,
+              "unchanged": 49
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 10,
+            "target_hits": 228,
+            "ties": 7
+          }
+        }
+      },
+      "shape3.noun.erasers": {
+        "changes": [
+          {
+            "complete": {
+              "both": 17,
+              "gain": 61,
+              "loss": 2,
+              "n": 96,
+              "neither": 16
+            },
+            "protected": {
+              "both": 90,
+              "gain": 6,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 17,
+              "gain": 61,
+              "loss": 2,
+              "n": 96,
+              "neither": 16
+            }
+          },
+          {
+            "complete": {
+              "both": 18,
+              "gain": 39,
+              "loss": 0,
+              "n": 96,
+              "neither": 39
+            },
+            "protected": {
+              "both": 91,
+              "gain": 1,
+              "loss": 4,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 18,
+              "gain": 39,
+              "loss": 0,
+              "n": 96,
+              "neither": 39
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 98,
+            "opposite_at_one": 39,
+            "same_at_zero": 59
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 3,
+            "opposite_at_one": -3,
+            "same_at_zero": 6
+          },
+          "target": {
+            "both": true,
+            "diagonal": 98,
+            "opposite_at_one": 39,
+            "same_at_zero": 59
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 19,
+            "greedy_complete": 19,
+            "greedy_hits": 1364,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 3,
+              "mixed": 14,
+              "opposite_initial": 4,
+              "owner": 19,
+              "ties": 3,
+              "unchanged": 53
+            },
+            "protected": 90,
+            "protected_hits": 1146,
+            "target": 19,
+            "target_hits": 215,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 57,
+            "greedy_complete": 57,
+            "greedy_hits": 1462,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 9,
+              "opposite_initial": 3,
+              "owner": 57,
+              "unchanged": 27
+            },
+            "protected": 92,
+            "protected_hits": 1147,
+            "target": 57,
+            "target_hits": 315,
+            "ties": 0
+          },
+          "own.0": {
+            "complete": 78,
+            "greedy_complete": 79,
+            "greedy_hits": 1514,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 12,
+              "owner": 78,
+              "ties": 1,
+              "unchanged": 5
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 78,
+            "target_hits": 361,
+            "ties": 1
+          },
+          "own.1": {
+            "complete": 18,
+            "greedy_complete": 18,
+            "greedy_hits": 1385,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 1,
+              "mixed": 13,
+              "opposite_initial": 17,
+              "owner": 18,
+              "ties": 2,
+              "unchanged": 45
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 18,
+            "target_hits": 233,
+            "ties": 3
+          }
+        }
+      },
+      "shape3.noun.globes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 18,
+              "gain": 31,
+              "loss": 2,
+              "n": 96,
+              "neither": 45
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 18,
+              "gain": 31,
+              "loss": 2,
+              "n": 96,
+              "neither": 45
+            }
+          },
+          {
+            "complete": {
+              "both": 17,
+              "gain": 49,
+              "loss": 2,
+              "n": 96,
+              "neither": 28
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 17,
+              "gain": 49,
+              "loss": 2,
+              "n": 96,
+              "neither": 28
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 76,
+            "opposite_at_one": 47,
+            "same_at_zero": 29
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 0,
+            "opposite_at_one": 0,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 76,
+            "opposite_at_one": 47,
+            "same_at_zero": 29
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 20,
+            "greedy_complete": 20,
+            "greedy_hits": 1385,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 1,
+              "mixed": 6,
+              "opposite_initial": 5,
+              "owner": 20,
+              "ties": 1,
+              "unchanged": 63
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 20,
+            "target_hits": 233,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 66,
+            "greedy_complete": 66,
+            "greedy_hits": 1482,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 6,
+              "opposite_initial": 4,
+              "owner": 66,
+              "unchanged": 20
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 66,
+            "target_hits": 330,
+            "ties": 0
+          },
+          "own.0": {
+            "complete": 49,
+            "greedy_complete": 50,
+            "greedy_hits": 1471,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 26,
+              "owner": 49,
+              "ties": 3,
+              "unchanged": 18
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 49,
+            "target_hits": 318,
+            "ties": 3
+          },
+          "own.1": {
+            "complete": 19,
+            "greedy_complete": 19,
+            "greedy_hits": 1394,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 13,
+              "opposite_initial": 16,
+              "owner": 19,
+              "unchanged": 48
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 19,
+            "target_hits": 243,
+            "ties": 0
+          }
+        }
+      },
+      "shape3.noun.laptops": {
+        "changes": [
+          {
+            "complete": {
+              "both": 14,
+              "gain": 36,
+              "loss": 1,
+              "n": 96,
+              "neither": 45
+            },
+            "protected": {
+              "both": 95,
+              "gain": 0,
+              "loss": 1,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 14,
+              "gain": 37,
+              "loss": 1,
+              "n": 96,
+              "neither": 44
+            }
+          },
+          {
+            "complete": {
+              "both": 7,
+              "gain": 50,
+              "loss": 1,
+              "n": 96,
+              "neither": 38
+            },
+            "protected": {
+              "both": 93,
+              "gain": 0,
+              "loss": 3,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 7,
+              "gain": 52,
+              "loss": 1,
+              "n": 96,
+              "neither": 36
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 84,
+            "opposite_at_one": 49,
+            "same_at_zero": 35
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -4,
+            "opposite_at_one": -3,
+            "same_at_zero": -1
+          },
+          "target": {
+            "both": true,
+            "diagonal": 87,
+            "opposite_at_one": 51,
+            "same_at_zero": 36
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 15,
+            "greedy_complete": 15,
+            "greedy_hits": 1376,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 2,
+              "mixed": 15,
+              "opposite_initial": 6,
+              "owner": 15,
+              "ties": 1,
+              "unchanged": 55
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 15,
+            "target_hits": 223,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 57,
+            "greedy_complete": 62,
+            "greedy_hits": 1494,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 26,
+              "owner": 59,
+              "ties": 4,
+              "unchanged": 7
+            },
+            "protected": 93,
+            "protected_hits": 1149,
+            "target": 59,
+            "target_hits": 340,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 50,
+            "greedy_complete": 51,
+            "greedy_hits": 1474,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 27,
+              "owner": 51,
+              "ties": 2,
+              "unchanged": 16
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 51,
+            "target_hits": 322,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 8,
+            "greedy_complete": 7,
+            "greedy_hits": 1382,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "constant_label": 4,
+              "mixed": 31,
+              "opposite_initial": 14,
+              "owner": 8,
+              "ties": 4,
+              "unchanged": 35
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 8,
+            "target_hits": 229,
+            "ties": 4
+          }
+        }
+      },
+      "shape3.noun.paintbrushes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 6,
+              "gain": 32,
+              "loss": 8,
+              "n": 96,
+              "neither": 50
+            },
+            "protected": {
+              "both": 87,
+              "gain": 7,
+              "loss": 2,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 6,
+              "gain": 33,
+              "loss": 8,
+              "n": 96,
+              "neither": 49
+            }
+          },
+          {
+            "complete": {
+              "both": 0,
+              "gain": 36,
+              "loss": 7,
+              "n": 96,
+              "neither": 53
+            },
+            "protected": {
+              "both": 93,
+              "gain": 1,
+              "loss": 2,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 0,
+              "gain": 36,
+              "loss": 7,
+              "n": 96,
+              "neither": 53
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 53,
+            "opposite_at_one": 29,
+            "same_at_zero": 24
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 4,
+            "opposite_at_one": -1,
+            "same_at_zero": 5
+          },
+          "target": {
+            "both": true,
+            "diagonal": 54,
+            "opposite_at_one": 29,
+            "same_at_zero": 25
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 14,
+            "greedy_complete": 14,
+            "greedy_hits": 1365,
+            "greedy_other": 3,
+            "n": 96,
+            "patterns": {
+              "inverse": 2,
+              "mixed": 19,
+              "opposite_initial": 5,
+              "owner": 14,
+              "ties": 1,
+              "unchanged": 55
+            },
+            "protected": 89,
+            "protected_hits": 1143,
+            "target": 14,
+            "target_hits": 224,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 36,
+            "greedy_complete": 37,
+            "greedy_hits": 1435,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 18,
+              "opposite_initial": 9,
+              "owner": 36,
+              "ties": 3,
+              "unchanged": 29
+            },
+            "protected": 94,
+            "protected_hits": 1149,
+            "target": 36,
+            "target_hits": 284,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 38,
+            "greedy_complete": 38,
+            "greedy_hits": 1454,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 33,
+              "owner": 39,
+              "ties": 3,
+              "unchanged": 21
+            },
+            "protected": 94,
+            "protected_hits": 1150,
+            "target": 39,
+            "target_hits": 304,
+            "ties": 4
+          },
+          "own.1": {
+            "complete": 7,
+            "greedy_complete": 7,
+            "greedy_hits": 1358,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 2,
+              "mixed": 13,
+              "opposite_initial": 18,
+              "owner": 7,
+              "ties": 2,
+              "unchanged": 54
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 7,
+            "target_hits": 206,
+            "ties": 2
+          }
+        }
+      },
+      "shape3.noun.pawns": {
+        "changes": [
+          {
+            "complete": {
+              "both": 18,
+              "gain": 36,
+              "loss": 3,
+              "n": 96,
+              "neither": 39
+            },
+            "protected": {
+              "both": 94,
+              "gain": 0,
+              "loss": 2,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 18,
+              "gain": 38,
+              "loss": 3,
+              "n": 96,
+              "neither": 37
+            }
+          },
+          {
+            "complete": {
+              "both": 8,
+              "gain": 32,
+              "loss": 5,
+              "n": 96,
+              "neither": 51
+            },
+            "protected": {
+              "both": 94,
+              "gain": 0,
+              "loss": 2,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 8,
+              "gain": 32,
+              "loss": 5,
+              "n": 96,
+              "neither": 51
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 60,
+            "opposite_at_one": 27,
+            "same_at_zero": 33
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -4,
+            "opposite_at_one": -2,
+            "same_at_zero": -2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 62,
+            "opposite_at_one": 27,
+            "same_at_zero": 35
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 21,
+            "greedy_complete": 22,
+            "greedy_hits": 1378,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "inverse": 6,
+              "mixed": 14,
+              "opposite_initial": 2,
+              "owner": 21,
+              "ties": 3,
+              "unchanged": 50
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 21,
+            "target_hits": 225,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 40,
+            "greedy_complete": 41,
+            "greedy_hits": 1441,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 17,
+              "owner": 40,
+              "ties": 3,
+              "unchanged": 36
+            },
+            "protected": 94,
+            "protected_hits": 1149,
+            "target": 40,
+            "target_hits": 291,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 54,
+            "greedy_complete": 56,
+            "greedy_hits": 1476,
+            "greedy_other": 4,
+            "n": 96,
+            "patterns": {
+              "mixed": 18,
+              "owner": 56,
+              "ties": 6,
+              "unchanged": 16
+            },
+            "protected": 94,
+            "protected_hits": 1149,
+            "target": 56,
+            "target_hits": 328,
+            "ties": 7
+          },
+          "own.1": {
+            "complete": 13,
+            "greedy_complete": 12,
+            "greedy_hits": 1377,
+            "greedy_other": 3,
+            "n": 96,
+            "patterns": {
+              "inverse": 3,
+              "mixed": 17,
+              "opposite_initial": 3,
+              "owner": 13,
+              "ties": 4,
+              "unchanged": 56
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 13,
+            "target_hits": 223,
+            "ties": 5
+          }
+        }
+      },
+      "shape3.noun.robots": {
+        "changes": [
+          {
+            "complete": {
+              "both": 21,
+              "gain": 39,
+              "loss": 0,
+              "n": 96,
+              "neither": 36
+            },
+            "protected": {
+              "both": 86,
+              "gain": 2,
+              "loss": 8,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 21,
+              "gain": 44,
+              "loss": 0,
+              "n": 96,
+              "neither": 31
+            }
+          },
+          {
+            "complete": {
+              "both": 5,
+              "gain": 43,
+              "loss": 2,
+              "n": 96,
+              "neither": 46
+            },
+            "protected": {
+              "both": 87,
+              "gain": 2,
+              "loss": 5,
+              "n": 96,
+              "neither": 2
+            },
+            "target": {
+              "both": 10,
+              "gain": 43,
+              "loss": 1,
+              "n": 96,
+              "neither": 42
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 80,
+            "opposite_at_one": 41,
+            "same_at_zero": 39
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -9,
+            "opposite_at_one": -3,
+            "same_at_zero": -6
+          },
+          "target": {
+            "both": true,
+            "diagonal": 86,
+            "opposite_at_one": 42,
+            "same_at_zero": 44
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 21,
+            "greedy_complete": 22,
+            "greedy_hits": 1381,
+            "greedy_other": 7,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 4,
+              "mixed": 10,
+              "opposite_initial": 2,
+              "owner": 21,
+              "ties": 2,
+              "unchanged": 55
+            },
+            "protected": 94,
+            "protected_hits": 1149,
+            "target": 21,
+            "target_hits": 234,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 48,
+            "greedy_complete": 48,
+            "greedy_hits": 1459,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 14,
+              "owner": 53,
+              "ties": 6,
+              "unchanged": 23
+            },
+            "protected": 89,
+            "protected_hits": 1145,
+            "target": 53,
+            "target_hits": 313,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 60,
+            "greedy_complete": 60,
+            "greedy_hits": 1482,
+            "greedy_other": 9,
+            "n": 96,
+            "patterns": {
+              "mixed": 16,
+              "owner": 65,
+              "ties": 5,
+              "unchanged": 10
+            },
+            "protected": 88,
+            "protected_hits": 1144,
+            "target": 65,
+            "target_hits": 341,
+            "ties": 6
+          },
+          "own.1": {
+            "complete": 7,
+            "greedy_complete": 7,
+            "greedy_hits": 1378,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 1,
+              "mixed": 22,
+              "opposite_initial": 5,
+              "owner": 11,
+              "ties": 3,
+              "unchanged": 52
+            },
+            "protected": 92,
+            "protected_hits": 1148,
+            "target": 11,
+            "target_hits": 228,
+            "ties": 3
+          }
+        }
+      },
+      "shape3.noun.telescopes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 16,
+              "gain": 46,
+              "loss": 2,
+              "n": 96,
+              "neither": 32
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 16,
+              "gain": 46,
+              "loss": 2,
+              "n": 96,
+              "neither": 32
+            }
+          },
+          {
+            "complete": {
+              "both": 9,
+              "gain": 48,
+              "loss": 5,
+              "n": 96,
+              "neither": 34
+            },
+            "protected": {
+              "both": 86,
+              "gain": 7,
+              "loss": 2,
+              "n": 96,
+              "neither": 1
+            },
+            "target": {
+              "both": 14,
+              "gain": 44,
+              "loss": 5,
+              "n": 96,
+              "neither": 33
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 87,
+            "opposite_at_one": 43,
+            "same_at_zero": 44
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 5,
+            "opposite_at_one": 5,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 83,
+            "opposite_at_one": 39,
+            "same_at_zero": 44
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 18,
+            "greedy_complete": 19,
+            "greedy_hits": 1380,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "constant_label": 5,
+              "inverse": 2,
+              "mixed": 23,
+              "owner": 18,
+              "ties": 3,
+              "unchanged": 45
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 18,
+            "target_hits": 228,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 57,
+            "greedy_complete": 57,
+            "greedy_hits": 1480,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 24,
+              "opposite_initial": 1,
+              "owner": 58,
+              "ties": 1,
+              "unchanged": 12
+            },
+            "protected": 93,
+            "protected_hits": 1147,
+            "target": 58,
+            "target_hits": 333,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 62,
+            "greedy_complete": 58,
+            "greedy_hits": 1494,
+            "greedy_other": 5,
+            "n": 96,
+            "patterns": {
+              "mixed": 29,
+              "owner": 62,
+              "ties": 1,
+              "unchanged": 4
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 62,
+            "target_hits": 346,
+            "ties": 1
+          },
+          "own.1": {
+            "complete": 14,
+            "greedy_complete": 14,
+            "greedy_hits": 1380,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 4,
+              "inverse": 1,
+              "mixed": 18,
+              "opposite_initial": 15,
+              "owner": 19,
+              "unchanged": 39
+            },
+            "protected": 88,
+            "protected_hits": 1142,
+            "target": 19,
+            "target_hits": 237,
+            "ties": 1
+          }
+        }
+      },
+      "shape5": {
+        "changes": [
+          {
+            "complete": {
+              "both": 114,
+              "gain": 294,
+              "loss": 70,
+              "n": 768,
+              "neither": 290
+            },
+            "protected": {
+              "both": 701,
+              "gain": 18,
+              "loss": 34,
+              "n": 768,
+              "neither": 15
+            },
+            "target": {
+              "both": 140,
+              "gain": 305,
+              "loss": 62,
+              "n": 768,
+              "neither": 261
+            }
+          },
+          {
+            "complete": {
+              "both": 48,
+              "gain": 46,
+              "loss": 138,
+              "n": 768,
+              "neither": 536
+            },
+            "protected": {
+              "both": 767,
+              "gain": 1,
+              "loss": 0,
+              "n": 768,
+              "neither": 0
+            },
+            "target": {
+              "both": 48,
+              "gain": 46,
+              "loss": 139,
+              "n": 768,
+              "neither": 535
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 132,
+            "opposite_at_one": -92,
+            "same_at_zero": 224
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -15,
+            "opposite_at_one": 1,
+            "same_at_zero": -16
+          },
+          "target": {
+            "both": false,
+            "diagonal": 150,
+            "opposite_at_one": -93,
+            "same_at_zero": 243
+          }
+        },
+        "n": 768,
+        "totals": {
+          "opposite.0": {
+            "complete": 184,
+            "greedy_complete": 188,
+            "greedy_hits": 11156,
+            "greedy_other": 11,
+            "n": 768,
+            "patterns": {
+              "constant_label": 7,
+              "inverse": 17,
+              "mixed": 172,
+              "opposite_initial": 26,
+              "owner": 202,
+              "ties": 16,
+              "unchanged": 328
+            },
+            "protected": 735,
+            "protected_hits": 9167,
+            "target": 202,
+            "target_hits": 1983,
+            "ties": 19
+          },
+          "opposite.1": {
+            "complete": 94,
+            "greedy_complete": 95,
+            "greedy_hits": 11017,
+            "greedy_other": 6,
+            "n": 768,
+            "patterns": {
+              "constant_label": 7,
+              "inverse": 4,
+              "mixed": 118,
+              "opposite_initial": 3,
+              "owner": 94,
+              "ties": 12,
+              "unchanged": 530
+            },
+            "protected": 768,
+            "protected_hits": 9216,
+            "target": 94,
+            "target_hits": 1799,
+            "ties": 12
+          },
+          "own.0": {
+            "complete": 408,
+            "greedy_complete": 409,
+            "greedy_hits": 11776,
+            "greedy_other": 5,
+            "n": 768,
+            "patterns": {
+              "mixed": 202,
+              "owner": 445,
+              "ties": 16,
+              "unchanged": 105
+            },
+            "protected": 719,
+            "protected_hits": 9134,
+            "target": 445,
+            "target_hits": 2639,
+            "ties": 19
+          },
+          "own.1": {
+            "complete": 186,
+            "greedy_complete": 195,
+            "greedy_hits": 11342,
+            "greedy_other": 0,
+            "n": 768,
+            "patterns": {
+              "mixed": 191,
+              "owner": 187,
+              "ties": 25,
+              "unchanged": 365
+            },
+            "protected": 767,
+            "protected_hits": 9215,
+            "target": 187,
+            "target_hits": 2115,
+            "ties": 25
+          }
+        }
+      },
+      "shape5.address0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 27,
+              "gain": 66,
+              "loss": 18,
+              "n": 192,
+              "neither": 81
+            },
+            "protected": {
+              "both": 184,
+              "gain": 8,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 34,
+              "gain": 59,
+              "loss": 18,
+              "n": 192,
+              "neither": 81
+            }
+          },
+          {
+            "complete": {
+              "both": 0,
+              "gain": 6,
+              "loss": 5,
+              "n": 192,
+              "neither": 181
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 0,
+              "gain": 6,
+              "loss": 5,
+              "n": 192,
+              "neither": 181
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 49,
+            "opposite_at_one": 1,
+            "same_at_zero": 48
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 8,
+            "opposite_at_one": 0,
+            "same_at_zero": 8
+          },
+          "target": {
+            "both": true,
+            "diagonal": 42,
+            "opposite_at_one": 1,
+            "same_at_zero": 41
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 45,
+            "greedy_complete": 46,
+            "greedy_hits": 2809,
+            "greedy_other": 11,
+            "n": 192,
+            "patterns": {
+              "mixed": 25,
+              "owner": 52,
+              "ties": 4,
+              "unchanged": 111
+            },
+            "protected": 184,
+            "protected_hits": 2296,
+            "target": 52,
+            "target_hits": 516,
+            "ties": 5
+          },
+          "opposite.1": {
+            "complete": 6,
+            "greedy_complete": 6,
+            "greedy_hits": 2707,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 9,
+              "owner": 6,
+              "ties": 2,
+              "unchanged": 175
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 6,
+            "target_hits": 403,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 93,
+            "greedy_complete": 93,
+            "greedy_hits": 2938,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "mixed": 61,
+              "owner": 93,
+              "ties": 4,
+              "unchanged": 34
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 93,
+            "target_hits": 633,
+            "ties": 4
+          },
+          "own.1": {
+            "complete": 5,
+            "greedy_complete": 8,
+            "greedy_hits": 2735,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 31,
+              "owner": 5,
+              "ties": 6,
+              "unchanged": 150
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 5,
+            "target_hits": 428,
+            "ties": 6
+          }
+        }
+      },
+      "shape5.address1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 37,
+              "gain": 96,
+              "loss": 31,
+              "n": 192,
+              "neither": 28
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 37,
+              "gain": 96,
+              "loss": 31,
+              "n": 192,
+              "neither": 28
+            }
+          },
+          {
+            "complete": {
+              "both": 15,
+              "gain": 19,
+              "loss": 17,
+              "n": 192,
+              "neither": 141
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 15,
+              "gain": 19,
+              "loss": 17,
+              "n": 192,
+              "neither": 141
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 67,
+            "opposite_at_one": 2,
+            "same_at_zero": 65
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 0,
+            "opposite_at_one": 0,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 67,
+            "opposite_at_one": 2,
+            "same_at_zero": 65
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 68,
+            "greedy_complete": 70,
+            "greedy_hits": 2830,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 3,
+              "inverse": 8,
+              "mixed": 62,
+              "opposite_initial": 25,
+              "owner": 68,
+              "ties": 8,
+              "unchanged": 18
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 68,
+            "target_hits": 520,
+            "ties": 8
+          },
+          "opposite.1": {
+            "complete": 34,
+            "greedy_complete": 35,
+            "greedy_hits": 2793,
+            "greedy_other": 6,
+            "n": 192,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 52,
+              "opposite_initial": 1,
+              "owner": 34,
+              "ties": 6,
+              "unchanged": 98
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 34,
+            "target_hits": 491,
+            "ties": 6
+          },
+          "own.0": {
+            "complete": 133,
+            "greedy_complete": 134,
+            "greedy_hits": 3005,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 42,
+              "owner": 133,
+              "ties": 8,
+              "unchanged": 9
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 133,
+            "target_hits": 698,
+            "ties": 8
+          },
+          "own.1": {
+            "complete": 32,
+            "greedy_complete": 36,
+            "greedy_hits": 2813,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 49,
+              "owner": 32,
+              "ties": 9,
+              "unchanged": 102
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 32,
+            "target_hits": 502,
+            "ties": 9
+          }
+        }
+      },
+      "shape5.address2": {
+        "changes": [
+          {
+            "complete": {
+              "both": 1,
+              "gain": 43,
+              "loss": 1,
+              "n": 192,
+              "neither": 147
+            },
+            "protected": {
+              "both": 184,
+              "gain": 2,
+              "loss": 6,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 1,
+              "gain": 43,
+              "loss": 1,
+              "n": 192,
+              "neither": 147
+            }
+          },
+          {
+            "complete": {
+              "both": 1,
+              "gain": 0,
+              "loss": 32,
+              "n": 192,
+              "neither": 159
+            },
+            "protected": {
+              "both": 192,
+              "gain": 0,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 1,
+              "gain": 0,
+              "loss": 32,
+              "n": 192,
+              "neither": 159
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 10,
+            "opposite_at_one": -32,
+            "same_at_zero": 42
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -4,
+            "opposite_at_one": 0,
+            "same_at_zero": -4
+          },
+          "target": {
+            "both": false,
+            "diagonal": 10,
+            "opposite_at_one": -32,
+            "same_at_zero": 42
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 2,
+            "greedy_complete": 2,
+            "greedy_hits": 2703,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 12,
+              "owner": 2,
+              "ties": 1,
+              "unchanged": 177
+            },
+            "protected": 190,
+            "protected_hits": 2302,
+            "target": 2,
+            "target_hits": 400,
+            "ties": 2
+          },
+          "opposite.1": {
+            "complete": 1,
+            "greedy_complete": 1,
+            "greedy_hits": 2692,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 2,
+              "owner": 1,
+              "unchanged": 189
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 1,
+            "target_hits": 388,
+            "ties": 0
+          },
+          "own.0": {
+            "complete": 44,
+            "greedy_complete": 44,
+            "greedy_hits": 2852,
+            "greedy_other": 4,
+            "n": 192,
+            "patterns": {
+              "mixed": 86,
+              "owner": 44,
+              "ties": 2,
+              "unchanged": 60
+            },
+            "protected": 186,
+            "protected_hits": 2294,
+            "target": 44,
+            "target_hits": 559,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 33,
+            "greedy_complete": 35,
+            "greedy_hits": 2810,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 52,
+              "owner": 33,
+              "ties": 4,
+              "unchanged": 103
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 33,
+            "target_hits": 504,
+            "ties": 4
+          }
+        }
+      },
+      "shape5.address3": {
+        "changes": [
+          {
+            "complete": {
+              "both": 49,
+              "gain": 89,
+              "loss": 20,
+              "n": 192,
+              "neither": 34
+            },
+            "protected": {
+              "both": 141,
+              "gain": 8,
+              "loss": 28,
+              "n": 192,
+              "neither": 15
+            },
+            "target": {
+              "both": 68,
+              "gain": 107,
+              "loss": 12,
+              "n": 192,
+              "neither": 5
+            }
+          },
+          {
+            "complete": {
+              "both": 32,
+              "gain": 21,
+              "loss": 84,
+              "n": 192,
+              "neither": 55
+            },
+            "protected": {
+              "both": 191,
+              "gain": 1,
+              "loss": 0,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 32,
+              "gain": 21,
+              "loss": 85,
+              "n": 192,
+              "neither": 54
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 6,
+            "opposite_at_one": -63,
+            "same_at_zero": 69
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -19,
+            "opposite_at_one": 1,
+            "same_at_zero": -20
+          },
+          "target": {
+            "both": false,
+            "diagonal": 31,
+            "opposite_at_one": -64,
+            "same_at_zero": 95
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 69,
+            "greedy_complete": 70,
+            "greedy_hits": 2814,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 4,
+              "inverse": 9,
+              "mixed": 73,
+              "opposite_initial": 1,
+              "owner": 80,
+              "ties": 3,
+              "unchanged": 22
+            },
+            "protected": 169,
+            "protected_hits": 2265,
+            "target": 80,
+            "target_hits": 547,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 53,
+            "greedy_complete": 53,
+            "greedy_hits": 2825,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 6,
+              "inverse": 4,
+              "mixed": 55,
+              "opposite_initial": 2,
+              "owner": 53,
+              "ties": 4,
+              "unchanged": 68
+            },
+            "protected": 192,
+            "protected_hits": 2304,
+            "target": 53,
+            "target_hits": 517,
+            "ties": 4
+          },
+          "own.0": {
+            "complete": 138,
+            "greedy_complete": 138,
+            "greedy_hits": 2981,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 13,
+              "owner": 175,
+              "ties": 2,
+              "unchanged": 2
+            },
+            "protected": 149,
+            "protected_hits": 2232,
+            "target": 175,
+            "target_hits": 749,
+            "ties": 5
+          },
+          "own.1": {
+            "complete": 116,
+            "greedy_complete": 116,
+            "greedy_hits": 2984,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 59,
+              "owner": 117,
+              "ties": 6,
+              "unchanged": 10
+            },
+            "protected": 191,
+            "protected_hits": 2303,
+            "target": 117,
+            "target_hits": 681,
+            "ties": 6
+          }
+        }
+      },
+      "shape5.clause0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 52,
+              "gain": 138,
+              "loss": 35,
+              "n": 384,
+              "neither": 159
+            },
+            "protected": {
+              "both": 349,
+              "gain": 8,
+              "loss": 16,
+              "n": 384,
+              "neither": 11
+            },
+            "target": {
+              "both": 65,
+              "gain": 144,
+              "loss": 32,
+              "n": 384,
+              "neither": 143
+            }
+          },
+          {
+            "complete": {
+              "both": 23,
+              "gain": 34,
+              "loss": 55,
+              "n": 384,
+              "neither": 272
+            },
+            "protected": {
+              "both": 383,
+              "gain": 1,
+              "loss": 0,
+              "n": 384,
+              "neither": 0
+            },
+            "target": {
+              "both": 23,
+              "gain": 34,
+              "loss": 56,
+              "n": 384,
+              "neither": 271
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 82,
+            "opposite_at_one": -21,
+            "same_at_zero": 103
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -7,
+            "opposite_at_one": 1,
+            "same_at_zero": -8
+          },
+          "target": {
+            "both": false,
+            "diagonal": 90,
+            "opposite_at_one": -22,
+            "same_at_zero": 112
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 87,
+            "greedy_complete": 89,
+            "greedy_hits": 5550,
+            "greedy_other": 5,
+            "n": 384,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 8,
+              "mixed": 91,
+              "opposite_initial": 14,
+              "owner": 97,
+              "ties": 6,
+              "unchanged": 166
+            },
+            "protected": 365,
+            "protected_hits": 4578,
+            "target": 97,
+            "target_hits": 970,
+            "ties": 7
+          },
+          "opposite.1": {
+            "complete": 57,
+            "greedy_complete": 57,
+            "greedy_hits": 5527,
+            "greedy_other": 5,
+            "n": 384,
+            "patterns": {
+              "constant_label": 3,
+              "inverse": 2,
+              "mixed": 62,
+              "opposite_initial": 1,
+              "owner": 57,
+              "ties": 3,
+              "unchanged": 256
+            },
+            "protected": 384,
+            "protected_hits": 4608,
+            "target": 57,
+            "target_hits": 920,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 190,
+            "greedy_complete": 191,
+            "greedy_hits": 5864,
+            "greedy_other": 4,
+            "n": 384,
+            "patterns": {
+              "mixed": 108,
+              "owner": 209,
+              "ties": 7,
+              "unchanged": 60
+            },
+            "protected": 357,
+            "protected_hits": 4564,
+            "target": 209,
+            "target_hits": 1300,
+            "ties": 10
+          },
+          "own.1": {
+            "complete": 78,
+            "greedy_complete": 82,
+            "greedy_hits": 5649,
+            "greedy_other": 0,
+            "n": 384,
+            "patterns": {
+              "mixed": 104,
+              "owner": 79,
+              "ties": 12,
+              "unchanged": 189
+            },
+            "protected": 383,
+            "protected_hits": 4607,
+            "target": 79,
+            "target_hits": 1036,
+            "ties": 12
+          }
+        }
+      },
+      "shape5.clause1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 62,
+              "gain": 156,
+              "loss": 35,
+              "n": 384,
+              "neither": 131
+            },
+            "protected": {
+              "both": 352,
+              "gain": 10,
+              "loss": 18,
+              "n": 384,
+              "neither": 4
+            },
+            "target": {
+              "both": 75,
+              "gain": 161,
+              "loss": 30,
+              "n": 384,
+              "neither": 118
+            }
+          },
+          {
+            "complete": {
+              "both": 25,
+              "gain": 12,
+              "loss": 83,
+              "n": 384,
+              "neither": 264
+            },
+            "protected": {
+              "both": 384,
+              "gain": 0,
+              "loss": 0,
+              "n": 384,
+              "neither": 0
+            },
+            "target": {
+              "both": 25,
+              "gain": 12,
+              "loss": 83,
+              "n": 384,
+              "neither": 264
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 50,
+            "opposite_at_one": -71,
+            "same_at_zero": 121
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -8,
+            "opposite_at_one": 0,
+            "same_at_zero": -8
+          },
+          "target": {
+            "both": false,
+            "diagonal": 60,
+            "opposite_at_one": -71,
+            "same_at_zero": 131
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 97,
+            "greedy_complete": 99,
+            "greedy_hits": 5606,
+            "greedy_other": 6,
+            "n": 384,
+            "patterns": {
+              "constant_label": 5,
+              "inverse": 9,
+              "mixed": 81,
+              "opposite_initial": 12,
+              "owner": 105,
+              "ties": 10,
+              "unchanged": 162
+            },
+            "protected": 370,
+            "protected_hits": 4589,
+            "target": 105,
+            "target_hits": 1013,
+            "ties": 12
+          },
+          "opposite.1": {
+            "complete": 37,
+            "greedy_complete": 38,
+            "greedy_hits": 5490,
+            "greedy_other": 1,
+            "n": 384,
+            "patterns": {
+              "constant_label": 4,
+              "inverse": 2,
+              "mixed": 56,
+              "opposite_initial": 2,
+              "owner": 37,
+              "ties": 9,
+              "unchanged": 274
+            },
+            "protected": 384,
+            "protected_hits": 4608,
+            "target": 37,
+            "target_hits": 879,
+            "ties": 9
+          },
+          "own.0": {
+            "complete": 218,
+            "greedy_complete": 218,
+            "greedy_hits": 5912,
+            "greedy_other": 1,
+            "n": 384,
+            "patterns": {
+              "mixed": 94,
+              "owner": 236,
+              "ties": 9,
+              "unchanged": 45
+            },
+            "protected": 362,
+            "protected_hits": 4570,
+            "target": 236,
+            "target_hits": 1339,
+            "ties": 9
+          },
+          "own.1": {
+            "complete": 108,
+            "greedy_complete": 113,
+            "greedy_hits": 5693,
+            "greedy_other": 0,
+            "n": 384,
+            "patterns": {
+              "mixed": 87,
+              "owner": 108,
+              "ties": 13,
+              "unchanged": 176
+            },
+            "protected": 384,
+            "protected_hits": 4608,
+            "target": 108,
+            "target_hits": 1079,
+            "ties": 13
+          }
+        }
+      },
+      "shape5.noun.cameras": {
+        "changes": [
+          {
+            "complete": {
+              "both": 21,
+              "gain": 31,
+              "loss": 4,
+              "n": 96,
+              "neither": 40
+            },
+            "protected": {
+              "both": 95,
+              "gain": 0,
+              "loss": 1,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 21,
+              "gain": 32,
+              "loss": 4,
+              "n": 96,
+              "neither": 39
+            }
+          },
+          {
+            "complete": {
+              "both": 8,
+              "gain": 5,
+              "loss": 23,
+              "n": 96,
+              "neither": 60
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 8,
+              "gain": 5,
+              "loss": 23,
+              "n": 96,
+              "neither": 60
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 9,
+            "opposite_at_one": -18,
+            "same_at_zero": 27
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -1,
+            "opposite_at_one": 0,
+            "same_at_zero": -1
+          },
+          "target": {
+            "both": false,
+            "diagonal": 10,
+            "opposite_at_one": -18,
+            "same_at_zero": 28
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 25,
+            "greedy_complete": 25,
+            "greedy_hits": 1411,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 19,
+              "opposite_initial": 8,
+              "owner": 25,
+              "ties": 3,
+              "unchanged": 41
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 25,
+            "target_hits": 257,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 13,
+            "greedy_complete": 13,
+            "greedy_hits": 1393,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "mixed": 24,
+              "owner": 13,
+              "ties": 2,
+              "unchanged": 55
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 13,
+            "target_hits": 240,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 52,
+            "greedy_complete": 52,
+            "greedy_hits": 1477,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 27,
+              "owner": 53,
+              "ties": 1,
+              "unchanged": 15
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 53,
+            "target_hits": 325,
+            "ties": 1
+          },
+          "own.1": {
+            "complete": 31,
+            "greedy_complete": 31,
+            "greedy_hits": 1422,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 14,
+              "owner": 31,
+              "ties": 3,
+              "unchanged": 48
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 31,
+            "target_hits": 270,
+            "ties": 3
+          }
+        }
+      },
+      "shape5.noun.erasers": {
+        "changes": [
+          {
+            "complete": {
+              "both": 12,
+              "gain": 43,
+              "loss": 12,
+              "n": 96,
+              "neither": 29
+            },
+            "protected": {
+              "both": 80,
+              "gain": 1,
+              "loss": 13,
+              "n": 96,
+              "neither": 2
+            },
+            "target": {
+              "both": 20,
+              "gain": 50,
+              "loss": 5,
+              "n": 96,
+              "neither": 21
+            }
+          },
+          {
+            "complete": {
+              "both": 13,
+              "gain": 7,
+              "loss": 25,
+              "n": 96,
+              "neither": 51
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 13,
+              "gain": 7,
+              "loss": 25,
+              "n": 96,
+              "neither": 51
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 13,
+            "opposite_at_one": -18,
+            "same_at_zero": 31
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -12,
+            "opposite_at_one": 0,
+            "same_at_zero": -12
+          },
+          "target": {
+            "both": false,
+            "diagonal": 27,
+            "opposite_at_one": -18,
+            "same_at_zero": 45
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 24,
+            "greedy_complete": 24,
+            "greedy_hits": 1384,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 8,
+              "mixed": 22,
+              "owner": 25,
+              "unchanged": 41
+            },
+            "protected": 93,
+            "protected_hits": 1148,
+            "target": 25,
+            "target_hits": 236,
+            "ties": 0
+          },
+          "opposite.1": {
+            "complete": 20,
+            "greedy_complete": 20,
+            "greedy_hits": 1388,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 1,
+              "mixed": 11,
+              "owner": 20,
+              "ties": 3,
+              "unchanged": 61
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 20,
+            "target_hits": 233,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 55,
+            "greedy_complete": 55,
+            "greedy_hits": 1482,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 20,
+              "owner": 70,
+              "ties": 2,
+              "unchanged": 4
+            },
+            "protected": 81,
+            "protected_hits": 1128,
+            "target": 70,
+            "target_hits": 354,
+            "ties": 4
+          },
+          "own.1": {
+            "complete": 38,
+            "greedy_complete": 38,
+            "greedy_hits": 1447,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 25,
+              "owner": 38,
+              "ties": 2,
+              "unchanged": 31
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 38,
+            "target_hits": 294,
+            "ties": 2
+          }
+        }
+      },
+      "shape5.noun.globes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 15,
+              "gain": 35,
+              "loss": 11,
+              "n": 96,
+              "neither": 35
+            },
+            "protected": {
+              "both": 86,
+              "gain": 5,
+              "loss": 4,
+              "n": 96,
+              "neither": 1
+            },
+            "target": {
+              "both": 24,
+              "gain": 31,
+              "loss": 7,
+              "n": 96,
+              "neither": 34
+            }
+          },
+          {
+            "complete": {
+              "both": 8,
+              "gain": 10,
+              "loss": 12,
+              "n": 96,
+              "neither": 66
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 8,
+              "gain": 10,
+              "loss": 12,
+              "n": 96,
+              "neither": 66
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 22,
+            "opposite_at_one": -2,
+            "same_at_zero": 24
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 1,
+            "opposite_at_one": 0,
+            "same_at_zero": 1
+          },
+          "target": {
+            "both": false,
+            "diagonal": 22,
+            "opposite_at_one": -2,
+            "same_at_zero": 24
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 26,
+            "greedy_complete": 26,
+            "greedy_hits": 1404,
+            "greedy_other": 4,
+            "n": 96,
+            "patterns": {
+              "mixed": 14,
+              "opposite_initial": 3,
+              "owner": 31,
+              "ties": 3,
+              "unchanged": 45
+            },
+            "protected": 90,
+            "protected_hits": 1141,
+            "target": 31,
+            "target_hits": 264,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 18,
+            "greedy_complete": 19,
+            "greedy_hits": 1391,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 12,
+              "opposite_initial": 1,
+              "owner": 18,
+              "ties": 2,
+              "unchanged": 63
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 18,
+            "target_hits": 238,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 50,
+            "greedy_complete": 50,
+            "greedy_hits": 1470,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 24,
+              "owner": 55,
+              "ties": 2,
+              "unchanged": 15
+            },
+            "protected": 91,
+            "protected_hits": 1142,
+            "target": 55,
+            "target_hits": 328,
+            "ties": 3
+          },
+          "own.1": {
+            "complete": 20,
+            "greedy_complete": 21,
+            "greedy_hits": 1424,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 36,
+              "owner": 20,
+              "ties": 5,
+              "unchanged": 35
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 20,
+            "target_hits": 270,
+            "ties": 5
+          }
+        }
+      },
+      "shape5.noun.laptops": {
+        "changes": [
+          {
+            "complete": {
+              "both": 9,
+              "gain": 34,
+              "loss": 13,
+              "n": 96,
+              "neither": 40
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 9,
+              "gain": 34,
+              "loss": 13,
+              "n": 96,
+              "neither": 40
+            }
+          },
+          {
+            "complete": {
+              "both": 0,
+              "gain": 4,
+              "loss": 9,
+              "n": 96,
+              "neither": 83
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 0,
+              "gain": 4,
+              "loss": 9,
+              "n": 96,
+              "neither": 83
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 16,
+            "opposite_at_one": -5,
+            "same_at_zero": 21
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 0,
+            "opposite_at_one": 0,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": false,
+            "diagonal": 16,
+            "opposite_at_one": -5,
+            "same_at_zero": 21
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 22,
+            "greedy_complete": 23,
+            "greedy_hits": 1402,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 4,
+              "mixed": 24,
+              "opposite_initial": 1,
+              "owner": 22,
+              "ties": 2,
+              "unchanged": 43
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 22,
+            "target_hits": 248,
+            "ties": 2
+          },
+          "opposite.1": {
+            "complete": 4,
+            "greedy_complete": 4,
+            "greedy_hits": 1362,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 12,
+              "owner": 4,
+              "ties": 1,
+              "unchanged": 79
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 4,
+            "target_hits": 210,
+            "ties": 1
+          },
+          "own.0": {
+            "complete": 43,
+            "greedy_complete": 43,
+            "greedy_hits": 1475,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 44,
+              "owner": 43,
+              "ties": 1,
+              "unchanged": 8
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 43,
+            "target_hits": 323,
+            "ties": 1
+          },
+          "own.1": {
+            "complete": 9,
+            "greedy_complete": 11,
+            "greedy_hits": 1402,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 36,
+              "owner": 9,
+              "ties": 3,
+              "unchanged": 48
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 9,
+            "target_hits": 248,
+            "ties": 3
+          }
+        }
+      },
+      "shape5.noun.paintbrushes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 4,
+              "gain": 34,
+              "loss": 4,
+              "n": 96,
+              "neither": 54
+            },
+            "protected": {
+              "both": 65,
+              "gain": 6,
+              "loss": 13,
+              "n": 96,
+              "neither": 12
+            },
+            "target": {
+              "both": 6,
+              "gain": 45,
+              "loss": 9,
+              "n": 96,
+              "neither": 36
+            }
+          },
+          {
+            "complete": {
+              "both": 8,
+              "gain": 10,
+              "loss": 20,
+              "n": 96,
+              "neither": 58
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 8,
+              "gain": 10,
+              "loss": 20,
+              "n": 96,
+              "neither": 58
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 20,
+            "opposite_at_one": -10,
+            "same_at_zero": 30
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -7,
+            "opposite_at_one": 0,
+            "same_at_zero": -7
+          },
+          "target": {
+            "both": false,
+            "diagonal": 26,
+            "opposite_at_one": -10,
+            "same_at_zero": 36
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 8,
+            "greedy_complete": 8,
+            "greedy_hits": 1344,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 3,
+              "mixed": 22,
+              "opposite_initial": 13,
+              "owner": 15,
+              "ties": 2,
+              "unchanged": 41
+            },
+            "protected": 78,
+            "protected_hits": 1124,
+            "target": 15,
+            "target_hits": 218,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 18,
+            "greedy_complete": 18,
+            "greedy_hits": 1372,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 1,
+              "inverse": 3,
+              "mixed": 13,
+              "opposite_initial": 2,
+              "owner": 18,
+              "ties": 2,
+              "unchanged": 57
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 18,
+            "target_hits": 219,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 38,
+            "greedy_complete": 38,
+            "greedy_hits": 1426,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 20,
+              "owner": 51,
+              "ties": 2,
+              "unchanged": 23
+            },
+            "protected": 71,
+            "protected_hits": 1110,
+            "target": 51,
+            "target_hits": 315,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 28,
+            "greedy_complete": 31,
+            "greedy_hits": 1427,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 20,
+              "owner": 28,
+              "ties": 4,
+              "unchanged": 44
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 28,
+            "target_hits": 271,
+            "ties": 4
+          }
+        }
+      },
+      "shape5.noun.pawns": {
+        "changes": [
+          {
+            "complete": {
+              "both": 18,
+              "gain": 33,
+              "loss": 11,
+              "n": 96,
+              "neither": 34
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 18,
+              "gain": 33,
+              "loss": 11,
+              "n": 96,
+              "neither": 34
+            }
+          },
+          {
+            "complete": {
+              "both": 1,
+              "gain": 2,
+              "loss": 16,
+              "n": 96,
+              "neither": 77
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 1,
+              "gain": 2,
+              "loss": 16,
+              "n": 96,
+              "neither": 77
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 8,
+            "opposite_at_one": -14,
+            "same_at_zero": 22
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 0,
+            "opposite_at_one": 0,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": false,
+            "diagonal": 8,
+            "opposite_at_one": -14,
+            "same_at_zero": 22
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 29,
+            "greedy_complete": 31,
+            "greedy_hits": 1405,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 4,
+              "mixed": 26,
+              "owner": 29,
+              "ties": 3,
+              "unchanged": 34
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 29,
+            "target_hits": 251,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 3,
+            "greedy_complete": 3,
+            "greedy_hits": 1359,
+            "greedy_other": 5,
+            "n": 96,
+            "patterns": {
+              "mixed": 12,
+              "owner": 3,
+              "ties": 2,
+              "unchanged": 79
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 3,
+            "target_hits": 211,
+            "ties": 2
+          },
+          "own.0": {
+            "complete": 51,
+            "greedy_complete": 51,
+            "greedy_hits": 1467,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 19,
+              "owner": 51,
+              "ties": 3,
+              "unchanged": 23
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 51,
+            "target_hits": 314,
+            "ties": 3
+          },
+          "own.1": {
+            "complete": 17,
+            "greedy_complete": 17,
+            "greedy_hits": 1391,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 12,
+              "owner": 17,
+              "ties": 1,
+              "unchanged": 66
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 17,
+            "target_hits": 239,
+            "ties": 1
+          }
+        }
+      },
+      "shape5.noun.robots": {
+        "changes": [
+          {
+            "complete": {
+              "both": 15,
+              "gain": 49,
+              "loss": 6,
+              "n": 96,
+              "neither": 26
+            },
+            "protected": {
+              "both": 90,
+              "gain": 6,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 20,
+              "gain": 44,
+              "loss": 6,
+              "n": 96,
+              "neither": 26
+            }
+          },
+          {
+            "complete": {
+              "both": 4,
+              "gain": 4,
+              "loss": 17,
+              "n": 96,
+              "neither": 71
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 4,
+              "gain": 4,
+              "loss": 17,
+              "n": 96,
+              "neither": 71
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 30,
+            "opposite_at_one": -13,
+            "same_at_zero": 43
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 6,
+            "opposite_at_one": 0,
+            "same_at_zero": 6
+          },
+          "target": {
+            "both": false,
+            "diagonal": 25,
+            "opposite_at_one": -13,
+            "same_at_zero": 38
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 21,
+            "greedy_complete": 21,
+            "greedy_hits": 1398,
+            "greedy_other": 7,
+            "n": 96,
+            "patterns": {
+              "mixed": 25,
+              "owner": 26,
+              "ties": 2,
+              "unchanged": 43
+            },
+            "protected": 90,
+            "protected_hits": 1146,
+            "target": 26,
+            "target_hits": 254,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 8,
+            "greedy_complete": 8,
+            "greedy_hits": 1370,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 10,
+              "owner": 8,
+              "unchanged": 78
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 8,
+            "target_hits": 218,
+            "ties": 0
+          },
+          "own.0": {
+            "complete": 64,
+            "greedy_complete": 64,
+            "greedy_hits": 1496,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 22,
+              "owner": 64,
+              "ties": 3,
+              "unchanged": 7
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 64,
+            "target_hits": 344,
+            "ties": 3
+          },
+          "own.1": {
+            "complete": 21,
+            "greedy_complete": 21,
+            "greedy_hits": 1407,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 21,
+              "owner": 21,
+              "ties": 2,
+              "unchanged": 52
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 21,
+            "target_hits": 255,
+            "ties": 2
+          }
+        }
+      },
+      "shape5.noun.telescopes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 20,
+              "gain": 35,
+              "loss": 9,
+              "n": 96,
+              "neither": 32
+            },
+            "protected": {
+              "both": 93,
+              "gain": 0,
+              "loss": 3,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 22,
+              "gain": 36,
+              "loss": 7,
+              "n": 96,
+              "neither": 31
+            }
+          },
+          {
+            "complete": {
+              "both": 6,
+              "gain": 4,
+              "loss": 16,
+              "n": 96,
+              "neither": 70
+            },
+            "protected": {
+              "both": 95,
+              "gain": 1,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 6,
+              "gain": 4,
+              "loss": 17,
+              "n": 96,
+              "neither": 69
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": false,
+            "diagonal": 14,
+            "opposite_at_one": -12,
+            "same_at_zero": 26
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -2,
+            "opposite_at_one": 1,
+            "same_at_zero": -3
+          },
+          "target": {
+            "both": false,
+            "diagonal": 16,
+            "opposite_at_one": -13,
+            "same_at_zero": 29
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 29,
+            "greedy_complete": 30,
+            "greedy_hits": 1408,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 3,
+              "inverse": 2,
+              "mixed": 20,
+              "opposite_initial": 1,
+              "owner": 29,
+              "ties": 1,
+              "unchanged": 40
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 29,
+            "target_hits": 255,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 10,
+            "greedy_complete": 10,
+            "greedy_hits": 1382,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 4,
+              "mixed": 24,
+              "owner": 10,
+              "unchanged": 58
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 10,
+            "target_hits": 230,
+            "ties": 0
+          },
+          "own.0": {
+            "complete": 55,
+            "greedy_complete": 56,
+            "greedy_hits": 1483,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 26,
+              "owner": 58,
+              "ties": 2,
+              "unchanged": 10
+            },
+            "protected": 93,
+            "protected_hits": 1147,
+            "target": 58,
+            "target_hits": 336,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 22,
+            "greedy_complete": 25,
+            "greedy_hits": 1422,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 27,
+              "owner": 23,
+              "ties": 5,
+              "unchanged": 41
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 23,
+            "target_hits": 268,
+            "ties": 5
+          }
+        }
+      },
+      "shape6": {
+        "changes": [
+          {
+            "complete": {
+              "both": 88,
+              "gain": 278,
+              "loss": 43,
+              "n": 768,
+              "neither": 359
+            },
+            "protected": {
+              "both": 653,
+              "gain": 59,
+              "loss": 38,
+              "n": 768,
+              "neither": 18
+            },
+            "target": {
+              "both": 92,
+              "gain": 295,
+              "loss": 41,
+              "n": 768,
+              "neither": 340
+            }
+          },
+          {
+            "complete": {
+              "both": 25,
+              "gain": 218,
+              "loss": 23,
+              "n": 768,
+              "neither": 502
+            },
+            "protected": {
+              "both": 268,
+              "gain": 76,
+              "loss": 168,
+              "n": 768,
+              "neither": 256
+            },
+            "target": {
+              "both": 85,
+              "gain": 432,
+              "loss": 11,
+              "n": 768,
+              "neither": 240
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 430,
+            "opposite_at_one": 195,
+            "same_at_zero": 235
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -71,
+            "opposite_at_one": -92,
+            "same_at_zero": 21
+          },
+          "target": {
+            "both": true,
+            "diagonal": 675,
+            "opposite_at_one": 421,
+            "same_at_zero": 254
+          }
+        },
+        "n": 768,
+        "totals": {
+          "opposite.0": {
+            "complete": 131,
+            "greedy_complete": 124,
+            "greedy_hits": 10943,
+            "greedy_other": 70,
+            "n": 768,
+            "patterns": {
+              "constant_label": 8,
+              "inverse": 2,
+              "mixed": 169,
+              "opposite_initial": 14,
+              "owner": 133,
+              "ties": 15,
+              "unchanged": 427
+            },
+            "protected": 691,
+            "protected_hits": 9068,
+            "target": 133,
+            "target_hits": 1915,
+            "ties": 33
+          },
+          "opposite.1": {
+            "complete": 243,
+            "greedy_complete": 251,
+            "greedy_hits": 10701,
+            "greedy_other": 27,
+            "n": 768,
+            "patterns": {
+              "mixed": 127,
+              "opposite_initial": 18,
+              "owner": 517,
+              "ties": 14,
+              "unchanged": 92
+            },
+            "protected": 344,
+            "protected_hits": 7982,
+            "target": 517,
+            "target_hits": 2707,
+            "ties": 39
+          },
+          "own.0": {
+            "complete": 366,
+            "greedy_complete": 362,
+            "greedy_hits": 11689,
+            "greedy_other": 34,
+            "n": 768,
+            "patterns": {
+              "mixed": 233,
+              "owner": 387,
+              "ties": 19,
+              "unchanged": 129
+            },
+            "protected": 712,
+            "protected_hits": 9152,
+            "target": 387,
+            "target_hits": 2551,
+            "ties": 27
+          },
+          "own.1": {
+            "complete": 48,
+            "greedy_complete": 49,
+            "greedy_hits": 9988,
+            "greedy_other": 12,
+            "n": 768,
+            "patterns": {
+              "constant_label": 27,
+              "inverse": 10,
+              "mixed": 192,
+              "opposite_initial": 73,
+              "owner": 96,
+              "ties": 25,
+              "unchanged": 345
+            },
+            "protected": 436,
+            "protected_hits": 8238,
+            "target": 96,
+            "target_hits": 1731,
+            "ties": 42
+          }
+        }
+      },
+      "shape6.address0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 42,
+              "gain": 52,
+              "loss": 22,
+              "n": 192,
+              "neither": 76
+            },
+            "protected": {
+              "both": 180,
+              "gain": 3,
+              "loss": 5,
+              "n": 192,
+              "neither": 4
+            },
+            "target": {
+              "both": 45,
+              "gain": 57,
+              "loss": 21,
+              "n": 192,
+              "neither": 69
+            }
+          },
+          {
+            "complete": {
+              "both": 7,
+              "gain": 49,
+              "loss": 5,
+              "n": 192,
+              "neither": 131
+            },
+            "protected": {
+              "both": 64,
+              "gain": 17,
+              "loss": 31,
+              "n": 192,
+              "neither": 80
+            },
+            "target": {
+              "both": 13,
+              "gain": 116,
+              "loss": 0,
+              "n": 192,
+              "neither": 63
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 74,
+            "opposite_at_one": 44,
+            "same_at_zero": 30
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -16,
+            "opposite_at_one": -14,
+            "same_at_zero": -2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 152,
+            "opposite_at_one": 116,
+            "same_at_zero": 36
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 64,
+            "greedy_complete": 57,
+            "greedy_hits": 2816,
+            "greedy_other": 39,
+            "n": 192,
+            "patterns": {
+              "constant_label": 1,
+              "inverse": 1,
+              "mixed": 43,
+              "owner": 66,
+              "ties": 3,
+              "unchanged": 78
+            },
+            "protected": 185,
+            "protected_hits": 2293,
+            "target": 66,
+            "target_hits": 552,
+            "ties": 7
+          },
+          "opposite.1": {
+            "complete": 56,
+            "greedy_complete": 56,
+            "greedy_hits": 2611,
+            "greedy_other": 25,
+            "n": 192,
+            "patterns": {
+              "mixed": 27,
+              "owner": 129,
+              "ties": 1,
+              "unchanged": 35
+            },
+            "protected": 81,
+            "protected_hits": 1951,
+            "target": 129,
+            "target_hits": 670,
+            "ties": 5
+          },
+          "own.0": {
+            "complete": 94,
+            "greedy_complete": 85,
+            "greedy_hits": 2933,
+            "greedy_other": 27,
+            "n": 192,
+            "patterns": {
+              "mixed": 67,
+              "owner": 102,
+              "ties": 3,
+              "unchanged": 20
+            },
+            "protected": 183,
+            "protected_hits": 2295,
+            "target": 102,
+            "target_hits": 656,
+            "ties": 5
+          },
+          "own.1": {
+            "complete": 12,
+            "greedy_complete": 12,
+            "greedy_hits": 2393,
+            "greedy_other": 11,
+            "n": 192,
+            "patterns": {
+              "constant_label": 4,
+              "mixed": 44,
+              "opposite_initial": 1,
+              "owner": 13,
+              "ties": 4,
+              "unchanged": 126
+            },
+            "protected": 95,
+            "protected_hits": 1986,
+            "target": 13,
+            "target_hits": 410,
+            "ties": 7
+          }
+        }
+      },
+      "shape6.address1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 43,
+              "gain": 65,
+              "loss": 13,
+              "n": 192,
+              "neither": 71
+            },
+            "protected": {
+              "both": 179,
+              "gain": 1,
+              "loss": 12,
+              "n": 192,
+              "neither": 0
+            },
+            "target": {
+              "both": 44,
+              "gain": 71,
+              "loss": 12,
+              "n": 192,
+              "neither": 65
+            }
+          },
+          {
+            "complete": {
+              "both": 8,
+              "gain": 44,
+              "loss": 5,
+              "n": 192,
+              "neither": 135
+            },
+            "protected": {
+              "both": 17,
+              "gain": 42,
+              "loss": 15,
+              "n": 192,
+              "neither": 118
+            },
+            "target": {
+              "both": 50,
+              "gain": 75,
+              "loss": 8,
+              "n": 192,
+              "neither": 59
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 91,
+            "opposite_at_one": 39,
+            "same_at_zero": 52
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 16,
+            "opposite_at_one": 27,
+            "same_at_zero": -11
+          },
+          "target": {
+            "both": true,
+            "diagonal": 126,
+            "opposite_at_one": 67,
+            "same_at_zero": 59
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 56,
+            "greedy_complete": 56,
+            "greedy_hits": 2828,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "constant_label": 5,
+              "mixed": 43,
+              "opposite_initial": 14,
+              "owner": 56,
+              "ties": 7,
+              "unchanged": 67
+            },
+            "protected": 191,
+            "protected_hits": 2303,
+            "target": 56,
+            "target_hits": 522,
+            "ties": 8
+          },
+          "opposite.1": {
+            "complete": 52,
+            "greedy_complete": 54,
+            "greedy_hits": 2568,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "mixed": 44,
+              "opposite_initial": 17,
+              "owner": 125,
+              "ties": 5,
+              "unchanged": 1
+            },
+            "protected": 59,
+            "protected_hits": 1879,
+            "target": 125,
+            "target_hits": 681,
+            "ties": 12
+          },
+          "own.0": {
+            "complete": 108,
+            "greedy_complete": 112,
+            "greedy_hits": 2954,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 38,
+              "owner": 115,
+              "ties": 9,
+              "unchanged": 30
+            },
+            "protected": 180,
+            "protected_hits": 2292,
+            "target": 115,
+            "target_hits": 656,
+            "ties": 12
+          },
+          "own.1": {
+            "complete": 13,
+            "greedy_complete": 14,
+            "greedy_hits": 2320,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "constant_label": 7,
+              "inverse": 3,
+              "mixed": 60,
+              "opposite_initial": 37,
+              "owner": 58,
+              "ties": 11,
+              "unchanged": 16
+            },
+            "protected": 32,
+            "protected_hits": 1802,
+            "target": 58,
+            "target_hits": 510,
+            "ties": 16
+          }
+        }
+      },
+      "shape6.address2": {
+        "changes": [
+          {
+            "complete": {
+              "both": 2,
+              "gain": 91,
+              "loss": 0,
+              "n": 192,
+              "neither": 99
+            },
+            "protected": {
+              "both": 159,
+              "gain": 18,
+              "loss": 9,
+              "n": 192,
+              "neither": 6
+            },
+            "target": {
+              "both": 2,
+              "gain": 94,
+              "loss": 0,
+              "n": 192,
+              "neither": 96
+            }
+          },
+          {
+            "complete": {
+              "both": 10,
+              "gain": 73,
+              "loss": 12,
+              "n": 192,
+              "neither": 97
+            },
+            "protected": {
+              "both": 108,
+              "gain": 14,
+              "loss": 47,
+              "n": 192,
+              "neither": 23
+            },
+            "target": {
+              "both": 21,
+              "gain": 111,
+              "loss": 3,
+              "n": 192,
+              "neither": 57
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 152,
+            "opposite_at_one": 61,
+            "same_at_zero": 91
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -24,
+            "opposite_at_one": -33,
+            "same_at_zero": 9
+          },
+          "target": {
+            "both": true,
+            "diagonal": 202,
+            "opposite_at_one": 108,
+            "same_at_zero": 94
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 2,
+            "greedy_complete": 2,
+            "greedy_hits": 2645,
+            "greedy_other": 11,
+            "n": 192,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 1,
+              "mixed": 30,
+              "owner": 2,
+              "ties": 3,
+              "unchanged": 154
+            },
+            "protected": 168,
+            "protected_hits": 2261,
+            "target": 2,
+            "target_hits": 388,
+            "ties": 9
+          },
+          "opposite.1": {
+            "complete": 83,
+            "greedy_complete": 87,
+            "greedy_hits": 2883,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 31,
+              "opposite_initial": 1,
+              "owner": 132,
+              "ties": 5,
+              "unchanged": 23
+            },
+            "protected": 122,
+            "protected_hits": 2192,
+            "target": 132,
+            "target_hits": 683,
+            "ties": 12
+          },
+          "own.0": {
+            "complete": 93,
+            "greedy_complete": 94,
+            "greedy_hits": 2932,
+            "greedy_other": 7,
+            "n": 192,
+            "patterns": {
+              "mixed": 71,
+              "owner": 96,
+              "ties": 2,
+              "unchanged": 23
+            },
+            "protected": 177,
+            "protected_hits": 2286,
+            "target": 96,
+            "target_hits": 649,
+            "ties": 2
+          },
+          "own.1": {
+            "complete": 22,
+            "greedy_complete": 22,
+            "greedy_hits": 2699,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 13,
+              "inverse": 2,
+              "mixed": 60,
+              "opposite_initial": 35,
+              "owner": 24,
+              "ties": 7,
+              "unchanged": 51
+            },
+            "protected": 155,
+            "protected_hits": 2240,
+            "target": 24,
+            "target_hits": 451,
+            "ties": 12
+          }
+        }
+      },
+      "shape6.address3": {
+        "changes": [
+          {
+            "complete": {
+              "both": 1,
+              "gain": 70,
+              "loss": 8,
+              "n": 192,
+              "neither": 113
+            },
+            "protected": {
+              "both": 135,
+              "gain": 37,
+              "loss": 12,
+              "n": 192,
+              "neither": 8
+            },
+            "target": {
+              "both": 1,
+              "gain": 73,
+              "loss": 8,
+              "n": 192,
+              "neither": 110
+            }
+          },
+          {
+            "complete": {
+              "both": 0,
+              "gain": 52,
+              "loss": 1,
+              "n": 192,
+              "neither": 139
+            },
+            "protected": {
+              "both": 79,
+              "gain": 3,
+              "loss": 75,
+              "n": 192,
+              "neither": 35
+            },
+            "target": {
+              "both": 1,
+              "gain": 130,
+              "loss": 0,
+              "n": 192,
+              "neither": 61
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 113,
+            "opposite_at_one": 51,
+            "same_at_zero": 62
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -47,
+            "opposite_at_one": -72,
+            "same_at_zero": 25
+          },
+          "target": {
+            "both": true,
+            "diagonal": 195,
+            "opposite_at_one": 130,
+            "same_at_zero": 65
+          }
+        },
+        "n": 192,
+        "totals": {
+          "opposite.0": {
+            "complete": 9,
+            "greedy_complete": 9,
+            "greedy_hits": 2654,
+            "greedy_other": 19,
+            "n": 192,
+            "patterns": {
+              "mixed": 53,
+              "owner": 9,
+              "ties": 2,
+              "unchanged": 128
+            },
+            "protected": 147,
+            "protected_hits": 2211,
+            "target": 9,
+            "target_hits": 453,
+            "ties": 9
+          },
+          "opposite.1": {
+            "complete": 52,
+            "greedy_complete": 54,
+            "greedy_hits": 2639,
+            "greedy_other": 1,
+            "n": 192,
+            "patterns": {
+              "mixed": 25,
+              "owner": 131,
+              "ties": 3,
+              "unchanged": 33
+            },
+            "protected": 82,
+            "protected_hits": 1960,
+            "target": 131,
+            "target_hits": 673,
+            "ties": 10
+          },
+          "own.0": {
+            "complete": 71,
+            "greedy_complete": 71,
+            "greedy_hits": 2870,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "mixed": 57,
+              "owner": 74,
+              "ties": 5,
+              "unchanged": 56
+            },
+            "protected": 172,
+            "protected_hits": 2279,
+            "target": 74,
+            "target_hits": 590,
+            "ties": 8
+          },
+          "own.1": {
+            "complete": 1,
+            "greedy_complete": 1,
+            "greedy_hits": 2576,
+            "greedy_other": 0,
+            "n": 192,
+            "patterns": {
+              "constant_label": 3,
+              "inverse": 5,
+              "mixed": 28,
+              "owner": 1,
+              "ties": 3,
+              "unchanged": 152
+            },
+            "protected": 154,
+            "protected_hits": 2210,
+            "target": 1,
+            "target_hits": 360,
+            "ties": 7
+          }
+        }
+      },
+      "shape6.clause0": {
+        "changes": [
+          {
+            "complete": {
+              "both": 39,
+              "gain": 118,
+              "loss": 27,
+              "n": 384,
+              "neither": 200
+            },
+            "protected": {
+              "both": 324,
+              "gain": 27,
+              "loss": 23,
+              "n": 384,
+              "neither": 10
+            },
+            "target": {
+              "both": 42,
+              "gain": 126,
+              "loss": 25,
+              "n": 384,
+              "neither": 191
+            }
+          },
+          {
+            "complete": {
+              "both": 12,
+              "gain": 106,
+              "loss": 12,
+              "n": 384,
+              "neither": 254
+            },
+            "protected": {
+              "both": 131,
+              "gain": 38,
+              "loss": 81,
+              "n": 384,
+              "neither": 134
+            },
+            "target": {
+              "both": 42,
+              "gain": 212,
+              "loss": 5,
+              "n": 384,
+              "neither": 125
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 185,
+            "opposite_at_one": 94,
+            "same_at_zero": 91
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -39,
+            "opposite_at_one": -43,
+            "same_at_zero": 4
+          },
+          "target": {
+            "both": true,
+            "diagonal": 308,
+            "opposite_at_one": 207,
+            "same_at_zero": 101
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 66,
+            "greedy_complete": 62,
+            "greedy_hits": 5487,
+            "greedy_other": 40,
+            "n": 384,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 1,
+              "mixed": 91,
+              "opposite_initial": 4,
+              "owner": 67,
+              "ties": 9,
+              "unchanged": 210
+            },
+            "protected": 347,
+            "protected_hits": 4541,
+            "target": 67,
+            "target_hits": 969,
+            "ties": 20
+          },
+          "opposite.1": {
+            "complete": 118,
+            "greedy_complete": 123,
+            "greedy_hits": 5342,
+            "greedy_other": 18,
+            "n": 384,
+            "patterns": {
+              "mixed": 70,
+              "opposite_initial": 9,
+              "owner": 254,
+              "ties": 7,
+              "unchanged": 44
+            },
+            "protected": 169,
+            "protected_hits": 3986,
+            "target": 254,
+            "target_hits": 1352,
+            "ties": 20
+          },
+          "own.0": {
+            "complete": 157,
+            "greedy_complete": 159,
+            "greedy_hits": 5804,
+            "greedy_other": 21,
+            "n": 384,
+            "patterns": {
+              "mixed": 126,
+              "owner": 168,
+              "ties": 13,
+              "unchanged": 77
+            },
+            "protected": 351,
+            "protected_hits": 4571,
+            "target": 168,
+            "target_hits": 1237,
+            "ties": 20
+          },
+          "own.1": {
+            "complete": 24,
+            "greedy_complete": 25,
+            "greedy_hits": 4974,
+            "greedy_other": 5,
+            "n": 384,
+            "patterns": {
+              "constant_label": 8,
+              "inverse": 4,
+              "mixed": 90,
+              "opposite_initial": 38,
+              "owner": 47,
+              "ties": 12,
+              "unchanged": 185
+            },
+            "protected": 212,
+            "protected_hits": 4102,
+            "target": 47,
+            "target_hits": 862,
+            "ties": 20
+          }
+        }
+      },
+      "shape6.clause1": {
+        "changes": [
+          {
+            "complete": {
+              "both": 49,
+              "gain": 160,
+              "loss": 16,
+              "n": 384,
+              "neither": 159
+            },
+            "protected": {
+              "both": 329,
+              "gain": 32,
+              "loss": 15,
+              "n": 384,
+              "neither": 8
+            },
+            "target": {
+              "both": 50,
+              "gain": 169,
+              "loss": 16,
+              "n": 384,
+              "neither": 149
+            }
+          },
+          {
+            "complete": {
+              "both": 13,
+              "gain": 112,
+              "loss": 11,
+              "n": 384,
+              "neither": 248
+            },
+            "protected": {
+              "both": 137,
+              "gain": 38,
+              "loss": 87,
+              "n": 384,
+              "neither": 122
+            },
+            "target": {
+              "both": 43,
+              "gain": 220,
+              "loss": 6,
+              "n": 384,
+              "neither": 115
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 245,
+            "opposite_at_one": 101,
+            "same_at_zero": 144
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -32,
+            "opposite_at_one": -49,
+            "same_at_zero": 17
+          },
+          "target": {
+            "both": true,
+            "diagonal": 367,
+            "opposite_at_one": 214,
+            "same_at_zero": 153
+          }
+        },
+        "n": 384,
+        "totals": {
+          "opposite.0": {
+            "complete": 65,
+            "greedy_complete": 62,
+            "greedy_hits": 5456,
+            "greedy_other": 30,
+            "n": 384,
+            "patterns": {
+              "constant_label": 6,
+              "inverse": 1,
+              "mixed": 78,
+              "opposite_initial": 10,
+              "owner": 66,
+              "ties": 6,
+              "unchanged": 217
+            },
+            "protected": 344,
+            "protected_hits": 4527,
+            "target": 66,
+            "target_hits": 946,
+            "ties": 13
+          },
+          "opposite.1": {
+            "complete": 125,
+            "greedy_complete": 128,
+            "greedy_hits": 5359,
+            "greedy_other": 9,
+            "n": 384,
+            "patterns": {
+              "mixed": 57,
+              "opposite_initial": 9,
+              "owner": 263,
+              "ties": 7,
+              "unchanged": 48
+            },
+            "protected": 175,
+            "protected_hits": 3996,
+            "target": 263,
+            "target_hits": 1355,
+            "ties": 19
+          },
+          "own.0": {
+            "complete": 209,
+            "greedy_complete": 203,
+            "greedy_hits": 5885,
+            "greedy_other": 13,
+            "n": 384,
+            "patterns": {
+              "mixed": 107,
+              "owner": 219,
+              "ties": 6,
+              "unchanged": 52
+            },
+            "protected": 361,
+            "protected_hits": 4581,
+            "target": 219,
+            "target_hits": 1314,
+            "ties": 7
+          },
+          "own.1": {
+            "complete": 24,
+            "greedy_complete": 24,
+            "greedy_hits": 5014,
+            "greedy_other": 7,
+            "n": 384,
+            "patterns": {
+              "constant_label": 19,
+              "inverse": 6,
+              "mixed": 102,
+              "opposite_initial": 35,
+              "owner": 49,
+              "ties": 13,
+              "unchanged": 160
+            },
+            "protected": 224,
+            "protected_hits": 4136,
+            "target": 49,
+            "target_hits": 869,
+            "ties": 22
+          }
+        }
+      },
+      "shape6.noun.cameras": {
+        "changes": [
+          {
+            "complete": {
+              "both": 7,
+              "gain": 24,
+              "loss": 11,
+              "n": 96,
+              "neither": 54
+            },
+            "protected": {
+              "both": 96,
+              "gain": 0,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 7,
+              "gain": 24,
+              "loss": 11,
+              "n": 96,
+              "neither": 54
+            }
+          },
+          {
+            "complete": {
+              "both": 1,
+              "gain": 31,
+              "loss": 5,
+              "n": 96,
+              "neither": 59
+            },
+            "protected": {
+              "both": 35,
+              "gain": 8,
+              "loss": 13,
+              "n": 96,
+              "neither": 40
+            },
+            "target": {
+              "both": 8,
+              "gain": 52,
+              "loss": 5,
+              "n": 96,
+              "neither": 31
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 39,
+            "opposite_at_one": 26,
+            "same_at_zero": 13
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -5,
+            "opposite_at_one": -5,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 60,
+            "opposite_at_one": 47,
+            "same_at_zero": 13
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 18,
+            "greedy_complete": 19,
+            "greedy_hits": 1406,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 24,
+              "owner": 18,
+              "ties": 1,
+              "unchanged": 53
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 18,
+            "target_hits": 253,
+            "ties": 1
+          },
+          "opposite.1": {
+            "complete": 32,
+            "greedy_complete": 33,
+            "greedy_hits": 1325,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 20,
+              "opposite_initial": 8,
+              "owner": 60,
+              "unchanged": 8
+            },
+            "protected": 43,
+            "protected_hits": 992,
+            "target": 60,
+            "target_hits": 332,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 31,
+            "greedy_complete": 32,
+            "greedy_hits": 1451,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 40,
+              "owner": 31,
+              "ties": 5,
+              "unchanged": 20
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 31,
+            "target_hits": 297,
+            "ties": 5
+          },
+          "own.1": {
+            "complete": 6,
+            "greedy_complete": 7,
+            "greedy_hits": 1247,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 3,
+              "mixed": 13,
+              "opposite_initial": 17,
+              "owner": 13,
+              "ties": 3,
+              "unchanged": 47
+            },
+            "protected": 48,
+            "protected_hits": 1020,
+            "target": 13,
+            "target_hits": 223,
+            "ties": 5
+          }
+        }
+      },
+      "shape6.noun.erasers": {
+        "changes": [
+          {
+            "complete": {
+              "both": 12,
+              "gain": 52,
+              "loss": 2,
+              "n": 96,
+              "neither": 30
+            },
+            "protected": {
+              "both": 89,
+              "gain": 7,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 12,
+              "gain": 52,
+              "loss": 2,
+              "n": 96,
+              "neither": 30
+            }
+          },
+          {
+            "complete": {
+              "both": 4,
+              "gain": 5,
+              "loss": 3,
+              "n": 96,
+              "neither": 84
+            },
+            "protected": {
+              "both": 17,
+              "gain": 2,
+              "loss": 27,
+              "n": 96,
+              "neither": 50
+            },
+            "target": {
+              "both": 14,
+              "gain": 43,
+              "loss": 3,
+              "n": 96,
+              "neither": 36
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 52,
+            "opposite_at_one": 2,
+            "same_at_zero": 50
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -18,
+            "opposite_at_one": -25,
+            "same_at_zero": 7
+          },
+          "target": {
+            "both": true,
+            "diagonal": 90,
+            "opposite_at_one": 40,
+            "same_at_zero": 50
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 14,
+            "greedy_complete": 14,
+            "greedy_hits": 1360,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 25,
+              "opposite_initial": 5,
+              "owner": 14,
+              "unchanged": 51
+            },
+            "protected": 89,
+            "protected_hits": 1139,
+            "target": 14,
+            "target_hits": 221,
+            "ties": 0
+          },
+          "opposite.1": {
+            "complete": 9,
+            "greedy_complete": 11,
+            "greedy_hits": 1241,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 13,
+              "owner": 57,
+              "ties": 3,
+              "unchanged": 23
+            },
+            "protected": 19,
+            "protected_hits": 916,
+            "target": 57,
+            "target_hits": 320,
+            "ties": 7
+          },
+          "own.0": {
+            "complete": 64,
+            "greedy_complete": 64,
+            "greedy_hits": 1492,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 20,
+              "owner": 64,
+              "unchanged": 12
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 64,
+            "target_hits": 340,
+            "ties": 0
+          },
+          "own.1": {
+            "complete": 7,
+            "greedy_complete": 7,
+            "greedy_hits": 1202,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 3,
+              "mixed": 23,
+              "opposite_initial": 7,
+              "owner": 17,
+              "ties": 3,
+              "unchanged": 43
+            },
+            "protected": 44,
+            "protected_hits": 982,
+            "target": 17,
+            "target_hits": 216,
+            "ties": 5
+          }
+        }
+      },
+      "shape6.noun.globes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 23,
+              "gain": 33,
+              "loss": 3,
+              "n": 96,
+              "neither": 37
+            },
+            "protected": {
+              "both": 92,
+              "gain": 4,
+              "loss": 0,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 23,
+              "gain": 33,
+              "loss": 3,
+              "n": 96,
+              "neither": 37
+            }
+          },
+          {
+            "complete": {
+              "both": 5,
+              "gain": 44,
+              "loss": 3,
+              "n": 96,
+              "neither": 44
+            },
+            "protected": {
+              "both": 50,
+              "gain": 14,
+              "loss": 16,
+              "n": 96,
+              "neither": 16
+            },
+            "target": {
+              "both": 16,
+              "gain": 60,
+              "loss": 0,
+              "n": 96,
+              "neither": 20
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 71,
+            "opposite_at_one": 41,
+            "same_at_zero": 30
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 2,
+            "opposite_at_one": -2,
+            "same_at_zero": 4
+          },
+          "target": {
+            "both": true,
+            "diagonal": 90,
+            "opposite_at_one": 60,
+            "same_at_zero": 30
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 26,
+            "greedy_complete": 26,
+            "greedy_hits": 1402,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "inverse": 1,
+              "mixed": 15,
+              "opposite_initial": 1,
+              "owner": 26,
+              "ties": 2,
+              "unchanged": 51
+            },
+            "protected": 92,
+            "protected_hits": 1144,
+            "target": 26,
+            "target_hits": 257,
+            "ties": 3
+          },
+          "opposite.1": {
+            "complete": 49,
+            "greedy_complete": 50,
+            "greedy_hits": 1410,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 6,
+              "opposite_initial": 1,
+              "owner": 76,
+              "ties": 2,
+              "unchanged": 11
+            },
+            "protected": 64,
+            "protected_hits": 1058,
+            "target": 76,
+            "target_hits": 351,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 56,
+            "greedy_complete": 56,
+            "greedy_hits": 1486,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 29,
+              "owner": 56,
+              "ties": 1,
+              "unchanged": 10
+            },
+            "protected": 96,
+            "protected_hits": 1152,
+            "target": 56,
+            "target_hits": 333,
+            "ties": 1
+          },
+          "own.1": {
+            "complete": 8,
+            "greedy_complete": 7,
+            "greedy_hits": 1304,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "constant_label": 1,
+              "mixed": 19,
+              "opposite_initial": 6,
+              "owner": 16,
+              "ties": 3,
+              "unchanged": 51
+            },
+            "protected": 66,
+            "protected_hits": 1063,
+            "target": 16,
+            "target_hits": 240,
+            "ties": 3
+          }
+        }
+      },
+      "shape6.noun.laptops": {
+        "changes": [
+          {
+            "complete": {
+              "both": 4,
+              "gain": 29,
+              "loss": 4,
+              "n": 96,
+              "neither": 59
+            },
+            "protected": {
+              "both": 94,
+              "gain": 1,
+              "loss": 1,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 4,
+              "gain": 29,
+              "loss": 4,
+              "n": 96,
+              "neither": 59
+            }
+          },
+          {
+            "complete": {
+              "both": 4,
+              "gain": 28,
+              "loss": 2,
+              "n": 96,
+              "neither": 62
+            },
+            "protected": {
+              "both": 43,
+              "gain": 7,
+              "loss": 19,
+              "n": 96,
+              "neither": 27
+            },
+            "target": {
+              "both": 7,
+              "gain": 52,
+              "loss": 0,
+              "n": 96,
+              "neither": 37
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 51,
+            "opposite_at_one": 26,
+            "same_at_zero": 25
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -12,
+            "opposite_at_one": -12,
+            "same_at_zero": 0
+          },
+          "target": {
+            "both": true,
+            "diagonal": 77,
+            "opposite_at_one": 52,
+            "same_at_zero": 25
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 8,
+            "greedy_complete": 8,
+            "greedy_hits": 1379,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 22,
+              "owner": 8,
+              "unchanged": 66
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 8,
+            "target_hits": 230,
+            "ties": 0
+          },
+          "opposite.1": {
+            "complete": 32,
+            "greedy_complete": 32,
+            "greedy_hits": 1366,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 26,
+              "opposite_initial": 3,
+              "owner": 59,
+              "unchanged": 8
+            },
+            "protected": 50,
+            "protected_hits": 1028,
+            "target": 59,
+            "target_hits": 336,
+            "ties": 3
+          },
+          "own.0": {
+            "complete": 33,
+            "greedy_complete": 35,
+            "greedy_hits": 1450,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 37,
+              "owner": 33,
+              "ties": 4,
+              "unchanged": 22
+            },
+            "protected": 95,
+            "protected_hits": 1151,
+            "target": 33,
+            "target_hits": 298,
+            "ties": 4
+          },
+          "own.1": {
+            "complete": 6,
+            "greedy_complete": 6,
+            "greedy_hits": 1261,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 7,
+              "mixed": 43,
+              "opposite_initial": 3,
+              "owner": 7,
+              "ties": 3,
+              "unchanged": 33
+            },
+            "protected": 62,
+            "protected_hits": 1054,
+            "target": 7,
+            "target_hits": 203,
+            "ties": 6
+          }
+        }
+      },
+      "shape6.noun.paintbrushes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 9,
+              "gain": 29,
+              "loss": 14,
+              "n": 96,
+              "neither": 44
+            },
+            "protected": {
+              "both": 78,
+              "gain": 7,
+              "loss": 8,
+              "n": 96,
+              "neither": 3
+            },
+            "target": {
+              "both": 9,
+              "gain": 30,
+              "loss": 14,
+              "n": 96,
+              "neither": 43
+            }
+          },
+          {
+            "complete": {
+              "both": 2,
+              "gain": 24,
+              "loss": 1,
+              "n": 96,
+              "neither": 69
+            },
+            "protected": {
+              "both": 23,
+              "gain": 8,
+              "loss": 24,
+              "n": 96,
+              "neither": 41
+            },
+            "target": {
+              "both": 10,
+              "gain": 63,
+              "loss": 0,
+              "n": 96,
+              "neither": 23
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 38,
+            "opposite_at_one": 23,
+            "same_at_zero": 15
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -17,
+            "opposite_at_one": -16,
+            "same_at_zero": -1
+          },
+          "target": {
+            "both": true,
+            "diagonal": 79,
+            "opposite_at_one": 63,
+            "same_at_zero": 16
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 23,
+            "greedy_complete": 23,
+            "greedy_hits": 1368,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 6,
+              "opposite_initial": 5,
+              "owner": 23,
+              "ties": 3,
+              "unchanged": 59
+            },
+            "protected": 86,
+            "protected_hits": 1125,
+            "target": 23,
+            "target_hits": 242,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 26,
+            "greedy_complete": 26,
+            "greedy_hits": 1277,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "mixed": 19,
+              "owner": 73,
+              "ties": 1,
+              "unchanged": 3
+            },
+            "protected": 31,
+            "protected_hits": 915,
+            "target": 73,
+            "target_hits": 358,
+            "ties": 5
+          },
+          "own.0": {
+            "complete": 38,
+            "greedy_complete": 37,
+            "greedy_hits": 1430,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "mixed": 23,
+              "owner": 39,
+              "ties": 3,
+              "unchanged": 31
+            },
+            "protected": 85,
+            "protected_hits": 1137,
+            "target": 39,
+            "target_hits": 294,
+            "ties": 5
+          },
+          "own.1": {
+            "complete": 3,
+            "greedy_complete": 3,
+            "greedy_hits": 1195,
+            "greedy_other": 0,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "mixed": 25,
+              "opposite_initial": 11,
+              "owner": 10,
+              "ties": 4,
+              "unchanged": 44
+            },
+            "protected": 47,
+            "protected_hits": 977,
+            "target": 10,
+            "target_hits": 214,
+            "ties": 7
+          }
+        }
+      },
+      "shape6.noun.pawns": {
+        "changes": [
+          {
+            "complete": {
+              "both": 17,
+              "gain": 44,
+              "loss": 5,
+              "n": 96,
+              "neither": 30
+            },
+            "protected": {
+              "both": 76,
+              "gain": 15,
+              "loss": 3,
+              "n": 96,
+              "neither": 2
+            },
+            "target": {
+              "both": 17,
+              "gain": 46,
+              "loss": 5,
+              "n": 96,
+              "neither": 28
+            }
+          },
+          {
+            "complete": {
+              "both": 2,
+              "gain": 32,
+              "loss": 4,
+              "n": 96,
+              "neither": 58
+            },
+            "protected": {
+              "both": 43,
+              "gain": 15,
+              "loss": 21,
+              "n": 96,
+              "neither": 17
+            },
+            "target": {
+              "both": 8,
+              "gain": 50,
+              "loss": 1,
+              "n": 96,
+              "neither": 37
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 67,
+            "opposite_at_one": 28,
+            "same_at_zero": 39
+          },
+          "protected": {
+            "both": false,
+            "diagonal": 6,
+            "opposite_at_one": -6,
+            "same_at_zero": 12
+          },
+          "target": {
+            "both": true,
+            "diagonal": 90,
+            "opposite_at_one": 49,
+            "same_at_zero": 41
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 22,
+            "greedy_complete": 22,
+            "greedy_hits": 1338,
+            "greedy_other": 27,
+            "n": 96,
+            "patterns": {
+              "mixed": 24,
+              "opposite_initial": 3,
+              "owner": 22,
+              "ties": 3,
+              "unchanged": 44
+            },
+            "protected": 79,
+            "protected_hits": 1110,
+            "target": 22,
+            "target_hits": 248,
+            "ties": 7
+          },
+          "opposite.1": {
+            "complete": 34,
+            "greedy_complete": 35,
+            "greedy_hits": 1362,
+            "greedy_other": 8,
+            "n": 96,
+            "patterns": {
+              "mixed": 11,
+              "opposite_initial": 2,
+              "owner": 58,
+              "ties": 2,
+              "unchanged": 23
+            },
+            "protected": 58,
+            "protected_hits": 1045,
+            "target": 58,
+            "target_hits": 321,
+            "ties": 5
+          },
+          "own.0": {
+            "complete": 61,
+            "greedy_complete": 59,
+            "greedy_hits": 1474,
+            "greedy_other": 13,
+            "n": 96,
+            "patterns": {
+              "mixed": 19,
+              "owner": 63,
+              "unchanged": 14
+            },
+            "protected": 91,
+            "protected_hits": 1147,
+            "target": 63,
+            "target_hits": 337,
+            "ties": 0
+          },
+          "own.1": {
+            "complete": 6,
+            "greedy_complete": 7,
+            "greedy_hits": 1257,
+            "greedy_other": 5,
+            "n": 96,
+            "patterns": {
+              "inverse": 7,
+              "mixed": 11,
+              "opposite_initial": 3,
+              "owner": 9,
+              "ties": 4,
+              "unchanged": 62
+            },
+            "protected": 64,
+            "protected_hits": 1054,
+            "target": 9,
+            "target_hits": 202,
+            "ties": 7
+          }
+        }
+      },
+      "shape6.noun.robots": {
+        "changes": [
+          {
+            "complete": {
+              "both": 8,
+              "gain": 34,
+              "loss": 2,
+              "n": 96,
+              "neither": 52
+            },
+            "protected": {
+              "both": 45,
+              "gain": 18,
+              "loss": 20,
+              "n": 96,
+              "neither": 13
+            },
+            "target": {
+              "both": 12,
+              "gain": 46,
+              "loss": 0,
+              "n": 96,
+              "neither": 38
+            }
+          },
+          {
+            "complete": {
+              "both": 5,
+              "gain": 21,
+              "loss": 5,
+              "n": 96,
+              "neither": 65
+            },
+            "protected": {
+              "both": 27,
+              "gain": 12,
+              "loss": 29,
+              "n": 96,
+              "neither": 28
+            },
+            "target": {
+              "both": 10,
+              "gain": 52,
+              "loss": 2,
+              "n": 96,
+              "neither": 32
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 48,
+            "opposite_at_one": 16,
+            "same_at_zero": 32
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -19,
+            "opposite_at_one": -17,
+            "same_at_zero": -2
+          },
+          "target": {
+            "both": true,
+            "diagonal": 96,
+            "opposite_at_one": 50,
+            "same_at_zero": 46
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 10,
+            "greedy_complete": 6,
+            "greedy_hits": 1327,
+            "greedy_other": 22,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "mixed": 23,
+              "owner": 12,
+              "ties": 4,
+              "unchanged": 55
+            },
+            "protected": 65,
+            "protected_hits": 1102,
+            "target": 12,
+            "target_hits": 232,
+            "ties": 14
+          },
+          "opposite.1": {
+            "complete": 26,
+            "greedy_complete": 28,
+            "greedy_hits": 1368,
+            "greedy_other": 15,
+            "n": 96,
+            "patterns": {
+              "mixed": 15,
+              "opposite_initial": 1,
+              "owner": 62,
+              "ties": 4,
+              "unchanged": 14
+            },
+            "protected": 39,
+            "protected_hits": 1033,
+            "target": 62,
+            "target_hits": 334,
+            "ties": 9
+          },
+          "own.0": {
+            "complete": 42,
+            "greedy_complete": 40,
+            "greedy_hits": 1442,
+            "greedy_other": 14,
+            "n": 96,
+            "patterns": {
+              "mixed": 24,
+              "owner": 58,
+              "ties": 3,
+              "unchanged": 11
+            },
+            "protected": 63,
+            "protected_hits": 1115,
+            "target": 58,
+            "target_hits": 333,
+            "ties": 6
+          },
+          "own.1": {
+            "complete": 10,
+            "greedy_complete": 10,
+            "greedy_hits": 1280,
+            "greedy_other": 5,
+            "n": 96,
+            "patterns": {
+              "constant_label": 2,
+              "inverse": 1,
+              "mixed": 29,
+              "opposite_initial": 12,
+              "owner": 12,
+              "ties": 2,
+              "unchanged": 38
+            },
+            "protected": 56,
+            "protected_hits": 1068,
+            "target": 12,
+            "target_hits": 212,
+            "ties": 5
+          }
+        }
+      },
+      "shape6.noun.telescopes": {
+        "changes": [
+          {
+            "complete": {
+              "both": 8,
+              "gain": 33,
+              "loss": 2,
+              "n": 96,
+              "neither": 53
+            },
+            "protected": {
+              "both": 83,
+              "gain": 7,
+              "loss": 6,
+              "n": 96,
+              "neither": 0
+            },
+            "target": {
+              "both": 8,
+              "gain": 35,
+              "loss": 2,
+              "n": 96,
+              "neither": 51
+            }
+          },
+          {
+            "complete": {
+              "both": 2,
+              "gain": 33,
+              "loss": 0,
+              "n": 96,
+              "neither": 61
+            },
+            "protected": {
+              "both": 30,
+              "gain": 10,
+              "loss": 19,
+              "n": 96,
+              "neither": 37
+            },
+            "target": {
+              "both": 12,
+              "gain": 60,
+              "loss": 0,
+              "n": 96,
+              "neither": 24
+            }
+          }
+        ],
+        "contrasts": {
+          "complete": {
+            "both": true,
+            "diagonal": 64,
+            "opposite_at_one": 33,
+            "same_at_zero": 31
+          },
+          "protected": {
+            "both": false,
+            "diagonal": -8,
+            "opposite_at_one": -9,
+            "same_at_zero": 1
+          },
+          "target": {
+            "both": true,
+            "diagonal": 93,
+            "opposite_at_one": 60,
+            "same_at_zero": 33
+          }
+        },
+        "n": 96,
+        "totals": {
+          "opposite.0": {
+            "complete": 10,
+            "greedy_complete": 6,
+            "greedy_hits": 1363,
+            "greedy_other": 18,
+            "n": 96,
+            "patterns": {
+              "constant_label": 5,
+              "inverse": 1,
+              "mixed": 30,
+              "owner": 10,
+              "ties": 2,
+              "unchanged": 48
+            },
+            "protected": 89,
+            "protected_hits": 1145,
+            "target": 10,
+            "target_hits": 232,
+            "ties": 4
+          },
+          "opposite.1": {
+            "complete": 35,
+            "greedy_complete": 36,
+            "greedy_hits": 1352,
+            "greedy_other": 2,
+            "n": 96,
+            "patterns": {
+              "mixed": 17,
+              "opposite_initial": 3,
+              "owner": 72,
+              "ties": 2,
+              "unchanged": 2
+            },
+            "protected": 40,
+            "protected_hits": 995,
+            "target": 72,
+            "target_hits": 355,
+            "ties": 4
+          },
+          "own.0": {
+            "complete": 41,
+            "greedy_complete": 39,
+            "greedy_hits": 1464,
+            "greedy_other": 4,
+            "n": 96,
+            "patterns": {
+              "mixed": 41,
+              "owner": 43,
+              "ties": 3,
+              "unchanged": 9
+            },
+            "protected": 90,
+            "protected_hits": 1146,
+            "target": 43,
+            "target_hits": 319,
+            "ties": 6
+          },
+          "own.1": {
+            "complete": 2,
+            "greedy_complete": 2,
+            "greedy_hits": 1242,
+            "greedy_other": 1,
+            "n": 96,
+            "patterns": {
+              "constant_label": 9,
+              "inverse": 2,
+              "mixed": 29,
+              "opposite_initial": 14,
+              "owner": 12,
+              "ties": 3,
+              "unchanged": 27
+            },
+            "protected": 49,
+            "protected_hits": 1020,
+            "target": 12,
+            "target_hits": 221,
+            "ties": 4
+          }
+        }
+      }
+    }
+  }
+}
