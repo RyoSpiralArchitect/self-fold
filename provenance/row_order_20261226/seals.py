@@ -12,6 +12,7 @@ D = q.HERE.relative_to(ROOT)
 X = Path("experiments/relay_distillation")
 PRIOR = Path("provenance/role_sources_20261226")
 FRESH_LOCK = "51ee706022a62565adc48f5e0c8ae445708cbafa"
+CHOICE_LOCK = "dfee7b8e47a00356f644d01f45f6c42582b6d4d1"
 STAGES = ("write", "read", "transfer", "evaluate")
 
 
@@ -37,12 +38,21 @@ def check(last):
             files.extend([X/"row_order_fresh.py", X/"row_order_transfer.py",
                           X/"row_order_crossing.py", X/"row_order_evaluate.py",
                           D/"fresh", D/"TRANSFER.md", D/"history.csv", D/"history.json"])
+            decisions = [D/"SELECTION.md", D/"selection.py", X/"row_order_selector.py",
+                         D/"development_choices.json"]
+            files.extend(decisions + [D/"selection_scores.py", D/"CROSS_ORDER.md", D/"SERIAL.md"])
+            pinned(CHOICE_LOCK, decisions)
             git("merge-base", "--is-ancestor", FRESH_LOCK, prior)
             pinned(FRESH_LOCK, [D/"TRANSFER.md", D/"fresh", X/"row_order_fresh.py"])
         if stage == "evaluate":
-            files.append(X/"row_order_test_scores.py")
+            files.extend([X/"row_order_test_scores.py", D/"fresh_choices.json"])
         meta = read(q.HERE/stage/"runtime.json")
         rev = meta["seal"]
+        if stage == "transfer":
+            git("merge-base", "--is-ancestor", CHOICE_LOCK, rev)
+        if stage == "evaluate":
+            require(git("cat-file", "-t", f"{rev}:{D/'fresh_choices.json'}") == "blob",
+                    "Choices were not preserved before evaluation")
         git("merge-base", "--is-ancestor", prior, rev)
         pinned(rev, files)
         events = (q.HERE/"clocks"/f"{stage}.txt").read_text().splitlines()

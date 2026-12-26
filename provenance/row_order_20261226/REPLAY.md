@@ -23,13 +23,21 @@ study=provenance.row_order_20261226
 python3 -S -m "$study.history"
 python3 -S -m "$pkg.row_order_writer_scores"
 python3 -S -m "$study.first_line"
+python3 -S -m "$study.selection" development
+python3 -S -m "$study.selection_scores" development
 python3 -S -m "$pkg.row_order_reader_scores"
 python3 -S -m "$study.robustness"
 python3 -S -m "$study.decompose" read
+python3 -S -m "$study.serial" read
+python3 -S -m "$study.cross_order" read
 python3 -S -m "$pkg.row_order_fresh"
+python3 -S -m "$study.selection" fresh
 python3 -S -m "$pkg.row_order_test_scores"
+python3 -S -m "$study.selection_scores" fresh --reading
 python3 -S -m "$study.cue_transfer"
 python3 -S -m "$study.decompose" evaluate
+python3 -S -m "$study.serial" evaluate
+python3 -S -m "$study.cross_order" evaluate
 python3 -S -m "$study.audit"
 # Optional, with the original Git commits present
 python3 -S -m "$study.seals"
@@ -93,6 +101,14 @@ later panels. Generated HTML is outside the measurement archive.
   `aliases` in the fresh read records before accessing a cell. It reuses
   identical bytes within a command, keeping text-only updates separate
   from post-edit joins. See [actual costs](fresh_writer.json).
+
+The [offline selection check](SELECTION.md) saves its fresh decisions
+in [fresh_choices.json](fresh_choices.json) after the writing stage.
+The evaluation checkout must already contain this file. Model code
+does not read these decisions. It collects both candidate paths on
+every input. The [sequence contrasts](SERIAL.md) and [exchange-aware
+orders](CROSS_ORDER.md) reuse measured cells. A schedule that knows
+the exchange status is a separate diagnostic.
 
 ## Collect on the pinned model
 
