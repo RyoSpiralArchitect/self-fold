@@ -24,6 +24,7 @@ python3 -S -m "$study.history"
 python3 -S -m "$pkg.row_order_writer_scores"
 python3 -S -m "$study.first_line"
 python3 -S -m "$study.selection" development
+python3 -S -m "$study.request_cost" development
 python3 -S -m "$study.selection_scores" development
 python3 -S -m "$pkg.row_order_reader_scores"
 python3 -S -m "$study.robustness"
@@ -33,6 +34,7 @@ python3 -S -m "$study.first_name" read
 python3 -S -m "$study.cross_order" read
 python3 -S -m "$pkg.row_order_fresh"
 python3 -S -m "$study.selection" fresh
+python3 -S -m "$study.request_cost" fresh
 python3 -S -m "$pkg.row_order_test_scores"
 python3 -S -m "$study.selection_scores" fresh --reading
 python3 -S -m "$study.cue_transfer"
@@ -80,6 +82,10 @@ later panels. Generated HTML is outside the measurement archive.
   displays. Any miss counts as failure. These joins reuse previously
   measured choices. They provide no answers for an arbitrary malformed
   display.
+- [The staged replay](FOLLOWUP.md) reads one or both public reports.
+  It reproduces every decision. The request counts and output tokens
+  with EOS are potential costs under independent generation. Both
+  reports were actually collected.
 - [fresh_quartets.csv](fresh_quartets.csv) has 288 report quartets.
   [fresh_aux.csv](fresh_aux.csv) covers the secondary starting order.
   [fresh_pairs.csv](fresh_pairs.csv) uses each quartet for four different
