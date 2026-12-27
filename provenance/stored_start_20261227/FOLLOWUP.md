@@ -31,3 +31,17 @@ no new inference calls or changes to the selector.
   the exposure of those combinations and with what was reachable
   over 16 orders. No claim about unseen policies, training examples
   or a new decision rule follows from those six.
+
+## Check suggested by the remaining errors
+
+**After inspecting the false admissions** we noticed that the two
+written cases that passed both tests with a wrong answer had inverted
+ON/OFF at every protected comparison. All six supplied instances had
+the same pattern, including those two. The task always starts with
+two of each action. Editing one address therefore leaves at least one
+of each action on the other three rows. Add this necessary condition
+to the protection check on the same recorded answers. Count what it
+misses with and without the destination check. This rule is tailored
+to the errors on these tables and needs a new test. It cannot certify
+the right answers. A swap of two different actions on protected rows
+can satisfy balance and all previous relations.

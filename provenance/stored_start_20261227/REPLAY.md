@@ -25,6 +25,7 @@ python3 -S -m "$experiment.stored_start_effects"
 python3 -S -m "$study.reuse"
 python3 -S -m "$study.reach"
 python3 -S -m "$study.copy_reports"
+python3 -S -m "$study.followup"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 python3 -S -m "$study.view.render" all /tmp/self-fold-36.html
@@ -122,6 +123,14 @@ closure binding the hashes.
   count pairs within the same assignment, pairs across assignments
   with a fixed person, and quartets. The separate [replay](copy_replay.csv)
   uses previously measured supplied outcomes only for identical input text.
+- [Additional checks](FOLLOWUP.md) are retrospective. Divide each
+  numerator in [reassigned.json](reassigned.json) by the corresponding
+  block size for the expected number of passes. In
+  [layout.csv](layout.csv), `two_names` means large/small or big/little.
+  [False admissions](consistency_failures.csv) uses the binary address
+  followed by the number of incorrect choices, so `2x16` means all 16
+  decisions for ON/OFF. In [balance_check.json](balance_check.json)
+  protected_false and joint_false refer to the strengthened checks.
 
 ## Collect with the pinned endpoint
 
