@@ -141,6 +141,14 @@ under early stopping. The same inputs and reports recur, and some
 previously protected rows were lost. A separate [writing check](WRITING.md)
 found an error that copying made unanimous.
 
+A retrospective [candidate check](NEXT.md) found the same 42 IDs
+without the correct names. Over all 18,432 written pair-cells it
+selected 1,307, including 1,277 intended cases. Coverage follows by
+construction. In 27 of the 30 extra selections both people were
+consistently wrong on the starting display and correct after the
+switch. Training on the starting answers would reverse the lesson.
+[Selection records](candidates.csv) · [Counts](candidates.json)
+
 The next test is whether discrepancies predict which examples are
 worth a small update. Freeze the check before new examples, match
 inspection and update budgets, and charge for new losses on previously

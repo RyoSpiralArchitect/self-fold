@@ -26,6 +26,7 @@ python3 -S -m "$study.reuse"
 python3 -S -m "$study.reach"
 python3 -S -m "$study.copy_reports"
 python3 -S -m "$study.followup"
+python3 -S -m "$study.candidates"
 python3 -S -m "$study.audit"
 python3 -S -m "$study.seals"
 python3 -S -m "$study.view.render" all /tmp/self-fold-36.html
@@ -131,6 +132,11 @@ closure binding the hashes.
   followed by the number of incorrect choices, so `2x16` means all 16
   decisions for ON/OFF. In [balance_check.json](balance_check.json)
   protected_false and joint_false refer to the strengthened checks.
+- [Which failures could be selected?](NEXT.md) uses agreement of
+  four uncorrected reports and the 64 recorded choices. Select first,
+  then grade. [Candidates](candidates.csv) contains the union of
+  detected and eligible observations. [Counts](candidates.json)
+  includes all observations in the denominator of each cell.
 
 ## Collect with the pinned endpoint
 
