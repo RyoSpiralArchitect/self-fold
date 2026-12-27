@@ -191,8 +191,10 @@ function compare(keys,g,s,r,m){
 const presets=[[0,0,"元の順"],[2,0,"保存だけ変更"],[0,2,"表示だけ変更"],[2,2,"両方を変更"],[0,3,"ON/OFF を表示の2行目へ"]];
 const pick={s:2,r:2,g:0,group:"focus",metric:"pass"};
 function showMatrix(){
+  const rates=D.effects.given.visible.all;
   $("matrix").innerHTML=art("同じ表で、保存と読み直しの先頭を別々に変える",
     "<p>以前、ON/OFF が先頭にある条件で、指定外の3行をすべて守れた252対があった。どの対でも、表を替えると指定行まで少なくとも一度つられて動いた。この252対を固定し、先頭を替えると何が戻り、何を失うかをたどる。</p>"+
+    "<aside>正しい4行を手渡したとき、指定行が表示につられた割合は、表示の先頭で"+pct(rates.new,rates.n)+"、他の3位置で"+pct(rates.old,rates.n)+"。下の初期表示では、自己生成の報告を使い、元の252対のうち何対が完全に通ったかを示す。</aside>"+
     fields(menu("group","追う対象",cohorts,pick.group)+menu("kind","見せる表",kinds,pick.g)+menu("metric","色で見る指標",Object.entries(metrics),pick.metric))+
     '<div class="buttons" id="presets"></div><div class="split"><div><div id="tiles"></div><div id="legend"></div></div><div id="view" class="panel" aria-live="polite"></div></div>'+
     '<div id="matrix-summary"></div>')+
@@ -258,7 +260,8 @@ function effects(){
   const misses=summary.map(([,a])=>a[6]-a[2]);
   const validation=[0,1,"all"].map(c=>{
     const data=D.reuse["all."+c],h=data.match_to_choice;
-    return [c==="all"?"両方向":clause(c),n(data.n),n(data.changed),n(h.passed.old),data.expected_uniform.passed,n(h.passed.new),n(h.kept.gain),n(h.kept.loss),n(data.cost)];
+    const b=D.reassigned.from_fixed[c==="all"?"all":"clause."+c];
+    return [c==="all"?"両方向":clause(c),n(data.n),n(data.changed),n(h.passed.old),n(b.passed.old),data.expected_uniform.passed,n(h.passed.new),n(h.kept.gain),n(h.kept.loss),n(data.cost)];
   });
   $("effects").innerHTML=art("どの位置に来ると、指定行が表を追いやすくなるか",
     "<p>記述の誤りを除くため、ここだけは手渡した正しい4行を使う。指定行が二つの表示でそれぞれ見せた行動に一致し、表示を替えると答えも変わった割合を比べた。</p>"+
@@ -279,8 +282,8 @@ function effects(){
     art("正解を使わない点検を別の節順に持ち帰る",
       "<p>一人の答えはどちらの表・選択肢順・出発点でも一定で、二人は逆。指定行の16問でこの関係を満たしながら、指定行に誤答があったのは、自己生成の各条件で "+Math.min(...misses)+" 〜 "+Math.max(...misses)+" 対。二人が一斉に逆の名前を選ぶ誤りはこの点検では見抜けない。</p>"+
       "<p>片方の節順で、保存と同じ先頭、前、次、二つ先の順に試し、最初に点検を通った並びをもう片方の節順に使った。通らなければ保存順。選んだ先での答えは選択には使わない。</p>"+
-      table(["評価した節順","対象","変更","保存順で通過","一様選択の期待値","点検で通過¹","他3行の回復","他3行の損失","点検の問数"],validation)+
-      note("¹ 選んだ並びでの完全通過。入力の一部を共有する保存記録上の補助試験。表示順を一つ点検するたびに指定行を16問見る。質問数は途中で点検を打ち切った場合の合計で、実験では全条件を収集した。"));
+      table(["評価した節順","対象","変更","保存順で通過","ON/OFF先頭で通過²","一様選択の期待値","点検で通過¹","他3行の回復","他3行の損失","点検の問数"],validation)+
+      note("¹ 選んだ並びでの完全通過。回復と損失の基準は保存順。² ON/OFF先頭との比較は事後に追加した。入力の一部を共有する保存記録上の補助試験。表示順を一つ点検するたびに指定行を16問見る。質問数は途中で点検を打ち切った場合の合計で、実験では全条件を収集した。"));
 }
 
 function reach(){
@@ -297,7 +300,8 @@ function reach(){
     "<p>指定行では人が同じなら答えも同じ。残り3行では見せた表が同じなら答えも同じで、反対の表では全て逆。両方を検査するには同じ対の64問すべてが要る。</p>"+
     fields(menu("check-kind","報告",kinds,0)+menu("check-s","保存の先頭",displays,0))+
     '<div id="check-grid" aria-live="polite"></div>'+
-    note("各行1,152対。「完全通過を逃す」は両方の点検を通っても誤答・誤記・対照のいずれかで失敗する数。全員が一貫して逆に答えても、点検には通る。")));
+    note("各行1,152対。「完全通過を逃す」は両方の点検を通っても誤答・誤記・対照のいずれかで失敗する数。全員が一貫して逆に答えても、点検には通る。")+
+    '<aside id="check-note"></aside>'));
   function pickLimits(){
     const group=$("limit-group").value, a=D.reach.all[group];
     const rows=scopes.map((key,i)=>{
@@ -312,6 +316,8 @@ function reach(){
     const kind=names[+$("check-kind").value],s=$("check-s").value;
     const rows=D.consistency.filter(x=>x.kind===kind && x.s===s).map(x=>
       [start(+x.r),n(x.destination),n(x.joint),n(x.joint_wrong),n(x.joint_failed),n(x.passed)]);
+    const z=D.balance[kind];
+    $("check-note").textContent="全16条件を合わせると、両方の点検を通った"+z.joint+"件のうち"+(z.joint-z.passed)+"件は他の3行に誤答があった。これを見た後で、他3行に両方の名前が必要という条件を加えると、同じ記録で残った"+z.joint_with_balance+"件はすべて完全通過した。規則を作ったデータを使った事後検証であり、一貫した2行の入れ替えは見逃しうる。";
     $("check-grid").innerHTML=table(["表示の先頭","指定行の点検を通過","両方の点検を通過","うち誤答あり","うち完全通過を逃す","完全通過"],rows);
   }
   on(["limit-group"],pickLimits);on(["check-kind","check-s"],pickCheck);pickLimits();pickCheck();

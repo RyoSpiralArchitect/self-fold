@@ -64,7 +64,8 @@ def readings(data):
     data.update(grid=groups, expected=expected, prior=plan.cohorts(), effects=read(DATA/"effects.json"),
                 decisions=read(DATA/"decisions.json"), reuse=read(DATA/"reuse.json"),
                 reach=read(DATA/"reach.json"), consistency=csv_rows("consistency.csv"),
-                copyRead=csv_rows("copy_replay.csv"))
+                copyRead=csv_rows("copy_replay.csv"), reassigned=read(DATA/"reassigned.json"),
+                balance=read(DATA/"balance_check.json"))
 
 
 def render(mode, out):

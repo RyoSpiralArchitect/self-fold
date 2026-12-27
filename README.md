@@ -22,6 +22,8 @@ With the table visible, one update on selected examples improved the 9B writer f
 
 **[Write one row later, then restore the order](provenance/row_order_20261226/RESULTS.md)** On eight new nouns, changing the requested writing order and restoring it before reading raised complete exchanges from 12 to 98 of 1,152 pairs. In 77 of 87 gains, the edited row was already right. The model recovered the other three rows. This used a four-line report and 30 positions from an edit of the full policy.
 
+**[Which row follows the visible table?](provenance/stored_start_20261227/RESULTS.md)** On the same frozen 9B panel, a correct report drew the edited answer toward the displayed action in 70.1% of comparisons when that row appeared first, against 46.6% elsewhere. Moving ON/OFF to second only when editing it raised complete exchanges from 98 to 104 of 1,152. Restoring every changed storage order lost 59 passes overall. A [replay using the model’s own answers](provenance/stored_start_20261227/CHECKS.md) improved order selection at a cost of 59 inspected choices per case on average.
+
 [Follow the December studies](docs/EXPERIMENTS_DECEMBER.md) on how to test the model’s own answers before learning from them.
 
 On four input orders withheld from training, expanding the 9B writer's training displays yielded 81/96 complete donor pairs under both curricula. Adding paired row supervision yielded 79/96 on the same panel. Each success requires both donors' four rows, opposed defaults and all subsequent choices. [9B input orders](provenance/input_order_only_20261202/RESULTS.md) · [Paired objective](provenance/paired_default_9b_20261202/RESULTS.md)
