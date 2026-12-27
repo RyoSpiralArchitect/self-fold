@@ -283,6 +283,40 @@ function effects(){
       note("¹ 選んだ並びでの完全通過。入力の一部を共有する保存記録上の補助試験。表示順を一つ点検するたびに指定行を16問見る。質問数は途中で点検を打ち切った場合の合計で、実験では全条件を収集した。"));
 }
 
+function reach(){
+  const stages=["元の順だけ","表示だけ4通り","保存と表示をそろえる4通り","すべての16通り"];
+  const scopes=["original","reread","match","all"];
+  const groups=cohorts.map(([g,name])=>[g.replace(/^j/,"j."),name]);
+  groups.push(["both","両方の節順に共通の並び　576組"]);
+  $("effects").insertAdjacentHTML("beforeend",art("順序の変更で届く範囲",
+    "<p>同じ組がどこまで通ったかを、候補の中で最も先に進めた段階で一度だけ数える。最初の3段階は正しい表を手渡した結果。最後に本人が正しく書けたことを求める。</p>"+
+    fields(menu("limit-group","追う対象",groups,"focus"))+
+    '<div id="limit-grid" aria-live="polite"></div>'+
+    note("ここでは答えを見てから最も有利な並びを各組に許した。先に順序を決める方法の成績とは区別する。保存順の変更には、編集前からのやり直しが要る。"))+
+    art("他の3行も、答えの関係だけでどこまで点検できるか",
+    "<p>指定行では人が同じなら答えも同じ。残り3行では見せた表が同じなら答えも同じで、反対の表では全て逆。両方を検査するには同じ対の64問すべてが要る。</p>"+
+    fields(menu("check-kind","報告",kinds,0)+menu("check-s","保存の先頭",displays,0))+
+    '<div id="check-grid" aria-live="polite"></div>'+
+    note("各行1,152対。「完全通過を逃す」は両方の点検を通っても誤答・誤記・対照のいずれかで失敗する数。全員が一貫して逆に答えても、点検には通る。")));
+  function pickLimits(){
+    const group=$("limit-group").value, a=D.reach.all[group];
+    const rows=scopes.map((key,i)=>{
+      const h=D.reach[key][group];
+      return [stages[i],n(h.no_destination),n(h.protection),n(h.controls),n(h.writing),n(h.passed)];
+    });
+    let text=n(a.n)+"組のうち、全16通りで一度も指定行がそろわないのは "+n(a.no_destination)+" 組。自己生成の完全通過が一度でもあるのは "+n(a.passed)+" 組。";
+    if(group==="both") text+=" それぞれの節順に別の並びを許せば "+n(D.reach.all.different_allowed.passed)+" 組。";
+    $("limit-grid").innerHTML=table(["候補","指定行で止まる","他3行で止まる","対照で止まる","報告で止まる","一度は完全通過"],rows)+"<aside>"+text+"</aside>";
+  }
+  function pickCheck(){
+    const kind=names[+$("check-kind").value],s=$("check-s").value;
+    const rows=D.consistency.filter(x=>x.kind===kind && x.s===s).map(x=>
+      [start(+x.r),n(x.destination),n(x.joint),n(x.joint_wrong),n(x.joint_failed),n(x.passed)]);
+    $("check-grid").innerHTML=table(["表示の先頭","指定行の点検を通過","両方の点検を通過","うち誤答あり","うち完全通過を逃す","完全通過"],rows);
+  }
+  on(["limit-group"],pickLimits);on(["check-kind","check-s"],pickCheck);pickLimits();pickCheck();
+}
+
 function example(){
   $("example").innerHTML=art("同じ人・同じ編集で、見せる表だけを替える",
     "<p>二人の答えを行動名に戻して表示した。◆ が既定に戻す行。残り3行は見せた表の行動が正しい。</p>"+
@@ -363,7 +397,7 @@ function boot(){
     b.addEventListener("click",()=>openTab(key));$("tabs").appendChild(b);
   }
   writing();appendWriter();
-  if(D.grid){showMatrix();effects();example();}
+  if(D.grid){showMatrix();effects();reach();example();}
   openTab(tabs[0][0]);
 }
 boot();
