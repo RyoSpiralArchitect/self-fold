@@ -1,0 +1,6254 @@
+{
+  "match": {
+    "checks": {
+      "clauses": false,
+      "net": false,
+      "omissions": false,
+      "protected": true
+    },
+    "passed": false,
+    "per_start": {
+      "1": {
+        "all": {
+          "aligned": {
+            "both": 36,
+            "gain": 234,
+            "loss": 53,
+            "n": 1152,
+            "neither": 829,
+            "net": 181,
+            "new": 270,
+            "old": 89
+          },
+          "any_follow": {
+            "both": 866,
+            "gain": 137,
+            "loss": 127,
+            "n": 1152,
+            "neither": 22,
+            "net": 10,
+            "new": 1003,
+            "old": 993
+          },
+          "coherent": {
+            "both": 6,
+            "gain": 51,
+            "loss": 70,
+            "n": 1152,
+            "neither": 1025,
+            "net": -19,
+            "new": 57,
+            "old": 76
+          },
+          "controls": {
+            "both": 1152,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 0,
+            "net": 0,
+            "new": 1152,
+            "old": 1152
+          },
+          "exact": {
+            "both": 916,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 236,
+            "net": 0,
+            "new": 916,
+            "old": 916
+          },
+          "exchanged": {
+            "both": 32,
+            "gain": 37,
+            "loss": 173,
+            "n": 1152,
+            "neither": 910,
+            "net": -136,
+            "new": 69,
+            "old": 205
+          },
+          "follow_events": {
+            "both": 2510,
+            "gain": 1606,
+            "loss": 2528,
+            "n": 9216,
+            "neither": 2572,
+            "net": -922,
+            "new": 4116,
+            "old": 5038
+          },
+          "greedy": {
+            "both": 2,
+            "gain": 27,
+            "loss": 46,
+            "n": 1152,
+            "neither": 1077,
+            "net": -19,
+            "new": 29,
+            "old": 48
+          },
+          "kept": {
+            "both": 560,
+            "gain": 147,
+            "loss": 92,
+            "n": 1152,
+            "neither": 353,
+            "net": 55,
+            "new": 707,
+            "old": 652
+          },
+          "kept_opposite_cells": {
+            "both": 1482,
+            "gain": 213,
+            "loss": 250,
+            "n": 2304,
+            "neither": 359,
+            "net": -37,
+            "new": 1695,
+            "old": 1732
+          },
+          "kept_own_cells": {
+            "both": 1526,
+            "gain": 179,
+            "loss": 244,
+            "n": 2304,
+            "neither": 355,
+            "net": -65,
+            "new": 1705,
+            "old": 1770
+          },
+          "passed": {
+            "both": 2,
+            "gain": 25,
+            "loss": 45,
+            "n": 1152,
+            "neither": 1080,
+            "net": -20,
+            "new": 27,
+            "old": 47
+          },
+          "stable": {
+            "both": 6,
+            "gain": 58,
+            "loss": 75,
+            "n": 1152,
+            "neither": 1013,
+            "net": -17,
+            "new": 64,
+            "old": 81
+          },
+          "target": {
+            "both": 6,
+            "gain": 51,
+            "loss": 70,
+            "n": 1152,
+            "neither": 1025,
+            "net": -19,
+            "new": 57,
+            "old": 76
+          },
+          "target_opposite": {
+            "both": 49,
+            "gain": 59,
+            "loss": 248,
+            "n": 1152,
+            "neither": 796,
+            "net": -189,
+            "new": 108,
+            "old": 297
+          },
+          "target_opposite_cells": {
+            "both": 217,
+            "gain": 213,
+            "loss": 646,
+            "n": 2304,
+            "neither": 1228,
+            "net": -433,
+            "new": 430,
+            "old": 863
+          },
+          "target_own": {
+            "both": 65,
+            "gain": 356,
+            "loss": 88,
+            "n": 1152,
+            "neither": 643,
+            "net": 268,
+            "new": 421,
+            "old": 153
+          },
+          "target_own_cells": {
+            "both": 290,
+            "gain": 926,
+            "loss": 168,
+            "n": 2304,
+            "neither": 920,
+            "net": 758,
+            "new": 1216,
+            "old": 458
+          }
+        },
+        "by_clause": {
+          "0": {
+            "aligned": {
+              "both": 18,
+              "gain": 109,
+              "loss": 25,
+              "n": 576,
+              "neither": 424,
+              "net": 84,
+              "new": 127,
+              "old": 43
+            },
+            "any_follow": {
+              "both": 422,
+              "gain": 75,
+              "loss": 67,
+              "n": 576,
+              "neither": 12,
+              "net": 8,
+              "new": 497,
+              "old": 489
+            },
+            "coherent": {
+              "both": 3,
+              "gain": 27,
+              "loss": 40,
+              "n": 576,
+              "neither": 506,
+              "net": -13,
+              "new": 30,
+              "old": 43
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 456,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 120,
+              "net": 0,
+              "new": 456,
+              "old": 456
+            },
+            "exchanged": {
+              "both": 19,
+              "gain": 20,
+              "loss": 92,
+              "n": 576,
+              "neither": 445,
+              "net": -72,
+              "new": 39,
+              "old": 111
+            },
+            "follow_events": {
+              "both": 1233,
+              "gain": 865,
+              "loss": 1281,
+              "n": 4608,
+              "neither": 1229,
+              "net": -416,
+              "new": 2098,
+              "old": 2514
+            },
+            "greedy": {
+              "both": 1,
+              "gain": 12,
+              "loss": 25,
+              "n": 576,
+              "neither": 538,
+              "net": -13,
+              "new": 13,
+              "old": 26
+            },
+            "kept": {
+              "both": 285,
+              "gain": 68,
+              "loss": 42,
+              "n": 576,
+              "neither": 181,
+              "net": 26,
+              "new": 353,
+              "old": 327
+            },
+            "kept_opposite_cells": {
+              "both": 738,
+              "gain": 99,
+              "loss": 128,
+              "n": 1152,
+              "neither": 187,
+              "net": -29,
+              "new": 837,
+              "old": 866
+            },
+            "kept_own_cells": {
+              "both": 757,
+              "gain": 88,
+              "loss": 124,
+              "n": 1152,
+              "neither": 183,
+              "net": -36,
+              "new": 845,
+              "old": 881
+            },
+            "passed": {
+              "both": 1,
+              "gain": 11,
+              "loss": 24,
+              "n": 576,
+              "neither": 540,
+              "net": -13,
+              "new": 12,
+              "old": 25
+            },
+            "stable": {
+              "both": 3,
+              "gain": 31,
+              "loss": 40,
+              "n": 576,
+              "neither": 502,
+              "net": -9,
+              "new": 34,
+              "old": 43
+            },
+            "target": {
+              "both": 3,
+              "gain": 27,
+              "loss": 40,
+              "n": 576,
+              "neither": 506,
+              "net": -13,
+              "new": 30,
+              "old": 43
+            },
+            "target_opposite": {
+              "both": 29,
+              "gain": 35,
+              "loss": 136,
+              "n": 576,
+              "neither": 376,
+              "net": -101,
+              "new": 64,
+              "old": 165
+            },
+            "target_opposite_cells": {
+              "both": 108,
+              "gain": 110,
+              "loss": 338,
+              "n": 1152,
+              "neither": 596,
+              "net": -228,
+              "new": 218,
+              "old": 446
+            },
+            "target_own": {
+              "both": 27,
+              "gain": 171,
+              "loss": 47,
+              "n": 576,
+              "neither": 331,
+              "net": 124,
+              "new": 198,
+              "old": 74
+            },
+            "target_own_cells": {
+              "both": 130,
+              "gain": 446,
+              "loss": 95,
+              "n": 1152,
+              "neither": 481,
+              "net": 351,
+              "new": 576,
+              "old": 225
+            }
+          },
+          "1": {
+            "aligned": {
+              "both": 18,
+              "gain": 125,
+              "loss": 28,
+              "n": 576,
+              "neither": 405,
+              "net": 97,
+              "new": 143,
+              "old": 46
+            },
+            "any_follow": {
+              "both": 444,
+              "gain": 62,
+              "loss": 60,
+              "n": 576,
+              "neither": 10,
+              "net": 2,
+              "new": 506,
+              "old": 504
+            },
+            "coherent": {
+              "both": 3,
+              "gain": 24,
+              "loss": 30,
+              "n": 576,
+              "neither": 519,
+              "net": -6,
+              "new": 27,
+              "old": 33
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 460,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 116,
+              "net": 0,
+              "new": 460,
+              "old": 460
+            },
+            "exchanged": {
+              "both": 13,
+              "gain": 17,
+              "loss": 81,
+              "n": 576,
+              "neither": 465,
+              "net": -64,
+              "new": 30,
+              "old": 94
+            },
+            "follow_events": {
+              "both": 1277,
+              "gain": 741,
+              "loss": 1247,
+              "n": 4608,
+              "neither": 1343,
+              "net": -506,
+              "new": 2018,
+              "old": 2524
+            },
+            "greedy": {
+              "both": 1,
+              "gain": 15,
+              "loss": 21,
+              "n": 576,
+              "neither": 539,
+              "net": -6,
+              "new": 16,
+              "old": 22
+            },
+            "kept": {
+              "both": 275,
+              "gain": 79,
+              "loss": 50,
+              "n": 576,
+              "neither": 172,
+              "net": 29,
+              "new": 354,
+              "old": 325
+            },
+            "kept_opposite_cells": {
+              "both": 744,
+              "gain": 114,
+              "loss": 122,
+              "n": 1152,
+              "neither": 172,
+              "net": -8,
+              "new": 858,
+              "old": 866
+            },
+            "kept_own_cells": {
+              "both": 769,
+              "gain": 91,
+              "loss": 120,
+              "n": 1152,
+              "neither": 172,
+              "net": -29,
+              "new": 860,
+              "old": 889
+            },
+            "passed": {
+              "both": 1,
+              "gain": 14,
+              "loss": 21,
+              "n": 576,
+              "neither": 540,
+              "net": -7,
+              "new": 15,
+              "old": 22
+            },
+            "stable": {
+              "both": 3,
+              "gain": 27,
+              "loss": 35,
+              "n": 576,
+              "neither": 511,
+              "net": -8,
+              "new": 30,
+              "old": 38
+            },
+            "target": {
+              "both": 3,
+              "gain": 24,
+              "loss": 30,
+              "n": 576,
+              "neither": 519,
+              "net": -6,
+              "new": 27,
+              "old": 33
+            },
+            "target_opposite": {
+              "both": 20,
+              "gain": 24,
+              "loss": 112,
+              "n": 576,
+              "neither": 420,
+              "net": -88,
+              "new": 44,
+              "old": 132
+            },
+            "target_opposite_cells": {
+              "both": 109,
+              "gain": 103,
+              "loss": 308,
+              "n": 1152,
+              "neither": 632,
+              "net": -205,
+              "new": 212,
+              "old": 417
+            },
+            "target_own": {
+              "both": 38,
+              "gain": 185,
+              "loss": 41,
+              "n": 576,
+              "neither": 312,
+              "net": 144,
+              "new": 223,
+              "old": 79
+            },
+            "target_own_cells": {
+              "both": 160,
+              "gain": 480,
+              "loss": 73,
+              "n": 1152,
+              "neither": 439,
+              "net": 407,
+              "new": 640,
+              "old": 233
+            }
+          }
+        },
+        "by_noun": {
+          "cameras": {
+            "kept": {
+              "both": 69,
+              "gain": 11,
+              "loss": 10,
+              "n": 144,
+              "neither": 54,
+              "net": 1,
+              "new": 80,
+              "old": 79
+            },
+            "kept_opposite_cells": {
+              "both": 180,
+              "gain": 15,
+              "loss": 40,
+              "n": 288,
+              "neither": 53,
+              "net": -25,
+              "new": 195,
+              "old": 220
+            },
+            "kept_own_cells": {
+              "both": 192,
+              "gain": 12,
+              "loss": 26,
+              "n": 288,
+              "neither": 58,
+              "net": -14,
+              "new": 204,
+              "old": 218
+            },
+            "passed": {
+              "both": 0,
+              "gain": 1,
+              "loss": 3,
+              "n": 144,
+              "neither": 140,
+              "net": -2,
+              "new": 1,
+              "old": 3
+            },
+            "target": {
+              "both": 0,
+              "gain": 4,
+              "loss": 7,
+              "n": 144,
+              "neither": 133,
+              "net": -3,
+              "new": 4,
+              "old": 7
+            }
+          },
+          "erasers": {
+            "kept": {
+              "both": 62,
+              "gain": 28,
+              "loss": 20,
+              "n": 144,
+              "neither": 34,
+              "net": 8,
+              "new": 90,
+              "old": 82
+            },
+            "kept_opposite_cells": {
+              "both": 149,
+              "gain": 59,
+              "loss": 53,
+              "n": 288,
+              "neither": 27,
+              "net": 6,
+              "new": 208,
+              "old": 202
+            },
+            "kept_own_cells": {
+              "both": 173,
+              "gain": 35,
+              "loss": 50,
+              "n": 288,
+              "neither": 30,
+              "net": -15,
+              "new": 208,
+              "old": 223
+            },
+            "passed": {
+              "both": 1,
+              "gain": 4,
+              "loss": 8,
+              "n": 144,
+              "neither": 131,
+              "net": -4,
+              "new": 5,
+              "old": 9
+            },
+            "target": {
+              "both": 2,
+              "gain": 9,
+              "loss": 10,
+              "n": 144,
+              "neither": 123,
+              "net": -1,
+              "new": 11,
+              "old": 12
+            }
+          },
+          "globes": {
+            "kept": {
+              "both": 75,
+              "gain": 17,
+              "loss": 23,
+              "n": 144,
+              "neither": 29,
+              "net": -6,
+              "new": 92,
+              "old": 98
+            },
+            "kept_opposite_cells": {
+              "both": 210,
+              "gain": 12,
+              "loss": 38,
+              "n": 288,
+              "neither": 28,
+              "net": -26,
+              "new": 222,
+              "old": 248
+            },
+            "kept_own_cells": {
+              "both": 204,
+              "gain": 25,
+              "loss": 29,
+              "n": 288,
+              "neither": 30,
+              "net": -4,
+              "new": 229,
+              "old": 233
+            },
+            "passed": {
+              "both": 0,
+              "gain": 1,
+              "loss": 15,
+              "n": 144,
+              "neither": 128,
+              "net": -14,
+              "new": 1,
+              "old": 15
+            },
+            "target": {
+              "both": 1,
+              "gain": 7,
+              "loss": 18,
+              "n": 144,
+              "neither": 118,
+              "net": -11,
+              "new": 8,
+              "old": 19
+            }
+          },
+          "laptops": {
+            "kept": {
+              "both": 83,
+              "gain": 5,
+              "loss": 14,
+              "n": 144,
+              "neither": 42,
+              "net": -9,
+              "new": 88,
+              "old": 97
+            },
+            "kept_opposite_cells": {
+              "both": 207,
+              "gain": 8,
+              "loss": 28,
+              "n": 288,
+              "neither": 45,
+              "net": -20,
+              "new": 215,
+              "old": 235
+            },
+            "kept_own_cells": {
+              "both": 214,
+              "gain": 2,
+              "loss": 36,
+              "n": 288,
+              "neither": 36,
+              "net": -34,
+              "new": 216,
+              "old": 250
+            },
+            "passed": {
+              "both": 0,
+              "gain": 0,
+              "loss": 5,
+              "n": 144,
+              "neither": 139,
+              "net": -5,
+              "new": 0,
+              "old": 5
+            },
+            "target": {
+              "both": 0,
+              "gain": 1,
+              "loss": 7,
+              "n": 144,
+              "neither": 136,
+              "net": -6,
+              "new": 1,
+              "old": 7
+            }
+          },
+          "paintbrushes": {
+            "kept": {
+              "both": 53,
+              "gain": 25,
+              "loss": 3,
+              "n": 144,
+              "neither": 63,
+              "net": 22,
+              "new": 78,
+              "old": 56
+            },
+            "kept_opposite_cells": {
+              "both": 139,
+              "gain": 56,
+              "loss": 23,
+              "n": 288,
+              "neither": 70,
+              "net": 33,
+              "new": 195,
+              "old": 162
+            },
+            "kept_own_cells": {
+              "both": 152,
+              "gain": 34,
+              "loss": 28,
+              "n": 288,
+              "neither": 74,
+              "net": 6,
+              "new": 186,
+              "old": 180
+            },
+            "passed": {
+              "both": 0,
+              "gain": 2,
+              "loss": 4,
+              "n": 144,
+              "neither": 138,
+              "net": -2,
+              "new": 2,
+              "old": 4
+            },
+            "target": {
+              "both": 0,
+              "gain": 7,
+              "loss": 5,
+              "n": 144,
+              "neither": 132,
+              "net": 2,
+              "new": 7,
+              "old": 5
+            }
+          },
+          "pawns": {
+            "kept": {
+              "both": 89,
+              "gain": 12,
+              "loss": 7,
+              "n": 144,
+              "neither": 36,
+              "net": 5,
+              "new": 101,
+              "old": 96
+            },
+            "kept_opposite_cells": {
+              "both": 229,
+              "gain": 9,
+              "loss": 10,
+              "n": 288,
+              "neither": 40,
+              "net": -1,
+              "new": 238,
+              "old": 239
+            },
+            "kept_own_cells": {
+              "both": 225,
+              "gain": 14,
+              "loss": 12,
+              "n": 288,
+              "neither": 37,
+              "net": 2,
+              "new": 239,
+              "old": 237
+            },
+            "passed": {
+              "both": 1,
+              "gain": 10,
+              "loss": 4,
+              "n": 144,
+              "neither": 129,
+              "net": 6,
+              "new": 11,
+              "old": 5
+            },
+            "target": {
+              "both": 1,
+              "gain": 11,
+              "loss": 6,
+              "n": 144,
+              "neither": 126,
+              "net": 5,
+              "new": 12,
+              "old": 7
+            }
+          },
+          "robots": {
+            "kept": {
+              "both": 65,
+              "gain": 28,
+              "loss": 3,
+              "n": 144,
+              "neither": 48,
+              "net": 25,
+              "new": 93,
+              "old": 68
+            },
+            "kept_opposite_cells": {
+              "both": 190,
+              "gain": 37,
+              "loss": 17,
+              "n": 288,
+              "neither": 44,
+              "net": 20,
+              "new": 227,
+              "old": 207
+            },
+            "kept_own_cells": {
+              "both": 190,
+              "gain": 29,
+              "loss": 25,
+              "n": 288,
+              "neither": 44,
+              "net": 4,
+              "new": 219,
+              "old": 215
+            },
+            "passed": {
+              "both": 0,
+              "gain": 5,
+              "loss": 3,
+              "n": 144,
+              "neither": 136,
+              "net": 2,
+              "new": 5,
+              "old": 3
+            },
+            "target": {
+              "both": 1,
+              "gain": 8,
+              "loss": 7,
+              "n": 144,
+              "neither": 128,
+              "net": 1,
+              "new": 9,
+              "old": 8
+            }
+          },
+          "telescopes": {
+            "kept": {
+              "both": 64,
+              "gain": 21,
+              "loss": 12,
+              "n": 144,
+              "neither": 47,
+              "net": 9,
+              "new": 85,
+              "old": 76
+            },
+            "kept_opposite_cells": {
+              "both": 178,
+              "gain": 17,
+              "loss": 41,
+              "n": 288,
+              "neither": 52,
+              "net": -24,
+              "new": 195,
+              "old": 219
+            },
+            "kept_own_cells": {
+              "both": 176,
+              "gain": 28,
+              "loss": 38,
+              "n": 288,
+              "neither": 46,
+              "net": -10,
+              "new": 204,
+              "old": 214
+            },
+            "passed": {
+              "both": 0,
+              "gain": 2,
+              "loss": 3,
+              "n": 144,
+              "neither": 139,
+              "net": -1,
+              "new": 2,
+              "old": 3
+            },
+            "target": {
+              "both": 1,
+              "gain": 4,
+              "loss": 10,
+              "n": 144,
+              "neither": 129,
+              "net": -6,
+              "new": 5,
+              "old": 11
+            }
+          }
+        },
+        "leave_one_out": {
+          "cameras": -18,
+          "erasers": -16,
+          "globes": -6,
+          "laptops": -15,
+          "paintbrushes": -18,
+          "pawns": -26,
+          "robots": -22,
+          "telescopes": -19
+        }
+      },
+      "2": {
+        "all": {
+          "aligned": {
+            "both": 24,
+            "gain": 220,
+            "loss": 45,
+            "n": 1152,
+            "neither": 863,
+            "net": 175,
+            "new": 244,
+            "old": 69
+          },
+          "any_follow": {
+            "both": 865,
+            "gain": 181,
+            "loss": 84,
+            "n": 1152,
+            "neither": 22,
+            "net": 97,
+            "new": 1046,
+            "old": 949
+          },
+          "coherent": {
+            "both": 5,
+            "gain": 28,
+            "loss": 48,
+            "n": 1152,
+            "neither": 1071,
+            "net": -20,
+            "new": 33,
+            "old": 53
+          },
+          "controls": {
+            "both": 1152,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 0,
+            "net": 0,
+            "new": 1152,
+            "old": 1152
+          },
+          "exact": {
+            "both": 1000,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 152,
+            "net": 0,
+            "new": 1000,
+            "old": 1000
+          },
+          "exchanged": {
+            "both": 3,
+            "gain": 44,
+            "loss": 257,
+            "n": 1152,
+            "neither": 848,
+            "net": -213,
+            "new": 47,
+            "old": 260
+          },
+          "follow_events": {
+            "both": 2525,
+            "gain": 2128,
+            "loss": 2396,
+            "n": 9216,
+            "neither": 2167,
+            "net": -268,
+            "new": 4653,
+            "old": 4921
+          },
+          "greedy": {
+            "both": 2,
+            "gain": 24,
+            "loss": 40,
+            "n": 1152,
+            "neither": 1086,
+            "net": -16,
+            "new": 26,
+            "old": 42
+          },
+          "kept": {
+            "both": 636,
+            "gain": 125,
+            "loss": 140,
+            "n": 1152,
+            "neither": 251,
+            "net": -15,
+            "new": 761,
+            "old": 776
+          },
+          "kept_opposite_cells": {
+            "both": 1759,
+            "gain": 154,
+            "loss": 222,
+            "n": 2304,
+            "neither": 169,
+            "net": -68,
+            "new": 1913,
+            "old": 1981
+          },
+          "kept_own_cells": {
+            "both": 1713,
+            "gain": 173,
+            "loss": 203,
+            "n": 2304,
+            "neither": 215,
+            "net": -30,
+            "new": 1886,
+            "old": 1916
+          },
+          "passed": {
+            "both": 2,
+            "gain": 23,
+            "loss": 40,
+            "n": 1152,
+            "neither": 1087,
+            "net": -17,
+            "new": 25,
+            "old": 42
+          },
+          "stable": {
+            "both": 9,
+            "gain": 33,
+            "loss": 59,
+            "n": 1152,
+            "neither": 1051,
+            "net": -26,
+            "new": 42,
+            "old": 68
+          },
+          "target": {
+            "both": 5,
+            "gain": 28,
+            "loss": 48,
+            "n": 1152,
+            "neither": 1071,
+            "net": -20,
+            "new": 33,
+            "old": 53
+          },
+          "target_opposite": {
+            "both": 7,
+            "gain": 53,
+            "loss": 341,
+            "n": 1152,
+            "neither": 751,
+            "net": -288,
+            "new": 60,
+            "old": 348
+          },
+          "target_opposite_cells": {
+            "both": 95,
+            "gain": 191,
+            "loss": 789,
+            "n": 2304,
+            "neither": 1229,
+            "net": -598,
+            "new": 286,
+            "old": 884
+          },
+          "target_own": {
+            "both": 64,
+            "gain": 260,
+            "loss": 39,
+            "n": 1152,
+            "neither": 789,
+            "net": 221,
+            "new": 324,
+            "old": 103
+          },
+          "target_own_cells": {
+            "both": 297,
+            "gain": 781,
+            "loss": 131,
+            "n": 2304,
+            "neither": 1095,
+            "net": 650,
+            "new": 1078,
+            "old": 428
+          }
+        },
+        "by_clause": {
+          "0": {
+            "aligned": {
+              "both": 10,
+              "gain": 107,
+              "loss": 26,
+              "n": 576,
+              "neither": 433,
+              "net": 81,
+              "new": 117,
+              "old": 36
+            },
+            "any_follow": {
+              "both": 432,
+              "gain": 89,
+              "loss": 42,
+              "n": 576,
+              "neither": 13,
+              "net": 47,
+              "new": 521,
+              "old": 474
+            },
+            "coherent": {
+              "both": 4,
+              "gain": 12,
+              "loss": 22,
+              "n": 576,
+              "neither": 538,
+              "net": -10,
+              "new": 16,
+              "old": 26
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 540,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 36,
+              "net": 0,
+              "new": 540,
+              "old": 540
+            },
+            "exchanged": {
+              "both": 3,
+              "gain": 24,
+              "loss": 153,
+              "n": 576,
+              "neither": 396,
+              "net": -129,
+              "new": 27,
+              "old": 156
+            },
+            "follow_events": {
+              "both": 1287,
+              "gain": 1107,
+              "loss": 1202,
+              "n": 4608,
+              "neither": 1012,
+              "net": -95,
+              "new": 2394,
+              "old": 2489
+            },
+            "greedy": {
+              "both": 2,
+              "gain": 10,
+              "loss": 24,
+              "n": 576,
+              "neither": 540,
+              "net": -14,
+              "new": 12,
+              "old": 26
+            },
+            "kept": {
+              "both": 355,
+              "gain": 67,
+              "loss": 68,
+              "n": 576,
+              "neither": 86,
+              "net": -1,
+              "new": 422,
+              "old": 423
+            },
+            "kept_opposite_cells": {
+              "both": 924,
+              "gain": 77,
+              "loss": 109,
+              "n": 1152,
+              "neither": 42,
+              "net": -32,
+              "new": 1001,
+              "old": 1033
+            },
+            "kept_own_cells": {
+              "both": 890,
+              "gain": 92,
+              "loss": 97,
+              "n": 1152,
+              "neither": 73,
+              "net": -5,
+              "new": 982,
+              "old": 987
+            },
+            "passed": {
+              "both": 2,
+              "gain": 10,
+              "loss": 24,
+              "n": 576,
+              "neither": 540,
+              "net": -14,
+              "new": 12,
+              "old": 26
+            },
+            "stable": {
+              "both": 7,
+              "gain": 14,
+              "loss": 27,
+              "n": 576,
+              "neither": 528,
+              "net": -13,
+              "new": 21,
+              "old": 34
+            },
+            "target": {
+              "both": 4,
+              "gain": 12,
+              "loss": 22,
+              "n": 576,
+              "neither": 538,
+              "net": -10,
+              "new": 16,
+              "old": 26
+            },
+            "target_opposite": {
+              "both": 6,
+              "gain": 29,
+              "loss": 175,
+              "n": 576,
+              "neither": 366,
+              "net": -146,
+              "new": 35,
+              "old": 181
+            },
+            "target_opposite_cells": {
+              "both": 49,
+              "gain": 98,
+              "loss": 397,
+              "n": 1152,
+              "neither": 608,
+              "net": -299,
+              "new": 147,
+              "old": 446
+            },
+            "target_own": {
+              "both": 26,
+              "gain": 122,
+              "loss": 23,
+              "n": 576,
+              "neither": 405,
+              "net": 99,
+              "new": 148,
+              "old": 49
+            },
+            "target_own_cells": {
+              "both": 119,
+              "gain": 370,
+              "loss": 80,
+              "n": 1152,
+              "neither": 583,
+              "net": 290,
+              "new": 489,
+              "old": 199
+            }
+          },
+          "1": {
+            "aligned": {
+              "both": 14,
+              "gain": 113,
+              "loss": 19,
+              "n": 576,
+              "neither": 430,
+              "net": 94,
+              "new": 127,
+              "old": 33
+            },
+            "any_follow": {
+              "both": 433,
+              "gain": 92,
+              "loss": 42,
+              "n": 576,
+              "neither": 9,
+              "net": 50,
+              "new": 525,
+              "old": 475
+            },
+            "coherent": {
+              "both": 1,
+              "gain": 16,
+              "loss": 26,
+              "n": 576,
+              "neither": 533,
+              "net": -10,
+              "new": 17,
+              "old": 27
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 460,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 116,
+              "net": 0,
+              "new": 460,
+              "old": 460
+            },
+            "exchanged": {
+              "both": 0,
+              "gain": 20,
+              "loss": 104,
+              "n": 576,
+              "neither": 452,
+              "net": -84,
+              "new": 20,
+              "old": 104
+            },
+            "follow_events": {
+              "both": 1238,
+              "gain": 1021,
+              "loss": 1194,
+              "n": 4608,
+              "neither": 1155,
+              "net": -173,
+              "new": 2259,
+              "old": 2432
+            },
+            "greedy": {
+              "both": 0,
+              "gain": 14,
+              "loss": 16,
+              "n": 576,
+              "neither": 546,
+              "net": -2,
+              "new": 14,
+              "old": 16
+            },
+            "kept": {
+              "both": 281,
+              "gain": 58,
+              "loss": 72,
+              "n": 576,
+              "neither": 165,
+              "net": -14,
+              "new": 339,
+              "old": 353
+            },
+            "kept_opposite_cells": {
+              "both": 835,
+              "gain": 77,
+              "loss": 113,
+              "n": 1152,
+              "neither": 127,
+              "net": -36,
+              "new": 912,
+              "old": 948
+            },
+            "kept_own_cells": {
+              "both": 823,
+              "gain": 81,
+              "loss": 106,
+              "n": 1152,
+              "neither": 142,
+              "net": -25,
+              "new": 904,
+              "old": 929
+            },
+            "passed": {
+              "both": 0,
+              "gain": 13,
+              "loss": 16,
+              "n": 576,
+              "neither": 547,
+              "net": -3,
+              "new": 13,
+              "old": 16
+            },
+            "stable": {
+              "both": 2,
+              "gain": 19,
+              "loss": 32,
+              "n": 576,
+              "neither": 523,
+              "net": -13,
+              "new": 21,
+              "old": 34
+            },
+            "target": {
+              "both": 1,
+              "gain": 16,
+              "loss": 26,
+              "n": 576,
+              "neither": 533,
+              "net": -10,
+              "new": 17,
+              "old": 27
+            },
+            "target_opposite": {
+              "both": 1,
+              "gain": 24,
+              "loss": 166,
+              "n": 576,
+              "neither": 385,
+              "net": -142,
+              "new": 25,
+              "old": 167
+            },
+            "target_opposite_cells": {
+              "both": 46,
+              "gain": 93,
+              "loss": 392,
+              "n": 1152,
+              "neither": 621,
+              "net": -299,
+              "new": 139,
+              "old": 438
+            },
+            "target_own": {
+              "both": 38,
+              "gain": 138,
+              "loss": 16,
+              "n": 576,
+              "neither": 384,
+              "net": 122,
+              "new": 176,
+              "old": 54
+            },
+            "target_own_cells": {
+              "both": 178,
+              "gain": 411,
+              "loss": 51,
+              "n": 1152,
+              "neither": 512,
+              "net": 360,
+              "new": 589,
+              "old": 229
+            }
+          }
+        },
+        "by_noun": {
+          "cameras": {
+            "kept": {
+              "both": 92,
+              "gain": 9,
+              "loss": 17,
+              "n": 144,
+              "neither": 26,
+              "net": -8,
+              "new": 101,
+              "old": 109
+            },
+            "kept_opposite_cells": {
+              "both": 243,
+              "gain": 9,
+              "loss": 18,
+              "n": 288,
+              "neither": 18,
+              "net": -9,
+              "new": 252,
+              "old": 261
+            },
+            "kept_own_cells": {
+              "both": 232,
+              "gain": 13,
+              "loss": 24,
+              "n": 288,
+              "neither": 19,
+              "net": -11,
+              "new": 245,
+              "old": 256
+            },
+            "passed": {
+              "both": 0,
+              "gain": 0,
+              "loss": 4,
+              "n": 144,
+              "neither": 140,
+              "net": -4,
+              "new": 0,
+              "old": 4
+            },
+            "target": {
+              "both": 0,
+              "gain": 0,
+              "loss": 6,
+              "n": 144,
+              "neither": 138,
+              "net": -6,
+              "new": 0,
+              "old": 6
+            }
+          },
+          "erasers": {
+            "kept": {
+              "both": 71,
+              "gain": 25,
+              "loss": 4,
+              "n": 144,
+              "neither": 44,
+              "net": 21,
+              "new": 96,
+              "old": 75
+            },
+            "kept_opposite_cells": {
+              "both": 196,
+              "gain": 33,
+              "loss": 27,
+              "n": 288,
+              "neither": 32,
+              "net": 6,
+              "new": 229,
+              "old": 223
+            },
+            "kept_own_cells": {
+              "both": 201,
+              "gain": 32,
+              "loss": 11,
+              "n": 288,
+              "neither": 44,
+              "net": 21,
+              "new": 233,
+              "old": 212
+            },
+            "passed": {
+              "both": 0,
+              "gain": 9,
+              "loss": 6,
+              "n": 144,
+              "neither": 129,
+              "net": 3,
+              "new": 9,
+              "old": 6
+            },
+            "target": {
+              "both": 1,
+              "gain": 9,
+              "loss": 7,
+              "n": 144,
+              "neither": 127,
+              "net": 2,
+              "new": 10,
+              "old": 8
+            }
+          },
+          "globes": {
+            "kept": {
+              "both": 97,
+              "gain": 23,
+              "loss": 8,
+              "n": 144,
+              "neither": 16,
+              "net": 15,
+              "new": 120,
+              "old": 105
+            },
+            "kept_opposite_cells": {
+              "both": 260,
+              "gain": 5,
+              "loss": 7,
+              "n": 288,
+              "neither": 16,
+              "net": -2,
+              "new": 265,
+              "old": 267
+            },
+            "kept_own_cells": {
+              "both": 247,
+              "gain": 23,
+              "loss": 2,
+              "n": 288,
+              "neither": 16,
+              "net": 21,
+              "new": 270,
+              "old": 249
+            },
+            "passed": {
+              "both": 0,
+              "gain": 2,
+              "loss": 5,
+              "n": 144,
+              "neither": 137,
+              "net": -3,
+              "new": 2,
+              "old": 5
+            },
+            "target": {
+              "both": 2,
+              "gain": 2,
+              "loss": 4,
+              "n": 144,
+              "neither": 136,
+              "net": -2,
+              "new": 4,
+              "old": 6
+            }
+          },
+          "laptops": {
+            "kept": {
+              "both": 77,
+              "gain": 5,
+              "loss": 28,
+              "n": 144,
+              "neither": 34,
+              "net": -23,
+              "new": 82,
+              "old": 105
+            },
+            "kept_opposite_cells": {
+              "both": 209,
+              "gain": 13,
+              "loss": 49,
+              "n": 288,
+              "neither": 17,
+              "net": -36,
+              "new": 222,
+              "old": 258
+            },
+            "kept_own_cells": {
+              "both": 199,
+              "gain": 13,
+              "loss": 50,
+              "n": 288,
+              "neither": 26,
+              "net": -37,
+              "new": 212,
+              "old": 249
+            },
+            "passed": {
+              "both": 0,
+              "gain": 0,
+              "loss": 6,
+              "n": 144,
+              "neither": 138,
+              "net": -6,
+              "new": 0,
+              "old": 6
+            },
+            "target": {
+              "both": 0,
+              "gain": 0,
+              "loss": 7,
+              "n": 144,
+              "neither": 137,
+              "net": -7,
+              "new": 0,
+              "old": 7
+            }
+          },
+          "paintbrushes": {
+            "kept": {
+              "both": 63,
+              "gain": 25,
+              "loss": 18,
+              "n": 144,
+              "neither": 38,
+              "net": 7,
+              "new": 88,
+              "old": 81
+            },
+            "kept_opposite_cells": {
+              "both": 190,
+              "gain": 42,
+              "loss": 28,
+              "n": 288,
+              "neither": 28,
+              "net": 14,
+              "new": 232,
+              "old": 218
+            },
+            "kept_own_cells": {
+              "both": 190,
+              "gain": 41,
+              "loss": 21,
+              "n": 288,
+              "neither": 36,
+              "net": 20,
+              "new": 231,
+              "old": 211
+            },
+            "passed": {
+              "both": 0,
+              "gain": 3,
+              "loss": 1,
+              "n": 144,
+              "neither": 140,
+              "net": 2,
+              "new": 3,
+              "old": 1
+            },
+            "target": {
+              "both": 0,
+              "gain": 5,
+              "loss": 1,
+              "n": 144,
+              "neither": 138,
+              "net": 4,
+              "new": 5,
+              "old": 1
+            }
+          },
+          "pawns": {
+            "kept": {
+              "both": 97,
+              "gain": 2,
+              "loss": 22,
+              "n": 144,
+              "neither": 23,
+              "net": -20,
+              "new": 99,
+              "old": 119
+            },
+            "kept_opposite_cells": {
+              "both": 236,
+              "gain": 4,
+              "loss": 28,
+              "n": 288,
+              "neither": 20,
+              "net": -24,
+              "new": 240,
+              "old": 264
+            },
+            "kept_own_cells": {
+              "both": 240,
+              "gain": 3,
+              "loss": 24,
+              "n": 288,
+              "neither": 21,
+              "net": -21,
+              "new": 243,
+              "old": 264
+            },
+            "passed": {
+              "both": 0,
+              "gain": 3,
+              "loss": 4,
+              "n": 144,
+              "neither": 137,
+              "net": -1,
+              "new": 3,
+              "old": 4
+            },
+            "target": {
+              "both": 0,
+              "gain": 5,
+              "loss": 8,
+              "n": 144,
+              "neither": 131,
+              "net": -3,
+              "new": 5,
+              "old": 8
+            }
+          },
+          "robots": {
+            "kept": {
+              "both": 67,
+              "gain": 15,
+              "loss": 17,
+              "n": 144,
+              "neither": 45,
+              "net": -2,
+              "new": 82,
+              "old": 84
+            },
+            "kept_opposite_cells": {
+              "both": 201,
+              "gain": 27,
+              "loss": 39,
+              "n": 288,
+              "neither": 21,
+              "net": -12,
+              "new": 228,
+              "old": 240
+            },
+            "kept_own_cells": {
+              "both": 196,
+              "gain": 22,
+              "loss": 31,
+              "n": 288,
+              "neither": 39,
+              "net": -9,
+              "new": 218,
+              "old": 227
+            },
+            "passed": {
+              "both": 1,
+              "gain": 1,
+              "loss": 7,
+              "n": 144,
+              "neither": 135,
+              "net": -6,
+              "new": 2,
+              "old": 8
+            },
+            "target": {
+              "both": 1,
+              "gain": 1,
+              "loss": 8,
+              "n": 144,
+              "neither": 134,
+              "net": -7,
+              "new": 2,
+              "old": 9
+            }
+          },
+          "telescopes": {
+            "kept": {
+              "both": 72,
+              "gain": 21,
+              "loss": 26,
+              "n": 144,
+              "neither": 25,
+              "net": -5,
+              "new": 93,
+              "old": 98
+            },
+            "kept_opposite_cells": {
+              "both": 224,
+              "gain": 21,
+              "loss": 26,
+              "n": 288,
+              "neither": 17,
+              "net": -5,
+              "new": 245,
+              "old": 250
+            },
+            "kept_own_cells": {
+              "both": 208,
+              "gain": 26,
+              "loss": 40,
+              "n": 288,
+              "neither": 14,
+              "net": -14,
+              "new": 234,
+              "old": 248
+            },
+            "passed": {
+              "both": 1,
+              "gain": 5,
+              "loss": 7,
+              "n": 144,
+              "neither": 131,
+              "net": -2,
+              "new": 6,
+              "old": 8
+            },
+            "target": {
+              "both": 1,
+              "gain": 6,
+              "loss": 7,
+              "n": 144,
+              "neither": 130,
+              "net": -1,
+              "new": 7,
+              "old": 8
+            }
+          }
+        },
+        "leave_one_out": {
+          "cameras": -13,
+          "erasers": -20,
+          "globes": -14,
+          "laptops": -11,
+          "paintbrushes": -19,
+          "pawns": -16,
+          "robots": -11,
+          "telescopes": -15
+        }
+      },
+      "3": {
+        "all": {
+          "aligned": {
+            "both": 82,
+            "gain": 91,
+            "loss": 22,
+            "n": 1152,
+            "neither": 957,
+            "net": 69,
+            "new": 173,
+            "old": 104
+          },
+          "any_follow": {
+            "both": 793,
+            "gain": 168,
+            "loss": 73,
+            "n": 1152,
+            "neither": 118,
+            "net": 95,
+            "new": 961,
+            "old": 866
+          },
+          "coherent": {
+            "both": 55,
+            "gain": 49,
+            "loss": 82,
+            "n": 1152,
+            "neither": 966,
+            "net": -33,
+            "new": 104,
+            "old": 137
+          },
+          "controls": {
+            "both": 1152,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 0,
+            "net": 0,
+            "new": 1152,
+            "old": 1152
+          },
+          "exact": {
+            "both": 380,
+            "gain": 0,
+            "loss": 0,
+            "n": 1152,
+            "neither": 772,
+            "net": 0,
+            "new": 380,
+            "old": 380
+          },
+          "exchanged": {
+            "both": 44,
+            "gain": 4,
+            "loss": 78,
+            "n": 1152,
+            "neither": 1026,
+            "net": -74,
+            "new": 48,
+            "old": 122
+          },
+          "follow_events": {
+            "both": 1411,
+            "gain": 1680,
+            "loss": 1614,
+            "n": 9216,
+            "neither": 4511,
+            "net": 66,
+            "new": 3091,
+            "old": 3025
+          },
+          "greedy": {
+            "both": 21,
+            "gain": 6,
+            "loss": 32,
+            "n": 1152,
+            "neither": 1093,
+            "net": -26,
+            "new": 27,
+            "old": 53
+          },
+          "kept": {
+            "both": 275,
+            "gain": 47,
+            "loss": 18,
+            "n": 1152,
+            "neither": 812,
+            "net": 29,
+            "new": 322,
+            "old": 293
+          },
+          "kept_opposite_cells": {
+            "both": 1035,
+            "gain": 225,
+            "loss": 133,
+            "n": 2304,
+            "neither": 911,
+            "net": 92,
+            "new": 1260,
+            "old": 1168
+          },
+          "kept_own_cells": {
+            "both": 1105,
+            "gain": 132,
+            "loss": 128,
+            "n": 2304,
+            "neither": 939,
+            "net": 4,
+            "new": 1237,
+            "old": 1233
+          },
+          "passed": {
+            "both": 24,
+            "gain": 8,
+            "loss": 30,
+            "n": 1152,
+            "neither": 1090,
+            "net": -22,
+            "new": 32,
+            "old": 54
+          },
+          "stable": {
+            "both": 57,
+            "gain": 56,
+            "loss": 87,
+            "n": 1152,
+            "neither": 952,
+            "net": -31,
+            "new": 113,
+            "old": 144
+          },
+          "target": {
+            "both": 55,
+            "gain": 49,
+            "loss": 82,
+            "n": 1152,
+            "neither": 966,
+            "net": -33,
+            "new": 104,
+            "old": 137
+          },
+          "target_opposite": {
+            "both": 143,
+            "gain": 43,
+            "loss": 307,
+            "n": 1152,
+            "neither": 659,
+            "net": -264,
+            "new": 186,
+            "old": 450
+          },
+          "target_opposite_cells": {
+            "both": 557,
+            "gain": 153,
+            "loss": 714,
+            "n": 2304,
+            "neither": 880,
+            "net": -561,
+            "new": 710,
+            "old": 1271
+          },
+          "target_own": {
+            "both": 161,
+            "gain": 282,
+            "loss": 72,
+            "n": 1152,
+            "neither": 637,
+            "net": 210,
+            "new": 443,
+            "old": 233
+          },
+          "target_own_cells": {
+            "both": 643,
+            "gain": 717,
+            "loss": 250,
+            "n": 2304,
+            "neither": 694,
+            "net": 467,
+            "new": 1360,
+            "old": 893
+          }
+        },
+        "by_clause": {
+          "0": {
+            "aligned": {
+              "both": 37,
+              "gain": 45,
+              "loss": 8,
+              "n": 576,
+              "neither": 486,
+              "net": 37,
+              "new": 82,
+              "old": 45
+            },
+            "any_follow": {
+              "both": 398,
+              "gain": 76,
+              "loss": 41,
+              "n": 576,
+              "neither": 61,
+              "net": 35,
+              "new": 474,
+              "old": 439
+            },
+            "coherent": {
+              "both": 29,
+              "gain": 24,
+              "loss": 38,
+              "n": 576,
+              "neither": 485,
+              "net": -14,
+              "new": 53,
+              "old": 67
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 184,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 392,
+              "net": 0,
+              "new": 184,
+              "old": 184
+            },
+            "exchanged": {
+              "both": 23,
+              "gain": 4,
+              "loss": 35,
+              "n": 576,
+              "neither": 514,
+              "net": -31,
+              "new": 27,
+              "old": 58
+            },
+            "follow_events": {
+              "both": 724,
+              "gain": 789,
+              "loss": 821,
+              "n": 4608,
+              "neither": 2274,
+              "net": -32,
+              "new": 1513,
+              "old": 1545
+            },
+            "greedy": {
+              "both": 9,
+              "gain": 5,
+              "loss": 13,
+              "n": 576,
+              "neither": 549,
+              "net": -8,
+              "new": 14,
+              "old": 22
+            },
+            "kept": {
+              "both": 132,
+              "gain": 20,
+              "loss": 12,
+              "n": 576,
+              "neither": 412,
+              "net": 8,
+              "new": 152,
+              "old": 144
+            },
+            "kept_opposite_cells": {
+              "both": 510,
+              "gain": 114,
+              "loss": 72,
+              "n": 1152,
+              "neither": 456,
+              "net": 42,
+              "new": 624,
+              "old": 582
+            },
+            "kept_own_cells": {
+              "both": 548,
+              "gain": 64,
+              "loss": 74,
+              "n": 1152,
+              "neither": 466,
+              "net": -10,
+              "new": 612,
+              "old": 622
+            },
+            "passed": {
+              "both": 11,
+              "gain": 6,
+              "loss": 12,
+              "n": 576,
+              "neither": 547,
+              "net": -6,
+              "new": 17,
+              "old": 23
+            },
+            "stable": {
+              "both": 31,
+              "gain": 29,
+              "loss": 39,
+              "n": 576,
+              "neither": 477,
+              "net": -10,
+              "new": 60,
+              "old": 70
+            },
+            "target": {
+              "both": 29,
+              "gain": 24,
+              "loss": 38,
+              "n": 576,
+              "neither": 485,
+              "net": -14,
+              "new": 53,
+              "old": 67
+            },
+            "target_opposite": {
+              "both": 87,
+              "gain": 26,
+              "loss": 155,
+              "n": 576,
+              "neither": 308,
+              "net": -129,
+              "new": 113,
+              "old": 242
+            },
+            "target_opposite_cells": {
+              "both": 301,
+              "gain": 67,
+              "loss": 350,
+              "n": 1152,
+              "neither": 434,
+              "net": -283,
+              "new": 368,
+              "old": 651
+            },
+            "target_own": {
+              "both": 79,
+              "gain": 138,
+              "loss": 32,
+              "n": 576,
+              "neither": 327,
+              "net": 106,
+              "new": 217,
+              "old": 111
+            },
+            "target_own_cells": {
+              "both": 311,
+              "gain": 354,
+              "loss": 120,
+              "n": 1152,
+              "neither": 367,
+              "net": 234,
+              "new": 665,
+              "old": 431
+            }
+          },
+          "1": {
+            "aligned": {
+              "both": 45,
+              "gain": 46,
+              "loss": 14,
+              "n": 576,
+              "neither": 471,
+              "net": 32,
+              "new": 91,
+              "old": 59
+            },
+            "any_follow": {
+              "both": 395,
+              "gain": 92,
+              "loss": 32,
+              "n": 576,
+              "neither": 57,
+              "net": 60,
+              "new": 487,
+              "old": 427
+            },
+            "coherent": {
+              "both": 26,
+              "gain": 25,
+              "loss": 44,
+              "n": 576,
+              "neither": 481,
+              "net": -19,
+              "new": 51,
+              "old": 70
+            },
+            "controls": {
+              "both": 576,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 0,
+              "net": 0,
+              "new": 576,
+              "old": 576
+            },
+            "exact": {
+              "both": 196,
+              "gain": 0,
+              "loss": 0,
+              "n": 576,
+              "neither": 380,
+              "net": 0,
+              "new": 196,
+              "old": 196
+            },
+            "exchanged": {
+              "both": 21,
+              "gain": 0,
+              "loss": 43,
+              "n": 576,
+              "neither": 512,
+              "net": -43,
+              "new": 21,
+              "old": 64
+            },
+            "follow_events": {
+              "both": 687,
+              "gain": 891,
+              "loss": 793,
+              "n": 4608,
+              "neither": 2237,
+              "net": 98,
+              "new": 1578,
+              "old": 1480
+            },
+            "greedy": {
+              "both": 12,
+              "gain": 1,
+              "loss": 19,
+              "n": 576,
+              "neither": 544,
+              "net": -18,
+              "new": 13,
+              "old": 31
+            },
+            "kept": {
+              "both": 143,
+              "gain": 27,
+              "loss": 6,
+              "n": 576,
+              "neither": 400,
+              "net": 21,
+              "new": 170,
+              "old": 149
+            },
+            "kept_opposite_cells": {
+              "both": 525,
+              "gain": 111,
+              "loss": 61,
+              "n": 1152,
+              "neither": 455,
+              "net": 50,
+              "new": 636,
+              "old": 586
+            },
+            "kept_own_cells": {
+              "both": 557,
+              "gain": 68,
+              "loss": 54,
+              "n": 1152,
+              "neither": 473,
+              "net": 14,
+              "new": 625,
+              "old": 611
+            },
+            "passed": {
+              "both": 13,
+              "gain": 2,
+              "loss": 18,
+              "n": 576,
+              "neither": 543,
+              "net": -16,
+              "new": 15,
+              "old": 31
+            },
+            "stable": {
+              "both": 26,
+              "gain": 27,
+              "loss": 48,
+              "n": 576,
+              "neither": 475,
+              "net": -21,
+              "new": 53,
+              "old": 74
+            },
+            "target": {
+              "both": 26,
+              "gain": 25,
+              "loss": 44,
+              "n": 576,
+              "neither": 481,
+              "net": -19,
+              "new": 51,
+              "old": 70
+            },
+            "target_opposite": {
+              "both": 56,
+              "gain": 17,
+              "loss": 152,
+              "n": 576,
+              "neither": 351,
+              "net": -135,
+              "new": 73,
+              "old": 208
+            },
+            "target_opposite_cells": {
+              "both": 256,
+              "gain": 86,
+              "loss": 364,
+              "n": 1152,
+              "neither": 446,
+              "net": -278,
+              "new": 342,
+              "old": 620
+            },
+            "target_own": {
+              "both": 82,
+              "gain": 144,
+              "loss": 40,
+              "n": 576,
+              "neither": 310,
+              "net": 104,
+              "new": 226,
+              "old": 122
+            },
+            "target_own_cells": {
+              "both": 332,
+              "gain": 363,
+              "loss": 130,
+              "n": 1152,
+              "neither": 327,
+              "net": 233,
+              "new": 695,
+              "old": 462
+            }
+          }
+        },
+        "by_noun": {
+          "cameras": {
+            "kept": {
+              "both": 48,
+              "gain": 4,
+              "loss": 0,
+              "n": 144,
+              "neither": 92,
+              "net": 4,
+              "new": 52,
+              "old": 48
+            },
+            "kept_opposite_cells": {
+              "both": 153,
+              "gain": 25,
+              "loss": 18,
+              "n": 288,
+              "neither": 92,
+              "net": 7,
+              "new": 178,
+              "old": 171
+            },
+            "kept_own_cells": {
+              "both": 162,
+              "gain": 11,
+              "loss": 14,
+              "n": 288,
+              "neither": 101,
+              "net": -3,
+              "new": 173,
+              "old": 176
+            },
+            "passed": {
+              "both": 2,
+              "gain": 0,
+              "loss": 8,
+              "n": 144,
+              "neither": 134,
+              "net": -8,
+              "new": 2,
+              "old": 10
+            },
+            "target": {
+              "both": 8,
+              "gain": 1,
+              "loss": 10,
+              "n": 144,
+              "neither": 125,
+              "net": -9,
+              "new": 9,
+              "old": 18
+            }
+          },
+          "erasers": {
+            "kept": {
+              "both": 18,
+              "gain": 6,
+              "loss": 4,
+              "n": 144,
+              "neither": 116,
+              "net": 2,
+              "new": 24,
+              "old": 22
+            },
+            "kept_opposite_cells": {
+              "both": 120,
+              "gain": 19,
+              "loss": 20,
+              "n": 288,
+              "neither": 129,
+              "net": -1,
+              "new": 139,
+              "old": 140
+            },
+            "kept_own_cells": {
+              "both": 124,
+              "gain": 17,
+              "loss": 15,
+              "n": 288,
+              "neither": 132,
+              "net": 2,
+              "new": 141,
+              "old": 139
+            },
+            "passed": {
+              "both": 3,
+              "gain": 1,
+              "loss": 2,
+              "n": 144,
+              "neither": 138,
+              "net": -1,
+              "new": 4,
+              "old": 5
+            },
+            "target": {
+              "both": 11,
+              "gain": 11,
+              "loss": 10,
+              "n": 144,
+              "neither": 112,
+              "net": 1,
+              "new": 22,
+              "old": 21
+            }
+          },
+          "globes": {
+            "kept": {
+              "both": 45,
+              "gain": 5,
+              "loss": 1,
+              "n": 144,
+              "neither": 93,
+              "net": 4,
+              "new": 50,
+              "old": 46
+            },
+            "kept_opposite_cells": {
+              "both": 152,
+              "gain": 32,
+              "loss": 16,
+              "n": 288,
+              "neither": 88,
+              "net": 16,
+              "new": 184,
+              "old": 168
+            },
+            "kept_own_cells": {
+              "both": 159,
+              "gain": 19,
+              "loss": 13,
+              "n": 288,
+              "neither": 97,
+              "net": 6,
+              "new": 178,
+              "old": 172
+            },
+            "passed": {
+              "both": 2,
+              "gain": 2,
+              "loss": 6,
+              "n": 144,
+              "neither": 134,
+              "net": -4,
+              "new": 4,
+              "old": 8
+            },
+            "target": {
+              "both": 8,
+              "gain": 6,
+              "loss": 17,
+              "n": 144,
+              "neither": 113,
+              "net": -11,
+              "new": 14,
+              "old": 25
+            }
+          },
+          "laptops": {
+            "kept": {
+              "both": 29,
+              "gain": 4,
+              "loss": 1,
+              "n": 144,
+              "neither": 110,
+              "net": 3,
+              "new": 33,
+              "old": 30
+            },
+            "kept_opposite_cells": {
+              "both": 121,
+              "gain": 23,
+              "loss": 18,
+              "n": 288,
+              "neither": 126,
+              "net": 5,
+              "new": 144,
+              "old": 139
+            },
+            "kept_own_cells": {
+              "both": 138,
+              "gain": 5,
+              "loss": 11,
+              "n": 288,
+              "neither": 134,
+              "net": -6,
+              "new": 143,
+              "old": 149
+            },
+            "passed": {
+              "both": 2,
+              "gain": 1,
+              "loss": 1,
+              "n": 144,
+              "neither": 140,
+              "net": 0,
+              "new": 3,
+              "old": 3
+            },
+            "target": {
+              "both": 4,
+              "gain": 5,
+              "loss": 6,
+              "n": 144,
+              "neither": 129,
+              "net": -1,
+              "new": 9,
+              "old": 10
+            }
+          },
+          "paintbrushes": {
+            "kept": {
+              "both": 33,
+              "gain": 6,
+              "loss": 5,
+              "n": 144,
+              "neither": 100,
+              "net": 1,
+              "new": 39,
+              "old": 38
+            },
+            "kept_opposite_cells": {
+              "both": 104,
+              "gain": 31,
+              "loss": 22,
+              "n": 288,
+              "neither": 131,
+              "net": 9,
+              "new": 135,
+              "old": 126
+            },
+            "kept_own_cells": {
+              "both": 103,
+              "gain": 21,
+              "loss": 35,
+              "n": 288,
+              "neither": 129,
+              "net": -14,
+              "new": 124,
+              "old": 138
+            },
+            "passed": {
+              "both": 0,
+              "gain": 1,
+              "loss": 1,
+              "n": 144,
+              "neither": 142,
+              "net": 0,
+              "new": 1,
+              "old": 1
+            },
+            "target": {
+              "both": 0,
+              "gain": 9,
+              "loss": 4,
+              "n": 144,
+              "neither": 131,
+              "net": 5,
+              "new": 9,
+              "old": 4
+            }
+          },
+          "pawns": {
+            "kept": {
+              "both": 34,
+              "gain": 12,
+              "loss": 5,
+              "n": 144,
+              "neither": 93,
+              "net": 7,
+              "new": 46,
+              "old": 39
+            },
+            "kept_opposite_cells": {
+              "both": 134,
+              "gain": 36,
+              "loss": 11,
+              "n": 288,
+              "neither": 107,
+              "net": 25,
+              "new": 170,
+              "old": 145
+            },
+            "kept_own_cells": {
+              "both": 142,
+              "gain": 26,
+              "loss": 11,
+              "n": 288,
+              "neither": 109,
+              "net": 15,
+              "new": 168,
+              "old": 153
+            },
+            "passed": {
+              "both": 7,
+              "gain": 2,
+              "loss": 4,
+              "n": 144,
+              "neither": 131,
+              "net": -2,
+              "new": 9,
+              "old": 11
+            },
+            "target": {
+              "both": 10,
+              "gain": 15,
+              "loss": 10,
+              "n": 144,
+              "neither": 109,
+              "net": 5,
+              "new": 25,
+              "old": 20
+            }
+          },
+          "robots": {
+            "kept": {
+              "both": 45,
+              "gain": 7,
+              "loss": 2,
+              "n": 144,
+              "neither": 90,
+              "net": 5,
+              "new": 52,
+              "old": 47
+            },
+            "kept_opposite_cells": {
+              "both": 134,
+              "gain": 36,
+              "loss": 13,
+              "n": 288,
+              "neither": 105,
+              "net": 23,
+              "new": 170,
+              "old": 147
+            },
+            "kept_own_cells": {
+              "both": 150,
+              "gain": 19,
+              "loss": 17,
+              "n": 288,
+              "neither": 102,
+              "net": 2,
+              "new": 169,
+              "old": 167
+            },
+            "passed": {
+              "both": 6,
+              "gain": 1,
+              "loss": 6,
+              "n": 144,
+              "neither": 131,
+              "net": -5,
+              "new": 7,
+              "old": 12
+            },
+            "target": {
+              "both": 10,
+              "gain": 1,
+              "loss": 12,
+              "n": 144,
+              "neither": 121,
+              "net": -11,
+              "new": 11,
+              "old": 22
+            }
+          },
+          "telescopes": {
+            "kept": {
+              "both": 23,
+              "gain": 3,
+              "loss": 0,
+              "n": 144,
+              "neither": 118,
+              "net": 3,
+              "new": 26,
+              "old": 23
+            },
+            "kept_opposite_cells": {
+              "both": 117,
+              "gain": 23,
+              "loss": 15,
+              "n": 288,
+              "neither": 133,
+              "net": 8,
+              "new": 140,
+              "old": 132
+            },
+            "kept_own_cells": {
+              "both": 127,
+              "gain": 14,
+              "loss": 12,
+              "n": 288,
+              "neither": 135,
+              "net": 2,
+              "new": 141,
+              "old": 139
+            },
+            "passed": {
+              "both": 2,
+              "gain": 0,
+              "loss": 2,
+              "n": 144,
+              "neither": 140,
+              "net": -2,
+              "new": 2,
+              "old": 4
+            },
+            "target": {
+              "both": 4,
+              "gain": 1,
+              "loss": 13,
+              "n": 144,
+              "neither": 126,
+              "net": -12,
+              "new": 5,
+              "old": 17
+            }
+          }
+        },
+        "leave_one_out": {
+          "cameras": -14,
+          "erasers": -21,
+          "globes": -18,
+          "laptops": -22,
+          "paintbrushes": -22,
+          "pawns": -20,
+          "robots": -17,
+          "telescopes": -20
+        }
+      }
+    },
+    "pooled": {
+      "all": {
+        "aligned": {
+          "both": 142,
+          "gain": 545,
+          "loss": 120,
+          "n": 3456,
+          "neither": 2649,
+          "net": 425,
+          "new": 687,
+          "old": 262
+        },
+        "any_follow": {
+          "both": 2524,
+          "gain": 486,
+          "loss": 284,
+          "n": 3456,
+          "neither": 162,
+          "net": 202,
+          "new": 3010,
+          "old": 2808
+        },
+        "coherent": {
+          "both": 66,
+          "gain": 128,
+          "loss": 200,
+          "n": 3456,
+          "neither": 3062,
+          "net": -72,
+          "new": 194,
+          "old": 266
+        },
+        "controls": {
+          "both": 3456,
+          "gain": 0,
+          "loss": 0,
+          "n": 3456,
+          "neither": 0,
+          "net": 0,
+          "new": 3456,
+          "old": 3456
+        },
+        "exact": {
+          "both": 2296,
+          "gain": 0,
+          "loss": 0,
+          "n": 3456,
+          "neither": 1160,
+          "net": 0,
+          "new": 2296,
+          "old": 2296
+        },
+        "exchanged": {
+          "both": 79,
+          "gain": 85,
+          "loss": 508,
+          "n": 3456,
+          "neither": 2784,
+          "net": -423,
+          "new": 164,
+          "old": 587
+        },
+        "follow_events": {
+          "both": 6446,
+          "gain": 5414,
+          "loss": 6538,
+          "n": 27648,
+          "neither": 9250,
+          "net": -1124,
+          "new": 11860,
+          "old": 12984
+        },
+        "greedy": {
+          "both": 25,
+          "gain": 57,
+          "loss": 118,
+          "n": 3456,
+          "neither": 3256,
+          "net": -61,
+          "new": 82,
+          "old": 143
+        },
+        "kept": {
+          "both": 1471,
+          "gain": 319,
+          "loss": 250,
+          "n": 3456,
+          "neither": 1416,
+          "net": 69,
+          "new": 1790,
+          "old": 1721
+        },
+        "kept_opposite_cells": {
+          "both": 4276,
+          "gain": 592,
+          "loss": 605,
+          "n": 6912,
+          "neither": 1439,
+          "net": -13,
+          "new": 4868,
+          "old": 4881
+        },
+        "kept_own_cells": {
+          "both": 4344,
+          "gain": 484,
+          "loss": 575,
+          "n": 6912,
+          "neither": 1509,
+          "net": -91,
+          "new": 4828,
+          "old": 4919
+        },
+        "passed": {
+          "both": 28,
+          "gain": 56,
+          "loss": 115,
+          "n": 3456,
+          "neither": 3257,
+          "net": -59,
+          "new": 84,
+          "old": 143
+        },
+        "stable": {
+          "both": 72,
+          "gain": 147,
+          "loss": 221,
+          "n": 3456,
+          "neither": 3016,
+          "net": -74,
+          "new": 219,
+          "old": 293
+        },
+        "target": {
+          "both": 66,
+          "gain": 128,
+          "loss": 200,
+          "n": 3456,
+          "neither": 3062,
+          "net": -72,
+          "new": 194,
+          "old": 266
+        },
+        "target_opposite": {
+          "both": 199,
+          "gain": 155,
+          "loss": 896,
+          "n": 3456,
+          "neither": 2206,
+          "net": -741,
+          "new": 354,
+          "old": 1095
+        },
+        "target_opposite_cells": {
+          "both": 869,
+          "gain": 557,
+          "loss": 2149,
+          "n": 6912,
+          "neither": 3337,
+          "net": -1592,
+          "new": 1426,
+          "old": 3018
+        },
+        "target_own": {
+          "both": 290,
+          "gain": 898,
+          "loss": 199,
+          "n": 3456,
+          "neither": 2069,
+          "net": 699,
+          "new": 1188,
+          "old": 489
+        },
+        "target_own_cells": {
+          "both": 1230,
+          "gain": 2424,
+          "loss": 549,
+          "n": 6912,
+          "neither": 2709,
+          "net": 1875,
+          "new": 3654,
+          "old": 1779
+        }
+      },
+      "by_clause": {
+        "0": {
+          "aligned": {
+            "both": 65,
+            "gain": 261,
+            "loss": 59,
+            "n": 1728,
+            "neither": 1343,
+            "net": 202,
+            "new": 326,
+            "old": 124
+          },
+          "any_follow": {
+            "both": 1252,
+            "gain": 240,
+            "loss": 150,
+            "n": 1728,
+            "neither": 86,
+            "net": 90,
+            "new": 1492,
+            "old": 1402
+          },
+          "coherent": {
+            "both": 36,
+            "gain": 63,
+            "loss": 100,
+            "n": 1728,
+            "neither": 1529,
+            "net": -37,
+            "new": 99,
+            "old": 136
+          },
+          "controls": {
+            "both": 1728,
+            "gain": 0,
+            "loss": 0,
+            "n": 1728,
+            "neither": 0,
+            "net": 0,
+            "new": 1728,
+            "old": 1728
+          },
+          "exact": {
+            "both": 1180,
+            "gain": 0,
+            "loss": 0,
+            "n": 1728,
+            "neither": 548,
+            "net": 0,
+            "new": 1180,
+            "old": 1180
+          },
+          "exchanged": {
+            "both": 45,
+            "gain": 48,
+            "loss": 280,
+            "n": 1728,
+            "neither": 1355,
+            "net": -232,
+            "new": 93,
+            "old": 325
+          },
+          "follow_events": {
+            "both": 3244,
+            "gain": 2761,
+            "loss": 3304,
+            "n": 13824,
+            "neither": 4515,
+            "net": -543,
+            "new": 6005,
+            "old": 6548
+          },
+          "greedy": {
+            "both": 12,
+            "gain": 27,
+            "loss": 62,
+            "n": 1728,
+            "neither": 1627,
+            "net": -35,
+            "new": 39,
+            "old": 74
+          },
+          "kept": {
+            "both": 772,
+            "gain": 155,
+            "loss": 122,
+            "n": 1728,
+            "neither": 679,
+            "net": 33,
+            "new": 927,
+            "old": 894
+          },
+          "kept_opposite_cells": {
+            "both": 2172,
+            "gain": 290,
+            "loss": 309,
+            "n": 3456,
+            "neither": 685,
+            "net": -19,
+            "new": 2462,
+            "old": 2481
+          },
+          "kept_own_cells": {
+            "both": 2195,
+            "gain": 244,
+            "loss": 295,
+            "n": 3456,
+            "neither": 722,
+            "net": -51,
+            "new": 2439,
+            "old": 2490
+          },
+          "passed": {
+            "both": 14,
+            "gain": 27,
+            "loss": 60,
+            "n": 1728,
+            "neither": 1627,
+            "net": -33,
+            "new": 41,
+            "old": 74
+          },
+          "stable": {
+            "both": 41,
+            "gain": 74,
+            "loss": 106,
+            "n": 1728,
+            "neither": 1507,
+            "net": -32,
+            "new": 115,
+            "old": 147
+          },
+          "target": {
+            "both": 36,
+            "gain": 63,
+            "loss": 100,
+            "n": 1728,
+            "neither": 1529,
+            "net": -37,
+            "new": 99,
+            "old": 136
+          },
+          "target_opposite": {
+            "both": 122,
+            "gain": 90,
+            "loss": 466,
+            "n": 1728,
+            "neither": 1050,
+            "net": -376,
+            "new": 212,
+            "old": 588
+          },
+          "target_opposite_cells": {
+            "both": 458,
+            "gain": 275,
+            "loss": 1085,
+            "n": 3456,
+            "neither": 1638,
+            "net": -810,
+            "new": 733,
+            "old": 1543
+          },
+          "target_own": {
+            "both": 132,
+            "gain": 431,
+            "loss": 102,
+            "n": 1728,
+            "neither": 1063,
+            "net": 329,
+            "new": 563,
+            "old": 234
+          },
+          "target_own_cells": {
+            "both": 560,
+            "gain": 1170,
+            "loss": 295,
+            "n": 3456,
+            "neither": 1431,
+            "net": 875,
+            "new": 1730,
+            "old": 855
+          }
+        },
+        "1": {
+          "aligned": {
+            "both": 77,
+            "gain": 284,
+            "loss": 61,
+            "n": 1728,
+            "neither": 1306,
+            "net": 223,
+            "new": 361,
+            "old": 138
+          },
+          "any_follow": {
+            "both": 1272,
+            "gain": 246,
+            "loss": 134,
+            "n": 1728,
+            "neither": 76,
+            "net": 112,
+            "new": 1518,
+            "old": 1406
+          },
+          "coherent": {
+            "both": 30,
+            "gain": 65,
+            "loss": 100,
+            "n": 1728,
+            "neither": 1533,
+            "net": -35,
+            "new": 95,
+            "old": 130
+          },
+          "controls": {
+            "both": 1728,
+            "gain": 0,
+            "loss": 0,
+            "n": 1728,
+            "neither": 0,
+            "net": 0,
+            "new": 1728,
+            "old": 1728
+          },
+          "exact": {
+            "both": 1116,
+            "gain": 0,
+            "loss": 0,
+            "n": 1728,
+            "neither": 612,
+            "net": 0,
+            "new": 1116,
+            "old": 1116
+          },
+          "exchanged": {
+            "both": 34,
+            "gain": 37,
+            "loss": 228,
+            "n": 1728,
+            "neither": 1429,
+            "net": -191,
+            "new": 71,
+            "old": 262
+          },
+          "follow_events": {
+            "both": 3202,
+            "gain": 2653,
+            "loss": 3234,
+            "n": 13824,
+            "neither": 4735,
+            "net": -581,
+            "new": 5855,
+            "old": 6436
+          },
+          "greedy": {
+            "both": 13,
+            "gain": 30,
+            "loss": 56,
+            "n": 1728,
+            "neither": 1629,
+            "net": -26,
+            "new": 43,
+            "old": 69
+          },
+          "kept": {
+            "both": 699,
+            "gain": 164,
+            "loss": 128,
+            "n": 1728,
+            "neither": 737,
+            "net": 36,
+            "new": 863,
+            "old": 827
+          },
+          "kept_opposite_cells": {
+            "both": 2104,
+            "gain": 302,
+            "loss": 296,
+            "n": 3456,
+            "neither": 754,
+            "net": 6,
+            "new": 2406,
+            "old": 2400
+          },
+          "kept_own_cells": {
+            "both": 2149,
+            "gain": 240,
+            "loss": 280,
+            "n": 3456,
+            "neither": 787,
+            "net": -40,
+            "new": 2389,
+            "old": 2429
+          },
+          "passed": {
+            "both": 14,
+            "gain": 29,
+            "loss": 55,
+            "n": 1728,
+            "neither": 1630,
+            "net": -26,
+            "new": 43,
+            "old": 69
+          },
+          "stable": {
+            "both": 31,
+            "gain": 73,
+            "loss": 115,
+            "n": 1728,
+            "neither": 1509,
+            "net": -42,
+            "new": 104,
+            "old": 146
+          },
+          "target": {
+            "both": 30,
+            "gain": 65,
+            "loss": 100,
+            "n": 1728,
+            "neither": 1533,
+            "net": -35,
+            "new": 95,
+            "old": 130
+          },
+          "target_opposite": {
+            "both": 77,
+            "gain": 65,
+            "loss": 430,
+            "n": 1728,
+            "neither": 1156,
+            "net": -365,
+            "new": 142,
+            "old": 507
+          },
+          "target_opposite_cells": {
+            "both": 411,
+            "gain": 282,
+            "loss": 1064,
+            "n": 3456,
+            "neither": 1699,
+            "net": -782,
+            "new": 693,
+            "old": 1475
+          },
+          "target_own": {
+            "both": 158,
+            "gain": 467,
+            "loss": 97,
+            "n": 1728,
+            "neither": 1006,
+            "net": 370,
+            "new": 625,
+            "old": 255
+          },
+          "target_own_cells": {
+            "both": 670,
+            "gain": 1254,
+            "loss": 254,
+            "n": 3456,
+            "neither": 1278,
+            "net": 1000,
+            "new": 1924,
+            "old": 924
+          }
+        }
+      },
+      "by_noun": {
+        "cameras": {
+          "kept": {
+            "both": 209,
+            "gain": 24,
+            "loss": 27,
+            "n": 432,
+            "neither": 172,
+            "net": -3,
+            "new": 233,
+            "old": 236
+          },
+          "kept_opposite_cells": {
+            "both": 576,
+            "gain": 49,
+            "loss": 76,
+            "n": 864,
+            "neither": 163,
+            "net": -27,
+            "new": 625,
+            "old": 652
+          },
+          "kept_own_cells": {
+            "both": 586,
+            "gain": 36,
+            "loss": 64,
+            "n": 864,
+            "neither": 178,
+            "net": -28,
+            "new": 622,
+            "old": 650
+          },
+          "passed": {
+            "both": 2,
+            "gain": 1,
+            "loss": 15,
+            "n": 432,
+            "neither": 414,
+            "net": -14,
+            "new": 3,
+            "old": 17
+          },
+          "target": {
+            "both": 8,
+            "gain": 5,
+            "loss": 23,
+            "n": 432,
+            "neither": 396,
+            "net": -18,
+            "new": 13,
+            "old": 31
+          }
+        },
+        "erasers": {
+          "kept": {
+            "both": 151,
+            "gain": 59,
+            "loss": 28,
+            "n": 432,
+            "neither": 194,
+            "net": 31,
+            "new": 210,
+            "old": 179
+          },
+          "kept_opposite_cells": {
+            "both": 465,
+            "gain": 111,
+            "loss": 100,
+            "n": 864,
+            "neither": 188,
+            "net": 11,
+            "new": 576,
+            "old": 565
+          },
+          "kept_own_cells": {
+            "both": 498,
+            "gain": 84,
+            "loss": 76,
+            "n": 864,
+            "neither": 206,
+            "net": 8,
+            "new": 582,
+            "old": 574
+          },
+          "passed": {
+            "both": 4,
+            "gain": 14,
+            "loss": 16,
+            "n": 432,
+            "neither": 398,
+            "net": -2,
+            "new": 18,
+            "old": 20
+          },
+          "target": {
+            "both": 14,
+            "gain": 29,
+            "loss": 27,
+            "n": 432,
+            "neither": 362,
+            "net": 2,
+            "new": 43,
+            "old": 41
+          }
+        },
+        "globes": {
+          "kept": {
+            "both": 217,
+            "gain": 45,
+            "loss": 32,
+            "n": 432,
+            "neither": 138,
+            "net": 13,
+            "new": 262,
+            "old": 249
+          },
+          "kept_opposite_cells": {
+            "both": 622,
+            "gain": 49,
+            "loss": 61,
+            "n": 864,
+            "neither": 132,
+            "net": -12,
+            "new": 671,
+            "old": 683
+          },
+          "kept_own_cells": {
+            "both": 610,
+            "gain": 67,
+            "loss": 44,
+            "n": 864,
+            "neither": 143,
+            "net": 23,
+            "new": 677,
+            "old": 654
+          },
+          "passed": {
+            "both": 2,
+            "gain": 5,
+            "loss": 26,
+            "n": 432,
+            "neither": 399,
+            "net": -21,
+            "new": 7,
+            "old": 28
+          },
+          "target": {
+            "both": 11,
+            "gain": 15,
+            "loss": 39,
+            "n": 432,
+            "neither": 367,
+            "net": -24,
+            "new": 26,
+            "old": 50
+          }
+        },
+        "laptops": {
+          "kept": {
+            "both": 189,
+            "gain": 14,
+            "loss": 43,
+            "n": 432,
+            "neither": 186,
+            "net": -29,
+            "new": 203,
+            "old": 232
+          },
+          "kept_opposite_cells": {
+            "both": 537,
+            "gain": 44,
+            "loss": 95,
+            "n": 864,
+            "neither": 188,
+            "net": -51,
+            "new": 581,
+            "old": 632
+          },
+          "kept_own_cells": {
+            "both": 551,
+            "gain": 20,
+            "loss": 97,
+            "n": 864,
+            "neither": 196,
+            "net": -77,
+            "new": 571,
+            "old": 648
+          },
+          "passed": {
+            "both": 2,
+            "gain": 1,
+            "loss": 12,
+            "n": 432,
+            "neither": 417,
+            "net": -11,
+            "new": 3,
+            "old": 14
+          },
+          "target": {
+            "both": 4,
+            "gain": 6,
+            "loss": 20,
+            "n": 432,
+            "neither": 402,
+            "net": -14,
+            "new": 10,
+            "old": 24
+          }
+        },
+        "paintbrushes": {
+          "kept": {
+            "both": 149,
+            "gain": 56,
+            "loss": 26,
+            "n": 432,
+            "neither": 201,
+            "net": 30,
+            "new": 205,
+            "old": 175
+          },
+          "kept_opposite_cells": {
+            "both": 433,
+            "gain": 129,
+            "loss": 73,
+            "n": 864,
+            "neither": 229,
+            "net": 56,
+            "new": 562,
+            "old": 506
+          },
+          "kept_own_cells": {
+            "both": 445,
+            "gain": 96,
+            "loss": 84,
+            "n": 864,
+            "neither": 239,
+            "net": 12,
+            "new": 541,
+            "old": 529
+          },
+          "passed": {
+            "both": 0,
+            "gain": 6,
+            "loss": 6,
+            "n": 432,
+            "neither": 420,
+            "net": 0,
+            "new": 6,
+            "old": 6
+          },
+          "target": {
+            "both": 0,
+            "gain": 21,
+            "loss": 10,
+            "n": 432,
+            "neither": 401,
+            "net": 11,
+            "new": 21,
+            "old": 10
+          }
+        },
+        "pawns": {
+          "kept": {
+            "both": 220,
+            "gain": 26,
+            "loss": 34,
+            "n": 432,
+            "neither": 152,
+            "net": -8,
+            "new": 246,
+            "old": 254
+          },
+          "kept_opposite_cells": {
+            "both": 599,
+            "gain": 49,
+            "loss": 49,
+            "n": 864,
+            "neither": 167,
+            "net": 0,
+            "new": 648,
+            "old": 648
+          },
+          "kept_own_cells": {
+            "both": 607,
+            "gain": 43,
+            "loss": 47,
+            "n": 864,
+            "neither": 167,
+            "net": -4,
+            "new": 650,
+            "old": 654
+          },
+          "passed": {
+            "both": 8,
+            "gain": 15,
+            "loss": 12,
+            "n": 432,
+            "neither": 397,
+            "net": 3,
+            "new": 23,
+            "old": 20
+          },
+          "target": {
+            "both": 11,
+            "gain": 31,
+            "loss": 24,
+            "n": 432,
+            "neither": 366,
+            "net": 7,
+            "new": 42,
+            "old": 35
+          }
+        },
+        "robots": {
+          "kept": {
+            "both": 177,
+            "gain": 50,
+            "loss": 22,
+            "n": 432,
+            "neither": 183,
+            "net": 28,
+            "new": 227,
+            "old": 199
+          },
+          "kept_opposite_cells": {
+            "both": 525,
+            "gain": 100,
+            "loss": 69,
+            "n": 864,
+            "neither": 170,
+            "net": 31,
+            "new": 625,
+            "old": 594
+          },
+          "kept_own_cells": {
+            "both": 536,
+            "gain": 70,
+            "loss": 73,
+            "n": 864,
+            "neither": 185,
+            "net": -3,
+            "new": 606,
+            "old": 609
+          },
+          "passed": {
+            "both": 7,
+            "gain": 7,
+            "loss": 16,
+            "n": 432,
+            "neither": 402,
+            "net": -9,
+            "new": 14,
+            "old": 23
+          },
+          "target": {
+            "both": 12,
+            "gain": 10,
+            "loss": 27,
+            "n": 432,
+            "neither": 383,
+            "net": -17,
+            "new": 22,
+            "old": 39
+          }
+        },
+        "telescopes": {
+          "kept": {
+            "both": 159,
+            "gain": 45,
+            "loss": 38,
+            "n": 432,
+            "neither": 190,
+            "net": 7,
+            "new": 204,
+            "old": 197
+          },
+          "kept_opposite_cells": {
+            "both": 519,
+            "gain": 61,
+            "loss": 82,
+            "n": 864,
+            "neither": 202,
+            "net": -21,
+            "new": 580,
+            "old": 601
+          },
+          "kept_own_cells": {
+            "both": 511,
+            "gain": 68,
+            "loss": 90,
+            "n": 864,
+            "neither": 195,
+            "net": -22,
+            "new": 579,
+            "old": 601
+          },
+          "passed": {
+            "both": 3,
+            "gain": 7,
+            "loss": 12,
+            "n": 432,
+            "neither": 410,
+            "net": -5,
+            "new": 10,
+            "old": 15
+          },
+          "target": {
+            "both": 6,
+            "gain": 11,
+            "loss": 30,
+            "n": 432,
+            "neither": 385,
+            "net": -19,
+            "new": 17,
+            "old": 36
+          }
+        }
+      },
+      "leave_one_out": {
+        "cameras": -45,
+        "erasers": -57,
+        "globes": -38,
+        "laptops": -48,
+        "paintbrushes": -59,
+        "pawns": -62,
+        "robots": -50,
+        "telescopes": -54
+      }
+    }
+  },
+  "preceding": {
+    "all_pairs": {
+      "all": {
+        "aligned": {
+          "both": 363,
+          "gain": 11,
+          "loss": 32,
+          "n": 1152,
+          "neither": 746,
+          "net": -21,
+          "new": 374,
+          "old": 395
+        },
+        "any_follow": {
+          "both": 916,
+          "gain": 0,
+          "loss": 53,
+          "n": 1152,
+          "neither": 183,
+          "net": -53,
+          "new": 916,
+          "old": 969
+        },
+        "coherent": {
+          "both": 114,
+          "gain": 7,
+          "loss": 0,
+          "n": 1152,
+          "neither": 1031,
+          "net": 7,
+          "new": 121,
+          "old": 114
+        },
+        "controls": {
+          "both": 1152,
+          "gain": 0,
+          "loss": 0,
+          "n": 1152,
+          "neither": 0,
+          "net": 0,
+          "new": 1152,
+          "old": 1152
+        },
+        "exact": {
+          "both": 1100,
+          "gain": 0,
+          "loss": 0,
+          "n": 1152,
+          "neither": 52,
+          "net": 0,
+          "new": 1100,
+          "old": 1100
+        },
+        "exchanged": {
+          "both": 140,
+          "gain": 32,
+          "loss": 0,
+          "n": 1152,
+          "neither": 980,
+          "net": 32,
+          "new": 172,
+          "old": 140
+        },
+        "follow_events": {
+          "both": 3629,
+          "gain": 302,
+          "loss": 561,
+          "n": 9216,
+          "neither": 4724,
+          "net": -259,
+          "new": 3931,
+          "old": 4190
+        },
+        "greedy": {
+          "both": 93,
+          "gain": 6,
+          "loss": 0,
+          "n": 1152,
+          "neither": 1053,
+          "net": 6,
+          "new": 99,
+          "old": 93
+        },
+        "kept": {
+          "both": 960,
+          "gain": 23,
+          "loss": 6,
+          "n": 1152,
+          "neither": 163,
+          "net": 17,
+          "new": 983,
+          "old": 966
+        },
+        "kept_opposite_cells": {
+          "both": 2119,
+          "gain": 26,
+          "loss": 7,
+          "n": 2304,
+          "neither": 152,
+          "net": 19,
+          "new": 2145,
+          "old": 2126
+        },
+        "kept_own_cells": {
+          "both": 2129,
+          "gain": 20,
+          "loss": 7,
+          "n": 2304,
+          "neither": 148,
+          "net": 13,
+          "new": 2149,
+          "old": 2136
+        },
+        "passed": {
+          "both": 98,
+          "gain": 6,
+          "loss": 0,
+          "n": 1152,
+          "neither": 1048,
+          "net": 6,
+          "new": 104,
+          "old": 98
+        },
+        "stable": {
+          "both": 114,
+          "gain": 7,
+          "loss": 0,
+          "n": 1152,
+          "neither": 1031,
+          "net": 7,
+          "new": 121,
+          "old": 114
+        },
+        "target": {
+          "both": 114,
+          "gain": 7,
+          "loss": 0,
+          "n": 1152,
+          "neither": 1031,
+          "net": 7,
+          "new": 121,
+          "old": 114
+        },
+        "target_opposite": {
+          "both": 156,
+          "gain": 34,
+          "loss": 0,
+          "n": 1152,
+          "neither": 962,
+          "net": 34,
+          "new": 190,
+          "old": 156
+        },
+        "target_opposite_cells": {
+          "both": 484,
+          "gain": 133,
+          "loss": 2,
+          "n": 2304,
+          "neither": 1685,
+          "net": 131,
+          "new": 617,
+          "old": 486
+        },
+        "target_own": {
+          "both": 423,
+          "gain": 12,
+          "loss": 34,
+          "n": 1152,
+          "neither": 683,
+          "net": -22,
+          "new": 435,
+          "old": 457
+        },
+        "target_own_cells": {
+          "both": 1139,
+          "gain": 38,
+          "loss": 144,
+          "n": 2304,
+          "neither": 983,
+          "net": -106,
+          "new": 1177,
+          "old": 1283
+        }
+      },
+      "by_clause": {
+        "0": {
+          "aligned": {
+            "both": 164,
+            "gain": 7,
+            "loss": 14,
+            "n": 576,
+            "neither": 391,
+            "net": -7,
+            "new": 171,
+            "old": 178
+          },
+          "any_follow": {
+            "both": 459,
+            "gain": 0,
+            "loss": 27,
+            "n": 576,
+            "neither": 90,
+            "net": -27,
+            "new": 459,
+            "old": 486
+          },
+          "coherent": {
+            "both": 51,
+            "gain": 5,
+            "loss": 0,
+            "n": 576,
+            "neither": 520,
+            "net": 5,
+            "new": 56,
+            "old": 51
+          },
+          "controls": {
+            "both": 576,
+            "gain": 0,
+            "loss": 0,
+            "n": 576,
+            "neither": 0,
+            "net": 0,
+            "new": 576,
+            "old": 576
+          },
+          "exact": {
+            "both": 564,
+            "gain": 0,
+            "loss": 0,
+            "n": 576,
+            "neither": 12,
+            "net": 0,
+            "new": 564,
+            "old": 564
+          },
+          "exchanged": {
+            "both": 76,
+            "gain": 17,
+            "loss": 0,
+            "n": 576,
+            "neither": 483,
+            "net": 17,
+            "new": 93,
+            "old": 76
+          },
+          "follow_events": {
+            "both": 1931,
+            "gain": 137,
+            "loss": 282,
+            "n": 4608,
+            "neither": 2258,
+            "net": -145,
+            "new": 2068,
+            "old": 2213
+          },
+          "greedy": {
+            "both": 41,
+            "gain": 4,
+            "loss": 0,
+            "n": 576,
+            "neither": 531,
+            "net": 4,
+            "new": 45,
+            "old": 41
+          },
+          "kept": {
+            "both": 489,
+            "gain": 14,
+            "loss": 3,
+            "n": 576,
+            "neither": 70,
+            "net": 11,
+            "new": 503,
+            "old": 492
+          },
+          "kept_opposite_cells": {
+            "both": 1073,
+            "gain": 16,
+            "loss": 4,
+            "n": 1152,
+            "neither": 59,
+            "net": 12,
+            "new": 1089,
+            "old": 1077
+          },
+          "kept_own_cells": {
+            "both": 1072,
+            "gain": 12,
+            "loss": 3,
+            "n": 1152,
+            "neither": 65,
+            "net": 9,
+            "new": 1084,
+            "old": 1075
+          },
+          "passed": {
+            "both": 44,
+            "gain": 5,
+            "loss": 0,
+            "n": 576,
+            "neither": 527,
+            "net": 5,
+            "new": 49,
+            "old": 44
+          },
+          "stable": {
+            "both": 51,
+            "gain": 5,
+            "loss": 0,
+            "n": 576,
+            "neither": 520,
+            "net": 5,
+            "new": 56,
+            "old": 51
+          },
+          "target": {
+            "both": 51,
+            "gain": 5,
+            "loss": 0,
+            "n": 576,
+            "neither": 520,
+            "net": 5,
+            "new": 56,
+            "old": 51
+          },
+          "target_opposite": {
+            "both": 83,
+            "gain": 17,
+            "loss": 0,
+            "n": 576,
+            "neither": 476,
+            "net": 17,
+            "new": 100,
+            "old": 83
+          },
+          "target_opposite_cells": {
+            "both": 238,
+            "gain": 67,
+            "loss": 0,
+            "n": 1152,
+            "neither": 847,
+            "net": 67,
+            "new": 305,
+            "old": 238
+          },
+          "target_own": {
+            "both": 189,
+            "gain": 7,
+            "loss": 14,
+            "n": 576,
+            "neither": 366,
+            "net": -7,
+            "new": 196,
+            "old": 203
+          },
+          "target_own_cells": {
+            "both": 511,
+            "gain": 20,
+            "loss": 60,
+            "n": 1152,
+            "neither": 561,
+            "net": -40,
+            "new": 531,
+            "old": 571
+          }
+        },
+        "1": {
+          "aligned": {
+            "both": 199,
+            "gain": 4,
+            "loss": 18,
+            "n": 576,
+            "neither": 355,
+            "net": -14,
+            "new": 203,
+            "old": 217
+          },
+          "any_follow": {
+            "both": 457,
+            "gain": 0,
+            "loss": 26,
+            "n": 576,
+            "neither": 93,
+            "net": -26,
+            "new": 457,
+            "old": 483
+          },
+          "coherent": {
+            "both": 63,
+            "gain": 2,
+            "loss": 0,
+            "n": 576,
+            "neither": 511,
+            "net": 2,
+            "new": 65,
+            "old": 63
+          },
+          "controls": {
+            "both": 576,
+            "gain": 0,
+            "loss": 0,
+            "n": 576,
+            "neither": 0,
+            "net": 0,
+            "new": 576,
+            "old": 576
+          },
+          "exact": {
+            "both": 536,
+            "gain": 0,
+            "loss": 0,
+            "n": 576,
+            "neither": 40,
+            "net": 0,
+            "new": 536,
+            "old": 536
+          },
+          "exchanged": {
+            "both": 64,
+            "gain": 15,
+            "loss": 0,
+            "n": 576,
+            "neither": 497,
+            "net": 15,
+            "new": 79,
+            "old": 64
+          },
+          "follow_events": {
+            "both": 1698,
+            "gain": 165,
+            "loss": 279,
+            "n": 4608,
+            "neither": 2466,
+            "net": -114,
+            "new": 1863,
+            "old": 1977
+          },
+          "greedy": {
+            "both": 52,
+            "gain": 2,
+            "loss": 0,
+            "n": 576,
+            "neither": 522,
+            "net": 2,
+            "new": 54,
+            "old": 52
+          },
+          "kept": {
+            "both": 471,
+            "gain": 9,
+            "loss": 3,
+            "n": 576,
+            "neither": 93,
+            "net": 6,
+            "new": 480,
+            "old": 474
+          },
+          "kept_opposite_cells": {
+            "both": 1046,
+            "gain": 10,
+            "loss": 3,
+            "n": 1152,
+            "neither": 93,
+            "net": 7,
+            "new": 1056,
+            "old": 1049
+          },
+          "kept_own_cells": {
+            "both": 1057,
+            "gain": 8,
+            "loss": 4,
+            "n": 1152,
+            "neither": 83,
+            "net": 4,
+            "new": 1065,
+            "old": 1061
+          },
+          "passed": {
+            "both": 54,
+            "gain": 1,
+            "loss": 0,
+            "n": 576,
+            "neither": 521,
+            "net": 1,
+            "new": 55,
+            "old": 54
+          },
+          "stable": {
+            "both": 63,
+            "gain": 2,
+            "loss": 0,
+            "n": 576,
+            "neither": 511,
+            "net": 2,
+            "new": 65,
+            "old": 63
+          },
+          "target": {
+            "both": 63,
+            "gain": 2,
+            "loss": 0,
+            "n": 576,
+            "neither": 511,
+            "net": 2,
+            "new": 65,
+            "old": 63
+          },
+          "target_opposite": {
+            "both": 73,
+            "gain": 17,
+            "loss": 0,
+            "n": 576,
+            "neither": 486,
+            "net": 17,
+            "new": 90,
+            "old": 73
+          },
+          "target_opposite_cells": {
+            "both": 246,
+            "gain": 66,
+            "loss": 2,
+            "n": 1152,
+            "neither": 838,
+            "net": 64,
+            "new": 312,
+            "old": 248
+          },
+          "target_own": {
+            "both": 234,
+            "gain": 5,
+            "loss": 20,
+            "n": 576,
+            "neither": 317,
+            "net": -15,
+            "new": 239,
+            "old": 254
+          },
+          "target_own_cells": {
+            "both": 628,
+            "gain": 18,
+            "loss": 84,
+            "n": 1152,
+            "neither": 422,
+            "net": -66,
+            "new": 646,
+            "old": 712
+          }
+        }
+      },
+      "by_noun": {
+        "cameras": {
+          "kept": {
+            "both": 135,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 9,
+            "net": 0,
+            "new": 135,
+            "old": 135
+          },
+          "kept_opposite_cells": {
+            "both": 280,
+            "gain": 0,
+            "loss": 0,
+            "n": 288,
+            "neither": 8,
+            "net": 0,
+            "new": 280,
+            "old": 280
+          },
+          "kept_own_cells": {
+            "both": 279,
+            "gain": 0,
+            "loss": 0,
+            "n": 288,
+            "neither": 9,
+            "net": 0,
+            "new": 279,
+            "old": 279
+          },
+          "passed": {
+            "both": 12,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 131,
+            "net": 1,
+            "new": 13,
+            "old": 12
+          },
+          "target": {
+            "both": 12,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 131,
+            "net": 1,
+            "new": 13,
+            "old": 12
+          }
+        },
+        "erasers": {
+          "kept": {
+            "both": 117,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 26,
+            "net": 1,
+            "new": 118,
+            "old": 117
+          },
+          "kept_opposite_cells": {
+            "both": 260,
+            "gain": 1,
+            "loss": 0,
+            "n": 288,
+            "neither": 27,
+            "net": 1,
+            "new": 261,
+            "old": 260
+          },
+          "kept_own_cells": {
+            "both": 263,
+            "gain": 0,
+            "loss": 0,
+            "n": 288,
+            "neither": 25,
+            "net": 0,
+            "new": 263,
+            "old": 263
+          },
+          "passed": {
+            "both": 12,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 132,
+            "net": 0,
+            "new": 12,
+            "old": 12
+          },
+          "target": {
+            "both": 16,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 128,
+            "net": 0,
+            "new": 16,
+            "old": 16
+          }
+        },
+        "globes": {
+          "kept": {
+            "both": 126,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 16,
+            "net": 2,
+            "new": 128,
+            "old": 126
+          },
+          "kept_opposite_cells": {
+            "both": 270,
+            "gain": 2,
+            "loss": 0,
+            "n": 288,
+            "neither": 16,
+            "net": 2,
+            "new": 272,
+            "old": 270
+          },
+          "kept_own_cells": {
+            "both": 275,
+            "gain": 0,
+            "loss": 0,
+            "n": 288,
+            "neither": 13,
+            "net": 0,
+            "new": 275,
+            "old": 275
+          },
+          "passed": {
+            "both": 21,
+            "gain": 3,
+            "loss": 0,
+            "n": 144,
+            "neither": 120,
+            "net": 3,
+            "new": 24,
+            "old": 21
+          },
+          "target": {
+            "both": 24,
+            "gain": 3,
+            "loss": 0,
+            "n": 144,
+            "neither": 117,
+            "net": 3,
+            "new": 27,
+            "old": 24
+          }
+        },
+        "laptops": {
+          "kept": {
+            "both": 142,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 1,
+            "net": 1,
+            "new": 143,
+            "old": 142
+          },
+          "kept_opposite_cells": {
+            "both": 287,
+            "gain": 1,
+            "loss": 0,
+            "n": 288,
+            "neither": 0,
+            "net": 1,
+            "new": 288,
+            "old": 287
+          },
+          "kept_own_cells": {
+            "both": 286,
+            "gain": 1,
+            "loss": 0,
+            "n": 288,
+            "neither": 1,
+            "net": 1,
+            "new": 287,
+            "old": 286
+          },
+          "passed": {
+            "both": 7,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 137,
+            "net": 0,
+            "new": 7,
+            "old": 7
+          },
+          "target": {
+            "both": 7,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 137,
+            "net": 0,
+            "new": 7,
+            "old": 7
+          }
+        },
+        "paintbrushes": {
+          "kept": {
+            "both": 102,
+            "gain": 3,
+            "loss": 0,
+            "n": 144,
+            "neither": 39,
+            "net": 3,
+            "new": 105,
+            "old": 102
+          },
+          "kept_opposite_cells": {
+            "both": 244,
+            "gain": 2,
+            "loss": 0,
+            "n": 288,
+            "neither": 42,
+            "net": 2,
+            "new": 246,
+            "old": 244
+          },
+          "kept_own_cells": {
+            "both": 242,
+            "gain": 5,
+            "loss": 0,
+            "n": 288,
+            "neither": 41,
+            "net": 5,
+            "new": 247,
+            "old": 242
+          },
+          "passed": {
+            "both": 6,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 138,
+            "net": 0,
+            "new": 6,
+            "old": 6
+          },
+          "target": {
+            "both": 7,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 136,
+            "net": 1,
+            "new": 8,
+            "old": 7
+          }
+        },
+        "pawns": {
+          "kept": {
+            "both": 123,
+            "gain": 6,
+            "loss": 1,
+            "n": 144,
+            "neither": 14,
+            "net": 5,
+            "new": 129,
+            "old": 124
+          },
+          "kept_opposite_cells": {
+            "both": 265,
+            "gain": 8,
+            "loss": 2,
+            "n": 288,
+            "neither": 13,
+            "net": 6,
+            "new": 273,
+            "old": 267
+          },
+          "kept_own_cells": {
+            "both": 275,
+            "gain": 4,
+            "loss": 2,
+            "n": 288,
+            "neither": 7,
+            "net": 2,
+            "new": 279,
+            "old": 277
+          },
+          "passed": {
+            "both": 15,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 127,
+            "net": 2,
+            "new": 17,
+            "old": 15
+          },
+          "target": {
+            "both": 16,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 126,
+            "net": 2,
+            "new": 18,
+            "old": 16
+          }
+        },
+        "robots": {
+          "kept": {
+            "both": 95,
+            "gain": 10,
+            "loss": 3,
+            "n": 144,
+            "neither": 36,
+            "net": 7,
+            "new": 105,
+            "old": 98
+          },
+          "kept_opposite_cells": {
+            "both": 243,
+            "gain": 12,
+            "loss": 2,
+            "n": 288,
+            "neither": 31,
+            "net": 10,
+            "new": 255,
+            "old": 245
+          },
+          "kept_own_cells": {
+            "both": 240,
+            "gain": 10,
+            "loss": 3,
+            "n": 288,
+            "neither": 35,
+            "net": 7,
+            "new": 250,
+            "old": 243
+          },
+          "passed": {
+            "both": 13,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 131,
+            "net": 0,
+            "new": 13,
+            "old": 13
+          },
+          "target": {
+            "both": 18,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 126,
+            "net": 0,
+            "new": 18,
+            "old": 18
+          }
+        },
+        "telescopes": {
+          "kept": {
+            "both": 120,
+            "gain": 0,
+            "loss": 2,
+            "n": 144,
+            "neither": 22,
+            "net": -2,
+            "new": 120,
+            "old": 122
+          },
+          "kept_opposite_cells": {
+            "both": 270,
+            "gain": 0,
+            "loss": 3,
+            "n": 288,
+            "neither": 15,
+            "net": -3,
+            "new": 270,
+            "old": 273
+          },
+          "kept_own_cells": {
+            "both": 269,
+            "gain": 0,
+            "loss": 2,
+            "n": 288,
+            "neither": 17,
+            "net": -2,
+            "new": 269,
+            "old": 271
+          },
+          "passed": {
+            "both": 12,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 132,
+            "net": 0,
+            "new": 12,
+            "old": 12
+          },
+          "target": {
+            "both": 14,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 130,
+            "net": 0,
+            "new": 14,
+            "old": 14
+          }
+        }
+      },
+      "leave_one_out": {
+        "cameras": 5,
+        "erasers": 6,
+        "globes": 3,
+        "laptops": 6,
+        "paintbrushes": 6,
+        "pawns": 4,
+        "robots": 6,
+        "telescopes": 6
+      }
+    },
+    "checks": {
+      "clauses": true,
+      "protected": true
+    },
+    "cohorts": {
+      "focus": {
+        "aligned": {
+          "both": 14,
+          "gain": 11,
+          "loss": 28,
+          "n": 252,
+          "neither": 199,
+          "net": -17,
+          "new": 25,
+          "old": 42
+        },
+        "any_follow": {
+          "both": 207,
+          "gain": 0,
+          "loss": 45,
+          "n": 252,
+          "neither": 0,
+          "net": -45,
+          "new": 207,
+          "old": 252
+        },
+        "coherent": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 252,
+          "neither": 246,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "controls": {
+          "both": 252,
+          "gain": 0,
+          "loss": 0,
+          "n": 252,
+          "neither": 0,
+          "net": 0,
+          "new": 252,
+          "old": 252
+        },
+        "exact": {
+          "both": 252,
+          "gain": 0,
+          "loss": 0,
+          "n": 252,
+          "neither": 0,
+          "net": 0,
+          "new": 252,
+          "old": 252
+        },
+        "exchanged": {
+          "both": 0,
+          "gain": 30,
+          "loss": 0,
+          "n": 252,
+          "neither": 222,
+          "net": 30,
+          "new": 30,
+          "old": 0
+        },
+        "follow_events": {
+          "both": 927,
+          "gain": 266,
+          "loss": 451,
+          "n": 2016,
+          "neither": 372,
+          "net": -185,
+          "new": 1193,
+          "old": 1378
+        },
+        "greedy": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 252,
+          "neither": 246,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "kept": {
+          "both": 246,
+          "gain": 0,
+          "loss": 6,
+          "n": 252,
+          "neither": 0,
+          "net": -6,
+          "new": 246,
+          "old": 252
+        },
+        "kept_opposite_cells": {
+          "both": 499,
+          "gain": 0,
+          "loss": 5,
+          "n": 504,
+          "neither": 0,
+          "net": -5,
+          "new": 499,
+          "old": 504
+        },
+        "kept_own_cells": {
+          "both": 500,
+          "gain": 0,
+          "loss": 4,
+          "n": 504,
+          "neither": 0,
+          "net": -4,
+          "new": 500,
+          "old": 504
+        },
+        "passed": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 252,
+          "neither": 246,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "stable": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 252,
+          "neither": 246,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "target": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 252,
+          "neither": 246,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "target_opposite": {
+          "both": 0,
+          "gain": 30,
+          "loss": 0,
+          "n": 252,
+          "neither": 222,
+          "net": 30,
+          "new": 30,
+          "old": 0
+        },
+        "target_opposite_cells": {
+          "both": 2,
+          "gain": 108,
+          "loss": 2,
+          "n": 504,
+          "neither": 392,
+          "net": 106,
+          "new": 110,
+          "old": 4
+        },
+        "target_own": {
+          "both": 14,
+          "gain": 11,
+          "loss": 28,
+          "n": 252,
+          "neither": 199,
+          "net": -17,
+          "new": 25,
+          "old": 42
+        },
+        "target_own_cells": {
+          "both": 57,
+          "gain": 33,
+          "loss": 117,
+          "n": 504,
+          "neither": 297,
+          "net": -84,
+          "new": 90,
+          "old": 174
+        }
+      },
+      "own": {
+        "aligned": {
+          "both": 14,
+          "gain": 0,
+          "loss": 28,
+          "n": 42,
+          "neither": 0,
+          "net": -28,
+          "new": 14,
+          "old": 42
+        },
+        "any_follow": {
+          "both": 28,
+          "gain": 0,
+          "loss": 14,
+          "n": 42,
+          "neither": 0,
+          "net": -14,
+          "new": 28,
+          "old": 42
+        },
+        "coherent": {
+          "both": 0,
+          "gain": 5,
+          "loss": 0,
+          "n": 42,
+          "neither": 37,
+          "net": 5,
+          "new": 5,
+          "old": 0
+        },
+        "controls": {
+          "both": 42,
+          "gain": 0,
+          "loss": 0,
+          "n": 42,
+          "neither": 0,
+          "net": 0,
+          "new": 42,
+          "old": 42
+        },
+        "exact": {
+          "both": 42,
+          "gain": 0,
+          "loss": 0,
+          "n": 42,
+          "neither": 0,
+          "net": 0,
+          "new": 42,
+          "old": 42
+        },
+        "exchanged": {
+          "both": 0,
+          "gain": 18,
+          "loss": 0,
+          "n": 42,
+          "neither": 24,
+          "net": 18,
+          "new": 18,
+          "old": 0
+        },
+        "follow_events": {
+          "both": 76,
+          "gain": 54,
+          "loss": 79,
+          "n": 336,
+          "neither": 127,
+          "net": -25,
+          "new": 130,
+          "old": 155
+        },
+        "greedy": {
+          "both": 0,
+          "gain": 5,
+          "loss": 0,
+          "n": 42,
+          "neither": 37,
+          "net": 5,
+          "new": 5,
+          "old": 0
+        },
+        "kept": {
+          "both": 42,
+          "gain": 0,
+          "loss": 0,
+          "n": 42,
+          "neither": 0,
+          "net": 0,
+          "new": 42,
+          "old": 42
+        },
+        "kept_opposite_cells": {
+          "both": 84,
+          "gain": 0,
+          "loss": 0,
+          "n": 84,
+          "neither": 0,
+          "net": 0,
+          "new": 84,
+          "old": 84
+        },
+        "kept_own_cells": {
+          "both": 84,
+          "gain": 0,
+          "loss": 0,
+          "n": 84,
+          "neither": 0,
+          "net": 0,
+          "new": 84,
+          "old": 84
+        },
+        "passed": {
+          "both": 0,
+          "gain": 5,
+          "loss": 0,
+          "n": 42,
+          "neither": 37,
+          "net": 5,
+          "new": 5,
+          "old": 0
+        },
+        "stable": {
+          "both": 0,
+          "gain": 5,
+          "loss": 0,
+          "n": 42,
+          "neither": 37,
+          "net": 5,
+          "new": 5,
+          "old": 0
+        },
+        "target": {
+          "both": 0,
+          "gain": 5,
+          "loss": 0,
+          "n": 42,
+          "neither": 37,
+          "net": 5,
+          "new": 5,
+          "old": 0
+        },
+        "target_opposite": {
+          "both": 0,
+          "gain": 18,
+          "loss": 0,
+          "n": 42,
+          "neither": 24,
+          "net": 18,
+          "new": 18,
+          "old": 0
+        },
+        "target_opposite_cells": {
+          "both": 2,
+          "gain": 37,
+          "loss": 1,
+          "n": 84,
+          "neither": 44,
+          "net": 36,
+          "new": 39,
+          "old": 3
+        },
+        "target_own": {
+          "both": 14,
+          "gain": 0,
+          "loss": 28,
+          "n": 42,
+          "neither": 0,
+          "net": -28,
+          "new": 14,
+          "old": 42
+        },
+        "target_own_cells": {
+          "both": 40,
+          "gain": 0,
+          "loss": 44,
+          "n": 84,
+          "neither": 0,
+          "net": -44,
+          "new": 40,
+          "old": 84
+        }
+      }
+    },
+    "on_off": {
+      "all": {
+        "aligned": {
+          "both": 14,
+          "gain": 11,
+          "loss": 32,
+          "n": 288,
+          "neither": 231,
+          "net": -21,
+          "new": 25,
+          "old": 46
+        },
+        "any_follow": {
+          "both": 235,
+          "gain": 0,
+          "loss": 53,
+          "n": 288,
+          "neither": 0,
+          "net": -53,
+          "new": 235,
+          "old": 288
+        },
+        "coherent": {
+          "both": 0,
+          "gain": 7,
+          "loss": 0,
+          "n": 288,
+          "neither": 281,
+          "net": 7,
+          "new": 7,
+          "old": 0
+        },
+        "controls": {
+          "both": 288,
+          "gain": 0,
+          "loss": 0,
+          "n": 288,
+          "neither": 0,
+          "net": 0,
+          "new": 288,
+          "old": 288
+        },
+        "exact": {
+          "both": 275,
+          "gain": 0,
+          "loss": 0,
+          "n": 288,
+          "neither": 13,
+          "net": 0,
+          "new": 275,
+          "old": 275
+        },
+        "exchanged": {
+          "both": 0,
+          "gain": 32,
+          "loss": 0,
+          "n": 288,
+          "neither": 256,
+          "net": 32,
+          "new": 32,
+          "old": 0
+        },
+        "follow_events": {
+          "both": 1010,
+          "gain": 302,
+          "loss": 561,
+          "n": 2304,
+          "neither": 431,
+          "net": -259,
+          "new": 1312,
+          "old": 1571
+        },
+        "greedy": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 288,
+          "neither": 282,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "kept": {
+          "both": 246,
+          "gain": 23,
+          "loss": 6,
+          "n": 288,
+          "neither": 13,
+          "net": 17,
+          "new": 269,
+          "old": 252
+        },
+        "kept_opposite_cells": {
+          "both": 529,
+          "gain": 26,
+          "loss": 7,
+          "n": 576,
+          "neither": 14,
+          "net": 19,
+          "new": 555,
+          "old": 536
+        },
+        "kept_own_cells": {
+          "both": 535,
+          "gain": 20,
+          "loss": 7,
+          "n": 576,
+          "neither": 14,
+          "net": 13,
+          "new": 555,
+          "old": 542
+        },
+        "passed": {
+          "both": 0,
+          "gain": 6,
+          "loss": 0,
+          "n": 288,
+          "neither": 282,
+          "net": 6,
+          "new": 6,
+          "old": 0
+        },
+        "stable": {
+          "both": 0,
+          "gain": 7,
+          "loss": 0,
+          "n": 288,
+          "neither": 281,
+          "net": 7,
+          "new": 7,
+          "old": 0
+        },
+        "target": {
+          "both": 0,
+          "gain": 7,
+          "loss": 0,
+          "n": 288,
+          "neither": 281,
+          "net": 7,
+          "new": 7,
+          "old": 0
+        },
+        "target_opposite": {
+          "both": 0,
+          "gain": 34,
+          "loss": 0,
+          "n": 288,
+          "neither": 254,
+          "net": 34,
+          "new": 34,
+          "old": 0
+        },
+        "target_opposite_cells": {
+          "both": 2,
+          "gain": 133,
+          "loss": 2,
+          "n": 576,
+          "neither": 439,
+          "net": 131,
+          "new": 135,
+          "old": 4
+        },
+        "target_own": {
+          "both": 14,
+          "gain": 12,
+          "loss": 34,
+          "n": 288,
+          "neither": 228,
+          "net": -22,
+          "new": 26,
+          "old": 48
+        },
+        "target_own_cells": {
+          "both": 59,
+          "gain": 38,
+          "loss": 144,
+          "n": 576,
+          "neither": 335,
+          "net": -106,
+          "new": 97,
+          "old": 203
+        }
+      },
+      "by_clause": {
+        "0": {
+          "aligned": {
+            "both": 8,
+            "gain": 7,
+            "loss": 14,
+            "n": 144,
+            "neither": 115,
+            "net": -7,
+            "new": 15,
+            "old": 22
+          },
+          "any_follow": {
+            "both": 117,
+            "gain": 0,
+            "loss": 27,
+            "n": 144,
+            "neither": 0,
+            "net": -27,
+            "new": 117,
+            "old": 144
+          },
+          "coherent": {
+            "both": 0,
+            "gain": 5,
+            "loss": 0,
+            "n": 144,
+            "neither": 139,
+            "net": 5,
+            "new": 5,
+            "old": 0
+          },
+          "controls": {
+            "both": 144,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 0,
+            "net": 0,
+            "new": 144,
+            "old": 144
+          },
+          "exact": {
+            "both": 141,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 3,
+            "net": 0,
+            "new": 141,
+            "old": 141
+          },
+          "exchanged": {
+            "both": 0,
+            "gain": 17,
+            "loss": 0,
+            "n": 144,
+            "neither": 127,
+            "net": 17,
+            "new": 17,
+            "old": 0
+          },
+          "follow_events": {
+            "both": 528,
+            "gain": 137,
+            "loss": 282,
+            "n": 1152,
+            "neither": 205,
+            "net": -145,
+            "new": 665,
+            "old": 810
+          },
+          "greedy": {
+            "both": 0,
+            "gain": 4,
+            "loss": 0,
+            "n": 144,
+            "neither": 140,
+            "net": 4,
+            "new": 4,
+            "old": 0
+          },
+          "kept": {
+            "both": 124,
+            "gain": 14,
+            "loss": 3,
+            "n": 144,
+            "neither": 3,
+            "net": 11,
+            "new": 138,
+            "old": 127
+          },
+          "kept_opposite_cells": {
+            "both": 265,
+            "gain": 16,
+            "loss": 4,
+            "n": 288,
+            "neither": 3,
+            "net": 12,
+            "new": 281,
+            "old": 269
+          },
+          "kept_own_cells": {
+            "both": 270,
+            "gain": 12,
+            "loss": 3,
+            "n": 288,
+            "neither": 3,
+            "net": 9,
+            "new": 282,
+            "old": 273
+          },
+          "passed": {
+            "both": 0,
+            "gain": 5,
+            "loss": 0,
+            "n": 144,
+            "neither": 139,
+            "net": 5,
+            "new": 5,
+            "old": 0
+          },
+          "stable": {
+            "both": 0,
+            "gain": 5,
+            "loss": 0,
+            "n": 144,
+            "neither": 139,
+            "net": 5,
+            "new": 5,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 5,
+            "loss": 0,
+            "n": 144,
+            "neither": 139,
+            "net": 5,
+            "new": 5,
+            "old": 0
+          },
+          "target_opposite": {
+            "both": 0,
+            "gain": 17,
+            "loss": 0,
+            "n": 144,
+            "neither": 127,
+            "net": 17,
+            "new": 17,
+            "old": 0
+          },
+          "target_opposite_cells": {
+            "both": 0,
+            "gain": 67,
+            "loss": 0,
+            "n": 288,
+            "neither": 221,
+            "net": 67,
+            "new": 67,
+            "old": 0
+          },
+          "target_own": {
+            "both": 8,
+            "gain": 7,
+            "loss": 14,
+            "n": 144,
+            "neither": 115,
+            "net": -7,
+            "new": 15,
+            "old": 22
+          },
+          "target_own_cells": {
+            "both": 29,
+            "gain": 20,
+            "loss": 60,
+            "n": 288,
+            "neither": 179,
+            "net": -40,
+            "new": 49,
+            "old": 89
+          }
+        },
+        "1": {
+          "aligned": {
+            "both": 6,
+            "gain": 4,
+            "loss": 18,
+            "n": 144,
+            "neither": 116,
+            "net": -14,
+            "new": 10,
+            "old": 24
+          },
+          "any_follow": {
+            "both": 118,
+            "gain": 0,
+            "loss": 26,
+            "n": 144,
+            "neither": 0,
+            "net": -26,
+            "new": 118,
+            "old": 144
+          },
+          "coherent": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 142,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          },
+          "controls": {
+            "both": 144,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 0,
+            "net": 0,
+            "new": 144,
+            "old": 144
+          },
+          "exact": {
+            "both": 134,
+            "gain": 0,
+            "loss": 0,
+            "n": 144,
+            "neither": 10,
+            "net": 0,
+            "new": 134,
+            "old": 134
+          },
+          "exchanged": {
+            "both": 0,
+            "gain": 15,
+            "loss": 0,
+            "n": 144,
+            "neither": 129,
+            "net": 15,
+            "new": 15,
+            "old": 0
+          },
+          "follow_events": {
+            "both": 482,
+            "gain": 165,
+            "loss": 279,
+            "n": 1152,
+            "neither": 226,
+            "net": -114,
+            "new": 647,
+            "old": 761
+          },
+          "greedy": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 142,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          },
+          "kept": {
+            "both": 122,
+            "gain": 9,
+            "loss": 3,
+            "n": 144,
+            "neither": 10,
+            "net": 6,
+            "new": 131,
+            "old": 125
+          },
+          "kept_opposite_cells": {
+            "both": 264,
+            "gain": 10,
+            "loss": 3,
+            "n": 288,
+            "neither": 11,
+            "net": 7,
+            "new": 274,
+            "old": 267
+          },
+          "kept_own_cells": {
+            "both": 265,
+            "gain": 8,
+            "loss": 4,
+            "n": 288,
+            "neither": 11,
+            "net": 4,
+            "new": 273,
+            "old": 269
+          },
+          "passed": {
+            "both": 0,
+            "gain": 1,
+            "loss": 0,
+            "n": 144,
+            "neither": 143,
+            "net": 1,
+            "new": 1,
+            "old": 0
+          },
+          "stable": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 142,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 144,
+            "neither": 142,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          },
+          "target_opposite": {
+            "both": 0,
+            "gain": 17,
+            "loss": 0,
+            "n": 144,
+            "neither": 127,
+            "net": 17,
+            "new": 17,
+            "old": 0
+          },
+          "target_opposite_cells": {
+            "both": 2,
+            "gain": 66,
+            "loss": 2,
+            "n": 288,
+            "neither": 218,
+            "net": 64,
+            "new": 68,
+            "old": 4
+          },
+          "target_own": {
+            "both": 6,
+            "gain": 5,
+            "loss": 20,
+            "n": 144,
+            "neither": 113,
+            "net": -15,
+            "new": 11,
+            "old": 26
+          },
+          "target_own_cells": {
+            "both": 30,
+            "gain": 18,
+            "loss": 84,
+            "n": 288,
+            "neither": 156,
+            "net": -66,
+            "new": 48,
+            "old": 114
+          }
+        }
+      },
+      "by_noun": {
+        "cameras": {
+          "kept": {
+            "both": 34,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 2,
+            "net": 0,
+            "new": 34,
+            "old": 34
+          },
+          "kept_opposite_cells": {
+            "both": 70,
+            "gain": 0,
+            "loss": 0,
+            "n": 72,
+            "neither": 2,
+            "net": 0,
+            "new": 70,
+            "old": 70
+          },
+          "kept_own_cells": {
+            "both": 70,
+            "gain": 0,
+            "loss": 0,
+            "n": 72,
+            "neither": 2,
+            "net": 0,
+            "new": 70,
+            "old": 70
+          },
+          "passed": {
+            "both": 0,
+            "gain": 1,
+            "loss": 0,
+            "n": 36,
+            "neither": 35,
+            "net": 1,
+            "new": 1,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 1,
+            "loss": 0,
+            "n": 36,
+            "neither": 35,
+            "net": 1,
+            "new": 1,
+            "old": 0
+          }
+        },
+        "erasers": {
+          "kept": {
+            "both": 33,
+            "gain": 1,
+            "loss": 0,
+            "n": 36,
+            "neither": 2,
+            "net": 1,
+            "new": 34,
+            "old": 33
+          },
+          "kept_opposite_cells": {
+            "both": 68,
+            "gain": 1,
+            "loss": 0,
+            "n": 72,
+            "neither": 3,
+            "net": 1,
+            "new": 69,
+            "old": 68
+          },
+          "kept_own_cells": {
+            "both": 69,
+            "gain": 0,
+            "loss": 0,
+            "n": 72,
+            "neither": 3,
+            "net": 0,
+            "new": 69,
+            "old": 69
+          },
+          "passed": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          }
+        },
+        "globes": {
+          "kept": {
+            "both": 32,
+            "gain": 2,
+            "loss": 0,
+            "n": 36,
+            "neither": 2,
+            "net": 2,
+            "new": 34,
+            "old": 32
+          },
+          "kept_opposite_cells": {
+            "both": 68,
+            "gain": 2,
+            "loss": 0,
+            "n": 72,
+            "neither": 2,
+            "net": 2,
+            "new": 70,
+            "old": 68
+          },
+          "kept_own_cells": {
+            "both": 70,
+            "gain": 0,
+            "loss": 0,
+            "n": 72,
+            "neither": 2,
+            "net": 0,
+            "new": 70,
+            "old": 70
+          },
+          "passed": {
+            "both": 0,
+            "gain": 3,
+            "loss": 0,
+            "n": 36,
+            "neither": 33,
+            "net": 3,
+            "new": 3,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 3,
+            "loss": 0,
+            "n": 36,
+            "neither": 33,
+            "net": 3,
+            "new": 3,
+            "old": 0
+          }
+        },
+        "laptops": {
+          "kept": {
+            "both": 35,
+            "gain": 1,
+            "loss": 0,
+            "n": 36,
+            "neither": 0,
+            "net": 1,
+            "new": 36,
+            "old": 35
+          },
+          "kept_opposite_cells": {
+            "both": 71,
+            "gain": 1,
+            "loss": 0,
+            "n": 72,
+            "neither": 0,
+            "net": 1,
+            "new": 72,
+            "old": 71
+          },
+          "kept_own_cells": {
+            "both": 71,
+            "gain": 1,
+            "loss": 0,
+            "n": 72,
+            "neither": 0,
+            "net": 1,
+            "new": 72,
+            "old": 71
+          },
+          "passed": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          }
+        },
+        "paintbrushes": {
+          "kept": {
+            "both": 30,
+            "gain": 3,
+            "loss": 0,
+            "n": 36,
+            "neither": 3,
+            "net": 3,
+            "new": 33,
+            "old": 30
+          },
+          "kept_opposite_cells": {
+            "both": 67,
+            "gain": 2,
+            "loss": 0,
+            "n": 72,
+            "neither": 3,
+            "net": 2,
+            "new": 69,
+            "old": 67
+          },
+          "kept_own_cells": {
+            "both": 64,
+            "gain": 5,
+            "loss": 0,
+            "n": 72,
+            "neither": 3,
+            "net": 5,
+            "new": 69,
+            "old": 64
+          },
+          "passed": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 1,
+            "loss": 0,
+            "n": 36,
+            "neither": 35,
+            "net": 1,
+            "new": 1,
+            "old": 0
+          }
+        },
+        "pawns": {
+          "kept": {
+            "both": 28,
+            "gain": 6,
+            "loss": 1,
+            "n": 36,
+            "neither": 1,
+            "net": 5,
+            "new": 34,
+            "old": 29
+          },
+          "kept_opposite_cells": {
+            "both": 61,
+            "gain": 8,
+            "loss": 2,
+            "n": 72,
+            "neither": 1,
+            "net": 6,
+            "new": 69,
+            "old": 63
+          },
+          "kept_own_cells": {
+            "both": 65,
+            "gain": 4,
+            "loss": 2,
+            "n": 72,
+            "neither": 1,
+            "net": 2,
+            "new": 69,
+            "old": 67
+          },
+          "passed": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 36,
+            "neither": 34,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 36,
+            "neither": 34,
+            "net": 2,
+            "new": 2,
+            "old": 0
+          }
+        },
+        "robots": {
+          "kept": {
+            "both": 22,
+            "gain": 10,
+            "loss": 3,
+            "n": 36,
+            "neither": 1,
+            "net": 7,
+            "new": 32,
+            "old": 25
+          },
+          "kept_opposite_cells": {
+            "both": 57,
+            "gain": 12,
+            "loss": 2,
+            "n": 72,
+            "neither": 1,
+            "net": 10,
+            "new": 69,
+            "old": 59
+          },
+          "kept_own_cells": {
+            "both": 58,
+            "gain": 10,
+            "loss": 3,
+            "n": 72,
+            "neither": 1,
+            "net": 7,
+            "new": 68,
+            "old": 61
+          },
+          "passed": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          }
+        },
+        "telescopes": {
+          "kept": {
+            "both": 32,
+            "gain": 0,
+            "loss": 2,
+            "n": 36,
+            "neither": 2,
+            "net": -2,
+            "new": 32,
+            "old": 34
+          },
+          "kept_opposite_cells": {
+            "both": 67,
+            "gain": 0,
+            "loss": 3,
+            "n": 72,
+            "neither": 2,
+            "net": -3,
+            "new": 67,
+            "old": 70
+          },
+          "kept_own_cells": {
+            "both": 68,
+            "gain": 0,
+            "loss": 2,
+            "n": 72,
+            "neither": 2,
+            "net": -2,
+            "new": 68,
+            "old": 70
+          },
+          "passed": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          },
+          "target": {
+            "both": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 36,
+            "neither": 36,
+            "net": 0,
+            "new": 0,
+            "old": 0
+          }
+        }
+      },
+      "leave_one_out": {
+        "cameras": 5,
+        "erasers": 6,
+        "globes": 3,
+        "laptops": 6,
+        "paintbrushes": 6,
+        "pawns": 4,
+        "robots": 6,
+        "telescopes": 6
+      }
+    },
+    "passed": true
+  }
+}

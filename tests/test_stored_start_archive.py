@@ -74,3 +74,100 @@ class ArchivedWriting(unittest.TestCase):
         labels = [(True, True), (True, False), (False, True), (False, False)]
         self.assertEqual([[misses[i, mode] for mode in labels] for i in FOUR],
                          [[6, 8, 0, 0], [39, 0, 1, 0], [25, 0, 4, 0], [190, 6, 9, 0]])
+
+
+def endpoints(rows, metric):
+    states = Counter((int(a[metric]), int(b[metric])) for a, b in rows)
+    both, gain, loss, neither = [states[ab] for ab in [(1, 1), (0, 1), (1, 0), (0, 0)]]
+    return dict(n=sum(states.values()), old=both+loss, new=both+gain, both=both,
+                gain=gain, loss=loss, net=gain-loss, neither=neither)
+
+
+class ArchivedRead(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.grid = defaultdict(dict)
+        for x in table("pairs"):
+            cell = cls.grid[x["kind"], int(x["s"]), int(x["r"])]
+            if x["key"] in cell:
+                raise ValueError("Duplicate observation")
+            cell[x["key"]] = x
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.grid.clear()
+
+    def test_support(self):
+        self.assertEqual(set(self.grid), set(product(("written", "given"), FOUR, FOUR)))
+        previous = self.grid["written", 0, 0]
+        self.assertEqual(len(previous), 1152)
+        for cell in self.grid.values():
+            self.assertEqual(cell.keys(), previous.keys())
+        self.assertEqual(sum(int(x["passed"]) for x in previous.values()), 98)
+        focus = {k for k, x in previous.items() if x["j"] == "2" and x["exact"] == x["kept"] == "1"}
+        self.assertEqual(len(focus), 252)
+        self.assertEqual(sum(int(previous[k]["target_own"]) for k in focus), 42)
+        self.assertTrue(all(previous[k]["any_follow"] == "1" for k in focus))
+
+    def test_operational_at_same_stored_input(self):
+        result = load("decisions")
+        pairs = [(old, self.grid["written", s, s][k])
+                 for s in (1, 2, 3) for k, old in self.grid["written", s, 0].items()]
+        targeted = [(old, self.grid["written", 0, 3][k])
+                    for k, old in self.grid["written", 0, 0].items() if old["j"] == "2"]
+        for data, values in ((pairs, result["match"]["pooled"]), (targeted, result["preceding"]["on_off"])):
+            for field in ("passed", "target", "kept"):
+                self.assertEqual(endpoints(data, field), values["all"][field])
+                for c in ("0", "1"):
+                    self.assertEqual(endpoints((ab for ab in data if ab[0]["clause"] == c), field),
+                                     values["by_clause"][c][field])
+        self.assertEqual(len(pairs), 3456)
+        self.assertEqual(len(targeted), 288)
+
+    def test_position_contrasts_by_marginal_totals(self):
+        results = load("effects")
+        for kind in ("given", "written"):
+            totals = defaultdict(Counter)
+            for s, r in product(FOUR, repeat=2):
+                for x in self.grid[kind, s, r].values():
+                    j = int(x["j"])
+                    n = x["motion"].count("F")
+                    for effect, label in (("visible", CYCLE[r] == j),
+                                          ("stored", CYCLE[s] == j), ("address", j == 2),
+                                          ("matching", s == r)):
+                        totals[effect][label] += n
+            for effect, tally in totals.items():
+                k = results[kind][effect]
+                change = k["follow_events"] if effect == "matching" else k["all"]
+                self.assertEqual(change["n"], 110592)
+                self.assertEqual(change["new"], 3*tally[True])
+                self.assertEqual(change["old"], tally[False])
+                self.assertEqual(change["net"], change["gain"]-change["loss"])
+
+    def test_reuse_search_without_the_evaluated_clause(self):
+        actual = list(table("reuse"))
+        self.assertEqual(len({(p["s"], p["key"]) for p in actual}), 4608)
+        self.assertEqual(len(actual), 4608)
+        reference, selected, evaluations = [], [], 0
+        for p in actual:
+            s = int(p["s"])
+            old = self.grid["written", s, s][p["key"]]
+            ref = p["key"].rsplit("-c", 1)[0]+f"-c{1-int(old['clause'])}-j{old['j']}"
+            self.assertEqual(p["inspect"], ref)
+            winner = s
+            found = False
+            for step, delta in enumerate((0, 3, 1, 2), 1):
+                r = (s+delta)%4
+                answers = self.grid["written", s, r][ref]["choices"]
+                evaluations += 16
+                if answers in ("00001111"*2, "11110000"*2):
+                    winner, found = r, True
+                    break
+            self.assertEqual((winner, int(found), step*16), (int(p["r"]), int(p["found"]), int(p["queries"])))
+            reference.append(old)
+            selected.append(self.grid["written", s, winner][p["key"]])
+        totals = load("reuse")["all.all"]
+        self.assertEqual(evaluations, totals["cost"])
+        for field in ("passed", "target", "kept"):
+            self.assertEqual(endpoints(zip(reference, selected, strict=True), field),
+                             totals["match_to_choice"][field])
