@@ -1,0 +1,1954 @@
+{
+  "factorial": {
+    "order": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "patterns": {
+      "FFFF": 92,
+      "FFFT": 86,
+      "FFTF": 1,
+      "FFTT": 11,
+      "FTFT": 2
+    }
+  },
+  "orders": {
+    "both1": {
+      "all": {
+        "address_error": 20,
+        "any_later": 24,
+        "first_error": 50,
+        "first_to_menu": 48,
+        "first_to_owner": 50,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 26,
+        "two_with_first": 24,
+        "unknown": 0,
+        "wrong_report": 50
+      },
+      "clause0": {
+        "address_error": 12,
+        "any_later": 15,
+        "first_error": 30,
+        "first_to_menu": 28,
+        "first_to_owner": 30,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 15,
+        "two_with_first": 15,
+        "unknown": 0,
+        "wrong_report": 30
+      },
+      "clause1": {
+        "address_error": 8,
+        "any_later": 9,
+        "first_error": 20,
+        "first_to_menu": 20,
+        "first_to_owner": 20,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 11,
+        "two_with_first": 9,
+        "unknown": 0,
+        "wrong_report": 20
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 0,
+        "any_later": 2,
+        "first_error": 2,
+        "first_to_menu": 0,
+        "first_to_owner": 2,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 2
+      },
+      "menu1_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu1_owner1": {
+        "address_error": 20,
+        "any_later": 22,
+        "first_error": 48,
+        "first_to_menu": 48,
+        "first_to_owner": 48,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 26,
+        "two_with_first": 22,
+        "unknown": 0,
+        "wrong_report": 48
+      },
+      "owner0": {
+        "address_error": 20,
+        "any_later": 22,
+        "first_error": 48,
+        "first_to_menu": 48,
+        "first_to_owner": 48,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 26,
+        "two_with_first": 22,
+        "unknown": 0,
+        "wrong_report": 48
+      },
+      "owner1": {
+        "address_error": 0,
+        "any_later": 2,
+        "first_error": 2,
+        "first_to_menu": 0,
+        "first_to_owner": 2,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 2
+      }
+    },
+    "both2": {
+      "all": {
+        "address_error": 9,
+        "any_later": 34,
+        "first_error": 39,
+        "first_to_menu": 39,
+        "first_to_owner": 31,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 5,
+        "two_with_first": 34,
+        "unknown": 0,
+        "wrong_report": 39
+      },
+      "clause0": {
+        "address_error": 3,
+        "any_later": 14,
+        "first_error": 17,
+        "first_to_menu": 17,
+        "first_to_owner": 15,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 3,
+        "two_with_first": 14,
+        "unknown": 0,
+        "wrong_report": 17
+      },
+      "clause1": {
+        "address_error": 6,
+        "any_later": 20,
+        "first_error": 22,
+        "first_to_menu": 22,
+        "first_to_owner": 16,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 2,
+        "two_with_first": 20,
+        "unknown": 0,
+        "wrong_report": 22
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu1_owner0": {
+        "address_error": 2,
+        "any_later": 8,
+        "first_error": 8,
+        "first_to_menu": 8,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 8,
+        "unknown": 0,
+        "wrong_report": 8
+      },
+      "menu1_owner1": {
+        "address_error": 7,
+        "any_later": 26,
+        "first_error": 31,
+        "first_to_menu": 31,
+        "first_to_owner": 31,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 5,
+        "two_with_first": 26,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "owner0": {
+        "address_error": 7,
+        "any_later": 26,
+        "first_error": 31,
+        "first_to_menu": 31,
+        "first_to_owner": 31,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 5,
+        "two_with_first": 26,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "owner1": {
+        "address_error": 2,
+        "any_later": 8,
+        "first_error": 8,
+        "first_to_menu": 8,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 8,
+        "unknown": 0,
+        "wrong_report": 8
+      }
+    },
+    "both3": {
+      "all": {
+        "address_error": 9,
+        "any_later": 32,
+        "first_error": 56,
+        "first_to_menu": 55,
+        "first_to_owner": 53,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 24,
+        "two_with_first": 32,
+        "unknown": 0,
+        "wrong_report": 56
+      },
+      "clause0": {
+        "address_error": 5,
+        "any_later": 16,
+        "first_error": 27,
+        "first_to_menu": 26,
+        "first_to_owner": 27,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 11,
+        "two_with_first": 16,
+        "unknown": 0,
+        "wrong_report": 27
+      },
+      "clause1": {
+        "address_error": 4,
+        "any_later": 16,
+        "first_error": 29,
+        "first_to_menu": 29,
+        "first_to_owner": 26,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 13,
+        "two_with_first": 16,
+        "unknown": 0,
+        "wrong_report": 29
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner0": {
+        "address_error": 3,
+        "any_later": 3,
+        "first_error": 3,
+        "first_to_menu": 3,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 3,
+        "unknown": 0,
+        "wrong_report": 3
+      },
+      "menu1_owner1": {
+        "address_error": 5,
+        "any_later": 28,
+        "first_error": 52,
+        "first_to_menu": 52,
+        "first_to_owner": 52,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 24,
+        "two_with_first": 28,
+        "unknown": 0,
+        "wrong_report": 52
+      },
+      "owner0": {
+        "address_error": 5,
+        "any_later": 28,
+        "first_error": 52,
+        "first_to_menu": 52,
+        "first_to_owner": 52,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 24,
+        "two_with_first": 28,
+        "unknown": 0,
+        "wrong_report": 52
+      },
+      "owner1": {
+        "address_error": 4,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 3,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 4
+      }
+    },
+    "co_rotate": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 2,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 0,
+        "first_to_owner": 4,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu1_owner0": {
+        "address_error": 9,
+        "any_later": 15,
+        "first_error": 15,
+        "first_to_menu": 15,
+        "first_to_owner": 0,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 15,
+        "unknown": 0,
+        "wrong_report": 15
+      },
+      "menu1_owner1": {
+        "address_error": 85,
+        "any_later": 119,
+        "first_error": 184,
+        "first_to_menu": 184,
+        "first_to_owner": 184,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 65,
+        "two_with_first": 119,
+        "unknown": 0,
+        "wrong_report": 184
+      }
+    },
+    "factorial_all": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 2,
+        "any_later": 2,
+        "first_error": 2,
+        "first_to_menu": 0,
+        "first_to_owner": 2,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 2
+      },
+      "menu1_owner0": {
+        "address_error": 12,
+        "any_later": 12,
+        "first_error": 12,
+        "first_to_menu": 12,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 12,
+        "unknown": 0,
+        "wrong_report": 12
+      },
+      "menu1_owner1": {
+        "address_error": 99,
+        "any_later": 82,
+        "first_error": 99,
+        "first_to_menu": 99,
+        "first_to_owner": 99,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 17,
+        "two_with_first": 82,
+        "unknown": 0,
+        "wrong_report": 99
+      }
+    },
+    "factorial_clause0": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 2,
+        "any_later": 2,
+        "first_error": 2,
+        "first_to_menu": 0,
+        "first_to_owner": 2,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 2
+      },
+      "menu1_owner0": {
+        "address_error": 2,
+        "any_later": 2,
+        "first_error": 2,
+        "first_to_menu": 2,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 2
+      },
+      "menu1_owner1": {
+        "address_error": 45,
+        "any_later": 32,
+        "first_error": 45,
+        "first_to_menu": 45,
+        "first_to_owner": 45,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 13,
+        "two_with_first": 32,
+        "unknown": 0,
+        "wrong_report": 45
+      }
+    },
+    "factorial_clause1": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu1_owner0": {
+        "address_error": 10,
+        "any_later": 10,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 10
+      },
+      "menu1_owner1": {
+        "address_error": 54,
+        "any_later": 50,
+        "first_error": 54,
+        "first_to_menu": 54,
+        "first_to_owner": 54,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 4,
+        "two_with_first": 50,
+        "unknown": 0,
+        "wrong_report": 54
+      }
+    },
+    "factorial_row_name0": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner0": {
+        "address_error": 8,
+        "any_later": 8,
+        "first_error": 8,
+        "first_to_menu": 8,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 8,
+        "unknown": 0,
+        "wrong_report": 8
+      },
+      "menu1_owner1": {
+        "address_error": 46,
+        "any_later": 39,
+        "first_error": 46,
+        "first_to_menu": 46,
+        "first_to_owner": 46,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 7,
+        "two_with_first": 39,
+        "unknown": 0,
+        "wrong_report": 46
+      }
+    },
+    "factorial_row_name1": {
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner0": {
+        "address_error": 4,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 4,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu1_owner1": {
+        "address_error": 53,
+        "any_later": 43,
+        "first_error": 53,
+        "first_to_menu": 53,
+        "first_to_owner": 53,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 10,
+        "two_with_first": 43,
+        "unknown": 0,
+        "wrong_report": 53
+      }
+    },
+    "input1": {
+      "all": {
+        "address_error": 29,
+        "any_later": 34,
+        "first_error": 29,
+        "first_to_menu": 27,
+        "first_to_owner": 27,
+        "n": 384,
+        "noncanonical": 5,
+        "only_first": 5,
+        "two_with_first": 24,
+        "unknown": 0,
+        "wrong_report": 44
+      },
+      "clause0": {
+        "address_error": 16,
+        "any_later": 19,
+        "first_error": 16,
+        "first_to_menu": 14,
+        "first_to_owner": 16,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 2,
+        "two_with_first": 14,
+        "unknown": 0,
+        "wrong_report": 22
+      },
+      "clause1": {
+        "address_error": 13,
+        "any_later": 15,
+        "first_error": 13,
+        "first_to_menu": 13,
+        "first_to_owner": 11,
+        "n": 192,
+        "noncanonical": 4,
+        "only_first": 3,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 22
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 4,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu0_owner1": {
+        "address_error": 2,
+        "any_later": 4,
+        "first_error": 2,
+        "first_to_menu": 0,
+        "first_to_owner": 2,
+        "n": 96,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 5
+      },
+      "menu1_owner0": {
+        "address_error": 2,
+        "any_later": 4,
+        "first_error": 2,
+        "first_to_menu": 2,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu1_owner1": {
+        "address_error": 25,
+        "any_later": 22,
+        "first_error": 25,
+        "first_to_menu": 25,
+        "first_to_owner": 25,
+        "n": 96,
+        "noncanonical": 4,
+        "only_first": 5,
+        "two_with_first": 20,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "owner0": {
+        "address_error": 25,
+        "any_later": 26,
+        "first_error": 25,
+        "first_to_menu": 25,
+        "first_to_owner": 25,
+        "n": 192,
+        "noncanonical": 4,
+        "only_first": 5,
+        "two_with_first": 20,
+        "unknown": 0,
+        "wrong_report": 35
+      },
+      "owner1": {
+        "address_error": 4,
+        "any_later": 8,
+        "first_error": 4,
+        "first_to_menu": 2,
+        "first_to_owner": 2,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 9
+      }
+    },
+    "input2": {
+      "all": {
+        "address_error": 11,
+        "any_later": 42,
+        "first_error": 11,
+        "first_to_menu": 10,
+        "first_to_owner": 11,
+        "n": 384,
+        "noncanonical": 2,
+        "only_first": 0,
+        "two_with_first": 11,
+        "unknown": 0,
+        "wrong_report": 44
+      },
+      "clause0": {
+        "address_error": 1,
+        "any_later": 19,
+        "first_error": 1,
+        "first_to_menu": 1,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 19
+      },
+      "clause1": {
+        "address_error": 10,
+        "any_later": 23,
+        "first_error": 10,
+        "first_to_menu": 9,
+        "first_to_owner": 10,
+        "n": 192,
+        "noncanonical": 2,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 25
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 6,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 6,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 7
+      },
+      "menu1_owner0": {
+        "address_error": 0,
+        "any_later": 8,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 8
+      },
+      "menu1_owner1": {
+        "address_error": 10,
+        "any_later": 22,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 96,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 23
+      },
+      "owner0": {
+        "address_error": 10,
+        "any_later": 28,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 29
+      },
+      "owner1": {
+        "address_error": 1,
+        "any_later": 14,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 15
+      }
+    },
+    "input3": {
+      "all": {
+        "address_error": 52,
+        "any_later": 61,
+        "first_error": 52,
+        "first_to_menu": 52,
+        "first_to_owner": 48,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 52,
+        "unknown": 0,
+        "wrong_report": 61
+      },
+      "clause0": {
+        "address_error": 26,
+        "any_later": 29,
+        "first_error": 26,
+        "first_to_menu": 26,
+        "first_to_owner": 24,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 26,
+        "unknown": 0,
+        "wrong_report": 29
+      },
+      "clause1": {
+        "address_error": 26,
+        "any_later": 32,
+        "first_error": 26,
+        "first_to_menu": 26,
+        "first_to_owner": 24,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 26,
+        "unknown": 0,
+        "wrong_report": 32
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 6,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "menu0_owner1": {
+        "address_error": 0,
+        "any_later": 3,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 3
+      },
+      "menu1_owner0": {
+        "address_error": 4,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 4,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu1_owner1": {
+        "address_error": 48,
+        "any_later": 48,
+        "first_error": 48,
+        "first_to_menu": 48,
+        "first_to_owner": 48,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 48,
+        "unknown": 0,
+        "wrong_report": 48
+      },
+      "owner0": {
+        "address_error": 48,
+        "any_later": 54,
+        "first_error": 48,
+        "first_to_menu": 48,
+        "first_to_owner": 48,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 48,
+        "unknown": 0,
+        "wrong_report": 54
+      },
+      "owner1": {
+        "address_error": 4,
+        "any_later": 7,
+        "first_error": 4,
+        "first_to_menu": 4,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 7
+      }
+    },
+    "menu": {
+      "all": {
+        "address_error": 55,
+        "any_later": 48,
+        "first_error": 55,
+        "first_to_menu": 54,
+        "first_to_owner": 47,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 7,
+        "two_with_first": 48,
+        "unknown": 0,
+        "wrong_report": 55
+      },
+      "clause0": {
+        "address_error": 22,
+        "any_later": 17,
+        "first_error": 22,
+        "first_to_menu": 21,
+        "first_to_owner": 21,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 5,
+        "two_with_first": 17,
+        "unknown": 0,
+        "wrong_report": 22
+      },
+      "clause1": {
+        "address_error": 33,
+        "any_later": 31,
+        "first_error": 33,
+        "first_to_menu": 33,
+        "first_to_owner": 26,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 2,
+        "two_with_first": 31,
+        "unknown": 0,
+        "wrong_report": 33
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner0": {
+        "address_error": 8,
+        "any_later": 8,
+        "first_error": 8,
+        "first_to_menu": 8,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 8,
+        "unknown": 0,
+        "wrong_report": 8
+      },
+      "menu1_owner1": {
+        "address_error": 46,
+        "any_later": 39,
+        "first_error": 46,
+        "first_to_menu": 46,
+        "first_to_owner": 46,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 7,
+        "two_with_first": 39,
+        "unknown": 0,
+        "wrong_report": 46
+      },
+      "owner0": {
+        "address_error": 9,
+        "any_later": 9,
+        "first_error": 9,
+        "first_to_menu": 8,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 9,
+        "unknown": 0,
+        "wrong_report": 9
+      },
+      "owner1": {
+        "address_error": 46,
+        "any_later": 39,
+        "first_error": 46,
+        "first_to_menu": 46,
+        "first_to_owner": 46,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 7,
+        "two_with_first": 39,
+        "unknown": 0,
+        "wrong_report": 46
+      }
+    },
+    "original": {
+      "all": {
+        "address_error": 58,
+        "any_later": 48,
+        "first_error": 58,
+        "first_to_menu": 57,
+        "first_to_owner": 54,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 10,
+        "two_with_first": 48,
+        "unknown": 0,
+        "wrong_report": 58
+      },
+      "clause0": {
+        "address_error": 27,
+        "any_later": 19,
+        "first_error": 27,
+        "first_to_menu": 26,
+        "first_to_owner": 26,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 8,
+        "two_with_first": 19,
+        "unknown": 0,
+        "wrong_report": 27
+      },
+      "clause1": {
+        "address_error": 31,
+        "any_later": 29,
+        "first_error": 31,
+        "first_to_menu": 31,
+        "first_to_owner": 28,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 2,
+        "two_with_first": 29,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 1,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 0,
+        "first_to_owner": 1,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner0": {
+        "address_error": 4,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 4,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 4
+      },
+      "menu1_owner1": {
+        "address_error": 53,
+        "any_later": 43,
+        "first_error": 53,
+        "first_to_menu": 53,
+        "first_to_owner": 53,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 10,
+        "two_with_first": 43,
+        "unknown": 0,
+        "wrong_report": 53
+      },
+      "owner0": {
+        "address_error": 53,
+        "any_later": 43,
+        "first_error": 53,
+        "first_to_menu": 53,
+        "first_to_owner": 53,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 10,
+        "two_with_first": 43,
+        "unknown": 0,
+        "wrong_report": 53
+      },
+      "owner1": {
+        "address_error": 5,
+        "any_later": 5,
+        "first_error": 5,
+        "first_to_menu": 4,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 5,
+        "unknown": 0,
+        "wrong_report": 5
+      }
+    },
+    "output1": {
+      "all": {
+        "address_error": 0,
+        "any_later": 5,
+        "first_error": 6,
+        "first_to_menu": 6,
+        "first_to_owner": 6,
+        "n": 384,
+        "noncanonical": 1,
+        "only_first": 1,
+        "two_with_first": 5,
+        "unknown": 0,
+        "wrong_report": 7
+      },
+      "clause0": {
+        "address_error": 0,
+        "any_later": 1,
+        "first_error": 1,
+        "first_to_menu": 1,
+        "first_to_owner": 1,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "clause1": {
+        "address_error": 0,
+        "any_later": 4,
+        "first_error": 5,
+        "first_to_menu": 5,
+        "first_to_owner": 5,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 1,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu1_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 1
+      },
+      "menu1_owner1": {
+        "address_error": 0,
+        "any_later": 5,
+        "first_error": 6,
+        "first_to_menu": 6,
+        "first_to_owner": 6,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 1,
+        "two_with_first": 5,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "owner0": {
+        "address_error": 0,
+        "any_later": 5,
+        "first_error": 6,
+        "first_to_menu": 6,
+        "first_to_owner": 6,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 1,
+        "two_with_first": 5,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "owner1": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 1
+      }
+    },
+    "output2": {
+      "all": {
+        "address_error": 77,
+        "any_later": 82,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 384,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 83
+      },
+      "clause0": {
+        "address_error": 31,
+        "any_later": 31,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "clause1": {
+        "address_error": 46,
+        "any_later": 51,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 52
+      },
+      "menu0_owner0": {
+        "address_error": 19,
+        "any_later": 19,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 19
+      },
+      "menu0_owner1": {
+        "address_error": 15,
+        "any_later": 15,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 15
+      },
+      "menu1_owner0": {
+        "address_error": 19,
+        "any_later": 20,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 20
+      },
+      "menu1_owner1": {
+        "address_error": 24,
+        "any_later": 28,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 96,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 29
+      },
+      "owner0": {
+        "address_error": 43,
+        "any_later": 47,
+        "first_error": 10,
+        "first_to_menu": 10,
+        "first_to_owner": 10,
+        "n": 192,
+        "noncanonical": 1,
+        "only_first": 0,
+        "two_with_first": 10,
+        "unknown": 0,
+        "wrong_report": 48
+      },
+      "owner1": {
+        "address_error": 34,
+        "any_later": 35,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 35
+      }
+    },
+    "output3": {
+      "all": {
+        "address_error": 28,
+        "any_later": 30,
+        "first_error": 22,
+        "first_to_menu": 18,
+        "first_to_owner": 20,
+        "n": 384,
+        "noncanonical": 0,
+        "only_first": 18,
+        "two_with_first": 4,
+        "unknown": 0,
+        "wrong_report": 48
+      },
+      "clause0": {
+        "address_error": 13,
+        "any_later": 14,
+        "first_error": 6,
+        "first_to_menu": 3,
+        "first_to_owner": 5,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 5,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 19
+      },
+      "clause1": {
+        "address_error": 15,
+        "any_later": 16,
+        "first_error": 16,
+        "first_to_menu": 15,
+        "first_to_owner": 15,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 13,
+        "two_with_first": 3,
+        "unknown": 0,
+        "wrong_report": 29
+      },
+      "menu0_owner0": {
+        "address_error": 0,
+        "any_later": 0,
+        "first_error": 0,
+        "first_to_menu": 0,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 0,
+        "two_with_first": 0,
+        "unknown": 0,
+        "wrong_report": 0
+      },
+      "menu0_owner1": {
+        "address_error": 2,
+        "any_later": 4,
+        "first_error": 4,
+        "first_to_menu": 0,
+        "first_to_owner": 4,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 2,
+        "two_with_first": 2,
+        "unknown": 0,
+        "wrong_report": 6
+      },
+      "menu1_owner0": {
+        "address_error": 10,
+        "any_later": 10,
+        "first_error": 2,
+        "first_to_menu": 2,
+        "first_to_owner": 0,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 1,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 11
+      },
+      "menu1_owner1": {
+        "address_error": 16,
+        "any_later": 16,
+        "first_error": 16,
+        "first_to_menu": 16,
+        "first_to_owner": 16,
+        "n": 96,
+        "noncanonical": 0,
+        "only_first": 15,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "owner0": {
+        "address_error": 16,
+        "any_later": 16,
+        "first_error": 16,
+        "first_to_menu": 16,
+        "first_to_owner": 16,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 15,
+        "two_with_first": 1,
+        "unknown": 0,
+        "wrong_report": 31
+      },
+      "owner1": {
+        "address_error": 12,
+        "any_later": 14,
+        "first_error": 6,
+        "first_to_menu": 2,
+        "first_to_owner": 4,
+        "n": 192,
+        "noncanonical": 0,
+        "only_first": 3,
+        "two_with_first": 3,
+        "unknown": 0,
+        "wrong_report": 17
+      }
+    }
+  },
+  "repeated_row": {
+    "all": {
+      "first": {
+        "error": 203,
+        "n": 1536,
+        "unknown": 0
+      },
+      "later": {
+        "error": 138,
+        "n": 4608,
+        "unknown": 0
+      }
+    },
+    "menu0_owner0": {
+      "first": {
+        "error": 0,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 119,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "menu0_owner1": {
+      "first": {
+        "error": 4,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 15,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "menu1_owner0": {
+      "first": {
+        "error": 15,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 4,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "menu1_owner1": {
+      "first": {
+        "error": 184,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 0,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "row0": {
+      "first": {
+        "error": 50,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 38,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "row1": {
+      "first": {
+        "error": 39,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 43,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "row2": {
+      "first": {
+        "error": 58,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 38,
+        "n": 1152,
+        "unknown": 0
+      }
+    },
+    "row3": {
+      "first": {
+        "error": 56,
+        "n": 384,
+        "unknown": 0
+      },
+      "later": {
+        "error": 19,
+        "n": 1152,
+        "unknown": 0
+      }
+    }
+  },
+  "transitions": {
+    "original_326": {
+      "both1": {
+        "address_error": 20,
+        "exact": 284,
+        "first_error": 42,
+        "n": 326,
+        "neither_error": 284,
+        "syntax_error": 0
+      },
+      "both2": {
+        "address_error": 9,
+        "exact": 313,
+        "first_error": 13,
+        "n": 326,
+        "neither_error": 313,
+        "syntax_error": 0
+      },
+      "both3": {
+        "address_error": 9,
+        "exact": 276,
+        "first_error": 50,
+        "n": 326,
+        "neither_error": 276,
+        "syntax_error": 0
+      },
+      "input1": {
+        "address_error": 15,
+        "exact": 299,
+        "first_error": 15,
+        "n": 326,
+        "neither_error": 311,
+        "syntax_error": 4
+      },
+      "input2": {
+        "address_error": 6,
+        "exact": 293,
+        "first_error": 6,
+        "n": 326,
+        "neither_error": 320,
+        "syntax_error": 2
+      },
+      "input3": {
+        "address_error": 23,
+        "exact": 295,
+        "first_error": 23,
+        "n": 326,
+        "neither_error": 303,
+        "syntax_error": 0
+      },
+      "menu": {
+        "address_error": 53,
+        "exact": 273,
+        "first_error": 53,
+        "n": 326,
+        "neither_error": 273,
+        "syntax_error": 0
+      },
+      "output1": {
+        "address_error": 0,
+        "exact": 319,
+        "first_error": 6,
+        "n": 326,
+        "neither_error": 320,
+        "syntax_error": 1
+      },
+      "output2": {
+        "address_error": 59,
+        "exact": 261,
+        "first_error": 10,
+        "n": 326,
+        "neither_error": 263,
+        "syntax_error": 1
+      },
+      "output3": {
+        "address_error": 13,
+        "exact": 293,
+        "first_error": 22,
+        "n": 326,
+        "neither_error": 293,
+        "syntax_error": 0
+      }
+    },
+    "original_58": {
+      "both1": {
+        "address_error": 0,
+        "exact": 50,
+        "first_error": 8,
+        "n": 58,
+        "neither_error": 50,
+        "syntax_error": 0
+      },
+      "both2": {
+        "address_error": 0,
+        "exact": 32,
+        "first_error": 26,
+        "n": 58,
+        "neither_error": 32,
+        "syntax_error": 0
+      },
+      "both3": {
+        "address_error": 0,
+        "exact": 52,
+        "first_error": 6,
+        "n": 58,
+        "neither_error": 52,
+        "syntax_error": 0
+      },
+      "input1": {
+        "address_error": 14,
+        "exact": 41,
+        "first_error": 14,
+        "n": 58,
+        "neither_error": 44,
+        "syntax_error": 1
+      },
+      "input2": {
+        "address_error": 5,
+        "exact": 47,
+        "first_error": 5,
+        "n": 58,
+        "neither_error": 53,
+        "syntax_error": 0
+      },
+      "input3": {
+        "address_error": 29,
+        "exact": 28,
+        "first_error": 29,
+        "n": 58,
+        "neither_error": 29,
+        "syntax_error": 0
+      },
+      "menu": {
+        "address_error": 2,
+        "exact": 56,
+        "first_error": 2,
+        "n": 58,
+        "neither_error": 56,
+        "syntax_error": 0
+      },
+      "output1": {
+        "address_error": 0,
+        "exact": 58,
+        "first_error": 0,
+        "n": 58,
+        "neither_error": 58,
+        "syntax_error": 0
+      },
+      "output2": {
+        "address_error": 18,
+        "exact": 40,
+        "first_error": 0,
+        "n": 58,
+        "neither_error": 40,
+        "syntax_error": 0
+      },
+      "output3": {
+        "address_error": 15,
+        "exact": 43,
+        "first_error": 0,
+        "n": 58,
+        "neither_error": 43,
+        "syntax_error": 0
+      }
+    },
+    "rotation": {
+      "all": {
+        "both_bad": 40,
+        "first_wrong": 145,
+        "n": 1152,
+        "new_first_only": 40,
+        "prior_wrong": 174,
+        "same_address_error": 0
+      },
+      "changed": {
+        "both_bad": 0,
+        "first_wrong": 88,
+        "n": 768,
+        "new_first_only": 0,
+        "prior_wrong": 116,
+        "same_address_error": 0
+      },
+      "same": {
+        "both_bad": 40,
+        "first_wrong": 57,
+        "n": 384,
+        "new_first_only": 40,
+        "prior_wrong": 58,
+        "same_address_error": 0
+      }
+    }
+  }
+}

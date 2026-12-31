@@ -1,0 +1,691 @@
+{
+  "groups": {
+    "all": {
+      "balanced_relations": {
+        "different_next": 48,
+        "different_original": 5,
+        "same_correct": 319
+      },
+      "both_calls": 768,
+      "both_tokens": 29378,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 185
+        },
+        "2": {
+          "misses": 0,
+          "n": 199
+        }
+      },
+      "exact": 384,
+      "n": 384,
+      "next_tokens": 14690,
+      "oracle": 384,
+      "relations": {
+        "different_next": 58,
+        "different_original": 6,
+        "format": 1,
+        "same_correct": 319
+      },
+      "skipped": 185,
+      "staged_calls": 583,
+      "staged_tokens": 22314
+    },
+    "clause.0": {
+      "balanced_relations": {
+        "different_next": 19,
+        "different_original": 1,
+        "same_correct": 164
+      },
+      "both_calls": 384,
+      "both_tokens": 14688,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 95
+        },
+        "2": {
+          "misses": 0,
+          "n": 97
+        }
+      },
+      "exact": 192,
+      "n": 192,
+      "next_tokens": 7344,
+      "oracle": 192,
+      "relations": {
+        "different_next": 27,
+        "different_original": 1,
+        "same_correct": 164
+      },
+      "skipped": 95,
+      "staged_calls": 289,
+      "staged_tokens": 11056
+    },
+    "clause.1": {
+      "balanced_relations": {
+        "different_next": 29,
+        "different_original": 4,
+        "same_correct": 155
+      },
+      "both_calls": 384,
+      "both_tokens": 14690,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 90
+        },
+        "2": {
+          "misses": 0,
+          "n": 102
+        }
+      },
+      "exact": 192,
+      "n": 192,
+      "next_tokens": 7346,
+      "oracle": 192,
+      "relations": {
+        "different_next": 31,
+        "different_original": 5,
+        "format": 1,
+        "same_correct": 155
+      },
+      "skipped": 90,
+      "staged_calls": 294,
+      "staged_tokens": 11258
+    },
+    "noun.binoculars": {
+      "balanced_relations": {
+        "same_correct": 24
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "same_correct": 24
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.blenders": {
+      "balanced_relations": {
+        "different_next": 4,
+        "same_correct": 20
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 4,
+        "same_correct": 20
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1440
+    },
+    "noun.clipboards": {
+      "balanced_relations": {
+        "different_next": 1,
+        "different_original": 1,
+        "same_correct": 20
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 11
+        },
+        "2": {
+          "misses": 0,
+          "n": 13
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 3,
+        "different_original": 1,
+        "same_correct": 20
+      },
+      "skipped": 11,
+      "staged_calls": 37,
+      "staged_tokens": 1480
+    },
+    "noun.doorbells": {
+      "balanced_relations": {
+        "different_next": 1,
+        "same_correct": 23
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 1,
+        "same_correct": 23
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1440
+    },
+    "noun.flashlights": {
+      "balanced_relations": {
+        "different_next": 4,
+        "different_original": 1,
+        "same_correct": 19
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 11
+        },
+        "2": {
+          "misses": 0,
+          "n": 13
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 4,
+        "different_original": 1,
+        "same_correct": 19
+      },
+      "skipped": 11,
+      "staged_calls": 37,
+      "staged_tokens": 1480
+    },
+    "noun.hammers": {
+      "balanced_relations": {
+        "different_next": 2,
+        "same_correct": 21
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "different_next": 3,
+        "same_correct": 21
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.keychains": {
+      "balanced_relations": {
+        "different_next": 1,
+        "same_correct": 20
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 11
+        },
+        "2": {
+          "misses": 0,
+          "n": 13
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 3,
+        "different_original": 1,
+        "same_correct": 20
+      },
+      "skipped": 11,
+      "staged_calls": 37,
+      "staged_tokens": 1480
+    },
+    "noun.microscopes": {
+      "balanced_relations": {
+        "different_next": 3,
+        "different_original": 2,
+        "same_correct": 19
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 10
+        },
+        "2": {
+          "misses": 0,
+          "n": 14
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 3,
+        "different_original": 2,
+        "same_correct": 19
+      },
+      "skipped": 10,
+      "staged_calls": 38,
+      "staged_tokens": 1520
+    },
+    "noun.projectors": {
+      "balanced_relations": {
+        "same_correct": 24
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "same_correct": 24
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.radios": {
+      "balanced_relations": {
+        "different_next": 6,
+        "same_correct": 17
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "different_next": 7,
+        "same_correct": 17
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.satellites": {
+      "balanced_relations": {
+        "different_next": 7,
+        "same_correct": 17
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "different_next": 7,
+        "same_correct": 17
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.stopwatches": {
+      "balanced_relations": {
+        "different_next": 5,
+        "same_correct": 18
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 6,
+        "same_correct": 18
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1440
+    },
+    "noun.tablets": {
+      "balanced_relations": {
+        "different_next": 5,
+        "same_correct": 18
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "different_next": 6,
+        "same_correct": 18
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.thermometers": {
+      "balanced_relations": {
+        "same_correct": 24
+      },
+      "both_calls": 48,
+      "both_tokens": 1728,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 864,
+      "oracle": 24,
+      "relations": {
+        "same_correct": 24
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1296
+    },
+    "noun.toasters": {
+      "balanced_relations": {
+        "different_next": 7,
+        "same_correct": 16
+      },
+      "both_calls": 48,
+      "both_tokens": 1920,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 12
+        },
+        "2": {
+          "misses": 0,
+          "n": 12
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 960,
+      "oracle": 24,
+      "relations": {
+        "different_next": 8,
+        "same_correct": 16
+      },
+      "skipped": 12,
+      "staged_calls": 36,
+      "staged_tokens": 1440
+    },
+    "noun.typewriters": {
+      "balanced_relations": {
+        "different_next": 2,
+        "different_original": 1,
+        "same_correct": 19
+      },
+      "both_calls": 48,
+      "both_tokens": 1922,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 10
+        },
+        "2": {
+          "misses": 0,
+          "n": 14
+        }
+      },
+      "exact": 24,
+      "n": 24,
+      "next_tokens": 962,
+      "oracle": 24,
+      "relations": {
+        "different_next": 3,
+        "different_original": 1,
+        "format": 1,
+        "same_correct": 19
+      },
+      "skipped": 10,
+      "staged_calls": 38,
+      "staged_tokens": 1522
+    },
+    "pair.black white": {
+      "balanced_relations": {
+        "different_next": 16,
+        "different_original": 3,
+        "same_correct": 76
+      },
+      "both_calls": 192,
+      "both_tokens": 7680,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 45
+        },
+        "2": {
+          "misses": 0,
+          "n": 51
+        }
+      },
+      "exact": 96,
+      "n": 96,
+      "next_tokens": 3840,
+      "oracle": 96,
+      "relations": {
+        "different_next": 17,
+        "different_original": 3,
+        "same_correct": 76
+      },
+      "skipped": 45,
+      "staged_calls": 147,
+      "staged_tokens": 5880
+    },
+    "pair.green yellow": {
+      "balanced_relations": {
+        "different_next": 1,
+        "same_correct": 95
+      },
+      "both_calls": 192,
+      "both_tokens": 7104,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 48
+        },
+        "2": {
+          "misses": 0,
+          "n": 48
+        }
+      },
+      "exact": 96,
+      "n": 96,
+      "next_tokens": 3552,
+      "oracle": 96,
+      "relations": {
+        "different_next": 1,
+        "same_correct": 95
+      },
+      "skipped": 48,
+      "staged_calls": 144,
+      "staged_tokens": 5328
+    },
+    "pair.large small": {
+      "balanced_relations": {
+        "different_next": 25,
+        "same_correct": 68
+      },
+      "both_calls": 192,
+      "both_tokens": 7104,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 48
+        },
+        "2": {
+          "misses": 0,
+          "n": 48
+        }
+      },
+      "exact": 96,
+      "n": 96,
+      "next_tokens": 3552,
+      "oracle": 96,
+      "relations": {
+        "different_next": 28,
+        "same_correct": 68
+      },
+      "skipped": 48,
+      "staged_calls": 144,
+      "staged_tokens": 5328
+    },
+    "pair.red blue": {
+      "balanced_relations": {
+        "different_next": 6,
+        "different_original": 2,
+        "same_correct": 80
+      },
+      "both_calls": 192,
+      "both_tokens": 7490,
+      "by_calls": {
+        "1": {
+          "misses": 0,
+          "n": 44
+        },
+        "2": {
+          "misses": 0,
+          "n": 52
+        }
+      },
+      "exact": 96,
+      "n": 96,
+      "next_tokens": 3746,
+      "oracle": 96,
+      "relations": {
+        "different_next": 12,
+        "different_original": 3,
+        "format": 1,
+        "same_correct": 80
+      },
+      "skipped": 44,
+      "staged_calls": 148,
+      "staged_tokens": 5778
+    }
+  },
+  "oracle_quartets": 96,
+  "quartets": 96,
+  "selected_quartets": 96
+}

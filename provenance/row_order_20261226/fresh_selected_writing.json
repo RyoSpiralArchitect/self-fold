@@ -1,0 +1,492 @@
+{
+  "cases": {
+    "all": {
+      "cue": 1140,
+      "mirror": 1145,
+      "n": 1152,
+      "original": 943,
+      "reset": 1138,
+      "syntax": 1138
+    },
+    "clause": {
+      "0": {
+        "cue": 573,
+        "mirror": 575,
+        "n": 576,
+        "original": 462,
+        "reset": 573,
+        "syntax": 573
+      },
+      "1": {
+        "cue": 567,
+        "mirror": 570,
+        "n": 576,
+        "original": 481,
+        "reset": 565,
+        "syntax": 565
+      }
+    },
+    "donor": {
+      "0": {
+        "cue": 572,
+        "mirror": 570,
+        "n": 576,
+        "original": 378,
+        "reset": 570,
+        "syntax": 570
+      },
+      "1": {
+        "cue": 568,
+        "mirror": 575,
+        "n": 576,
+        "original": 565,
+        "reset": 568,
+        "syntax": 568
+      }
+    },
+    "mask": {
+      "10": {
+        "cue": 184,
+        "mirror": 191,
+        "n": 192,
+        "original": 191,
+        "reset": 184,
+        "syntax": 184
+      },
+      "12": {
+        "cue": 192,
+        "mirror": 192,
+        "n": 192,
+        "original": 116,
+        "reset": 192,
+        "syntax": 192
+      },
+      "3": {
+        "cue": 192,
+        "mirror": 192,
+        "n": 192,
+        "original": 187,
+        "reset": 192,
+        "syntax": 192
+      },
+      "5": {
+        "cue": 188,
+        "mirror": 186,
+        "n": 192,
+        "original": 137,
+        "reset": 186,
+        "syntax": 186
+      },
+      "6": {
+        "cue": 192,
+        "mirror": 192,
+        "n": 192,
+        "original": 123,
+        "reset": 192,
+        "syntax": 192
+      },
+      "9": {
+        "cue": 192,
+        "mirror": 192,
+        "n": 192,
+        "original": 189,
+        "reset": 192,
+        "syntax": 192
+      }
+    },
+    "noun": {
+      "cameras": {
+        "cue": 142,
+        "mirror": 143,
+        "n": 144,
+        "original": 121,
+        "reset": 142,
+        "syntax": 142
+      },
+      "erasers": {
+        "cue": 142,
+        "mirror": 142,
+        "n": 144,
+        "original": 119,
+        "reset": 141,
+        "syntax": 141
+      },
+      "globes": {
+        "cue": 142,
+        "mirror": 144,
+        "n": 144,
+        "original": 115,
+        "reset": 142,
+        "syntax": 142
+      },
+      "laptops": {
+        "cue": 144,
+        "mirror": 144,
+        "n": 144,
+        "original": 123,
+        "reset": 144,
+        "syntax": 144
+      },
+      "paintbrushes": {
+        "cue": 141,
+        "mirror": 142,
+        "n": 144,
+        "original": 113,
+        "reset": 141,
+        "syntax": 141
+      },
+      "pawns": {
+        "cue": 143,
+        "mirror": 144,
+        "n": 144,
+        "original": 113,
+        "reset": 143,
+        "syntax": 143
+      },
+      "robots": {
+        "cue": 143,
+        "mirror": 144,
+        "n": 144,
+        "original": 122,
+        "reset": 143,
+        "syntax": 143
+      },
+      "telescopes": {
+        "cue": 143,
+        "mirror": 142,
+        "n": 144,
+        "original": 117,
+        "reset": 142,
+        "syntax": 142
+      }
+    }
+  },
+  "changes": {
+    "mirror": {
+      "quartet": {
+        "both": 275,
+        "gain": 2,
+        "loss": 6,
+        "n": 288,
+        "neither": 5
+      },
+      "single": {
+        "both": 1138,
+        "gain": 2,
+        "loss": 7,
+        "n": 1152,
+        "neither": 5
+      }
+    },
+    "original": {
+      "quartet": {
+        "both": 90,
+        "gain": 187,
+        "loss": 0,
+        "n": 288,
+        "neither": 11
+      },
+      "single": {
+        "both": 936,
+        "gain": 204,
+        "loss": 7,
+        "n": 1152,
+        "neither": 5
+      }
+    },
+    "reset": {
+      "quartet": {
+        "both": 275,
+        "gain": 2,
+        "loss": 0,
+        "n": 288,
+        "neither": 11
+      },
+      "single": {
+        "both": 1138,
+        "gain": 2,
+        "loss": 0,
+        "n": 1152,
+        "neither": 12
+      }
+    },
+    "syntax": {
+      "quartet": {
+        "both": 275,
+        "gain": 2,
+        "loss": 0,
+        "n": 288,
+        "neither": 11
+      },
+      "single": {
+        "both": 1138,
+        "gain": 2,
+        "loss": 0,
+        "n": 1152,
+        "neither": 12
+      }
+    }
+  },
+  "denominator": 16,
+  "expected_numerator": 2904,
+  "passed": false,
+  "quartet": {
+    "adjectives": {
+      "big little": {
+        "cue": 48,
+        "mirror": 48,
+        "n": 48,
+        "original": 2,
+        "reset": 48,
+        "syntax": 48
+      },
+      "black white": {
+        "cue": 46,
+        "mirror": 45,
+        "n": 48,
+        "original": 11,
+        "reset": 45,
+        "syntax": 45
+      },
+      "green yellow": {
+        "cue": 48,
+        "mirror": 48,
+        "n": 48,
+        "original": 46,
+        "reset": 48,
+        "syntax": 48
+      },
+      "large small": {
+        "cue": 48,
+        "mirror": 48,
+        "n": 48,
+        "original": 11,
+        "reset": 48,
+        "syntax": 48
+      },
+      "red blue": {
+        "cue": 47,
+        "mirror": 46,
+        "n": 48,
+        "original": 15,
+        "reset": 46,
+        "syntax": 46
+      },
+      "wide narrow": {
+        "cue": 40,
+        "mirror": 46,
+        "n": 48,
+        "original": 5,
+        "reset": 40,
+        "syntax": 40
+      }
+    },
+    "all": {
+      "cue": 277,
+      "mirror": 281,
+      "n": 288,
+      "original": 90,
+      "reset": 275,
+      "syntax": 275
+    },
+    "clause": {
+      "0": {
+        "cue": 141,
+        "mirror": 143,
+        "n": 144,
+        "original": 37,
+        "reset": 141,
+        "syntax": 141
+      },
+      "1": {
+        "cue": 136,
+        "mirror": 138,
+        "n": 144,
+        "original": 53,
+        "reset": 134,
+        "syntax": 134
+      }
+    },
+    "mask": {
+      "3": {
+        "cue": 96,
+        "mirror": 96,
+        "n": 96,
+        "original": 22,
+        "reset": 96,
+        "syntax": 96
+      },
+      "5": {
+        "cue": 85,
+        "mirror": 89,
+        "n": 96,
+        "original": 41,
+        "reset": 83,
+        "syntax": 83
+      },
+      "6": {
+        "cue": 96,
+        "mirror": 96,
+        "n": 96,
+        "original": 27,
+        "reset": 96,
+        "syntax": 96
+      }
+    },
+    "noun": {
+      "cameras": {
+        "cue": 34,
+        "mirror": 35,
+        "n": 36,
+        "original": 14,
+        "reset": 34,
+        "syntax": 34
+      },
+      "erasers": {
+        "cue": 35,
+        "mirror": 34,
+        "n": 36,
+        "original": 11,
+        "reset": 34,
+        "syntax": 34
+      },
+      "globes": {
+        "cue": 34,
+        "mirror": 36,
+        "n": 36,
+        "original": 10,
+        "reset": 34,
+        "syntax": 34
+      },
+      "laptops": {
+        "cue": 36,
+        "mirror": 36,
+        "n": 36,
+        "original": 16,
+        "reset": 36,
+        "syntax": 36
+      },
+      "paintbrushes": {
+        "cue": 33,
+        "mirror": 34,
+        "n": 36,
+        "original": 5,
+        "reset": 33,
+        "syntax": 33
+      },
+      "pawns": {
+        "cue": 35,
+        "mirror": 36,
+        "n": 36,
+        "original": 9,
+        "reset": 35,
+        "syntax": 35
+      },
+      "robots": {
+        "cue": 35,
+        "mirror": 36,
+        "n": 36,
+        "original": 15,
+        "reset": 35,
+        "syntax": 35
+      },
+      "telescopes": {
+        "cue": 35,
+        "mirror": 34,
+        "n": 36,
+        "original": 10,
+        "reset": 34,
+        "syntax": 34
+      }
+    }
+  },
+  "switches": {
+    "cue": 2,
+    "mirror": 7,
+    "original": 1152,
+    "reset": 0,
+    "syntax": 0
+  },
+  "vs_format": {
+    "checks": {
+      "all": {
+        "both": 275,
+        "gain": 2,
+        "loss": 0,
+        "n": 288,
+        "neither": 11
+      },
+      "clause0": {
+        "both": 141,
+        "gain": 0,
+        "loss": 0,
+        "n": 144,
+        "neither": 3
+      },
+      "clause1": {
+        "both": 134,
+        "gain": 2,
+        "loss": 0,
+        "n": 144,
+        "neither": 8
+      },
+      "omit_cameras": {
+        "both": 241,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 9
+      },
+      "omit_erasers": {
+        "both": 241,
+        "gain": 1,
+        "loss": 0,
+        "n": 252,
+        "neither": 10
+      },
+      "omit_globes": {
+        "both": 241,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 9
+      },
+      "omit_laptops": {
+        "both": 239,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 11
+      },
+      "omit_paintbrushes": {
+        "both": 242,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 8
+      },
+      "omit_pawns": {
+        "both": 240,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 10
+      },
+      "omit_robots": {
+        "both": 240,
+        "gain": 2,
+        "loss": 0,
+        "n": 252,
+        "neither": 10
+      },
+      "omit_telescopes": {
+        "both": 241,
+        "gain": 1,
+        "loss": 0,
+        "n": 252,
+        "neither": 10
+      }
+    },
+    "passed": false
+  }
+}

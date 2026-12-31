@@ -1,0 +1,278 @@
+{
+  "auxiliary": {
+    "cases": {
+      "gains": 3,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 384,
+      "neither": 1,
+      "oracle": 383,
+      "original": 342,
+      "picked": 383,
+      "shifted": 380
+    },
+    "disagreement": {
+      "00": {
+        "both": 339
+      },
+      "01": {
+        "only_original": 3
+      },
+      "10": {
+        "only_shifted": 36
+      },
+      "11": {
+        "neither": 1,
+        "only_shifted": 5
+      }
+    },
+    "errors": {
+      "original": {
+        "same_names_at_starts": 1,
+        "wrong": 42,
+        "wrong_first": 42,
+        "wrong_first_to_default": 37
+      },
+      "shifted": {
+        "same_names_at_starts": 4,
+        "wrong": 4,
+        "wrong_first": 4,
+        "wrong_first_to_default": 4
+      }
+    },
+    "quartets": {
+      "gains": 3,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 96,
+      "neither": 1,
+      "oracle": 95,
+      "original": 63,
+      "picked": 95,
+      "shifted": 92
+    }
+  },
+  "development_1": {
+    "cases": {
+      "gains": 7,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 384,
+      "neither": 0,
+      "oracle": 384,
+      "original": 326,
+      "picked": 384,
+      "shifted": 377
+    },
+    "disagreement": {
+      "00": {
+        "both": 319
+      },
+      "01": {
+        "only_original": 6
+      },
+      "10": {
+        "only_shifted": 47
+      },
+      "11": {
+        "only_shifted": 11
+      },
+      "malformed": {
+        "only_original": 1
+      }
+    },
+    "errors": {
+      "original": {
+        "same_names_at_starts": 10,
+        "wrong": 58,
+        "wrong_first": 58,
+        "wrong_first_to_default": 54
+      },
+      "shifted": {
+        "same_names_at_starts": 7,
+        "wrong": 7,
+        "wrong_first": 6,
+        "wrong_first_to_default": 6
+      }
+    },
+    "quartets": {
+      "gains": 6,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 96,
+      "neither": 0,
+      "oracle": 96,
+      "original": 43,
+      "picked": 96,
+      "shifted": 90
+    }
+  },
+  "development_2": {
+    "cases": {
+      "gains": 5,
+      "losses": 0,
+      "lost_available": 60,
+      "n": 384,
+      "neither": 18,
+      "oracle": 366,
+      "original": 326,
+      "picked": 306,
+      "shifted": 301
+    },
+    "disagreement": {
+      "00": {
+        "both": 261,
+        "neither": 18,
+        "only_original": 1
+      },
+      "01": {
+        "only_original": 4
+      },
+      "10": {
+        "only_original": 53,
+        "only_shifted": 15
+      },
+      "11": {
+        "only_original": 6,
+        "only_shifted": 25
+      },
+      "malformed": {
+        "only_original": 1
+      }
+    },
+    "errors": {
+      "original": {
+        "same_names_at_starts": 27,
+        "wrong": 58,
+        "wrong_first": 58,
+        "wrong_first_to_default": 54
+      },
+      "shifted": {
+        "same_names_at_starts": 69,
+        "wrong": 83,
+        "wrong_first": 10,
+        "wrong_first_to_default": 10
+      }
+    },
+    "quartets": {
+      "gains": 4,
+      "losses": 0,
+      "lost_available": 23,
+      "n": 96,
+      "neither": 16,
+      "oracle": 80,
+      "original": 43,
+      "picked": 57,
+      "shifted": 53
+    }
+  },
+  "development_3": {
+    "cases": {
+      "gains": 20,
+      "losses": 0,
+      "lost_available": 13,
+      "n": 384,
+      "neither": 15,
+      "oracle": 369,
+      "original": 326,
+      "picked": 356,
+      "shifted": 336
+    },
+    "disagreement": {
+      "00": {
+        "both": 293,
+        "neither": 15
+      },
+      "01": {
+        "only_original": 20
+      },
+      "10": {
+        "only_original": 11,
+        "only_shifted": 31
+      },
+      "11": {
+        "only_original": 2,
+        "only_shifted": 12
+      }
+    },
+    "errors": {
+      "original": {
+        "same_names_at_starts": 21,
+        "wrong": 58,
+        "wrong_first": 58,
+        "wrong_first_to_default": 54
+      },
+      "shifted": {
+        "same_names_at_starts": 26,
+        "wrong": 48,
+        "wrong_first": 22,
+        "wrong_first_to_default": 20
+      }
+    },
+    "quartets": {
+      "gains": 17,
+      "losses": 0,
+      "lost_available": 3,
+      "n": 96,
+      "neither": 15,
+      "oracle": 81,
+      "original": 43,
+      "picked": 78,
+      "shifted": 61
+    }
+  },
+  "primary": {
+    "cases": {
+      "gains": 9,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 1152,
+      "neither": 5,
+      "oracle": 1147,
+      "original": 943,
+      "picked": 1147,
+      "shifted": 1138
+    },
+    "disagreement": {
+      "00": {
+        "both": 934,
+        "neither": 1
+      },
+      "01": {
+        "only_original": 9
+      },
+      "10": {
+        "only_shifted": 156
+      },
+      "11": {
+        "neither": 4,
+        "only_shifted": 48
+      }
+    },
+    "errors": {
+      "original": {
+        "same_names_at_starts": 56,
+        "wrong": 209,
+        "wrong_first": 208,
+        "wrong_first_to_default": 206
+      },
+      "shifted": {
+        "same_names_at_starts": 14,
+        "wrong": 14,
+        "wrong_first": 14,
+        "wrong_first_to_default": 14
+      }
+    },
+    "quartets": {
+      "gains": 8,
+      "losses": 0,
+      "lost_available": 0,
+      "n": 288,
+      "neither": 5,
+      "oracle": 283,
+      "original": 90,
+      "picked": 283,
+      "shifted": 275
+    }
+  }
+}

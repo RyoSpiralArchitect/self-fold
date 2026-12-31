@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>書き始めと、編集後の判断 ｜ SELF-FOLD 35</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#435f6d;--rule:#ced9dc;--paper:#f6f7f4;--sea:#00645e;--pale:#e1f3eb;--fire:#9d3e1a;--vanilla:#fff1d8;--dim:#e5edf1}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.76 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#122c39;color:white;border-top:6px solid #6bd6ba}
+header>div,main,footer{max-width:1180px;padding:0 36px;margin:auto}
+header>div{padding-top:27px;padding-bottom:29px}
+h1,h2,h3,p{margin:0 0 .58em}
+h1{font-size:clamp(24px,3vw,35px);line-height:1.55;letter-spacing:.015em;margin:.2em 0}
+h2{font-size:clamp(20px,2.4vw,25px);line-height:1.55}
+h3{font-size:17px}
+p{max-width:910px}
+header p{color:#dbe5e8;margin:0}
+.label,.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:720;color:var(--sea)}
+header .eyebrow{color:#a7eddc;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #acbfc6;border-radius:7px;min-height:40px;padding:6px 12px}
+button{font-weight:620}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{color:white;background:#125358;border-color:#125358}
+button:focus-visible,select:focus-visible{outline:3px solid #dc8e3b;outline-offset:3px}
+section>article,.panel{padding:24px 26px;background:#fff;border:1px solid var(--rule);border-radius:13px;margin:17px 0;min-width:0}
+[hidden]{display:none!important}
+.cols,.numbers,.fields{display:grid;gap:15px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols>*{min-width:0}
+.numbers{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin:17px 0}
+.num{padding:13px 15px;border-radius:8px;background:#e8eff2}
+.num strong{display:block;font-size:24px;font-weight:690;line-height:1.38;color:#103548}
+.num span,.note,footer{color:var(--muted);font-size:13px}
+.num.good{background:var(--pale)}
+.num.good strong,.ok{color:var(--sea)}
+.num.warn{background:var(--vanilla)}
+.num.warn strong,.miss{color:var(--fire)}
+.fields{grid-template-columns:repeat(auto-fit,minmax(134px,1fr));margin:15px 0}
+label{font-size:13px;font-weight:600;min-width:0}
+select{display:block;margin-top:3px;width:100%;font-size:15px;font-weight:400;padding:6px}
+.scroll{overflow:auto;max-width:100%;margin:12px 0}
+table{width:100%;text-align:right;border-spacing:0;border-collapse:separate;font-size:14px;white-space:nowrap;line-height:1.6}
+th,td{padding:8px 11px;border-bottom:1px solid #dde5e4}
+th{font-weight:570;background:#f0f4f4;color:#344f5c}
+tr>*:first-child{text-align:left}
+tbody tr:hover{background:#f1f7f6}
+tbody th{background:transparent;color:var(--ink)}
+td.hit{background:#d6f1e4;color:#035848;font-weight:bold}
+td.error{background:#ffdfca;color:#812c12}
+.heat td{border:2px solid white;text-align:center;border-radius:5px;font-weight:630}
+.heat thead th:not(:first-child){text-align:center}
+.heat small{font-weight:400}
+blockquote,.answer{background:#eff7f4;border-left:3px solid var(--sea);padding:11px 15px;margin:15px 0;overflow-wrap:anywhere}
+pre{margin:6px 0 12px;font:14px/1.9 ui-monospace,Menlo,monospace;background:#eff3f5;border-radius:9px;padding:14px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{display:block}
+pre .bad{background:#ffdecd;color:#822b0d;font-weight:610}
+.inset{font-size:14px}
+.legend{color:var(--muted);font-size:13px}
+.legend b{margin-right:5px}
+footer{padding-top:6px;padding-bottom:36px}
+#examples{display:flex;gap:6px;flex-wrap:wrap}
+#examples button{font-size:13px}
+em{font-style:normal;font-weight:660;color:var(--sea)}
+small{font-size:12px}
+@media(max-width:780px){
+header>div,main,footer{padding-left:15px;padding-right:15px}
+section>article,.panel{padding:16px}
+.cols{grid-template-columns:1fr;gap:8px}
+.fields,.numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.num{padding:10px}
+.num strong{font-size:20px}
+nav button{flex:1 1 43%;padding:6px 5px}
+th,td{padding:7px 8px}
+}
+@media(max-width:440px){body{font-size:14px}.fields{grid-template-columns:1fr 1fr}.num span{font-size:12px}.num strong{font-size:18px}pre{font-size:12px}table{font-size:13px}.heat td,.heat th{padding:6px 4px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}header p,header .eyebrow{color:var(--ink)}nav,#examples{display:none}.scroll{overflow:visible}section>article{break-inside:avoid}select{appearance:none}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow"><span>SELF-FOLD &nbsp; / &nbsp; 35</span><span>Gemma 2 9B IT &nbsp; · &nbsp; 凍結 &nbsp; · &nbsp; 追加学習 0回</span></div>
+<h1>書き始めを替えると、何が残る？</h1>
+<p>四つの場面で同じ行動を取る二人。ふだんの既定だけが逆だ。ある一行を既定に戻すとき、答えが分かれるのはその行だけでよい。</p>
+</div></header>
+<main>
+<nav id="tabs" aria-label="実験の切り替え"></nav>
+<section id="write"></section>
+<section id="read" hidden></section>
+<section id="transfer" hidden></section>
+<section id="case" hidden></section>
+<noscript>グラフの切り替えには JavaScript を有効にしてください。</noscript>
+</main>
+<footer>SELF-FOLD 35　｜　保存済みの報告と判断を表示。外部通信は行いません。各試行は同じ表や名詞を繰り返し使います。独立な標本数と区別してお読みください。</footer>
+<script id="data" type="application/json">/*PAYLOAD*/</script>
+<script>/*SOURCE*/</script>
+</body></html>
