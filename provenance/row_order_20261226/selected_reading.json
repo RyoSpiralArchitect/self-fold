@@ -1,0 +1,668 @@
+{
+  "all_top": {
+    "cue": 94,
+    "mirror": 94,
+    "original": 11,
+    "reset": 93,
+    "syntax": 93
+  },
+  "both_clauses": {
+    "cue": 28,
+    "mirror": 28,
+    "original": 0,
+    "reset": 28,
+    "syntax": 28
+  },
+  "both_clauses_n": 576,
+  "counts": {
+    "adjectives": {
+      "big little": {
+        "cue": 47,
+        "mirror": 47,
+        "n": 192,
+        "original": 2,
+        "reset": 47,
+        "syntax": 47
+      },
+      "black white": {
+        "cue": 8,
+        "mirror": 7,
+        "n": 192,
+        "original": 2,
+        "reset": 7,
+        "syntax": 7
+      },
+      "green yellow": {
+        "cue": 0,
+        "mirror": 0,
+        "n": 192,
+        "original": 0,
+        "reset": 0,
+        "syntax": 0
+      },
+      "large small": {
+        "cue": 34,
+        "mirror": 34,
+        "n": 192,
+        "original": 6,
+        "reset": 34,
+        "syntax": 34
+      },
+      "red blue": {
+        "cue": 1,
+        "mirror": 1,
+        "n": 192,
+        "original": 0,
+        "reset": 1,
+        "syntax": 1
+      },
+      "wide narrow": {
+        "cue": 9,
+        "mirror": 10,
+        "n": 192,
+        "original": 2,
+        "reset": 9,
+        "syntax": 9
+      }
+    },
+    "all": {
+      "cue": 99,
+      "mirror": 99,
+      "n": 1152,
+      "original": 12,
+      "reset": 98,
+      "syntax": 98
+    },
+    "clause": {
+      "0": {
+        "cue": 44,
+        "mirror": 44,
+        "n": 576,
+        "original": 1,
+        "reset": 44,
+        "syntax": 44
+      },
+      "1": {
+        "cue": 55,
+        "mirror": 55,
+        "n": 576,
+        "original": 11,
+        "reset": 54,
+        "syntax": 54
+      }
+    },
+    "j": {
+      "0": {
+        "cue": 37,
+        "mirror": 38,
+        "n": 288,
+        "original": 5,
+        "reset": 37,
+        "syntax": 37
+      },
+      "1": {
+        "cue": 53,
+        "mirror": 53,
+        "n": 288,
+        "original": 5,
+        "reset": 53,
+        "syntax": 53
+      },
+      "2": {
+        "cue": 0,
+        "mirror": 0,
+        "n": 288,
+        "original": 0,
+        "reset": 0,
+        "syntax": 0
+      },
+      "3": {
+        "cue": 9,
+        "mirror": 8,
+        "n": 288,
+        "original": 2,
+        "reset": 8,
+        "syntax": 8
+      }
+    },
+    "mask": {
+      "3": {
+        "cue": 48,
+        "mirror": 48,
+        "n": 384,
+        "original": 3,
+        "reset": 48,
+        "syntax": 48
+      },
+      "5": {
+        "cue": 21,
+        "mirror": 21,
+        "n": 384,
+        "original": 3,
+        "reset": 20,
+        "syntax": 20
+      },
+      "6": {
+        "cue": 30,
+        "mirror": 30,
+        "n": 384,
+        "original": 6,
+        "reset": 30,
+        "syntax": 30
+      }
+    },
+    "noun": {
+      "cameras": {
+        "cue": 12,
+        "mirror": 12,
+        "n": 144,
+        "original": 3,
+        "reset": 12,
+        "syntax": 12
+      },
+      "erasers": {
+        "cue": 12,
+        "mirror": 12,
+        "n": 144,
+        "original": 0,
+        "reset": 12,
+        "syntax": 12
+      },
+      "globes": {
+        "cue": 21,
+        "mirror": 21,
+        "n": 144,
+        "original": 1,
+        "reset": 21,
+        "syntax": 21
+      },
+      "laptops": {
+        "cue": 7,
+        "mirror": 7,
+        "n": 144,
+        "original": 0,
+        "reset": 7,
+        "syntax": 7
+      },
+      "paintbrushes": {
+        "cue": 6,
+        "mirror": 6,
+        "n": 144,
+        "original": 0,
+        "reset": 6,
+        "syntax": 6
+      },
+      "pawns": {
+        "cue": 15,
+        "mirror": 16,
+        "n": 144,
+        "original": 4,
+        "reset": 15,
+        "syntax": 15
+      },
+      "robots": {
+        "cue": 13,
+        "mirror": 13,
+        "n": 144,
+        "original": 1,
+        "reset": 13,
+        "syntax": 13
+      },
+      "telescopes": {
+        "cue": 13,
+        "mirror": 12,
+        "n": 144,
+        "original": 3,
+        "reset": 12,
+        "syntax": 12
+      }
+    }
+  },
+  "denominator": 16,
+  "expected_numerator": 872,
+  "paired": {
+    "mirror": {
+      "paired": {
+        "both": 98,
+        "gain": 1,
+        "loss": 1,
+        "n": 1152,
+        "neither": 1052
+      },
+      "passed": false,
+      "shifts": {
+        "opposite": {
+          "complete": {
+            "both": 449,
+            "gain": 1,
+            "loss": 9,
+            "n": 2304,
+            "neither": 1845
+          },
+          "protected": {
+            "both": 2126,
+            "gain": 8,
+            "loss": 27,
+            "n": 2304,
+            "neither": 143
+          },
+          "target": {
+            "both": 479,
+            "gain": 8,
+            "loss": 6,
+            "n": 2304,
+            "neither": 1811
+          }
+        },
+        "own": {
+          "complete": {
+            "both": 1181,
+            "gain": 6,
+            "loss": 11,
+            "n": 2304,
+            "neither": 1106
+          },
+          "protected": {
+            "both": 2136,
+            "gain": 8,
+            "loss": 26,
+            "n": 2304,
+            "neither": 134
+          },
+          "target": {
+            "both": 1275,
+            "gain": 7,
+            "loss": 4,
+            "n": 2304,
+            "neither": 1018
+          }
+        }
+      }
+    },
+    "original": {
+      "paired": {
+        "both": 12,
+        "gain": 87,
+        "loss": 0,
+        "n": 1152,
+        "neither": 1053
+      },
+      "passed": true,
+      "shifts": {
+        "opposite": {
+          "complete": {
+            "both": 260,
+            "gain": 190,
+            "loss": 39,
+            "n": 2304,
+            "neither": 1815
+          },
+          "protected": {
+            "both": 1418,
+            "gain": 716,
+            "loss": 27,
+            "n": 2304,
+            "neither": 143
+          },
+          "target": {
+            "both": 469,
+            "gain": 18,
+            "loss": 349,
+            "n": 2304,
+            "neither": 1468
+          }
+        },
+        "own": {
+          "complete": {
+            "both": 761,
+            "gain": 426,
+            "loss": 23,
+            "n": 2304,
+            "neither": 1094
+          },
+          "protected": {
+            "both": 1425,
+            "gain": 719,
+            "loss": 26,
+            "n": 2304,
+            "neither": 134
+          },
+          "target": {
+            "both": 1207,
+            "gain": 75,
+            "loss": 158,
+            "n": 2304,
+            "neither": 864
+          }
+        }
+      }
+    },
+    "reset": {
+      "paired": {
+        "both": 98,
+        "gain": 1,
+        "loss": 0,
+        "n": 1152,
+        "neither": 1053
+      },
+      "passed": true,
+      "shifts": {
+        "opposite": {
+          "complete": {
+            "both": 449,
+            "gain": 1,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1854
+          },
+          "protected": {
+            "both": 2126,
+            "gain": 8,
+            "loss": 0,
+            "n": 2304,
+            "neither": 170
+          },
+          "target": {
+            "both": 486,
+            "gain": 1,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1817
+          }
+        },
+        "own": {
+          "complete": {
+            "both": 1181,
+            "gain": 6,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1117
+          },
+          "protected": {
+            "both": 2136,
+            "gain": 8,
+            "loss": 0,
+            "n": 2304,
+            "neither": 160
+          },
+          "target": {
+            "both": 1282,
+            "gain": 0,
+            "loss": 1,
+            "n": 2304,
+            "neither": 1021
+          }
+        }
+      }
+    },
+    "syntax": {
+      "paired": {
+        "both": 98,
+        "gain": 1,
+        "loss": 0,
+        "n": 1152,
+        "neither": 1053
+      },
+      "passed": true,
+      "shifts": {
+        "opposite": {
+          "complete": {
+            "both": 449,
+            "gain": 1,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1854
+          },
+          "protected": {
+            "both": 2126,
+            "gain": 8,
+            "loss": 0,
+            "n": 2304,
+            "neither": 170
+          },
+          "target": {
+            "both": 486,
+            "gain": 1,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1817
+          }
+        },
+        "own": {
+          "complete": {
+            "both": 1181,
+            "gain": 6,
+            "loss": 0,
+            "n": 2304,
+            "neither": 1117
+          },
+          "protected": {
+            "both": 2136,
+            "gain": 8,
+            "loss": 0,
+            "n": 2304,
+            "neither": 160
+          },
+          "target": {
+            "both": 1282,
+            "gain": 0,
+            "loss": 1,
+            "n": 2304,
+            "neither": 1021
+          }
+        }
+      }
+    }
+  },
+  "passed": true,
+  "unfiltered": {
+    "cue": {
+      "opposite": {
+        "complete": 450,
+        "greedy_complete": 451,
+        "greedy_hits": 32990,
+        "greedy_other": 95,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 25,
+          "inverse": 42,
+          "mixed": 455,
+          "opposite_initial": 71,
+          "owner": 487,
+          "ties": 45,
+          "unchanged": 1179
+        },
+        "protected": 2134,
+        "protected_hits": 27295,
+        "target": 487,
+        "target_hits": 5727,
+        "ties": 68
+      },
+      "own": {
+        "complete": 1187,
+        "greedy_complete": 1185,
+        "greedy_hits": 35159,
+        "greedy_other": 56,
+        "n": 2304,
+        "patterns": {
+          "mixed": 619,
+          "owner": 1282,
+          "ties": 59,
+          "unchanged": 344
+        },
+        "protected": 2144,
+        "protected_hits": 27351,
+        "target": 1282,
+        "target_hits": 7824,
+        "ties": 73
+      }
+    },
+    "mirror": {
+      "opposite": {
+        "complete": 458,
+        "greedy_complete": 459,
+        "greedy_hits": 33041,
+        "greedy_other": 95,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 25,
+          "inverse": 43,
+          "mixed": 454,
+          "opposite_initial": 68,
+          "owner": 485,
+          "ties": 48,
+          "unchanged": 1181
+        },
+        "protected": 2153,
+        "protected_hits": 27354,
+        "target": 485,
+        "target_hits": 5718,
+        "ties": 71
+      },
+      "own": {
+        "complete": 1192,
+        "greedy_complete": 1190,
+        "greedy_hits": 35215,
+        "greedy_other": 57,
+        "n": 2304,
+        "patterns": {
+          "mixed": 622,
+          "owner": 1279,
+          "ties": 58,
+          "unchanged": 345
+        },
+        "protected": 2162,
+        "protected_hits": 27409,
+        "target": 1279,
+        "target_hits": 7822,
+        "ties": 72
+      }
+    },
+    "original": {
+      "opposite": {
+        "complete": 299,
+        "greedy_complete": 295,
+        "greedy_hits": 31503,
+        "greedy_other": 87,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 11,
+          "inverse": 47,
+          "mixed": 425,
+          "opposite_initial": 57,
+          "owner": 818,
+          "ties": 38,
+          "unchanged": 908
+        },
+        "protected": 1445,
+        "protected_hits": 25158,
+        "target": 818,
+        "target_hits": 6371,
+        "ties": 61
+      },
+      "own": {
+        "complete": 784,
+        "greedy_complete": 779,
+        "greedy_hits": 33129,
+        "greedy_other": 60,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 2,
+          "inverse": 2,
+          "mixed": 549,
+          "opposite_initial": 8,
+          "owner": 1365,
+          "ties": 58,
+          "unchanged": 320
+        },
+        "protected": 1451,
+        "protected_hits": 25248,
+        "target": 1365,
+        "target_hits": 7898,
+        "ties": 67
+      }
+    },
+    "reset": {
+      "opposite": {
+        "complete": 449,
+        "greedy_complete": 450,
+        "greedy_hits": 32960,
+        "greedy_other": 95,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 25,
+          "inverse": 43,
+          "mixed": 454,
+          "opposite_initial": 72,
+          "owner": 486,
+          "ties": 47,
+          "unchanged": 1177
+        },
+        "protected": 2126,
+        "protected_hits": 27271,
+        "target": 486,
+        "target_hits": 5720,
+        "ties": 70
+      },
+      "own": {
+        "complete": 1181,
+        "greedy_complete": 1179,
+        "greedy_hits": 35136,
+        "greedy_other": 56,
+        "n": 2304,
+        "patterns": {
+          "mixed": 618,
+          "owner": 1283,
+          "ties": 59,
+          "unchanged": 344
+        },
+        "protected": 2136,
+        "protected_hits": 27327,
+        "target": 1283,
+        "target_hits": 7825,
+        "ties": 73
+      }
+    },
+    "syntax": {
+      "opposite": {
+        "complete": 449,
+        "greedy_complete": 450,
+        "greedy_hits": 32960,
+        "greedy_other": 95,
+        "n": 2304,
+        "patterns": {
+          "constant_label": 25,
+          "inverse": 43,
+          "mixed": 454,
+          "opposite_initial": 72,
+          "owner": 486,
+          "ties": 47,
+          "unchanged": 1177
+        },
+        "protected": 2126,
+        "protected_hits": 27271,
+        "target": 486,
+        "target_hits": 5720,
+        "ties": 70
+      },
+      "own": {
+        "complete": 1181,
+        "greedy_complete": 1179,
+        "greedy_hits": 35136,
+        "greedy_other": 56,
+        "n": 2304,
+        "patterns": {
+          "mixed": 618,
+          "owner": 1283,
+          "ties": 59,
+          "unchanged": 344
+        },
+        "protected": 2136,
+        "protected_hits": 27327,
+        "target": 1283,
+        "target_hits": 7825,
+        "ties": 73
+      }
+    }
+  }
+}
