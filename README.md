@@ -16,7 +16,9 @@ With the table visible, one update on selected examples improved the 9B writer f
 
 ## Experiments
 
-**[Which default survives an edit?](docs/EDIT_EVIDENCE.md)** A saved four-update intervention moved edits correctly in 41 of 46 eligible directions, up from 13 with direct copying. Across that replication and six later studies, a rule given the destination could reconstruct 4,044 of 4,056 eligible donor targets by using the first name in the other walker’s two role sentences. The note traces the evidence and proposes a test to separate the cues.
+**[Which default survives an edit?](docs/EDIT_EVIDENCE.md)** A saved four-update intervention moved edits correctly in 41 of 46 eligible directions, up from 13 with direct copying. Across that replication and six later studies, a rule given the destination could reconstruct 4,044 of 4,056 eligible donor targets by using the first name in the other walker’s two role sentences. The note explains why these cues needed separating.
+
+**[Which state supplies the default?](provenance/role_sources_20261226/RESULTS.md)** With only four rows visible, changing the supplier of four cache positions reversed both owners’ destination answers while preserving all other rows in 954 of 2,304 directions with the saved gains, up from 69 with copying. The supplier had already completed the destination edit. The switch survived on both the original and the complementary table in [115 directions across seven nouns](provenance/role_sources_review_20261231/README.md). In a separate test without a transplant, two of 384 pairs followed both a swapped self-written report and the internal default. The compact direct route still failed.
 
 [Follow the December studies](docs/EXPERIMENTS_DECEMBER.md) on how to test the model’s own answers before learning from them.
 
