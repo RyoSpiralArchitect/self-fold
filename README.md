@@ -20,7 +20,7 @@ With the table visible, one update on selected examples improved the 9B writer f
 
 **[Which state supplies the default?](provenance/role_sources_20261226/RESULTS.md)** With only four rows visible, changing the supplier of four cache positions reversed both owners’ destination answers while preserving all other rows in 954 of 2,304 directions with the saved gains, up from 69 with copying. The supplier had already completed the destination edit. In a separate test without a transplant, two of 384 pairs followed both a swapped self-written report and the internal default. The compact direct route still failed.
 
-**[Write one row later, then restore the order](provenance/row_order_20261226/RESULTS.md)** On eight new nouns, changing the requested writing order and restoring it before reading raised complete exchanges from 12 to 98 of 1,152 pairs. In 77 of 87 gains, the edited row was already right. The model recovered the other three rows. This used a four-line report and 30 positions from an edit of the full policy.
+**[Write one row later, then restore the order](provenance/row_order_20261226/RESULTS.md)** On eight new nouns, changing the requested writing order and restoring it before reading raised complete exchanges from 12 to 98 of 1,152 pairs. In 77 of 87 gains, the edited row was already right. The model recovered the other three rows. This used a four-line report and 30 positions from an edit of the full policy. [Which reads were shared?](provenance/row_order_review_20261231/README.md)
 
 [Follow the December studies](docs/EXPERIMENTS_DECEMBER.md) on how to test the model’s own answers before learning from them.
 
