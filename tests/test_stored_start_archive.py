@@ -109,6 +109,41 @@ class ArchivedRead(unittest.TestCase):
         self.assertEqual(sum(int(previous[k]["target_own"]) for k in focus), 42)
         self.assertTrue(all(previous[k]["any_follow"] == "1" for k in focus))
 
+    def test_follow_requires_both_tables(self):
+        counts = defaultdict(Counter)
+        for s, r in product(FOUR, repeat=2):
+            for x in self.grid["given", s, r].values():
+                j = int(x["j"])
+                group = counts[CYCLE[r] == j]
+                for index in range(8):
+                    # The first four comparisons use the initial assignment,
+                    # the last four use its complement as the internal origin.
+                    original = ((int(x["mask"]) >> j) & 1) ^ (index // 4)
+                    a, b = x["choices"][2*index:2*index+2]
+                    group["n"] += 1
+                    group["follow"] += a == str(original) and b == str(1-original)
+                    group["replacement_only"] += b == str(1-original)
+        self.assertEqual(counts[True], dict(n=36864, follow=25840, replacement_only=31475))
+        self.assertEqual(counts[False], dict(n=110592, follow=51531, replacement_only=75552))
+
+    def test_keep_the_original_and_recover_the_opposite(self):
+        # Within each origin the two owners have defaults 0 and 1,
+        # each tested in both answer orders. Alternate the two displays.
+        def passes(row, flip):
+            return row["choices"][flip::2] == "00110011"
+
+        before = self.grid["written", 0, 0]
+        after = self.grid["written", 0, 3]
+        keys = [k for k, x in before.items() if x["j"] == "2" and x["exact"] == x["kept"] == "1"
+                and passes(x, 0)]
+        self.assertEqual(len(keys), 42)
+        self.assertFalse(any(passes(before[k], 1) for k in keys))
+        self.assertTrue(all(after[k]["kept"] == "1" for k in keys))
+        joint = Counter((passes(after[k], 0), passes(after[k], 1)) for k in keys)
+        self.assertEqual(joint, {(True, True): 5, (True, False): 9,
+                                 (False, True): 13, (False, False): 15})
+        self.assertEqual(sum(int(after[k]["passed"]) for k in keys), 5)
+
     def test_operational_at_same_stored_input(self):
         result = load("decisions")
         pairs = [(old, self.grid["written", s, s][k])

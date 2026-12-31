@@ -2,7 +2,9 @@
 
 [日本語](EDIT_EVIDENCE.ja.md) · [Study index](EXPERIMENTS_DECEMBER.md) · [Preprint v1.2.1](../paper/working.md)
 
-*Development note after study 33. The last section preserves the original proposal. [Study 34](../provenance/role_sources_20261226/RESULTS.md) now reports the three-source intervention and a separate test without a transplant.*
+*Development note after study 33. The last section preserves the original proposal.*
+
+Since then, [study 34](../provenance/role_sources_20261226/RESULTS.md) separated the three sources of a default and tested self-written reports without a transplant. Changing [how the model wrote and read those reports](../provenance/row_order_20261226/RESULTS.md) mostly restored the three unedited answers. [Changing which row appeared first](../provenance/stored_start_20261227/RESULTS.md) exposed a remaining problem. The model could recover the edited answer on a replacement table while losing it on the original. Its own answers can flag a discrepancy, but deciding which answer to teach still needs a separate check.
 
 Two walkers take the same route in each of four situations. For one, the river is the default. For the other, it is the alternative. Ask both to use their default in a particular situation and their answers must diverge there. What must pass from one computation to the next for both to answer correctly?
 

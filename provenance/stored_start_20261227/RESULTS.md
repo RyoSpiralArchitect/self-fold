@@ -7,14 +7,14 @@ We tell each to restore one row to their own default. Just before
 asking questions, we can replace the table with its complement.
 **Three rows should follow the table. The edited row should resist it.**
 
-The strongest displacement followed the **first row visible at question
-time**. Even with correct supplied reports, the edited answer followed
-the displayed assignment in 70.1% of comparisons when visible first,
-against 46.6% elsewhere. This held in direction at every address.
-Moving one vulnerable row to second in the display gave six new
-complete exchanges. A broader proposal to restore every saved order
-lost 59 on balance. Most pairs still had no fully correct destination
-in any of the sixteen orders.
+The **first row visible at question time** was hardest to override.
+Even with correct supplied reports, the edited answer switched with
+the table, matching each assignment in turn, in 70.1% of comparisons
+when the row appeared first and 46.6% elsewhere. The effect had the
+same sign at every address. Moving ON/OFF to second when editing it
+raised complete exchanges from 98 to 104 of 1,152 pairs. Across the
+three other stored orders, restoring the stored order reduced passes
+from 143 to 84 of 3,456 cases compared with always showing ON/OFF first.
 
 ## What moved?
 
@@ -64,6 +64,11 @@ reuse the focal observations three times, giving 13,824 paired edges
 and 110,592 comparisons per row. [Paired counts](effects.csv) ·
 [Positions counted once](positions.csv)
 
+Counting each comparison once gives 25,840 of 36,864 switches when
+first and 51,531 of 110,592 elsewhere. Checking only agreement with
+the replacement table would give 85.4% and 68.3%, respectively. That
+one-sided check can count an answer that never changed.
+
 The visible excess was 26.3, 18.7, 30.4 and 18.6 points at OFF/OFF,
 OFF/ON, ON/OFF and ON/ON. It stayed positive for both clause orders
 and after dropping any one noun (+21.0 to +25.3 points). The stored
@@ -102,8 +107,20 @@ predefined rule costs no answer inspections. Among 288 ON/OFF pairs,
 full passes rose from 0 to 6 (five with the default first and one
 with it last). Seven got the edited row right. The seventh missed
 eight other choices. Three-row protection rose from 252 to 269,
-with 23 gains and six losses. The net criterion passed. Within the
-prior 42 all 42 stayed protected and five passed.
+with 23 gains and six losses. The net criterion passed.
+
+**What happened to the pairs that previously passed on their own table?**
+Follow the original 42 pairs whose
+edited row was correct on all eight questions with the corresponding
+table and missed at least one with the complementary table. After
+the change, all 42 retained the other three rows. On the edited row,
+full success with the corresponding table fell from 42 to 14 pairs,
+while full success with the complementary table rose from zero to 18.
+Only five passed both. Nine passed only with the corresponding table,
+13 only with the complement and 15 with neither. The gain on the
+complement therefore includes 13 pairs that lost perfect accuracy on
+the corresponding table.
+[Paired changes](changes.csv) · [Individual answers](pairs.csv)
 
 Across 1,152 pairs the rule went from 98 to 104 complete exchanges.
 Greedy completions rose from 93 to 99. Requiring both clause orders
