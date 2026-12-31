@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>指定行と表の先頭 ｜ SELF-FOLD 36</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#445e6f;--line:#d5dfdd;--paper:#f5f6f2;--sea:#0d6561;--warm:#973519;--mint:#e1f3eb;--peach:#ffeadc;--soft:#ecf0f3;--sand:#f5ecde}
+html{scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.76 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112e3a;color:white;border-top:6px solid #61d0b1}
+header>div,main,footer{max-width:1220px;margin:auto;padding:0 36px}
+header>div{padding-block:26px 28px}
+h1,h2,h3,p{margin:0 0 .58em}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.55;letter-spacing:.015em;margin:.22em 0}
+h2{font-size:clamp(19px,2.4vw,25px);line-height:1.5}
+h3{font-size:17px}
+p{max-width:940px}
+header p{color:#e4eeef;margin:0}
+.eyebrow{letter-spacing:.14em;font-size:12px;color:#99e3cd;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-weight:650}
+nav,.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav{margin:20px auto}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #acbfc3;border-radius:8px;min-height:39px;padding:5px 12px}
+button{font-weight:620}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]:not(.tile){background:#115956;border-color:#115956;color:white}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #b6640c;outline-offset:3px}
+article{margin:18px 0;padding:24px 26px;background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0}
+[hidden]{display:none!important}
+.cols,.numbers,.fields,.split{display:grid;gap:17px;align-items:start}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px}
+.cols>*,.split>*{min-width:0}
+.numbers{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:15px 0;align-items:stretch}
+.num{background:var(--soft);border-radius:10px;padding:12px 14px;line-height:1.6}
+.num strong{display:block;font-size:23px;margin-top:3px;letter-spacing:-.03em;color:#103548}
+.num span,.note,footer,small{font-size:13px;font-weight:430;color:var(--muted)}
+.yes{background:var(--mint);color:var(--sea)}
+.no{background:var(--peach);color:var(--warm)}
+.yes strong,.ok{color:var(--sea)}
+.no strong,.bad{color:var(--warm)}
+.fields{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0;gap:12px}
+label{font-size:13px;font-weight:600;min-width:0}
+select{display:block;margin-top:3px;width:100%;font-size:15px;font-weight:420;padding:5px 7px}
+.scroll{overflow:auto;max-width:100%;margin:12px 0}
+table{width:100%;border-spacing:0;border-collapse:separate;white-space:nowrap;text-align:right;font-size:14px;line-height:1.5}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:580;background:#eef3f5}
+tr>*:first-child{text-align:left}
+tbody th{background:transparent}
+tbody tr:hover{background:#f4f8f6}
+.emphasis th{color:#035d58;font-weight:750}
+.emphasis{background:#e8f4ee}
+.map{border-spacing:4px;table-layout:fixed;margin:0 0 8px}
+.map td,.map th{border:none;text-align:center;padding:0;background:transparent}
+.map th{font-size:12px;line-height:2;color:#445764}
+.map th:first-child{text-align:left}
+.map td{height:67px}
+.map .tile{width:100%;height:100%;padding:5px 0;min-height:56px;border:1px solid transparent;letter-spacing:-.02em;color:#0b322e;font-size:18px;line-height:1.3}
+.map button:hover{border-color:var(--ink)}
+.map button[aria-pressed=true]{border:2px solid #132f39;box-shadow:inset 0 0 0 2px #fff}
+.tile small{font-size:12px;display:block;color:#264648}
+.panel{padding:17px;background:#f8faf8;border-radius:12px;border:1px solid #d5e0dc}
+.panel .scroll{margin-bottom:5px}
+.flow{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 12px}
+.flow span{padding:3px 8px;border:1px solid var(--line);border-radius:5px;font:13px/1.5 ui-monospace,Menlo,monospace;background:white}
+.flow span:first-child{border-color:#369084;color:#09564f;background:#e8f5ed}
+.note{margin:9px 0}
+aside{padding:11px 16px;margin:15px 0 8px;background:#edf7f3;border-left:3px solid #297b72;max-width:1000px;overflow-wrap:anywhere}
+pre{margin:8px 0 12px;border-radius:8px;padding:13px 15px;background:#eff3f5;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.82 ui-monospace,Menlo,monospace}
+pre .error{background:#ffdfca;color:#812c12}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.tag{color:#03605d;font-size:12px;letter-spacing:.1em;font-weight:720}
+footer{padding-block:8px 28px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:8px}.map{max-width:620px}.cols{grid-template-columns:1fr}header>div,main,footer{padding-inline:20px}}
+@media(max-width:590px){body{font-size:14px}header>div,main,footer{padding-inline:10px}header>div{padding-block:17px 19px}article{padding:15px 12px;margin:12px 0}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.num{padding:10px}.num strong{font-size:19px}.map{border-spacing:2px}.map th{font-size:10px}.map td{height:54px}.map .tile{font-size:15px}.tile small{font-size:10px}.buttons button,nav button{font-size:13px;padding:5px 8px}.panel{padding:10px}th,td{padding:8px 6px;font-size:13px}select{font-size:14px}.flow span{font-size:11px;padding:3px 4px}pre{padding:10px;font-size:12px}.note{font-size:12px}}
+@media(max-width:740px){label:has(#group),label:has(#trace-group),label:has(#trace-filter),label:has(#write-filter){grid-column:1/-1}}
+@media(max-width:520px){label:has(#metric),label:has(#kind),label:has(#trace-kind){grid-column:1/-1} .fields{gap:7px}.map .tile{font-size:14px}#trace-body .scroll{margin-top:5px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow"><span>SELF-FOLD　/　36</span><span>GEMMA 2 9B IT　·　凍結　·　追加学習 0 回</span></div>
+<h1>指定行の誤りは、表の先頭と一緒に動くか？</h1>
+<p>同じ4行を使う二人。既定の行動だけが違う。質問の直前に表を替えたら、指定した一行だけは本人の既定に残るだろうか。</p>
+</div></header>
+<main>
+<noscript>保存済みの選択結果を表示するには JavaScript を有効にしてください。</noscript>
+<nav id="tabs" aria-label="実験の表示"></nav>
+<section id="matrix" hidden></section>
+<section id="effects" hidden></section>
+<section id="example" hidden></section>
+<section id="writing" hidden></section>
+</main>
+<footer>SELF-FOLD 実験36　·　保存記録をこの端末で集計　·　追加の推論・通信なし<br>開発試験。同じ名詞・記述・回答を複数の条件で使う。画面内の数は独立試行数を表さない。</footer>
+<script id="data" type="application/json">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>
