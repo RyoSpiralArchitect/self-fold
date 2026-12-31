@@ -7,6 +7,7 @@ from experiments.relay_distillation import role_sources_panel as p, role_sources
 from experiments.relay_distillation import role_sources_routes as routes, role_sources_score_b as scoring
 from experiments.relay_distillation import role_sources_units as u
 from provenance.role_sources_20261226 import attribution, audit, overlap, reversal, start_rows
+from provenance.role_sources_review_20261231 import audit as review
 
 
 class ClosedMoves(unittest.TestCase):
@@ -46,6 +47,12 @@ class ClosedMoves(unittest.TestCase):
         counts = reversal.summarize(values, self.eligible)
         reversal.verify(counts, self.exchange, self.sources)
         self.assertEqual(counts, self.switches)
+        cells = list(review.noun_counts(values, self.switches))
+        self.assertEqual(len(cells), 6 * 16)
+        self.assertEqual(review.render(cells), (review.HERE / "nouns.csv").read_text())
+        joint = [r for r in cells if r["condition"] == "both_tables"]
+        self.assertEqual(sum(r["four_complete"] > 0 for r in joint), 7)
+        self.assertEqual(sum(r["four_matched_orders"] > 0 for r in joint), 6)
         all_rows = counts["rows"]["all"]
         self.assertEqual(all_rows["paired"]["complete"]["net"], 885)
         self.assertEqual(all_rows["paired"]["protected"]["net"], -39)
