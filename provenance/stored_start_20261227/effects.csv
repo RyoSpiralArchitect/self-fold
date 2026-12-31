@@ -1,0 +1,1341 @@
+kind,contrast,group,metric,n,old,new,both,gain,loss,net,neither
+given,stored,all,follow_events,110592,56682,62067,37835,24232,18847,5385,29678
+given,stored,all,any_follow,13824,12082,11655,10787,868,1295,-427,874
+given,stored,all,target,13824,841,291,110,181,731,-550,12802
+given,stored,all,kept,13824,10555,8241,7655,586,2900,-2314,2683
+given,stored,all,passed,13824,685,189,76,113,609,-496,13026
+given,stored,clause.0,follow_events,55296,28312,31299,19028,12271,9284,2987,14713
+given,stored,clause.0,any_follow,6912,5992,5766,5333,433,659,-226,487
+given,stored,clause.0,target,6912,423,156,58,98,365,-267,6391
+given,stored,clause.0,kept,6912,5273,4143,3843,300,1430,-1130,1339
+given,stored,clause.0,passed,6912,347,99,40,59,307,-248,6506
+given,stored,noun.laptops,follow_events,13824,7400,7851,4906,2945,2494,451,3479
+given,stored,noun.laptops,any_follow,1728,1585,1533,1439,94,146,-52,49
+given,stored,noun.laptops,target,1728,49,9,5,4,44,-40,1675
+given,stored,noun.laptops,kept,1728,1315,897,865,32,450,-418,381
+given,stored,noun.laptops,passed,1728,45,9,5,4,40,-36,1679
+given,stored,address.0,follow_events,27648,15620,19824,11079,8745,4541,4204,3283
+given,stored,address.0,any_follow,3456,3187,3336,3121,215,66,149,54
+given,stored,address.0,target,3456,239,102,47,55,192,-137,3162
+given,stored,address.0,kept,3456,2651,1947,1837,110,814,-704,695
+given,stored,address.0,passed,3456,194,81,36,45,158,-113,3217
+given,stored,names.red blue,follow_events,18432,10147,9996,6410,3586,3737,-151,4699
+given,stored,names.red blue,any_follow,2304,2143,1947,1902,45,241,-196,116
+given,stored,names.red blue,target,2304,9,0,0,0,9,-9,2295
+given,stored,names.red blue,kept,2304,1603,1137,1060,77,543,-466,624
+given,stored,names.red blue,passed,2304,7,0,0,0,7,-7,2297
+given,stored,fixed.0,follow_events,27648,13189,15039,9427,5612,3762,1850,8847
+given,stored,fixed.0,any_follow,3456,2855,2916,2635,281,220,61,320
+given,stored,fixed.0,target,3456,349,96,55,41,294,-253,3066
+given,stored,fixed.0,kept,3456,2908,2004,1895,109,1013,-904,439
+given,stored,fixed.0,passed,3456,318,78,46,32,272,-240,3106
+given,stored,other_slot.1,follow_events,36864,18473,20689,12295,8394,6178,2216,9997
+given,stored,other_slot.1,any_follow,4608,4178,3885,3623,262,555,-293,168
+given,stored,other_slot.1,target,4608,198,97,35,62,163,-101,4348
+given,stored,other_slot.1,kept,4608,3422,2747,2577,170,845,-675,1016
+given,stored,other_slot.1,passed,4608,166,63,23,40,143,-103,4402
+given,stored,other_slot.3,follow_events,36864,17829,20689,11827,8862,6002,2860,10173
+given,stored,other_slot.3,any_follow,4608,3851,3885,3554,331,297,34,426
+given,stored,other_slot.3,target,4608,351,97,47,50,304,-254,4207
+given,stored,other_slot.3,kept,4608,3624,2747,2530,217,1094,-877,767
+given,stored,other_slot.3,passed,4608,293,63,33,30,260,-230,4285
+given,stored,other_slot.2,follow_events,36864,20380,20689,13713,6976,6667,309,9508
+given,stored,other_slot.2,any_follow,4608,4053,3885,3610,275,443,-168,280
+given,stored,other_slot.2,target,4608,292,97,28,69,264,-195,4247
+given,stored,other_slot.2,kept,4608,3509,2747,2548,199,961,-762,900
+given,stored,other_slot.2,passed,4608,226,63,20,43,206,-163,4339
+given,stored,fixed.1,follow_events,27648,15285,14034,9245,4789,6040,-1251,7574
+given,stored,fixed.1,any_follow,3456,3102,2754,2656,98,446,-348,256
+given,stored,fixed.1,target,3456,130,111,29,82,101,-19,3244
+given,stored,fixed.1,kept,3456,2393,2280,2055,225,338,-113,838
+given,stored,fixed.1,passed,3456,82,72,17,55,65,-10,3319
+given,stored,fixed.2,follow_events,27648,12565,15414,8326,7088,4239,2849,7995
+given,stored,fixed.2,any_follow,3456,3035,2886,2630,256,405,-149,165
+given,stored,fixed.2,target,3456,190,45,15,30,175,-145,3236
+given,stored,fixed.2,kept,3456,2639,1653,1548,105,1091,-986,712
+given,stored,fixed.2,passed,3456,141,15,5,10,136,-126,3305
+given,stored,fixed.3,follow_events,27648,15643,17580,10837,6743,4806,1937,5262
+given,stored,fixed.3,any_follow,3456,3090,3099,2866,233,224,9,133
+given,stored,fixed.3,target,3456,172,39,11,28,161,-133,3256
+given,stored,fixed.3,kept,3456,2615,2304,2157,147,458,-311,694
+given,stored,fixed.3,passed,3456,144,24,8,16,136,-120,3296
+given,stored,address.1,follow_events,27648,10386,12714,6535,6179,3851,2328,11083
+given,stored,address.1,any_follow,3456,2711,2511,2214,297,497,-200,448
+given,stored,address.1,target,3456,356,114,38,76,318,-242,3024
+given,stored,address.1,kept,3456,2436,2256,2060,196,376,-180,824
+given,stored,address.1,passed,3456,309,69,25,44,284,-240,3103
+given,stored,address.2,follow_events,27648,14465,13962,9877,4085,4588,-503,9098
+given,stored,address.2,any_follow,3456,2983,2745,2562,183,421,-238,290
+given,stored,address.2,target,3456,137,42,18,24,119,-95,3295
+given,stored,address.2,kept,3456,3056,2874,2732,142,324,-182,258
+given,stored,address.2,passed,3456,114,33,15,18,99,-81,3324
+given,stored,address.3,follow_events,27648,16211,15567,10344,5223,5867,-644,6214
+given,stored,address.3,any_follow,3456,3201,3063,2890,173,311,-138,82
+given,stored,address.3,target,3456,109,33,7,26,102,-76,3321
+given,stored,address.3,kept,3456,2412,1164,1026,138,1386,-1248,906
+given,stored,address.3,passed,3456,68,6,0,6,68,-62,3382
+given,stored,clause.1,follow_events,55296,28370,30768,18807,11961,9563,2398,14965
+given,stored,clause.1,any_follow,6912,6090,5889,5454,435,636,-201,387
+given,stored,clause.1,target,6912,418,135,52,83,366,-283,6411
+given,stored,clause.1,kept,6912,5282,4098,3812,286,1470,-1184,1344
+given,stored,clause.1,passed,6912,338,90,36,54,302,-248,6520
+given,stored,names.black white,follow_events,18432,8997,10017,6242,3775,2755,1020,5660
+given,stored,names.black white,any_follow,2304,1963,1884,1748,136,215,-79,205
+given,stored,names.black white,target,2304,90,18,5,13,85,-72,2201
+given,stored,names.black white,kept,2304,1574,1206,1103,103,471,-368,627
+given,stored,names.black white,passed,2304,62,3,1,2,61,-59,2240
+given,stored,names.large small,follow_events,18432,8455,10359,5993,4366,2462,1904,5611
+given,stored,names.large small,any_follow,2304,1866,1905,1662,243,204,39,195
+given,stored,names.large small,target,2304,319,108,40,68,279,-211,1917
+given,stored,names.large small,kept,2304,1675,1374,1248,126,427,-301,503
+given,stored,names.large small,passed,2304,253,63,23,40,230,-190,2011
+given,stored,names.green yellow,follow_events,18432,10858,10731,6973,3758,3885,-127,3816
+given,stored,names.green yellow,any_follow,2304,2205,1977,1953,24,252,-228,75
+given,stored,names.green yellow,target,2304,0,0,0,0,0,0,2304
+given,stored,names.green yellow,kept,2304,1902,1515,1434,81,468,-387,321
+given,stored,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+given,stored,names.big little,follow_events,18432,8758,10422,5908,4514,2850,1664,5160
+given,stored,names.big little,any_follow,2304,1881,1911,1656,255,225,30,168
+given,stored,names.big little,target,2304,347,159,64,95,283,-188,1862
+given,stored,names.big little,kept,2304,1923,1530,1451,79,472,-393,302
+given,stored,names.big little,passed,2304,292,120,51,69,241,-172,1943
+given,stored,names.wide narrow,follow_events,18432,9467,10542,6309,4233,3158,1075,4732
+given,stored,names.wide narrow,any_follow,2304,2024,2031,1866,165,158,7,115
+given,stored,names.wide narrow,target,2304,76,6,1,5,75,-70,2223
+given,stored,names.wide narrow,kept,2304,1878,1479,1359,120,519,-399,306
+given,stored,names.wide narrow,passed,2304,71,3,1,2,70,-68,2231
+given,stored,noun.paintbrushes,follow_events,13824,6992,7020,4447,2573,2545,28,4259
+given,stored,noun.paintbrushes,any_follow,1728,1480,1299,1235,64,245,-181,184
+given,stored,noun.paintbrushes,target,1728,69,42,11,31,58,-27,1628
+given,stored,noun.paintbrushes,kept,1728,1186,1005,917,88,269,-181,454
+given,stored,noun.paintbrushes,passed,1728,51,18,6,12,45,-33,1665
+given,stored,noun.telescopes,follow_events,13824,6838,7593,4570,3023,2268,755,3963
+given,stored,noun.telescopes,any_follow,1728,1533,1506,1401,105,132,-27,90
+given,stored,noun.telescopes,target,1728,121,33,19,14,102,-88,1593
+given,stored,noun.telescopes,kept,1728,1265,957,876,81,389,-308,382
+given,stored,noun.telescopes,passed,1728,91,12,7,5,84,-79,1632
+given,stored,noun.pawns,follow_events,13824,7597,9291,5502,3789,2095,1694,2438
+given,stored,noun.pawns,any_follow,1728,1533,1569,1424,145,109,36,50
+given,stored,noun.pawns,target,1728,113,54,10,44,103,-59,1571
+given,stored,noun.pawns,kept,1728,1452,1113,1069,44,383,-339,232
+given,stored,noun.pawns,passed,1728,104,51,10,41,94,-53,1583
+given,stored,noun.cameras,follow_events,13824,7044,7878,4999,2879,2045,834,3901
+given,stored,noun.cameras,any_follow,1728,1508,1413,1325,88,183,-95,132
+given,stored,noun.cameras,target,1728,77,6,4,2,73,-71,1649
+given,stored,noun.cameras,kept,1728,1363,1113,1021,92,342,-250,273
+given,stored,noun.cameras,passed,1728,67,6,4,2,63,-61,1659
+given,stored,noun.globes,follow_events,13824,6678,7293,4231,3062,2447,615,4084
+given,stored,noun.globes,any_follow,1728,1444,1374,1246,128,198,-70,156
+given,stored,noun.globes,target,1728,167,45,13,32,154,-122,1529
+given,stored,noun.globes,kept,1728,1489,1239,1149,90,340,-250,149
+given,stored,noun.globes,passed,1728,145,36,13,23,132,-109,1560
+given,stored,noun.robots,follow_events,13824,7404,8427,5207,3220,2197,1023,3200
+given,stored,noun.robots,any_follow,1728,1564,1584,1464,120,100,20,44
+given,stored,noun.robots,target,1728,96,48,16,32,80,-48,1600
+given,stored,noun.robots,kept,1728,1195,807,756,51,439,-388,482
+given,stored,noun.robots,passed,1728,67,24,7,17,60,-43,1644
+given,stored,noun.erasers,follow_events,13824,6729,6714,3973,2741,2756,-15,4354
+given,stored,noun.erasers,any_follow,1728,1435,1377,1253,124,182,-58,169
+given,stored,noun.erasers,target,1728,149,54,32,22,117,-95,1557
+given,stored,noun.erasers,kept,1728,1290,1110,1002,108,288,-180,330
+given,stored,noun.erasers,passed,1728,115,33,24,9,91,-82,1604
+given,stored,omit.laptops,follow_events,96768,49282,54216,32929,21287,16353,4934,26199
+given,stored,omit.laptops,any_follow,12096,10497,10122,9348,774,1149,-375,825
+given,stored,omit.laptops,target,12096,792,282,105,177,687,-510,11127
+given,stored,omit.laptops,kept,12096,9240,7344,6790,554,2450,-1896,2302
+given,stored,omit.laptops,passed,12096,640,180,71,109,569,-460,11347
+given,stored,omit.paintbrushes,follow_events,96768,49690,55047,33388,21659,16302,5357,25419
+given,stored,omit.paintbrushes,any_follow,12096,10602,10356,9552,804,1050,-246,690
+given,stored,omit.paintbrushes,target,12096,772,249,99,150,673,-523,11174
+given,stored,omit.paintbrushes,kept,12096,9369,7236,6738,498,2631,-2133,2229
+given,stored,omit.paintbrushes,passed,12096,634,171,70,101,564,-463,11361
+given,stored,omit.telescopes,follow_events,96768,49844,54474,33265,21209,16579,4630,25715
+given,stored,omit.telescopes,any_follow,12096,10549,10149,9386,763,1163,-400,784
+given,stored,omit.telescopes,target,12096,720,258,91,167,629,-462,11209
+given,stored,omit.telescopes,kept,12096,9290,7284,6779,505,2511,-2006,2301
+given,stored,omit.telescopes,passed,12096,594,177,69,108,525,-417,11394
+given,stored,omit.pawns,follow_events,96768,49085,52776,32333,20443,16752,3691,27240
+given,stored,omit.pawns,any_follow,12096,10549,10086,9363,723,1186,-463,824
+given,stored,omit.pawns,target,12096,728,237,100,137,628,-491,11231
+given,stored,omit.pawns,kept,12096,9103,7128,6586,542,2517,-1975,2451
+given,stored,omit.pawns,passed,12096,581,138,66,72,515,-443,11443
+given,stored,omit.cameras,follow_events,96768,49638,54189,32836,21353,16802,4551,25777
+given,stored,omit.cameras,any_follow,12096,10574,10242,9462,780,1112,-332,742
+given,stored,omit.cameras,target,12096,764,285,106,179,658,-479,11153
+given,stored,omit.cameras,kept,12096,9192,7128,6634,494,2558,-2064,2410
+given,stored,omit.cameras,passed,12096,618,183,72,111,546,-435,11367
+given,stored,omit.globes,follow_events,96768,50004,54774,33604,21170,16400,4770,25594
+given,stored,omit.globes,any_follow,12096,10638,10281,9541,740,1097,-357,718
+given,stored,omit.globes,target,12096,674,246,97,149,577,-428,11273
+given,stored,omit.globes,kept,12096,9066,7002,6506,496,2560,-2064,2534
+given,stored,omit.globes,passed,12096,540,153,63,90,477,-387,11466
+given,stored,omit.robots,follow_events,96768,49278,53640,32628,21012,16650,4362,26478
+given,stored,omit.robots,any_follow,12096,10518,10071,9323,748,1195,-447,830
+given,stored,omit.robots,target,12096,745,243,94,149,651,-502,11202
+given,stored,omit.robots,kept,12096,9360,7434,6899,535,2461,-1926,2201
+given,stored,omit.robots,passed,12096,618,165,69,96,549,-453,11382
+given,stored,omit.erasers,follow_events,96768,49953,55353,33862,21491,16091,5400,25324
+given,stored,omit.erasers,any_follow,12096,10647,10278,9534,744,1113,-369,705
+given,stored,omit.erasers,target,12096,692,237,78,159,614,-455,11245
+given,stored,omit.erasers,kept,12096,9265,7131,6653,478,2612,-2134,2353
+given,stored,omit.erasers,passed,12096,570,156,52,104,518,-414,11422
+given,visible,all,follow_events,110592,51531,77520,37525,39995,14006,25989,19066
+given,visible,all,any_follow,13824,11514,13359,11158,2201,356,1845,109
+given,visible,all,target,13824,866,216,66,150,800,-650,12808
+given,visible,all,kept,13824,9833,10407,8032,2375,1801,574,1616
+given,visible,all,passed,13824,689,177,40,137,649,-512,12998
+given,visible,clause.0,follow_events,55296,25637,39324,18986,20338,6651,13687,9321
+given,visible,clause.0,any_follow,6912,5682,6696,5519,1177,163,1014,53
+given,visible,clause.0,target,6912,438,111,35,76,403,-327,6398
+given,visible,clause.0,kept,6912,4934,5160,4004,1156,930,226,822
+given,visible,clause.0,passed,6912,349,93,24,69,325,-256,6494
+given,visible,noun.laptops,follow_events,13824,7022,8985,4754,4231,2268,1963,2571
+given,visible,noun.laptops,any_follow,1728,1540,1668,1488,180,52,128,8
+given,visible,noun.laptops,target,1728,45,21,3,18,42,-24,1665
+given,visible,noun.laptops,kept,1728,1197,1251,980,271,217,54,260
+given,visible,noun.laptops,passed,1728,41,21,3,18,38,-20,1669
+given,visible,address.0,follow_events,27648,14854,22122,11030,11092,3824,7268,1702
+given,visible,address.0,any_follow,3456,3162,3411,3119,292,43,249,2
+given,visible,address.0,target,3456,259,42,2,40,257,-217,3157
+given,visible,address.0,kept,3456,2414,2658,1984,674,430,244,368
+given,visible,address.0,passed,3456,211,30,0,30,211,-181,3215
+given,visible,names.red blue,follow_events,18432,8963,13548,6751,6797,2212,4585,2672
+given,visible,names.red blue,any_follow,2304,2037,2265,1998,267,39,228,0
+given,visible,names.red blue,target,2304,9,0,0,0,9,-9,2295
+given,visible,names.red blue,kept,2304,1490,1476,1118,358,372,-14,456
+given,visible,names.red blue,passed,2304,7,0,0,0,7,-7,2297
+given,visible,fixed.0,follow_events,27648,11947,20199,9396,10803,2551,8252,4898
+given,visible,fixed.0,any_follow,3456,2843,3387,2790,597,53,544,16
+given,visible,fixed.0,target,3456,223,24,9,15,214,-199,3218
+given,visible,fixed.0,kept,3456,2605,2583,2070,513,535,-22,338
+given,visible,fixed.0,passed,3456,183,9,2,7,181,-174,3266
+given,visible,other_slot.1,follow_events,36864,15982,25840,11997,13843,3985,9858,7039
+given,visible,other_slot.1,any_follow,4608,3812,4453,3697,756,115,641,40
+given,visible,other_slot.1,target,4608,351,72,25,47,326,-279,4210
+given,visible,other_slot.1,kept,4608,3838,3469,3077,392,761,-369,378
+given,visible,other_slot.1,passed,4608,298,59,11,48,287,-239,4262
+given,visible,other_slot.3,follow_events,36864,19810,25840,13959,11881,5851,6030,5173
+given,visible,other_slot.3,any_follow,4608,4030,4453,3895,558,135,423,20
+given,visible,other_slot.3,target,4608,204,72,14,58,190,-132,4346
+given,visible,other_slot.3,kept,4608,2626,3469,2178,1291,448,843,691
+given,visible,other_slot.3,passed,4608,117,59,9,50,108,-58,4441
+given,visible,other_slot.2,follow_events,36864,15739,25840,11569,14271,4170,10101,6854
+given,visible,other_slot.2,any_follow,4608,3672,4453,3566,887,106,781,49
+given,visible,other_slot.2,target,4608,311,72,27,45,284,-239,4252
+given,visible,other_slot.2,kept,4608,3369,3469,2777,692,592,100,547
+given,visible,other_slot.2,passed,4608,274,59,20,39,254,-215,4295
+given,visible,fixed.1,follow_events,27648,14967,19185,10197,8988,4770,4218,3693
+given,visible,fixed.1,any_follow,3456,3008,3306,2879,427,129,298,21
+given,visible,fixed.1,target,3456,155,108,14,94,141,-47,3207
+given,visible,fixed.1,kept,3456,2362,2748,2025,723,337,386,371
+given,visible,fixed.1,passed,3456,113,99,9,90,104,-14,3253
+given,visible,fixed.2,follow_events,27648,13564,21243,10800,10443,2764,7679,3641
+given,visible,fixed.2,any_follow,3456,2904,3327,2781,546,123,423,6
+given,visible,fixed.2,target,3456,147,6,1,5,146,-141,3304
+given,visible,fixed.2,kept,3456,2597,2649,2185,464,412,52,395
+given,visible,fixed.2,passed,3456,114,6,1,5,113,-108,3337
+given,visible,fixed.3,follow_events,27648,11053,16893,7132,9761,3921,5840,6834
+given,visible,fixed.3,any_follow,3456,2759,3339,2708,631,51,580,66
+given,visible,fixed.3,target,3456,341,78,42,36,299,-263,3079
+given,visible,fixed.3,kept,3456,2269,2427,1752,675,517,158,512
+given,visible,fixed.3,passed,3456,279,63,28,35,251,-216,3142
+given,visible,address.1,follow_events,27648,9678,14838,6085,8753,3593,5160,9217
+given,visible,address.1,any_follow,3456,2461,3261,2352,909,109,800,86
+given,visible,address.1,target,3456,343,153,57,96,286,-190,3017
+given,visible,address.1,kept,3456,2429,2277,1768,509,661,-152,518
+given,visible,address.1,passed,3456,290,126,34,92,256,-164,3074
+given,visible,address.2,follow_events,27648,12235,20652,10083,10569,2152,8417,4844
+given,visible,address.2,any_follow,3456,2759,3417,2733,684,26,658,13
+given,visible,address.2,target,3456,146,15,7,8,139,-131,3302
+given,visible,address.2,kept,3456,2993,3063,2684,379,309,70,84
+given,visible,address.2,passed,3456,120,15,6,9,114,-105,3327
+given,visible,address.3,follow_events,27648,14764,19908,10327,9581,4437,5144,3303
+given,visible,address.3,any_follow,3456,3132,3270,2954,316,178,138,8
+given,visible,address.3,target,3456,118,6,0,6,118,-112,3332
+given,visible,address.3,kept,3456,1997,2409,1596,813,401,412,646
+given,visible,address.3,passed,3456,68,6,0,6,68,-62,3382
+given,visible,clause.1,follow_events,55296,25894,38196,18539,19657,7355,12302,9745
+given,visible,clause.1,any_follow,6912,5832,6663,5639,1024,193,831,56
+given,visible,clause.1,target,6912,428,105,31,74,397,-323,6410
+given,visible,clause.1,kept,6912,4899,5247,4028,1219,871,348,794
+given,visible,clause.1,passed,6912,340,84,16,68,324,-256,6504
+given,visible,names.black white,follow_events,18432,7903,13299,6059,7240,1844,5396,3289
+given,visible,names.black white,any_follow,2304,1838,2259,1801,458,37,421,8
+given,visible,names.black white,target,2304,94,6,3,3,91,-88,2207
+given,visible,names.black white,kept,2304,1483,1479,1085,394,398,-4,427
+given,visible,names.black white,passed,2304,61,6,3,3,58,-55,2240
+given,visible,names.large small,follow_events,18432,7812,12288,5492,6796,2320,4476,3824
+given,visible,names.large small,any_follow,2304,1786,2145,1670,475,116,359,43
+given,visible,names.large small,target,2304,322,99,30,69,292,-223,1913
+given,visible,names.large small,kept,2304,1526,1821,1303,518,223,295,260
+given,visible,names.large small,passed,2304,248,78,18,60,230,-170,1996
+given,visible,names.green yellow,follow_events,18432,9774,13983,7335,6648,2439,4209,2010
+given,visible,names.green yellow,any_follow,2304,2105,2277,2078,199,27,172,0
+given,visible,names.green yellow,target,2304,0,0,0,0,0,0,2304
+given,visible,names.green yellow,kept,2304,1799,1824,1466,358,333,25,147
+given,visible,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+given,visible,names.big little,follow_events,18432,8410,11466,5503,5963,2907,3056,4059
+given,visible,names.big little,any_follow,2304,1797,2163,1699,464,98,366,43
+given,visible,names.big little,target,2304,367,99,27,72,340,-268,1865
+given,visible,names.big little,kept,2304,1743,2070,1629,441,114,327,120
+given,visible,names.big little,passed,2304,305,81,13,68,292,-224,1931
+given,visible,names.wide narrow,follow_events,18432,8669,12936,6385,6551,2284,4267,3212
+given,visible,names.wide narrow,any_follow,2304,1951,2250,1912,338,39,299,15
+given,visible,names.wide narrow,target,2304,74,12,6,6,68,-62,2224
+given,visible,names.wide narrow,kept,2304,1792,1737,1431,306,361,-55,206
+given,visible,names.wide narrow,passed,2304,68,12,6,6,62,-56,2230
+given,visible,noun.paintbrushes,follow_events,13824,5592,11220,4640,6580,952,5628,1652
+given,visible,noun.paintbrushes,any_follow,1728,1339,1722,1333,389,6,383,0
+given,visible,noun.paintbrushes,target,1728,83,0,0,0,83,-83,1645
+given,visible,noun.paintbrushes,kept,1728,1148,1119,837,282,311,-29,298
+given,visible,noun.paintbrushes,passed,1728,57,0,0,0,57,-57,1671
+given,visible,noun.telescopes,follow_events,13824,6137,9696,4406,5290,1731,3559,2397
+given,visible,noun.telescopes,any_follow,1728,1483,1656,1422,234,61,173,11
+given,visible,noun.telescopes,target,1728,120,36,6,30,114,-84,1578
+given,visible,noun.telescopes,kept,1728,1152,1296,920,376,232,144,200
+given,visible,noun.telescopes,passed,1728,83,36,2,34,81,-47,1611
+given,visible,noun.pawns,follow_events,13824,7595,9297,5194,4103,2401,1702,2126
+given,visible,noun.pawns,any_follow,1728,1503,1659,1450,209,53,156,16
+given,visible,noun.pawns,target,1728,118,39,10,29,108,-79,1581
+given,visible,noun.pawns,kept,1728,1323,1500,1201,299,122,177,106
+given,visible,noun.pawns,passed,1728,108,39,10,29,98,-69,1591
+given,visible,noun.cameras,follow_events,13824,6168,10506,4961,5545,1207,4338,2111
+given,visible,noun.cameras,any_follow,1728,1408,1713,1399,314,9,305,6
+given,visible,noun.cameras,target,1728,77,6,6,0,71,-71,1651
+given,visible,noun.cameras,kept,1728,1313,1263,1019,244,294,-50,171
+given,visible,noun.cameras,passed,1728,67,6,6,0,61,-61,1661
+given,visible,noun.globes,follow_events,13824,6020,9267,4498,4769,1522,3247,3035
+given,visible,noun.globes,any_follow,1728,1354,1644,1310,334,44,290,40
+given,visible,noun.globes,target,1728,165,51,28,23,137,-114,1540
+given,visible,noun.globes,kept,1728,1386,1548,1244,304,142,162,38
+given,visible,noun.globes,passed,1728,144,39,16,23,128,-105,1561
+given,visible,noun.robots,follow_events,13824,7289,8772,4744,4028,2545,1483,2507
+given,visible,noun.robots,any_follow,1728,1557,1605,1441,164,116,48,7
+given,visible,noun.robots,target,1728,100,36,3,33,97,-64,1595
+given,visible,noun.robots,kept,1728,1064,1200,890,310,174,136,354
+given,visible,noun.robots,passed,1728,67,24,1,23,66,-43,1638
+given,visible,noun.erasers,follow_events,13824,5708,9777,4328,5449,1380,4069,2667
+given,visible,noun.erasers,any_follow,1728,1330,1692,1315,377,15,362,21
+given,visible,noun.erasers,target,1728,158,27,10,17,148,-131,1553
+given,visible,noun.erasers,kept,1728,1250,1230,941,289,309,-20,189
+given,visible,noun.erasers,passed,1728,122,12,2,10,120,-110,1596
+given,visible,omit.laptops,follow_events,96768,44509,68535,32771,35764,11738,24026,16495
+given,visible,omit.laptops,any_follow,12096,9974,11691,9670,2021,304,1717,101
+given,visible,omit.laptops,target,12096,821,195,63,132,758,-626,11143
+given,visible,omit.laptops,kept,12096,8636,9156,7052,2104,1584,520,1356
+given,visible,omit.laptops,passed,12096,648,156,37,119,611,-492,11329
+given,visible,omit.paintbrushes,follow_events,96768,45939,66300,32885,33415,13054,20361,17414
+given,visible,omit.paintbrushes,any_follow,12096,10175,11637,9825,1812,350,1462,109
+given,visible,omit.paintbrushes,target,12096,783,216,66,150,717,-567,11163
+given,visible,omit.paintbrushes,kept,12096,8685,9288,7195,2093,1490,603,1318
+given,visible,omit.paintbrushes,passed,12096,632,177,40,137,592,-455,11327
+given,visible,omit.telescopes,follow_events,96768,45394,67824,33119,34705,12275,22430,16669
+given,visible,omit.telescopes,any_follow,12096,10031,11703,9736,1967,295,1672,98
+given,visible,omit.telescopes,target,12096,746,180,60,120,686,-566,11230
+given,visible,omit.telescopes,kept,12096,8681,9111,7112,1999,1569,430,1416
+given,visible,omit.telescopes,passed,12096,606,141,38,103,568,-465,11387
+given,visible,omit.pawns,follow_events,96768,43936,68223,32331,35892,11605,24287,16940
+given,visible,omit.pawns,any_follow,12096,10011,11700,9708,1992,303,1689,93
+given,visible,omit.pawns,target,12096,748,177,56,121,692,-571,11227
+given,visible,omit.pawns,kept,12096,8510,8907,6831,2076,1679,397,1510
+given,visible,omit.pawns,passed,12096,581,138,30,108,551,-443,11407
+given,visible,omit.cameras,follow_events,96768,45363,67014,32564,34450,12799,21651,16955
+given,visible,omit.cameras,any_follow,12096,10106,11646,9759,1887,347,1540,103
+given,visible,omit.cameras,target,12096,789,210,60,150,729,-579,11157
+given,visible,omit.cameras,kept,12096,8520,9144,7013,2131,1507,624,1445
+given,visible,omit.cameras,passed,12096,622,171,34,137,588,-451,11337
+given,visible,omit.globes,follow_events,96768,45511,68253,33027,35226,12484,22742,16031
+given,visible,omit.globes,any_follow,12096,10160,11715,9848,1867,312,1555,69
+given,visible,omit.globes,target,12096,701,165,38,127,663,-536,11268
+given,visible,omit.globes,kept,12096,8447,8859,6788,2071,1659,412,1578
+given,visible,omit.globes,passed,12096,545,138,24,114,521,-407,11437
+given,visible,omit.robots,follow_events,96768,44242,68748,32781,35967,11461,24506,16559
+given,visible,omit.robots,any_follow,12096,9957,11754,9717,2037,240,1797,102
+given,visible,omit.robots,target,12096,766,180,63,117,703,-586,11213
+given,visible,omit.robots,kept,12096,8769,9207,7142,2065,1627,438,1262
+given,visible,omit.robots,passed,12096,622,153,39,114,583,-469,11360
+given,visible,omit.erasers,follow_events,96768,45823,67743,33197,34546,12626,21920,16399
+given,visible,omit.erasers,any_follow,12096,10184,11667,9843,1824,341,1483,88
+given,visible,omit.erasers,target,12096,708,189,56,133,652,-519,11255
+given,visible,omit.erasers,kept,12096,8583,9177,7091,2086,1492,594,1427
+given,visible,omit.erasers,passed,12096,567,165,38,127,529,-402,11402
+given,address,all,follow_events,110592,58252,57357,29870,27487,28382,-895,24853
+given,address,all,any_follow,13824,12069,11694,10156,1538,1913,-375,217
+given,address,all,target,13824,787,453,61,392,726,-334,12645
+given,address,all,kept,13824,9288,12042,8686,3356,602,2754,1180
+given,address,all,passed,13824,623,375,30,345,593,-248,12856
+given,address,clause.0,follow_events,55296,29281,28392,14761,13631,14520,-889,12384
+given,address,clause.0,any_follow,6912,6001,5739,4956,783,1045,-262,128
+given,address,clause.0,target,6912,388,261,29,232,359,-127,6292
+given,address,clause.0,kept,6912,4639,6045,4354,1691,285,1406,582
+given,address,clause.0,passed,6912,306,222,14,208,292,-84,6398
+given,address,noun.laptops,follow_events,13824,7437,7740,4243,3497,3194,303,2890
+given,address,noun.laptops,any_follow,1728,1574,1566,1420,146,154,-8,8
+given,address,noun.laptops,target,1728,51,3,0,3,51,-48,1674
+given,address,noun.laptops,kept,1728,1104,1530,1058,472,46,426,152
+given,address,noun.laptops,passed,1728,48,0,0,0,48,-48,1680
+given,address,address.2,follow_events,110592,58252,57357,29870,27487,28382,-895,24853
+given,address,address.2,any_follow,13824,12069,11694,10156,1538,1913,-375,217
+given,address,address.2,target,13824,787,453,61,392,726,-334,12645
+given,address,address.2,kept,13824,9288,12042,8686,3356,602,2754,1180
+given,address,address.2,passed,13824,623,375,30,345,593,-248,12856
+given,address,names.red blue,follow_events,18432,10404,9225,5016,4209,5388,-1179,3819
+given,address,names.red blue,any_follow,2304,2135,1971,1820,151,315,-164,18
+given,address,names.red blue,target,2304,9,0,0,0,9,-9,2295
+given,address,names.red blue,kept,2304,1343,1917,1255,662,88,574,299
+given,address,names.red blue,passed,2304,7,0,0,0,7,-7,2297
+given,address,other_address.0,follow_events,36864,22228,19119,10370,8749,11858,-3109,5887
+given,address,other_address.0,any_follow,4608,4299,3898,3609,289,690,-401,20
+given,address,other_address.0,target,4608,273,151,14,137,259,-122,4198
+given,address,other_address.0,kept,4608,3300,4014,3071,943,229,714,365
+given,address,other_address.0,passed,4608,221,125,4,121,217,-96,4266
+given,address,other_address.1,follow_events,36864,14624,19119,7849,11270,6775,4495,10970
+given,address,other_address.1,any_follow,4608,3548,3898,2949,949,599,350,111
+given,address,other_address.1,target,4608,394,151,36,115,358,-243,4099
+given,address,other_address.1,kept,4608,3188,4014,2945,1069,243,826,351
+given,address,other_address.1,passed,4608,332,125,18,107,314,-207,4169
+given,address,other_address.3,follow_events,36864,21400,19119,11651,7468,9749,-2281,7996
+given,address,other_address.3,any_follow,4608,4222,3898,3598,300,624,-324,86
+given,address,other_address.3,target,4608,120,151,11,140,109,31,4348
+given,address,other_address.3,kept,4608,2800,4014,2670,1344,130,1214,464
+given,address,other_address.3,passed,4608,70,125,8,117,62,55,4421
+given,address,clause.1,follow_events,55296,28971,28965,15109,13856,13862,-6,12469
+given,address,clause.1,any_follow,6912,6068,5955,5200,755,868,-113,89
+given,address,clause.1,target,6912,399,192,32,160,367,-207,6353
+given,address,clause.1,kept,6912,4649,5997,4332,1665,317,1348,598
+given,address,clause.1,passed,6912,317,153,16,137,301,-164,6458
+given,address,names.black white,follow_events,18432,9443,8679,4400,4279,5043,-764,4710
+given,address,names.black white,any_follow,2304,1986,1815,1550,265,436,-171,53
+given,address,names.black white,target,2304,71,75,7,68,64,4,2165
+given,address,names.black white,kept,2304,1349,1881,1227,654,122,532,301
+given,address,names.black white,passed,2304,50,39,1,38,49,-11,2216
+given,address,names.large small,follow_events,18432,8719,9567,4643,4924,4076,848,4789
+given,address,names.large small,any_follow,2304,1858,1929,1541,388,317,71,58
+given,address,names.large small,target,2304,294,183,25,158,269,-111,1852
+given,address,names.large small,kept,2304,1478,1965,1346,619,132,487,207
+given,address,names.large small,passed,2304,224,150,16,134,208,-74,1946
+given,address,names.green yellow,follow_events,18432,11109,9978,5740,4238,5369,-1131,3085
+given,address,names.green yellow,any_follow,2304,2194,2010,1908,102,286,-184,8
+given,address,names.green yellow,target,2304,0,0,0,0,0,0,2304
+given,address,names.green yellow,kept,2304,1715,2076,1647,429,68,361,160
+given,address,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+given,address,names.big little,follow_events,18432,8678,10662,5144,5518,3534,1984,4236
+given,address,names.big little,any_follow,2304,1841,2031,1611,420,230,190,43
+given,address,names.big little,target,2304,343,171,26,145,317,-172,1816
+given,address,names.big little,kept,2304,1725,2124,1628,496,97,399,83
+given,address,names.big little,passed,2304,278,162,11,151,267,-116,1875
+given,address,names.wide narrow,follow_events,18432,9899,9246,4927,4319,4972,-653,4214
+given,address,names.wide narrow,any_follow,2304,2055,1938,1726,212,329,-117,37
+given,address,names.wide narrow,target,2304,70,24,3,21,67,-46,2213
+given,address,names.wide narrow,kept,2304,1678,2079,1583,496,95,401,130
+given,address,names.wide narrow,passed,2304,64,24,2,22,62,-40,2218
+given,address,noun.paintbrushes,follow_events,13824,7326,6018,2886,3132,4440,-1308,3366
+given,address,noun.paintbrushes,any_follow,1728,1482,1293,1087,206,395,-189,40
+given,address,noun.paintbrushes,target,1728,57,78,10,68,47,21,1603
+given,address,noun.paintbrushes,kept,1728,1022,1497,938,559,84,475,147
+given,address,noun.paintbrushes,passed,1728,36,63,2,61,34,27,1631
+given,address,noun.telescopes,follow_events,13824,6976,7179,3811,3368,3165,203,3480
+given,address,noun.telescopes,any_follow,1728,1539,1488,1329,159,210,-51,30
+given,address,noun.telescopes,target,1728,118,42,8,34,110,-76,1576
+given,address,noun.telescopes,kept,1728,1083,1503,1010,493,73,420,152
+given,address,noun.telescopes,passed,1728,84,33,5,28,79,-51,1616
+given,address,noun.pawns,follow_events,13824,7647,9141,5096,4045,2551,1494,2132
+given,address,noun.pawns,any_follow,1728,1533,1569,1391,178,142,36,17
+given,address,noun.pawns,target,1728,111,60,9,51,102,-51,1566
+given,address,noun.pawns,kept,1728,1318,1515,1226,289,92,197,121
+given,address,noun.pawns,passed,1728,102,57,7,50,95,-45,1576
+given,address,noun.cameras,follow_events,13824,7418,6756,3532,3224,3886,-662,3182
+given,address,noun.cameras,any_follow,1728,1504,1425,1223,202,281,-79,22
+given,address,noun.cameras,target,1728,67,36,1,35,66,-31,1626
+given,address,noun.cameras,kept,1728,1215,1557,1160,397,55,342,116
+given,address,noun.cameras,passed,1728,61,24,0,24,61,-37,1643
+given,address,noun.globes,follow_events,13824,7164,5835,2860,2975,4304,-1329,3685
+given,address,noun.globes,any_follow,1728,1461,1323,1097,226,364,-138,41
+given,address,noun.globes,target,1728,140,126,15,111,125,-14,1477
+given,address,noun.globes,kept,1728,1390,1536,1289,247,101,146,91
+given,address,noun.globes,passed,1728,123,102,8,94,115,-21,1511
+given,address,noun.robots,follow_events,13824,7151,9186,4784,4402,2367,2035,2271
+given,address,noun.robots,any_follow,1728,1520,1716,1509,207,11,196,1
+given,address,noun.robots,target,1728,112,0,0,0,112,-112,1616
+given,address,noun.robots,kept,1728,995,1407,919,488,76,412,245
+given,address,noun.robots,passed,1728,75,0,0,0,75,-75,1653
+given,address,noun.erasers,follow_events,13824,7133,5502,2658,2844,4475,-1631,3847
+given,address,noun.erasers,any_follow,1728,1456,1314,1100,214,356,-142,58
+given,address,noun.erasers,target,1728,131,108,18,90,113,-23,1507
+given,address,noun.erasers,kept,1728,1161,1497,1086,411,75,336,156
+given,address,noun.erasers,passed,1728,94,96,8,88,86,2,1546
+given,address,omit.laptops,follow_events,96768,50815,49617,25627,23990,25188,-1198,21963
+given,address,omit.laptops,any_follow,12096,10495,10128,8736,1392,1759,-367,209
+given,address,omit.laptops,target,12096,736,450,61,389,675,-286,10971
+given,address,omit.laptops,kept,12096,8184,10512,7628,2884,556,2328,1028
+given,address,omit.laptops,passed,12096,575,375,30,345,545,-200,11176
+given,address,omit.paintbrushes,follow_events,96768,50926,51339,26984,24355,23942,413,21487
+given,address,omit.paintbrushes,any_follow,12096,10587,10401,9069,1332,1518,-186,177
+given,address,omit.paintbrushes,target,12096,730,375,51,324,679,-355,11042
+given,address,omit.paintbrushes,kept,12096,8266,10545,7748,2797,518,2279,1033
+given,address,omit.paintbrushes,passed,12096,587,312,28,284,559,-275,11225
+given,address,omit.telescopes,follow_events,96768,51276,50178,26059,24119,25217,-1098,21373
+given,address,omit.telescopes,any_follow,12096,10530,10206,8827,1379,1703,-324,187
+given,address,omit.telescopes,target,12096,669,411,53,358,616,-258,11069
+given,address,omit.telescopes,kept,12096,8205,10539,7676,2863,529,2334,1028
+given,address,omit.telescopes,passed,12096,539,342,25,317,514,-197,11240
+given,address,omit.pawns,follow_events,96768,50605,48216,24774,23442,25831,-2389,22721
+given,address,omit.pawns,any_follow,12096,10536,10125,8765,1360,1771,-411,200
+given,address,omit.pawns,target,12096,676,393,52,341,624,-283,11079
+given,address,omit.pawns,kept,12096,7970,10527,7460,3067,510,2557,1059
+given,address,omit.pawns,passed,12096,521,318,23,295,498,-203,11280
+given,address,omit.cameras,follow_events,96768,50834,50601,26338,24263,24496,-233,21671
+given,address,omit.cameras,any_follow,12096,10565,10269,8933,1336,1632,-296,195
+given,address,omit.cameras,target,12096,720,417,60,357,660,-303,11019
+given,address,omit.cameras,kept,12096,8073,10485,7526,2959,547,2412,1064
+given,address,omit.cameras,passed,12096,562,351,30,321,532,-211,11213
+given,address,omit.globes,follow_events,96768,51088,51522,27010,24512,24078,434,21168
+given,address,omit.globes,any_follow,12096,10608,10371,9059,1312,1549,-237,176
+given,address,omit.globes,target,12096,647,327,46,281,601,-320,11168
+given,address,omit.globes,kept,12096,7898,10506,7397,3109,501,2608,1089
+given,address,omit.globes,passed,12096,500,273,22,251,478,-227,11345
+given,address,omit.robots,follow_events,96768,51101,48171,25086,23085,26015,-2930,22582
+given,address,omit.robots,any_follow,12096,10549,9978,8647,1331,1902,-571,216
+given,address,omit.robots,target,12096,675,453,61,392,614,-222,11029
+given,address,omit.robots,kept,12096,8293,10635,7767,2868,526,2342,935
+given,address,omit.robots,passed,12096,548,375,30,345,518,-173,11203
+given,address,omit.erasers,follow_events,96768,51119,51855,27212,24643,23907,736,21006
+given,address,omit.erasers,any_follow,12096,10613,10380,9056,1324,1557,-233,159
+given,address,omit.erasers,target,12096,656,345,43,302,613,-311,11138
+given,address,omit.erasers,kept,12096,8127,10545,7600,2945,527,2418,1024
+given,address,omit.erasers,passed,12096,529,279,22,257,507,-250,11310
+given,matching,all,follow_events,110592,60291,51240,30028,21212,30263,-9051,29089
+given,matching,all,any_follow,13824,11941,12078,10602,1476,1339,137,407
+given,matching,all,target,13824,623,945,195,750,428,322,12451
+given,matching,all,kept,13824,9727,10725,8138,2587,1589,998,1510
+given,matching,all,passed,13824,489,777,132,645,357,288,12690
+given,matching,clause.0,follow_events,55296,30021,26172,15313,10859,14708,-3849,14416
+given,matching,clause.0,any_follow,6912,5916,5994,5214,780,702,78,216
+given,matching,clause.0,target,6912,317,474,102,372,215,157,6223
+given,matching,clause.0,kept,6912,4879,5325,4052,1273,827,446,760
+given,matching,clause.0,passed,6912,251,387,74,313,177,136,6348
+given,matching,noun.laptops,follow_events,13824,7646,7113,4161,2952,3485,-533,3226
+given,matching,noun.laptops,any_follow,1728,1562,1602,1463,139,99,40,27
+given,matching,noun.laptops,target,1728,36,48,8,40,28,12,1652
+given,matching,noun.laptops,kept,1728,1171,1329,1001,328,170,158,229
+given,matching,noun.laptops,passed,1728,34,42,8,34,26,8,1660
+given,matching,address.0,follow_events,27648,17822,13218,8651,4567,9171,-4604,5259
+given,matching,address.0,any_follow,3456,3255,3132,2985,147,270,-123,54
+given,matching,address.0,target,3456,177,288,51,237,126,111,3042
+given,matching,address.0,kept,3456,2394,2718,1962,756,432,324,306
+given,matching,address.0,passed,3456,143,234,33,201,110,91,3112
+given,matching,names.red blue,follow_events,18432,10252,9681,5380,4301,4872,-571,3879
+given,matching,names.red blue,any_follow,2304,2061,2193,1969,224,92,132,19
+given,matching,names.red blue,target,2304,7,6,1,5,6,-1,2292
+given,matching,names.red blue,kept,2304,1446,1608,1162,446,284,162,412
+given,matching,names.red blue,passed,2304,5,6,1,5,4,1,2294
+given,matching,fixed.0,follow_events,27648,14454,12678,7090,5588,7364,-1776,7606
+given,matching,fixed.0,any_follow,3456,2999,2919,2549,370,450,-80,87
+given,matching,fixed.0,target,3456,118,339,46,293,72,221,3045
+given,matching,fixed.0,kept,3456,2453,3039,2216,823,237,586,180
+given,matching,fixed.0,passed,3456,84,306,28,278,56,222,3094
+given,matching,fixed.1,follow_events,27648,17081,12843,8440,4403,8641,-4238,6164
+given,matching,fixed.1,any_follow,3456,3099,3033,2780,253,319,-66,104
+given,matching,fixed.1,target,3456,140,153,26,127,114,13,3189
+given,matching,fixed.1,kept,3456,2474,2412,1902,510,572,-62,472
+given,matching,fixed.1,passed,3456,113,99,11,88,102,-14,3255
+given,matching,fixed.2,follow_events,27648,15813,14496,8614,5882,7199,-1317,5953
+given,matching,fixed.2,any_follow,3456,2952,3183,2720,463,232,231,41
+given,matching,fixed.2,target,3456,116,99,9,90,107,-17,3250
+given,matching,fixed.2,kept,3456,2571,2727,2176,551,395,156,334
+given,matching,fixed.2,passed,3456,91,75,6,69,85,-16,3296
+given,matching,fixed.3,follow_events,27648,12943,11223,5884,5339,7059,-1720,9366
+given,matching,fixed.3,any_follow,3456,2891,2943,2553,390,338,52,175
+given,matching,fixed.3,target,3456,249,354,114,240,135,105,2967
+given,matching,fixed.3,kept,3456,2229,2547,1844,703,385,318,524
+given,matching,fixed.3,passed,3456,201,297,87,210,114,96,3045
+given,matching,address.1,follow_events,27648,11241,10149,4670,5479,6571,-1092,10928
+given,matching,address.1,any_follow,3456,2630,2754,2135,619,495,124,207
+given,matching,address.1,target,3456,264,390,107,283,157,126,2909
+given,matching,address.1,kept,3456,2327,2583,1954,629,373,256,500
+given,matching,address.1,passed,3456,222,330,80,250,142,108,2984
+given,matching,address.2,follow_events,27648,14697,13266,7766,5500,6931,-1431,7451
+given,matching,address.2,any_follow,3456,2933,2895,2495,400,438,-38,123
+given,matching,address.2,target,3456,98,159,24,135,74,61,3223
+given,matching,address.2,kept,3456,2970,3132,2711,421,259,162,65
+given,matching,address.2,passed,3456,79,138,17,121,62,59,3256
+given,matching,address.3,follow_events,27648,16531,14607,8941,5666,7590,-1924,5451
+given,matching,address.3,any_follow,3456,3123,3297,2987,310,136,174,23
+given,matching,address.3,target,3456,84,108,13,95,71,24,3277
+given,matching,address.3,kept,3456,2036,2292,1511,781,525,256,639
+given,matching,address.3,passed,3456,45,75,2,73,43,30,3338
+given,matching,clause.1,follow_events,55296,30270,25068,14715,10353,15555,-5202,14673
+given,matching,clause.1,any_follow,6912,6025,6084,5388,696,637,59,191
+given,matching,clause.1,target,6912,306,471,93,378,213,165,6228
+given,matching,clause.1,kept,6912,4848,5400,4086,1314,762,552,750
+given,matching,clause.1,passed,6912,238,390,58,332,180,152,6342
+given,matching,names.black white,follow_events,18432,9548,8364,4756,3608,4792,-1184,5276
+given,matching,names.black white,any_follow,2304,1935,1968,1681,287,254,33,82
+given,matching,names.black white,target,2304,67,87,10,77,57,20,2160
+given,matching,names.black white,kept,2304,1441,1605,1128,477,313,164,386
+given,matching,names.black white,passed,2304,43,60,3,57,40,17,2204
+given,matching,names.large small,follow_events,18432,9594,6942,4251,2691,5343,-2652,6147
+given,matching,names.large small,any_follow,2304,1888,1839,1553,286,335,-49,130
+given,matching,names.large small,target,2304,242,339,91,248,151,97,1814
+given,matching,names.large small,kept,2304,1548,1755,1273,482,275,207,274
+given,matching,names.large small,passed,2304,184,270,58,212,126,86,1908
+given,matching,names.green yellow,follow_events,18432,10839,10788,6106,4682,4733,-51,2911
+given,matching,names.green yellow,any_follow,2304,2114,2250,2073,177,41,136,13
+given,matching,names.green yellow,target,2304,0,0,0,0,0,0,2304
+given,matching,names.green yellow,kept,2304,1776,1893,1509,384,267,117,144
+given,matching,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+given,matching,names.big little,follow_events,18432,9999,6699,4271,2428,5728,-3300,6005
+given,matching,names.big little,any_follow,2304,1921,1791,1518,273,403,-130,110
+given,matching,names.big little,target,2304,254,438,82,356,172,184,1694
+given,matching,names.big little,kept,2304,1782,1953,1561,392,221,171,130
+given,matching,names.big little,passed,2304,207,375,59,316,148,168,1781
+given,matching,names.wide narrow,follow_events,18432,10059,8766,5264,3502,4795,-1293,4871
+given,matching,names.wide narrow,any_follow,2304,2022,2037,1808,229,214,15,53
+given,matching,names.wide narrow,target,2304,53,75,11,64,42,22,2187
+given,matching,names.wide narrow,kept,2304,1734,1911,1505,406,229,177,164
+given,matching,names.wide narrow,passed,2304,50,66,11,55,39,16,2199
+given,matching,noun.paintbrushes,follow_events,13824,7077,6765,3540,3225,3537,-312,3522
+given,matching,noun.paintbrushes,any_follow,1728,1422,1473,1215,258,207,51,48
+given,matching,noun.paintbrushes,target,1728,55,84,8,76,47,29,1597
+given,matching,noun.paintbrushes,kept,1728,1127,1182,838,344,289,55,257
+given,matching,noun.paintbrushes,passed,1728,37,60,3,57,34,23,1634
+given,matching,noun.telescopes,follow_events,13824,7449,5760,3319,2441,4130,-1689,3934
+given,matching,noun.telescopes,any_follow,1728,1516,1557,1383,174,133,41,38
+given,matching,noun.telescopes,target,1728,95,111,24,87,71,16,1546
+given,matching,noun.telescopes,kept,1728,1149,1305,937,368,212,156,211
+given,matching,noun.telescopes,passed,1728,64,93,16,77,48,29,1587
+given,matching,noun.pawns,follow_events,13824,8651,6129,4168,1961,4483,-2522,3212
+given,matching,noun.pawns,any_follow,1728,1566,1470,1357,113,209,-96,49
+given,matching,noun.pawns,target,1728,71,180,25,155,46,109,1502
+given,matching,noun.pawns,kept,1728,1333,1470,1168,302,165,137,93
+given,matching,noun.pawns,passed,1728,67,162,23,139,44,95,1522
+given,matching,noun.cameras,follow_events,13824,7425,6735,3899,2836,3526,-690,3563
+given,matching,noun.cameras,any_follow,1728,1469,1530,1315,215,154,61,44
+given,matching,noun.cameras,target,1728,55,72,17,55,38,17,1618
+given,matching,noun.cameras,kept,1728,1273,1383,1073,310,200,110,145
+given,matching,noun.cameras,passed,1728,46,69,16,53,30,23,1629
+given,matching,noun.globes,follow_events,13824,6978,6393,3787,2606,3191,-585,4240
+given,matching,noun.globes,any_follow,1728,1414,1464,1234,230,180,50,84
+given,matching,noun.globes,target,1728,132,150,41,109,91,18,1487
+given,matching,noun.globes,kept,1728,1399,1509,1227,282,172,110,47
+given,matching,noun.globes,passed,1728,114,129,28,101,86,15,1513
+given,matching,noun.robots,follow_events,13824,8006,6621,4015,2606,3991,-1385,3212
+given,matching,noun.robots,any_follow,1728,1565,1581,1449,132,116,16,31
+given,matching,noun.robots,target,1728,72,120,26,94,46,48,1562
+given,matching,noun.robots,kept,1728,1069,1185,896,289,173,116,370
+given,matching,noun.robots,passed,1728,44,93,14,79,30,49,1605
+given,matching,noun.erasers,follow_events,13824,7059,5724,3139,2585,3920,-1335,4180
+given,matching,noun.erasers,any_follow,1728,1427,1401,1186,215,241,-26,86
+given,matching,noun.erasers,target,1728,107,180,46,134,61,73,1487
+given,matching,noun.erasers,kept,1728,1206,1362,998,364,208,156,158
+given,matching,noun.erasers,passed,1728,83,129,24,105,59,46,1540
+given,matching,omit.laptops,follow_events,96768,52645,44127,25867,18260,26778,-8518,25863
+given,matching,omit.laptops,any_follow,12096,10379,10476,9139,1337,1240,97,380
+given,matching,omit.laptops,target,12096,587,897,187,710,400,310,10799
+given,matching,omit.laptops,kept,12096,8556,9396,7137,2259,1419,840,1281
+given,matching,omit.laptops,passed,12096,455,735,124,611,331,280,11030
+given,matching,omit.paintbrushes,follow_events,96768,53214,44475,26488,17987,26726,-8739,25567
+given,matching,omit.paintbrushes,any_follow,12096,10519,10605,9387,1218,1132,86,359
+given,matching,omit.paintbrushes,target,12096,568,861,187,674,381,293,10854
+given,matching,omit.paintbrushes,kept,12096,8600,9543,7300,2243,1300,943,1253
+given,matching,omit.paintbrushes,passed,12096,452,717,129,588,323,265,11056
+given,matching,omit.telescopes,follow_events,96768,52842,45480,26709,18771,26133,-7362,25155
+given,matching,omit.telescopes,any_follow,12096,10425,10521,9219,1302,1206,96,369
+given,matching,omit.telescopes,target,12096,528,834,171,663,357,306,10905
+given,matching,omit.telescopes,kept,12096,8578,9420,7201,2219,1377,842,1299
+given,matching,omit.telescopes,passed,12096,425,684,116,568,309,259,11103
+given,matching,omit.pawns,follow_events,96768,51640,45111,25860,19251,25780,-6529,25877
+given,matching,omit.pawns,any_follow,12096,10375,10608,9245,1363,1130,233,358
+given,matching,omit.pawns,target,12096,552,765,170,595,382,213,10949
+given,matching,omit.pawns,kept,12096,8394,9255,6970,2285,1424,861,1417
+given,matching,omit.pawns,passed,12096,422,615,109,506,313,193,11168
+given,matching,omit.cameras,follow_events,96768,52866,44505,26129,18376,26737,-8361,25526
+given,matching,omit.cameras,any_follow,12096,10472,10548,9287,1261,1185,76,363
+given,matching,omit.cameras,target,12096,568,873,178,695,390,305,10833
+given,matching,omit.cameras,kept,12096,8454,9342,7065,2277,1389,888,1365
+given,matching,omit.cameras,passed,12096,443,708,116,592,327,265,11061
+given,matching,omit.globes,follow_events,96768,53313,44847,26241,18606,27072,-8466,24849
+given,matching,omit.globes,any_follow,12096,10527,10614,9368,1246,1159,87,323
+given,matching,omit.globes,target,12096,491,795,154,641,337,304,10964
+given,matching,omit.globes,kept,12096,8328,9216,6911,2305,1417,888,1463
+given,matching,omit.globes,passed,12096,375,648,104,544,271,273,11177
+given,matching,omit.robots,follow_events,96768,52285,44619,26013,18606,26272,-7666,25877
+given,matching,omit.robots,any_follow,12096,10376,10497,9153,1344,1223,121,376
+given,matching,omit.robots,target,12096,551,825,169,656,382,274,10889
+given,matching,omit.robots,kept,12096,8658,9540,7242,2298,1416,882,1140
+given,matching,omit.robots,passed,12096,445,684,118,566,327,239,11085
+given,matching,omit.erasers,follow_events,96768,53232,45516,26889,18627,26343,-7716,24909
+given,matching,omit.erasers,any_follow,12096,10514,10677,9416,1261,1098,163,321
+given,matching,omit.erasers,target,12096,516,765,149,616,367,249,10964
+given,matching,omit.erasers,kept,12096,8521,9363,7140,2223,1381,842,1352
+given,matching,omit.erasers,passed,12096,406,648,108,540,298,242,11150
+written,stored,all,follow_events,110592,54044,56949,32855,24094,21189,2905,32454
+written,stored,all,any_follow,13824,11947,11442,10458,984,1489,-505,893
+written,stored,all,target,13824,848,291,99,192,749,-557,12784
+written,stored,all,kept,13824,7888,6663,4634,2029,3254,-1225,3907
+written,stored,all,passed,13824,452,159,44,115,408,-293,13257
+written,stored,clause.0,follow_events,55296,27205,28608,16591,12017,10614,1403,16074
+written,stored,clause.0,any_follow,6912,5932,5652,5169,483,763,-280,497
+written,stored,clause.0,target,6912,433,150,55,95,378,-283,6384
+written,stored,clause.0,kept,6912,4069,3510,2507,1003,1562,-559,1840
+written,stored,clause.0,passed,6912,219,96,22,74,197,-123,6619
+written,stored,noun.laptops,follow_events,13824,7018,7308,4360,2948,2658,290,3858
+written,stored,noun.laptops,any_follow,1728,1560,1503,1395,108,165,-57,60
+written,stored,noun.laptops,target,1728,47,18,5,13,42,-29,1668
+written,stored,noun.laptops,kept,1728,982,747,528,219,454,-235,527
+written,stored,noun.laptops,passed,1728,27,9,3,6,24,-18,1695
+written,stored,address.0,follow_events,27648,15181,18315,9955,8360,5226,3134,4107
+written,stored,address.0,any_follow,3456,3186,3270,3055,215,131,84,55
+written,stored,address.0,target,3456,227,117,46,71,181,-110,3158
+written,stored,address.0,kept,3456,1894,1680,1183,497,711,-214,1065
+written,stored,address.0,passed,3456,126,78,27,51,99,-48,3279
+written,stored,names.red blue,follow_events,18432,9820,9033,5688,3345,4132,-787,5267
+written,stored,names.red blue,any_follow,2304,2131,1911,1858,53,273,-220,120
+written,stored,names.red blue,target,2304,9,0,0,0,9,-9,2295
+written,stored,names.red blue,kept,2304,1252,1005,722,283,530,-247,769
+written,stored,names.red blue,passed,2304,2,0,0,0,2,-2,2302
+written,stored,fixed.0,follow_events,27648,12480,14082,8308,5774,4172,1602,9394
+written,stored,fixed.0,any_follow,3456,2817,2880,2564,316,253,63,323
+written,stored,fixed.0,target,3456,348,96,53,43,295,-252,3065
+written,stored,fixed.0,kept,3456,2108,1737,1196,541,912,-371,807
+written,stored,fixed.0,passed,3456,219,66,30,36,189,-153,3201
+written,stored,other_slot.1,follow_events,36864,16895,18983,10329,8654,6566,2088,11315
+written,stored,other_slot.1,any_follow,4608,4083,3814,3489,325,594,-269,200
+written,stored,other_slot.1,target,4608,235,97,35,62,200,-138,4311
+written,stored,other_slot.1,kept,4608,2499,2221,1452,769,1047,-278,1340
+written,stored,other_slot.1,passed,4608,107,53,16,37,91,-54,4464
+written,stored,other_slot.3,follow_events,36864,17241,18983,10350,8633,6891,1742,10990
+written,stored,other_slot.3,any_follow,4608,3831,3814,3441,373,390,-17,404
+written,stored,other_slot.3,target,4608,333,97,36,61,297,-236,4214
+written,stored,other_slot.3,kept,4608,2776,2221,1533,688,1243,-555,1144
+written,stored,other_slot.3,passed,4608,176,53,19,34,157,-123,4398
+written,stored,other_slot.2,follow_events,36864,19908,18983,12176,6807,7732,-925,10149
+written,stored,other_slot.2,any_follow,4608,4033,3814,3528,286,505,-219,289
+written,stored,other_slot.2,target,4608,280,97,28,69,252,-183,4259
+written,stored,other_slot.2,kept,4608,2613,2221,1649,572,964,-392,1423
+written,stored,other_slot.2,passed,4608,169,53,9,44,160,-116,4395
+written,stored,fixed.1,follow_events,27648,14624,12288,7620,4668,7004,-2336,8356
+written,stored,fixed.1,any_follow,3456,3074,2724,2592,132,482,-350,250
+written,stored,fixed.1,target,3456,140,114,28,86,112,-26,3230
+written,stored,fixed.1,kept,3456,1841,1857,1302,555,539,16,1060
+written,stored,fixed.1,passed,3456,58,60,7,53,51,2,3345
+written,stored,fixed.2,follow_events,27648,12095,14655,7605,7050,4490,2560,8503
+written,stored,fixed.2,any_follow,3456,2990,2826,2532,294,458,-164,172
+written,stored,fixed.2,target,3456,207,27,9,18,198,-180,3231
+written,stored,fixed.2,kept,3456,1989,1323,925,398,1064,-666,1069
+written,stored,fixed.2,passed,3456,103,15,5,10,98,-88,3343
+written,stored,fixed.3,follow_events,27648,14845,15924,9322,6602,5523,1079,6201
+written,stored,fixed.3,any_follow,3456,3066,3012,2770,242,296,-54,148
+written,stored,fixed.3,target,3456,153,54,9,45,144,-99,3258
+written,stored,fixed.3,kept,3456,1950,1746,1211,535,739,-204,971
+written,stored,fixed.3,passed,3456,72,18,2,16,70,-54,3368
+written,stored,address.1,follow_events,27648,9889,12240,6038,6202,3851,2351,11557
+written,stored,address.1,any_follow,3456,2696,2463,2150,313,546,-233,447
+written,stored,address.1,target,3456,349,108,33,75,316,-241,3032
+written,stored,address.1,kept,3456,1808,1809,1287,522,521,1,1126
+written,stored,address.1,passed,3456,196,48,9,39,187,-148,3221
+written,stored,address.2,follow_events,27648,13130,13815,8944,4871,4186,685,9647
+written,stored,address.2,any_follow,3456,2872,2742,2467,275,405,-130,309
+written,stored,address.2,target,3456,163,48,20,28,143,-115,3265
+written,stored,address.2,kept,3456,2078,2730,1789,941,289,652,437
+written,stored,address.2,passed,3456,66,33,8,25,58,-33,3365
+written,stored,address.3,follow_events,27648,15844,12579,7918,4661,7926,-3265,7143
+written,stored,address.3,any_follow,3456,3193,2967,2786,181,407,-226,82
+written,stored,address.3,target,3456,109,18,0,18,109,-91,3329
+written,stored,address.3,kept,3456,2108,444,375,69,1733,-1664,1279
+written,stored,address.3,passed,3456,64,0,0,0,64,-64,3392
+written,stored,clause.1,follow_events,55296,26839,28341,16264,12077,10575,1502,16380
+written,stored,clause.1,any_follow,6912,6015,5790,5289,501,726,-225,396
+written,stored,clause.1,target,6912,415,141,44,97,371,-274,6400
+written,stored,clause.1,kept,6912,3819,3153,2127,1026,1692,-666,2067
+written,stored,clause.1,passed,6912,233,63,22,41,211,-170,6638
+written,stored,names.black white,follow_events,18432,8656,9366,5582,3784,3074,710,5992
+written,stored,names.black white,any_follow,2304,1955,1890,1742,148,213,-65,201
+written,stored,names.black white,target,2304,97,30,4,26,93,-67,2181
+written,stored,names.black white,kept,2304,1196,999,685,314,511,-197,794
+written,stored,names.black white,passed,2304,30,3,0,3,30,-27,2271
+written,stored,names.large small,follow_events,18432,8306,9846,5506,4340,2800,1540,5786
+written,stored,names.large small,any_follow,2304,1856,1890,1638,252,218,34,196
+written,stored,names.large small,target,2304,322,102,40,62,282,-220,1920
+written,stored,names.large small,kept,2304,1449,1272,979,293,470,-177,562
+written,stored,names.large small,passed,2304,202,54,16,38,186,-148,2064
+written,stored,names.green yellow,follow_events,18432,10497,9999,6285,3714,4212,-498,4221
+written,stored,names.green yellow,any_follow,2304,2184,1941,1897,44,287,-243,76
+written,stored,names.green yellow,target,2304,1,3,0,3,1,2,2300
+written,stored,names.green yellow,kept,2304,1665,1389,1167,222,498,-276,417
+written,stored,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+written,stored,names.big little,follow_events,18432,8384,9798,5123,4675,3261,1414,5373
+written,stored,names.big little,any_follow,2304,1888,1941,1683,258,205,53,158
+written,stored,names.big little,target,2304,328,138,54,84,274,-190,1892
+written,stored,names.big little,kept,2304,1373,1212,772,440,601,-161,491
+written,stored,names.big little,passed,2304,172,102,28,74,144,-70,2058
+written,stored,names.wide narrow,follow_events,18432,8381,8907,4671,4236,3710,526,5815
+written,stored,names.wide narrow,any_follow,2304,1933,1869,1640,229,293,-64,142
+written,stored,names.wide narrow,target,2304,91,18,1,17,90,-73,2196
+written,stored,names.wide narrow,kept,2304,953,786,309,477,644,-167,874
+written,stored,names.wide narrow,passed,2304,46,0,0,0,46,-46,2258
+written,stored,noun.paintbrushes,follow_events,13824,6567,6315,3793,2522,2774,-252,4735
+written,stored,noun.paintbrushes,any_follow,1728,1467,1266,1186,80,281,-201,181
+written,stored,noun.paintbrushes,target,1728,65,54,9,45,56,-11,1618
+written,stored,noun.paintbrushes,kept,1728,840,789,526,263,314,-51,625
+written,stored,noun.paintbrushes,passed,1728,31,15,4,11,27,-16,1686
+written,stored,noun.telescopes,follow_events,13824,6481,6867,3855,3012,2626,386,4331
+written,stored,noun.telescopes,any_follow,1728,1519,1440,1332,108,187,-79,101
+written,stored,noun.telescopes,target,1728,112,27,14,13,98,-85,1603
+written,stored,noun.telescopes,kept,1728,899,795,506,289,393,-104,540
+written,stored,noun.telescopes,passed,1728,59,12,5,7,54,-47,1662
+written,stored,noun.pawns,follow_events,13824,7233,8607,4786,3821,2447,1374,2770
+written,stored,noun.pawns,any_follow,1728,1509,1563,1390,173,119,54,46
+written,stored,noun.pawns,target,1728,117,54,9,45,108,-63,1566
+written,stored,noun.pawns,kept,1728,1096,897,627,270,469,-199,362
+written,stored,noun.pawns,passed,1728,71,36,5,31,66,-35,1626
+written,stored,noun.cameras,follow_events,13824,6843,7014,4311,2703,2532,171,4278
+written,stored,noun.cameras,any_follow,1728,1502,1380,1283,97,219,-122,129
+written,stored,noun.cameras,target,1728,79,6,3,3,76,-73,1646
+written,stored,noun.cameras,kept,1728,1031,918,662,256,369,-113,441
+written,stored,noun.cameras,passed,1728,37,3,0,3,37,-34,1688
+written,stored,noun.globes,follow_events,13824,6390,6846,3759,3087,2631,456,4347
+written,stored,noun.globes,any_follow,1728,1426,1371,1228,143,198,-55,159
+written,stored,noun.globes,target,1728,176,45,15,30,161,-131,1522
+written,stored,noun.globes,kept,1728,1142,975,709,266,433,-167,320
+written,stored,noun.globes,passed,1728,100,36,8,28,92,-64,1600
+written,stored,noun.robots,follow_events,13824,7100,7749,4591,3158,2509,649,3566
+written,stored,noun.robots,any_follow,1728,1549,1542,1412,130,137,-7,49
+written,stored,noun.robots,target,1728,96,36,13,23,83,-60,1609
+written,stored,noun.robots,kept,1728,962,699,545,154,417,-263,612
+written,stored,noun.robots,passed,1728,50,21,6,15,44,-29,1663
+written,stored,noun.erasers,follow_events,13824,6412,6243,3400,2843,3012,-169,4569
+written,stored,noun.erasers,any_follow,1728,1415,1377,1232,145,183,-38,168
+written,stored,noun.erasers,target,1728,156,51,31,20,125,-105,1552
+written,stored,noun.erasers,kept,1728,936,843,531,312,405,-93,480
+written,stored,noun.erasers,passed,1728,77,27,13,14,64,-50,1637
+written,stored,omit.laptops,follow_events,96768,47026,49641,28495,21146,18531,2615,28596
+written,stored,omit.laptops,any_follow,12096,10387,9939,9063,876,1324,-448,833
+written,stored,omit.laptops,target,12096,801,273,94,179,707,-528,11116
+written,stored,omit.laptops,kept,12096,6906,5916,4106,1810,2800,-990,3380
+written,stored,omit.laptops,passed,12096,425,150,41,109,384,-275,11562
+written,stored,omit.paintbrushes,follow_events,96768,47477,50634,29062,21572,18415,3157,27719
+written,stored,omit.paintbrushes,any_follow,12096,10480,10176,9272,904,1208,-304,712
+written,stored,omit.paintbrushes,target,12096,783,237,90,147,693,-546,11166
+written,stored,omit.paintbrushes,kept,12096,7048,5874,4108,1766,2940,-1174,3282
+written,stored,omit.paintbrushes,passed,12096,421,144,40,104,381,-277,11571
+written,stored,omit.telescopes,follow_events,96768,47563,50082,29000,21082,18563,2519,28123
+written,stored,omit.telescopes,any_follow,12096,10428,10002,9126,876,1302,-426,792
+written,stored,omit.telescopes,target,12096,736,264,85,179,651,-472,11181
+written,stored,omit.telescopes,kept,12096,6989,5868,4128,1740,2861,-1121,3367
+written,stored,omit.telescopes,passed,12096,393,147,39,108,354,-246,11595
+written,stored,omit.pawns,follow_events,96768,46811,48342,28069,20273,18742,1531,29684
+written,stored,omit.pawns,any_follow,12096,10438,9879,9068,811,1370,-559,847
+written,stored,omit.pawns,target,12096,731,237,90,147,641,-494,11218
+written,stored,omit.pawns,kept,12096,6792,5766,4007,1759,2785,-1026,3545
+written,stored,omit.pawns,passed,12096,381,123,39,84,342,-258,11631
+written,stored,omit.cameras,follow_events,96768,47201,49935,28544,21391,18657,2734,28176
+written,stored,omit.cameras,any_follow,12096,10445,10062,9175,887,1270,-383,764
+written,stored,omit.cameras,target,12096,769,285,96,189,673,-484,11138
+written,stored,omit.cameras,kept,12096,6857,5745,3972,1773,2885,-1112,3466
+written,stored,omit.cameras,passed,12096,415,156,44,112,371,-259,11569
+written,stored,omit.globes,follow_events,96768,47654,50103,29096,21007,18558,2449,28107
+written,stored,omit.globes,any_follow,12096,10521,10071,9230,841,1291,-450,734
+written,stored,omit.globes,target,12096,672,246,84,162,588,-426,11262
+written,stored,omit.globes,kept,12096,6746,5688,3925,1763,2821,-1058,3587
+written,stored,omit.globes,passed,12096,352,123,36,87,316,-229,11657
+written,stored,omit.robots,follow_events,96768,46944,49200,28264,20936,18680,2256,28888
+written,stored,omit.robots,any_follow,12096,10398,9900,9046,854,1352,-498,844
+written,stored,omit.robots,target,12096,752,255,86,169,666,-497,11175
+written,stored,omit.robots,kept,12096,6926,5964,4089,1875,2837,-962,3295
+written,stored,omit.robots,passed,12096,402,138,38,100,364,-264,11594
+written,stored,omit.erasers,follow_events,96768,47632,50706,29455,21251,18177,3074,27885
+written,stored,omit.erasers,any_follow,12096,10532,10065,9226,839,1306,-467,725
+written,stored,omit.erasers,target,12096,692,240,68,172,624,-452,11232
+written,stored,omit.erasers,kept,12096,6952,5820,4103,1717,2849,-1132,3427
+written,stored,omit.erasers,passed,12096,375,132,31,101,344,-243,11620
+written,visible,all,follow_events,110592,48570,73371,35421,37950,13149,24801,24072
+written,visible,all,any_follow,13824,11384,13131,10954,2177,430,1747,263
+written,visible,all,target,13824,868,231,80,151,788,-637,12805
+written,visible,all,kept,13824,7496,7839,6175,1664,1321,343,4664
+written,visible,all,passed,13824,469,108,16,92,453,-361,13263
+written,visible,clause.0,follow_events,55296,24235,37518,18036,19482,6199,13283,11579
+written,visible,clause.0,any_follow,6912,5620,6588,5424,1164,196,968,128
+written,visible,clause.0,target,6912,446,111,41,70,405,-335,6396
+written,visible,clause.0,kept,6912,3903,4008,3205,803,698,105,2206
+written,visible,clause.0,passed,6912,235,48,7,41,228,-187,6636
+written,visible,noun.laptops,follow_events,13824,6632,8466,4499,3967,2133,1834,3225
+written,visible,noun.laptops,any_follow,1728,1523,1614,1453,161,70,91,44
+written,visible,noun.laptops,target,1728,46,21,5,16,41,-25,1666
+written,visible,noun.laptops,kept,1728,914,951,750,201,164,37,613
+written,visible,noun.laptops,passed,1728,26,12,1,11,25,-14,1691
+written,visible,address.0,follow_events,27648,14196,21270,10552,10718,3644,7074,2734
+written,visible,address.0,any_follow,3456,3150,3378,3097,281,53,228,25
+written,visible,address.0,target,3456,249,51,9,42,240,-198,3165
+written,visible,address.0,kept,3456,1775,2037,1493,544,282,262,1137
+written,visible,address.0,passed,3456,143,27,0,27,143,-116,3286
+written,visible,names.red blue,follow_events,18432,8505,12978,6468,6510,2037,4473,3417
+written,visible,names.red blue,any_follow,2304,2019,2247,1970,277,49,228,8
+written,visible,names.red blue,target,2304,9,0,0,0,9,-9,2295
+written,visible,names.red blue,kept,2304,1194,1179,913,266,281,-15,844
+written,visible,names.red blue,passed,2304,2,0,0,0,2,-2,2302
+written,visible,fixed.0,follow_events,27648,11786,19905,9223,10682,2563,8119,5180
+written,visible,fixed.0,any_follow,3456,2836,3384,2783,601,53,548,19
+written,visible,fixed.0,target,3456,230,30,12,18,218,-200,3208
+written,visible,fixed.0,kept,3456,2467,2448,1952,496,515,-19,493
+written,visible,fixed.0,passed,3456,177,9,2,7,175,-168,3272
+written,visible,other_slot.1,follow_events,36864,15321,24457,11470,12987,3851,9136,8556
+written,visible,other_slot.1,any_follow,4608,3781,4377,3641,736,140,596,91
+written,visible,other_slot.1,target,4608,345,77,29,48,316,-268,4215
+written,visible,other_slot.1,kept,4608,2958,2613,2382,231,576,-345,1419
+written,visible,other_slot.1,passed,4608,209,36,4,32,205,-173,4367
+written,visible,other_slot.3,follow_events,36864,18709,24457,13273,11184,5436,5748,6971
+written,visible,other_slot.3,any_follow,4608,3977,4377,3817,560,160,400,71
+written,visible,other_slot.3,target,4608,207,77,21,56,186,-130,4345
+written,visible,other_slot.3,kept,4608,2050,2613,1699,914,351,563,1644
+written,visible,other_slot.3,passed,4608,75,36,3,33,72,-39,4500
+written,visible,other_slot.2,follow_events,36864,14540,24457,10678,13779,3862,9917,8545
+written,visible,other_slot.2,any_follow,4608,3626,4377,3496,881,130,751,101
+written,visible,other_slot.2,target,4608,316,77,30,47,286,-239,4245
+written,visible,other_slot.2,kept,4608,2488,2613,2094,519,394,125,1601
+written,visible,other_slot.2,passed,4608,185,36,9,27,176,-149,4396
+written,visible,fixed.1,follow_events,27648,14299,18384,9822,8562,4477,4085,4787
+written,visible,fixed.1,any_follow,3456,2989,3267,2846,421,143,278,46
+written,visible,fixed.1,target,3456,164,114,18,96,146,-50,3196
+written,visible,fixed.1,kept,3456,1978,2274,1719,555,259,296,923
+written,visible,fixed.1,passed,3456,98,75,7,68,91,-23,3290
+written,visible,fixed.2,follow_events,27648,13123,20196,10296,9900,2827,7073,4625
+written,visible,fixed.2,any_follow,3456,2863,3246,2720,526,143,383,67
+written,visible,fixed.2,target,3456,138,6,1,5,137,-132,3313
+written,visible,fixed.2,kept,3456,2171,2232,1794,438,377,61,847
+written,visible,fixed.2,passed,3456,92,6,1,5,91,-86,3359
+written,visible,fixed.3,follow_events,27648,9362,14886,6080,8806,3282,5524,9480
+written,visible,fixed.3,any_follow,3456,2696,3234,2605,629,91,538,131
+written,visible,fixed.3,target,3456,336,81,49,32,287,-255,3088
+written,visible,fixed.3,kept,3456,880,885,710,175,170,5,2401
+written,visible,fixed.3,passed,3456,102,18,6,12,96,-84,3342
+written,visible,address.1,follow_events,27648,9183,14358,5791,8567,3392,5175,9898
+written,visible,address.1,any_follow,3456,2448,3207,2321,886,127,759,122
+written,visible,address.1,target,3456,337,144,54,90,283,-193,3029
+written,visible,address.1,kept,3456,1839,1716,1368,348,471,-123,1269
+written,visible,address.1,passed,3456,187,75,15,60,172,-112,3209
+written,visible,address.2,follow_events,27648,11367,19104,9481,9623,1886,7737,6658
+written,visible,address.2,any_follow,3456,2674,3336,2631,705,43,662,77
+written,visible,address.2,target,3456,171,24,16,8,155,-147,3277
+written,visible,address.2,kept,3456,2239,2247,1999,248,240,8,969
+written,visible,address.2,passed,3456,75,6,1,5,74,-69,3376
+written,visible,address.3,follow_events,27648,13824,18639,9597,9042,4227,4815,4782
+written,visible,address.3,any_follow,3456,3112,3210,2905,305,207,98,39
+written,visible,address.3,target,3456,111,12,1,11,110,-99,3334
+written,visible,address.3,kept,3456,1643,1839,1315,524,328,196,1289
+written,visible,address.3,passed,3456,64,0,0,0,64,-64,3392
+written,visible,clause.1,follow_events,55296,24335,35853,17385,18468,6950,11518,12493
+written,visible,clause.1,any_follow,6912,5764,6543,5530,1013,234,779,135
+written,visible,clause.1,target,6912,422,120,39,81,383,-302,6409
+written,visible,clause.1,kept,6912,3593,3831,2970,861,623,238,2458
+written,visible,clause.1,passed,6912,234,60,9,51,225,-174,6627
+written,visible,names.black white,follow_events,18432,7531,12741,5775,6966,1756,5210,3935
+written,visible,names.black white,any_follow,2304,1836,2247,1795,452,41,411,16
+written,visible,names.black white,target,2304,104,9,5,4,99,-95,2196
+written,visible,names.black white,kept,2304,1150,1137,861,276,289,-13,878
+written,visible,names.black white,passed,2304,31,0,0,0,31,-31,2273
+written,visible,names.large small,follow_events,18432,7562,12078,5369,6709,2193,4516,4161
+written,visible,names.large small,any_follow,2304,1776,2130,1659,471,117,354,57
+written,visible,names.large small,target,2304,321,105,37,68,284,-216,1915
+written,visible,names.large small,kept,2304,1348,1575,1157,418,191,227,538
+written,visible,names.large small,passed,2304,201,57,10,47,191,-144,2056
+written,visible,names.green yellow,follow_events,18432,9329,13503,6990,6513,2339,4174,2590
+written,visible,names.green yellow,any_follow,2304,2080,2253,2039,214,41,173,10
+written,visible,names.green yellow,target,2304,1,3,0,3,1,2,2300
+written,visible,names.green yellow,kept,2304,1598,1590,1329,261,269,-8,445
+written,visible,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+written,visible,names.big little,follow_events,18432,7957,11079,5299,5780,2658,3122,4695
+written,visible,names.big little,any_follow,2304,1815,2160,1718,442,97,345,47
+written,visible,names.big little,target,2304,344,90,25,65,319,-254,1895
+written,visible,names.big little,kept,2304,1281,1488,1206,282,75,207,741
+written,visible,names.big little,passed,2304,192,42,1,41,191,-150,2071
+written,visible,names.wide narrow,follow_events,18432,7686,10992,5520,5472,2166,3306,5274
+written,visible,names.wide narrow,any_follow,2304,1858,2094,1773,321,85,236,125
+written,visible,names.wide narrow,target,2304,89,24,13,11,76,-65,2204
+written,visible,names.wide narrow,kept,2304,925,870,709,161,216,-55,1218
+written,visible,names.wide narrow,passed,2304,43,9,5,4,38,-34,2257
+written,visible,noun.paintbrushes,follow_events,13824,5179,10479,4281,6198,898,5300,2447
+written,visible,noun.paintbrushes,any_follow,1728,1328,1683,1302,381,26,355,19
+written,visible,noun.paintbrushes,target,1728,81,6,2,4,79,-75,1643
+written,visible,noun.paintbrushes,kept,1728,835,804,609,195,226,-31,698
+written,visible,noun.paintbrushes,passed,1728,36,0,0,0,36,-36,1692
+written,visible,noun.telescopes,follow_events,13824,5724,9138,4138,5000,1586,3414,3100
+written,visible,noun.telescopes,any_follow,1728,1456,1629,1389,240,67,173,32
+written,visible,noun.telescopes,target,1728,110,33,5,28,105,-77,1590
+written,visible,noun.telescopes,kept,1728,854,930,680,250,174,76,624
+written,visible,noun.telescopes,passed,1728,57,18,0,18,57,-39,1653
+written,visible,noun.pawns,follow_events,13824,7148,8862,4934,3928,2214,1714,2748
+written,visible,noun.pawns,any_follow,1728,1484,1638,1428,210,56,154,34
+written,visible,noun.pawns,target,1728,120,45,16,29,104,-75,1579
+written,visible,noun.pawns,kept,1728,1021,1122,934,188,87,101,519
+written,visible,noun.pawns,passed,1728,74,27,7,20,67,-47,1634
+written,visible,noun.cameras,follow_events,13824,5846,10005,4736,5269,1110,4159,2709
+written,visible,noun.cameras,any_follow,1728,1399,1689,1381,308,18,290,21
+written,visible,noun.cameras,target,1728,79,6,6,0,73,-73,1649
+written,visible,noun.cameras,kept,1728,1014,969,804,165,210,-45,549
+written,visible,noun.cameras,passed,1728,38,0,0,0,38,-38,1690
+written,visible,noun.globes,follow_events,13824,5729,8829,4269,4560,1460,3100,3535
+written,visible,noun.globes,any_follow,1728,1336,1641,1293,348,43,305,44
+written,visible,noun.globes,target,1728,173,54,30,24,143,-119,1531
+written,visible,noun.globes,kept,1728,1074,1179,963,216,111,105,438
+written,visible,noun.globes,passed,1728,104,24,7,17,97,-80,1607
+written,visible,noun.robots,follow_events,13824,6901,8346,4477,3869,2424,1445,3054
+written,visible,noun.robots,any_follow,1728,1538,1575,1411,164,127,37,26
+written,visible,noun.robots,target,1728,96,36,3,33,93,-60,1599
+written,visible,noun.robots,kept,1728,872,969,727,242,145,97,614
+written,visible,noun.robots,passed,1728,51,18,1,17,50,-33,1660
+written,visible,noun.erasers,follow_events,13824,5411,9246,4087,5159,1324,3835,3254
+written,visible,noun.erasers,any_follow,1728,1320,1662,1297,365,23,342,43
+written,visible,noun.erasers,target,1728,163,30,13,17,150,-133,1548
+written,visible,noun.erasers,kept,1728,912,915,708,207,204,3,609
+written,visible,noun.erasers,passed,1728,83,9,0,9,83,-74,1636
+written,visible,omit.laptops,follow_events,96768,41938,64905,30922,33983,11016,22967,20847
+written,visible,omit.laptops,any_follow,12096,9861,11517,9501,2016,360,1656,219
+written,visible,omit.laptops,target,12096,822,210,75,135,747,-612,11139
+written,visible,omit.laptops,kept,12096,6582,6888,5425,1463,1157,306,4051
+written,visible,omit.laptops,passed,12096,443,96,15,81,428,-347,11572
+written,visible,omit.paintbrushes,follow_events,96768,43391,62892,31140,31752,12251,19501,21625
+written,visible,omit.paintbrushes,any_follow,12096,10056,11448,9652,1796,404,1392,244
+written,visible,omit.paintbrushes,target,12096,787,225,78,147,709,-562,11162
+written,visible,omit.paintbrushes,kept,12096,6661,7035,5566,1469,1095,374,3966
+written,visible,omit.paintbrushes,passed,12096,433,108,16,92,417,-325,11571
+written,visible,omit.telescopes,follow_events,96768,42846,64233,31283,32950,11563,21387,20972
+written,visible,omit.telescopes,any_follow,12096,9928,11502,9565,1937,363,1574,231
+written,visible,omit.telescopes,target,12096,758,198,75,123,683,-560,11215
+written,visible,omit.telescopes,kept,12096,6642,6909,5495,1414,1147,267,4040
+written,visible,omit.telescopes,passed,12096,412,90,16,74,396,-322,11610
+written,visible,omit.pawns,follow_events,96768,41422,64509,30487,34022,10935,23087,21324
+written,visible,omit.pawns,any_follow,12096,9900,11493,9526,1967,374,1593,229
+written,visible,omit.pawns,target,12096,748,186,64,122,684,-562,11226
+written,visible,omit.pawns,kept,12096,6475,6717,5241,1476,1234,242,4145
+written,visible,omit.pawns,passed,12096,395,81,9,72,386,-314,11629
+written,visible,omit.cameras,follow_events,96768,42724,63366,30685,32681,12039,20642,21363
+written,visible,omit.cameras,any_follow,12096,9985,11442,9573,1869,412,1457,242
+written,visible,omit.cameras,target,12096,789,225,74,151,715,-564,11156
+written,visible,omit.cameras,kept,12096,6482,6870,5371,1499,1111,388,4115
+written,visible,omit.cameras,passed,12096,431,108,16,92,415,-323,11573
+written,visible,omit.globes,follow_events,96768,42841,64542,31152,33390,11689,21701,20537
+written,visible,omit.globes,any_follow,12096,10048,11490,9661,1829,387,1442,219
+written,visible,omit.globes,target,12096,695,177,50,127,645,-518,11274
+written,visible,omit.globes,kept,12096,6422,6660,5212,1448,1210,238,4226
+written,visible,omit.globes,passed,12096,365,84,9,75,356,-281,11656
+written,visible,omit.robots,follow_events,96768,41669,65025,30944,34081,10725,23356,21018
+written,visible,omit.robots,any_follow,12096,9846,11556,9543,2013,303,1710,237
+written,visible,omit.robots,target,12096,772,195,77,118,695,-577,11206
+written,visible,omit.robots,kept,12096,6624,6870,5448,1422,1176,246,4050
+written,visible,omit.robots,passed,12096,418,90,15,75,403,-328,11603
+written,visible,omit.erasers,follow_events,96768,43159,64125,31334,32791,11825,20966,20818
+written,visible,omit.erasers,any_follow,12096,10064,11469,9657,1812,407,1405,220
+written,visible,omit.erasers,target,12096,705,201,67,134,638,-504,11257
+written,visible,omit.erasers,kept,12096,6584,6924,5467,1457,1117,340,4055
+written,visible,omit.erasers,passed,12096,386,99,16,83,370,-287,11627
+written,address,all,follow_events,110592,55292,53205,27188,26017,28104,-2087,29283
+written,address,all,any_follow,13824,11975,11358,9828,1530,2147,-617,319
+written,address,all,target,13824,766,537,59,478,707,-229,12580
+written,address,all,kept,13824,7121,8964,6653,2311,468,1843,4392
+written,address,all,passed,13824,428,231,15,216,413,-197,13180
+written,address,clause.0,follow_events,55296,27912,26487,13612,12875,14300,-1425,14509
+written,address,clause.0,any_follow,6912,5957,5577,4804,773,1153,-380,182
+written,address,clause.0,target,6912,380,309,29,280,351,-71,6252
+written,address,clause.0,kept,6912,3695,4632,3469,1163,226,937,2054
+written,address,clause.0,passed,6912,209,126,8,118,201,-83,6585
+written,address,noun.laptops,follow_events,13824,7127,6981,3861,3120,3266,-146,3577
+written,address,noun.laptops,any_follow,1728,1560,1503,1362,141,198,-57,27
+written,address,noun.laptops,target,1728,52,3,0,3,52,-49,1673
+written,address,noun.laptops,kept,1728,849,1146,809,337,40,297,542
+written,address,noun.laptops,passed,1728,30,0,0,0,30,-30,1698
+written,address,address.2,follow_events,110592,55292,53205,27188,26017,28104,-2087,29283
+written,address,address.2,any_follow,13824,11975,11358,9828,1530,2147,-617,319
+written,address,address.2,target,13824,766,537,59,478,707,-229,12580
+written,address,address.2,kept,13824,7121,8964,6653,2311,468,1843,4392
+written,address,address.2,passed,13824,428,231,15,216,413,-197,13180
+written,address,names.red blue,follow_events,18432,9922,8727,4739,3988,5183,-1195,4522
+written,address,names.red blue,any_follow,2304,2121,1941,1783,158,338,-180,25
+written,address,names.red blue,target,2304,9,0,0,0,9,-9,2295
+written,address,names.red blue,kept,2304,1096,1473,1018,455,78,377,753
+written,address,names.red blue,passed,2304,2,0,0,0,2,-2,2302
+written,address,other_address.0,follow_events,36864,21286,17735,9363,8372,11923,-3551,7206
+written,address,other_address.0,any_follow,4608,4276,3786,3481,305,795,-490,27
+written,address,other_address.0,target,4608,266,179,15,164,251,-87,4178
+written,address,other_address.0,kept,4608,2454,2988,2286,702,168,534,1452
+written,address,other_address.0,passed,4608,152,77,2,75,150,-75,4381
+written,address,other_address.1,follow_events,36864,13969,17735,7227,10508,6742,3766,12387
+written,address,other_address.1,any_follow,4608,3517,3786,2869,917,648,269,174
+written,address,other_address.1,target,4608,385,179,35,144,350,-206,4079
+written,address,other_address.1,kept,4608,2411,2988,2229,759,182,577,1438
+written,address,other_address.1,passed,4608,212,77,7,70,205,-135,4326
+written,address,other_address.3,follow_events,36864,20037,17735,10598,7137,9439,-2302,9690
+written,address,other_address.3,any_follow,4608,4182,3786,3478,308,704,-396,118
+written,address,other_address.3,target,4608,115,179,9,170,106,64,4323
+written,address,other_address.3,kept,4608,2256,2988,2138,850,118,732,1502
+written,address,other_address.3,passed,4608,64,77,6,71,58,13,4473
+written,address,clause.1,follow_events,55296,27380,26718,13576,13142,13804,-662,14774
+written,address,clause.1,any_follow,6912,6018,5781,5024,757,994,-237,137
+written,address,clause.1,target,6912,386,228,30,198,356,-158,6328
+written,address,clause.1,kept,6912,3426,4332,3184,1148,242,906,2338
+written,address,clause.1,passed,6912,219,105,7,98,212,-114,6595
+written,address,names.black white,follow_events,18432,9073,8115,4102,4013,4971,-958,5346
+written,address,names.black white,any_follow,2304,1991,1782,1528,254,463,-209,59
+written,address,names.black white,target,2304,69,114,6,108,63,45,2127
+written,address,names.black white,kept,2304,1049,1440,967,473,82,391,782
+written,address,names.black white,passed,2304,22,27,0,27,22,5,2255
+written,address,names.large small,follow_events,18432,8496,9276,4422,4854,4074,780,5082
+written,address,names.large small,any_follow,2304,1858,1884,1508,376,350,26,70
+written,address,names.large small,target,2304,284,216,26,190,258,-68,1830
+written,address,names.large small,kept,2304,1310,1689,1197,492,113,379,502
+written,address,names.large small,passed,2304,187,99,9,90,178,-88,2027
+written,address,names.green yellow,follow_events,18432,10659,9513,5387,4126,5272,-1146,3647
+written,address,names.green yellow,any_follow,2304,2172,1977,1865,112,307,-195,20
+written,address,names.green yellow,target,2304,1,3,0,3,1,2,2300
+written,address,names.green yellow,kept,2304,1526,1806,1473,333,53,280,445
+written,address,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+written,address,names.big little,follow_events,18432,8323,9981,4774,5207,3549,1658,4902
+written,address,names.big little,any_follow,2304,1859,2028,1630,398,229,169,47
+written,address,names.big little,target,2304,320,162,23,139,297,-158,1845
+written,address,names.big little,kept,2304,1275,1506,1204,302,71,231,727
+written,address,names.big little,passed,2304,175,93,4,89,171,-82,2040
+written,address,names.wide narrow,follow_events,18432,8819,7593,3764,3829,5055,-1226,5784
+written,address,names.wide narrow,any_follow,2304,1974,1746,1514,232,460,-228,98
+written,address,names.wide narrow,target,2304,83,42,4,38,79,-41,2183
+written,address,names.wide narrow,kept,2304,865,1050,794,256,71,185,1183
+written,address,names.wide narrow,passed,2304,42,12,2,10,40,-30,2252
+written,address,noun.paintbrushes,follow_events,13824,6814,5574,2598,2976,4216,-1240,4034
+written,address,noun.paintbrushes,any_follow,1728,1468,1263,1054,209,414,-205,51
+written,address,noun.paintbrushes,target,1728,54,87,7,80,47,33,1594
+written,address,noun.paintbrushes,kept,1728,747,1068,693,375,54,321,606
+written,address,noun.paintbrushes,passed,1728,24,36,1,35,23,12,1669
+written,address,noun.telescopes,follow_events,13824,6574,6588,3419,3169,3155,14,4081
+written,address,noun.telescopes,any_follow,1728,1519,1440,1276,164,243,-79,45
+written,address,noun.telescopes,target,1728,106,45,9,36,97,-61,1586
+written,address,noun.telescopes,kept,1728,807,1071,753,318,54,264,603
+written,address,noun.telescopes,passed,1728,55,24,5,19,50,-31,1654
+written,address,noun.pawns,follow_events,13824,7225,8631,4642,3989,2583,1406,2610
+written,address,noun.pawns,any_follow,1728,1523,1521,1345,176,178,-2,29
+written,address,noun.pawns,target,1728,98,111,8,103,90,13,1527
+written,address,noun.pawns,kept,1728,1015,1140,948,192,67,125,521
+written,address,noun.pawns,passed,1728,72,33,2,31,70,-39,1625
+written,address,noun.cameras,follow_events,13824,7042,6417,3291,3126,3751,-625,3656
+written,address,noun.cameras,any_follow,1728,1493,1407,1201,206,292,-86,29
+written,address,noun.cameras,target,1728,70,33,1,32,69,-37,1626
+written,address,noun.cameras,kept,1728,946,1173,908,265,38,227,517
+written,address,noun.cameras,passed,1728,34,12,0,12,34,-22,1682
+written,address,noun.globes,follow_events,13824,6875,5391,2593,2798,4282,-1484,4151
+written,address,noun.globes,any_follow,1728,1454,1287,1064,223,390,-167,51
+written,address,noun.globes,target,1728,146,135,16,119,130,-11,1463
+written,address,noun.globes,kept,1728,1077,1170,994,176,83,93,475
+written,address,noun.globes,passed,1728,89,69,4,65,85,-20,1574
+written,address,noun.robots,follow_events,13824,6821,8586,4385,4201,2436,1765,2802
+written,address,noun.robots,any_follow,1728,1509,1662,1458,204,51,153,15
+written,address,noun.robots,target,1728,108,0,0,0,108,-108,1620
+written,address,noun.robots,kept,1728,819,1128,754,374,65,309,535
+written,address,noun.robots,passed,1728,57,0,0,0,57,-57,1671
+written,address,noun.erasers,follow_events,13824,6814,5037,2399,2638,4415,-1777,4372
+written,address,noun.erasers,any_follow,1728,1449,1275,1068,207,381,-174,72
+written,address,noun.erasers,target,1728,132,123,18,105,114,-9,1491
+written,address,noun.erasers,kept,1728,861,1068,794,274,67,207,593
+written,address,noun.erasers,passed,1728,67,57,3,54,64,-10,1607
+written,address,omit.laptops,follow_events,96768,48165,46224,23327,22897,24838,-1941,25706
+written,address,omit.laptops,any_follow,12096,10415,9855,8466,1389,1949,-560,292
+written,address,omit.laptops,target,12096,714,534,59,475,655,-180,10907
+written,address,omit.laptops,kept,12096,6272,7818,5844,1974,428,1546,3850
+written,address,omit.laptops,passed,12096,398,231,15,216,383,-167,11482
+written,address,omit.paintbrushes,follow_events,96768,48478,47631,24590,23041,23888,-847,25249
+written,address,omit.paintbrushes,any_follow,12096,10507,10095,8774,1321,1733,-412,268
+written,address,omit.paintbrushes,target,12096,712,450,52,398,660,-262,10986
+written,address,omit.paintbrushes,kept,12096,6374,7896,5960,1936,414,1522,3786
+written,address,omit.paintbrushes,passed,12096,404,195,14,181,390,-209,11511
+written,address,omit.telescopes,follow_events,96768,48718,46617,23769,22848,24949,-2101,25202
+written,address,omit.telescopes,any_follow,12096,10456,9918,8552,1366,1904,-538,274
+written,address,omit.telescopes,target,12096,660,492,50,442,610,-168,10994
+written,address,omit.telescopes,kept,12096,6314,7893,5900,1993,414,1579,3789
+written,address,omit.telescopes,passed,12096,373,207,10,197,363,-166,11526
+written,address,omit.pawns,follow_events,96768,48067,44574,22546,22028,25521,-3493,26673
+written,address,omit.pawns,any_follow,12096,10452,9837,8483,1354,1969,-615,290
+written,address,omit.pawns,target,12096,668,426,51,375,617,-242,11053
+written,address,omit.pawns,kept,12096,6106,7824,5705,2119,401,1718,3871
+written,address,omit.pawns,passed,12096,356,198,13,185,343,-158,11555
+written,address,omit.cameras,follow_events,96768,48250,46788,23897,22891,24353,-1462,25627
+written,address,omit.cameras,any_follow,12096,10482,9951,8627,1324,1855,-531,290
+written,address,omit.cameras,target,12096,696,504,58,446,638,-192,10954
+written,address,omit.cameras,kept,12096,6175,7791,5745,2046,430,1616,3875
+written,address,omit.cameras,passed,12096,394,219,15,204,379,-175,11498
+written,address,omit.globes,follow_events,96768,48417,47814,24595,23219,23822,-603,25132
+written,address,omit.globes,any_follow,12096,10521,10071,8764,1307,1757,-450,268
+written,address,omit.globes,target,12096,620,402,43,359,577,-218,11117
+written,address,omit.globes,kept,12096,6044,7794,5659,2135,385,1750,3917
+written,address,omit.globes,passed,12096,339,162,11,151,328,-177,11606
+written,address,omit.robots,follow_events,96768,48471,44619,22803,21816,25668,-3852,26481
+written,address,omit.robots,any_follow,12096,10466,9696,8370,1326,2096,-770,304
+written,address,omit.robots,target,12096,658,537,59,478,599,-121,10960
+written,address,omit.robots,kept,12096,6302,7836,5899,1937,403,1534,3857
+written,address,omit.robots,passed,12096,371,231,15,216,356,-140,11509
+written,address,omit.erasers,follow_events,96768,48478,48168,24789,23379,23689,-310,24911
+written,address,omit.erasers,any_follow,12096,10526,10083,8760,1323,1766,-443,247
+written,address,omit.erasers,target,12096,634,414,41,373,593,-220,11089
+written,address,omit.erasers,kept,12096,6260,7896,5859,2037,401,1636,3799
+written,address,omit.erasers,passed,12096,361,174,12,162,349,-187,11573
+written,matching,all,follow_events,110592,56977,48150,28156,19994,28821,-8827,33621
+written,matching,all,any_follow,13824,11782,11937,10446,1491,1336,155,551
+written,matching,all,target,13824,637,924,201,723,436,287,12464
+written,matching,all,kept,13824,7353,8268,6304,1964,1049,915,4507
+written,matching,all,passed,13824,323,546,74,472,249,223,13029
+written,matching,clause.0,follow_events,55296,28523,24654,14416,10238,14107,-3869,16535
+written,matching,clause.0,any_follow,6912,5838,5934,5146,788,692,96,286
+written,matching,clause.0,target,6912,333,450,103,347,230,117,6232
+written,matching,clause.0,kept,6912,3820,4257,3284,973,536,437,2119
+written,matching,clause.0,passed,6912,166,255,34,221,132,89,6525
+written,matching,noun.laptops,follow_events,13824,7234,6660,3916,2744,3318,-574,3846
+written,matching,noun.laptops,any_follow,1728,1533,1584,1447,137,86,51,58
+written,matching,noun.laptops,target,1728,36,51,8,43,28,15,1649
+written,matching,noun.laptops,kept,1728,886,1035,770,265,116,149,577
+written,matching,noun.laptops,passed,1728,20,30,3,27,17,10,1681
+written,matching,address.0,follow_events,27648,17112,12522,8178,4344,8934,-4590,6192
+written,matching,address.0,any_follow,3456,3227,3147,2975,172,252,-80,57
+written,matching,address.0,target,3456,179,261,44,217,135,82,3060
+written,matching,address.0,kept,3456,1770,2052,1445,607,325,282,1079
+written,matching,address.0,passed,3456,91,183,19,164,72,92,3201
+written,matching,names.red blue,follow_events,18432,9773,9174,5104,4070,4669,-599,4589
+written,matching,names.red blue,any_follow,2304,2044,2172,1939,233,105,128,27
+written,matching,names.red blue,target,2304,8,3,0,3,8,-5,2293
+written,matching,names.red blue,kept,2304,1150,1311,959,352,191,161,802
+written,matching,names.red blue,passed,2304,1,3,0,3,1,2,2300
+written,matching,fixed.0,follow_events,27648,14231,12570,6966,5604,7265,-1661,7813
+written,matching,fixed.0,any_follow,3456,2995,2907,2537,370,458,-88,91
+written,matching,fixed.0,target,3456,126,342,49,293,77,216,3037
+written,matching,fixed.0,kept,3456,2317,2898,2094,804,223,581,335
+written,matching,fixed.0,passed,3456,82,294,28,266,54,212,3108
+written,matching,fixed.1,follow_events,27648,16311,12348,8124,4224,8187,-3963,7113
+written,matching,fixed.1,any_follow,3456,3075,3009,2755,254,320,-66,127
+written,matching,fixed.1,target,3456,145,171,29,142,116,26,3169
+written,matching,fixed.1,kept,3456,2029,2121,1683,438,346,92,989
+written,matching,fixed.1,passed,3456,96,81,8,73,88,-15,3287
+written,matching,fixed.2,follow_events,27648,15202,13959,8213,5746,6989,-1243,6700
+written,matching,fixed.2,any_follow,3456,2899,3138,2677,461,222,239,96
+written,matching,fixed.2,target,3456,107,99,9,90,98,-8,3259
+written,matching,fixed.2,kept,3456,2154,2283,1769,514,385,129,788
+written,matching,fixed.2,passed,3456,69,75,6,69,63,6,3318
+written,matching,fixed.3,follow_events,27648,11233,9273,4853,4420,6380,-1960,11995
+written,matching,fixed.3,any_follow,3456,2813,2883,2477,406,336,70,237
+written,matching,fixed.3,target,3456,259,312,114,198,145,53,2999
+written,matching,fixed.3,kept,3456,853,966,758,208,95,113,2395
+written,matching,fixed.3,passed,3456,76,96,32,64,44,20,3316
+written,matching,address.1,follow_events,27648,10731,9714,4411,5303,6320,-1017,11614
+written,matching,address.1,any_follow,3456,2616,2703,2105,598,511,87,242
+written,matching,address.1,target,3456,261,372,103,269,158,111,2926
+written,matching,address.1,kept,3456,1703,2124,1558,566,145,421,1187
+written,matching,address.1,passed,3456,134,234,49,185,85,100,3137
+written,matching,address.2,follow_events,27648,13563,12516,7346,5170,6217,-1047,8915
+written,matching,address.2,any_follow,3456,2838,2844,2426,418,412,6,200
+written,matching,address.2,target,3456,118,183,41,142,77,65,3196
+written,matching,address.2,kept,3456,2212,2328,2052,276,160,116,968
+written,matching,address.2,passed,3456,55,66,4,62,51,11,3339
+written,matching,address.3,follow_events,27648,15571,13398,8221,5177,7350,-2173,6900
+written,matching,address.3,any_follow,3456,3101,3243,2940,303,161,142,52
+written,matching,address.3,target,3456,79,108,13,95,66,29,3282
+written,matching,address.3,kept,3456,1668,1764,1249,515,419,96,1273
+written,matching,address.3,passed,3456,43,63,2,61,41,20,3352
+written,matching,clause.1,follow_events,55296,28454,23496,13740,9756,14714,-4958,17086
+written,matching,clause.1,any_follow,6912,5944,6003,5300,703,644,59,265
+written,matching,clause.1,target,6912,304,474,98,376,206,170,6232
+written,matching,clause.1,kept,6912,3533,4011,3020,991,513,478,2388
+written,matching,clause.1,passed,6912,157,291,40,251,117,134,6504
+written,matching,names.black white,follow_events,18432,9135,7929,4469,3460,4666,-1206,5837
+written,matching,names.black white,any_follow,2304,1925,1980,1687,293,238,55,86
+written,matching,names.black white,target,2304,80,81,13,68,67,1,2156
+written,matching,names.black white,kept,2304,1112,1251,894,357,218,139,835
+written,matching,names.black white,passed,2304,21,30,0,30,21,9,2253
+written,matching,names.large small,follow_events,18432,9342,6738,4127,2611,5215,-2604,6479
+written,matching,names.large small,any_follow,2304,1878,1824,1541,283,337,-54,143
+written,matching,names.large small,target,2304,241,345,99,246,142,104,1817
+written,matching,names.large small,kept,2304,1366,1521,1127,394,239,155,544
+written,matching,names.large small,passed,2304,149,213,40,173,109,64,1982
+written,matching,names.green yellow,follow_events,18432,10442,10164,5762,4402,4680,-278,3588
+written,matching,names.green yellow,any_follow,2304,2088,2229,2036,193,52,141,23
+written,matching,names.green yellow,target,2304,0,6,0,6,0,6,2298
+written,matching,names.green yellow,kept,2304,1558,1710,1390,320,168,152,426
+written,matching,names.green yellow,passed,2304,0,0,0,0,0,0,2304
+written,matching,names.big little,follow_events,18432,9494,6468,4113,2355,5381,-3026,6583
+written,matching,names.big little,any_follow,2304,1932,1809,1541,268,391,-123,104
+written,matching,names.big little,target,2304,240,402,69,333,171,162,1731
+written,matching,names.big little,kept,2304,1298,1437,1162,275,136,139,731
+written,matching,names.big little,passed,2304,122,252,24,228,98,130,1954
+written,matching,names.wide narrow,follow_events,18432,8791,7677,4581,3096,4210,-1114,6545
+written,matching,names.wide narrow,any_follow,2304,1915,1923,1702,221,213,8,168
+written,matching,names.wide narrow,target,2304,68,87,20,67,48,19,2169
+written,matching,names.wide narrow,kept,2304,869,1038,772,266,97,169,1169
+written,matching,names.wide narrow,passed,2304,30,48,10,38,20,18,2236
+written,matching,noun.paintbrushes,follow_events,13824,6582,6270,3216,3054,3366,-312,4188
+written,matching,noun.paintbrushes,any_follow,1728,1402,1461,1195,266,207,59,60
+written,matching,noun.paintbrushes,target,1728,55,84,9,75,46,29,1598
+written,matching,noun.paintbrushes,kept,1728,796,921,635,286,161,125,646
+written,matching,noun.paintbrushes,passed,1728,24,36,0,36,24,12,1668
+written,matching,noun.telescopes,follow_events,13824,6977,5379,3088,2291,3889,-1598,4556
+written,matching,noun.telescopes,any_follow,1728,1491,1524,1344,180,147,33,57
+written,matching,noun.telescopes,target,1728,90,93,17,76,73,3,1562
+written,matching,noun.telescopes,kept,1728,838,978,705,273,133,140,617
+written,matching,noun.telescopes,passed,1728,41,66,8,58,33,25,1629
+written,matching,noun.pawns,follow_events,13824,8170,5796,3955,1841,4215,-2374,3813
+written,matching,noun.pawns,any_follow,1728,1547,1449,1332,117,215,-98,64
+written,matching,noun.pawns,target,1728,77,174,33,141,44,97,1510
+written,matching,noun.pawns,kept,1728,1025,1110,908,202,117,85,501
+written,matching,noun.pawns,passed,1728,45,114,19,95,26,69,1588
+written,matching,noun.cameras,follow_events,13824,7056,6375,3682,2693,3374,-681,4075
+written,matching,noun.cameras,any_follow,1728,1454,1524,1308,216,146,70,58
+written,matching,noun.cameras,target,1728,56,75,18,57,38,19,1615
+written,matching,noun.cameras,kept,1728,969,1104,861,243,108,135,516
+written,matching,noun.cameras,passed,1728,23,45,5,40,18,22,1665
+written,matching,noun.globes,follow_events,13824,6656,6048,3571,2477,3085,-608,4691
+written,matching,noun.globes,any_follow,1728,1399,1452,1221,231,178,53,98
+written,matching,noun.globes,target,1728,141,150,44,106,97,9,1481
+written,matching,noun.globes,kept,1728,1079,1164,949,215,130,85,434
+written,matching,noun.globes,passed,1728,84,84,14,70,70,0,1574
+written,matching,noun.robots,follow_events,13824,7594,6267,3790,2477,3804,-1327,3753
+written,matching,noun.robots,any_follow,1728,1545,1554,1418,136,127,9,47
+written,matching,noun.robots,target,1728,68,120,24,96,44,52,1564
+written,matching,noun.robots,kept,1728,870,975,747,228,123,105,630
+written,matching,noun.robots,passed,1728,30,81,10,71,20,51,1627
+written,matching,noun.erasers,follow_events,13824,6708,5355,2938,2417,3770,-1353,4699
+written,matching,noun.erasers,any_follow,1728,1411,1389,1181,208,230,-22,109
+written,matching,noun.erasers,target,1728,114,177,48,129,66,63,1485
+written,matching,noun.erasers,kept,1728,890,981,729,252,161,91,586
+written,matching,noun.erasers,passed,1728,56,90,15,75,41,34,1597
+written,matching,omit.laptops,follow_events,96768,49743,41490,24240,17250,25503,-8253,29775
+written,matching,omit.laptops,any_follow,12096,10249,10353,8999,1354,1250,104,493
+written,matching,omit.laptops,target,12096,601,873,193,680,408,272,10815
+written,matching,omit.laptops,kept,12096,6467,7233,5534,1699,933,766,3930
+written,matching,omit.laptops,passed,12096,303,516,71,445,232,213,11348
+written,matching,omit.paintbrushes,follow_events,96768,50395,41880,24940,16940,25455,-8515,29433
+written,matching,omit.paintbrushes,any_follow,12096,10380,10476,9251,1225,1129,96,491
+written,matching,omit.paintbrushes,target,12096,582,840,192,648,390,258,10866
+written,matching,omit.paintbrushes,kept,12096,6557,7347,5669,1678,888,790,3861
+written,matching,omit.paintbrushes,passed,12096,299,510,74,436,225,211,11361
+written,matching,omit.telescopes,follow_events,96768,50000,42771,25068,17703,24932,-7229,29065
+written,matching,omit.telescopes,any_follow,12096,10291,10413,9102,1311,1189,122,494
+written,matching,omit.telescopes,target,12096,547,831,184,647,363,284,10902
+written,matching,omit.telescopes,kept,12096,6515,7290,5599,1691,916,775,3890
+written,matching,omit.telescopes,passed,12096,282,480,66,414,216,198,11400
+written,matching,omit.pawns,follow_events,96768,48807,42354,24201,18153,24606,-6453,29808
+written,matching,omit.pawns,any_follow,12096,10235,10488,9114,1374,1121,253,487
+written,matching,omit.pawns,target,12096,560,750,168,582,392,190,10954
+written,matching,omit.pawns,kept,12096,6328,7158,5396,1762,932,830,4006
+written,matching,omit.pawns,passed,12096,278,432,55,377,223,154,11441
+written,matching,omit.cameras,follow_events,96768,49921,41775,24474,17301,25447,-8146,29546
+written,matching,omit.cameras,any_follow,12096,10328,10413,9138,1275,1190,85,493
+written,matching,omit.cameras,target,12096,581,849,183,666,398,268,10849
+written,matching,omit.cameras,kept,12096,6384,7164,5443,1721,941,780,3991
+written,matching,omit.cameras,passed,12096,300,501,69,432,231,201,11364
+written,matching,omit.globes,follow_events,96768,50321,42102,24585,17517,25736,-8219,28930
+written,matching,omit.globes,any_follow,12096,10383,10485,9225,1260,1158,102,453
+written,matching,omit.globes,target,12096,496,774,157,617,339,278,10983
+written,matching,omit.globes,kept,12096,6274,7104,5355,1749,919,830,4073
+written,matching,omit.globes,passed,12096,239,462,60,402,179,223,11455
+written,matching,omit.robots,follow_events,96768,49383,41883,24366,17517,25017,-7500,29868
+written,matching,omit.robots,any_follow,12096,10237,10383,9028,1355,1209,146,504
+written,matching,omit.robots,target,12096,569,804,177,627,392,235,10900
+written,matching,omit.robots,kept,12096,6483,7293,5557,1736,926,810,3877
+written,matching,omit.robots,passed,12096,293,465,64,401,229,172,11402
+written,matching,omit.erasers,follow_events,96768,50269,42795,25218,17577,25051,-7474,28922
+written,matching,omit.erasers,any_follow,12096,10371,10548,9265,1283,1106,177,442
+written,matching,omit.erasers,target,12096,523,747,153,594,370,224,10979
+written,matching,omit.erasers,kept,12096,6463,7287,5575,1712,888,824,3921
+written,matching,omit.erasers,passed,12096,267,456,59,397,208,189,11432
